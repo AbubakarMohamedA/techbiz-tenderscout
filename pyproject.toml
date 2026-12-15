@@ -19,6 +19,7 @@ dependencies = [
   "pyyaml==6.0.5",                 # reads config/*.yaml (safe_load only)
   "boto3==1.45.0",                 # S3-compatible object storage client (blueprint §7, FR-003)
   "jsonschema==4.26.0",            # checks the golden fixtures against their schema (FR-075)
+  "anthropic==2.21.0",             # Claude API client, api_key mode (blueprint §5.4, FR-005)
 ]
 
 [dependency-groups]

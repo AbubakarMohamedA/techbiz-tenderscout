@@ -20,6 +20,7 @@ from common.app_config import AppConfig, load_app_config
 from common.config_types import EnvSettings
 from common.database_url import parse_database_url
 from common.env import load_env_settings
+from common.llm_prices import check_llm_prices
 from tenderscout.scheduling.schedules import beat_schedule
 
 SRC_DIR = Path(__file__).resolve().parents[2]
@@ -28,6 +29,7 @@ TENDERSCOUT_ENV: EnvSettings = load_env_settings(os.environ)
 TENDERSCOUT_CONFIG: AppConfig = load_app_config(
     Path(os.environ.get("TENDERSCOUT_CONFIG_DIR") or REPO_DIR / "config")
 )
+check_llm_prices(TENDERSCOUT_ENV, TENDERSCOUT_CONFIG)
 _env = TENDERSCOUT_ENV
 
 SECRET_KEY = _env.web.secret_key
@@ -122,7 +124,7 @@ CELERY_BEAT_SCHEDULE = beat_schedule(
 )
 # A job missed by more than an hour, because Beat was down, is not started late.
 CELERY_BEAT_CRON_STARTING_DEADLINE = 60 * 60
-CELERY_TASK_ROUTES = {"crawl.*": {"queue": "crawl"}}
+CELERY_TASK_ROUTES = {"crawl.*": {"queue": "crawl"}, "llm.*": {"queue": "llm"}}
 CELERY_TASK_IGNORE_RESULT = True
 CELERY_RESULT_EXPIRES = None  # no results are stored, so Beat adds no clean-up job
 CELERY_WORKER_PREFETCH_MULTIPLIER = 1

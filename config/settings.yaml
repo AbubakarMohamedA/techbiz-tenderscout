@@ -19,6 +19,33 @@ schedule:
     enabled: false
     cron: "0 13 * * *"
 
+# §18.4.1 Claude API prices in USD per million tokens, for the budget stop (API mode). Checked on
+# the Claude pricing page on 15 Dec 2026; check them again when a model or a price changes. Every
+# model named in LLM_MODEL_* needs an entry. cache_write is the 5-minute cache.
+llm:
+  prices_usd_per_million:
+    claude-haiku-5-5:
+      input: 0.10
+      output: 0.50
+      cache_write: 0.125
+      cache_hit: 0.01
+      long_prompt:                 # the whole request, when its prompt is larger than this
+        above_tokens: 100000
+        input: 0.50
+        output: 2.50
+        cache_write: 0.625
+        cache_hit: 0.05
+    claude-sonnet-5-5:
+      input: 2
+      output: 10
+      cache_write: 2.50
+      cache_hit: 0.10
+    claude-opus-5-5:
+      input: 4
+      output: 20
+      cache_write: 5
+      cache_hit: 0.20
+
 # §9.1 two-stage classifier.
 classifier:
   accept_confidence: 0.6           # is_software=true at or above this

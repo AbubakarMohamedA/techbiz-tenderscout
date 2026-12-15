@@ -55,6 +55,7 @@ def test_the_schedule_holds_these_jobs_and_no_others() -> None:
     daily = {
         "portfolio-reindex", "main-run", "catch-up-1", "catch-up-2", "history",
         "reminders", "weekly-digest",
+        "llm-queue",  # every minute (FR-005)
     }  # fmt: skip
     assert set(_schedule()) == daily  # the midday check is off by default
     assert set(_schedule(midday=True)) == daily | {"midday-check"}

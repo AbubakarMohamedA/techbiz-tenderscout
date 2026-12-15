@@ -16,6 +16,14 @@ from common.app_config_models import Schedule
 # not run every missed night at once. Long enough for a catch-up to wait for a slow main run.
 EXPIRES_S = 4 * 60 * 60
 
+# Not a time of §8.1: a look at the Claude queue every minute, which is what makes work go on by
+# itself after a limit (§5.4.1). A look that waited a minute is dropped: the next one is there.
+LLM_QUEUE: dict[str, Any] = {
+    "task": "llm.run_queue",
+    "schedule": crontab(),
+    "options": {"expires": 60},
+}
+
 
 def _values(field: str, low: int, high: int) -> str | list[int]:
     """The numbers a cron field stands for; `*` stays as it is."""
@@ -63,7 +71,7 @@ def beat_schedule(main_run_cron: str, schedule: Schedule) -> dict[str, dict[str,
     ]
     if schedule.midday_check.enabled:
         jobs.append(("midday-check", "crawl.midday_check", schedule.midday_check.cron))
-    return {
+    entries = {
         name: {
             "task": task,
             "schedule": crontab_of(cron),
@@ -71,3 +79,4 @@ def beat_schedule(main_run_cron: str, schedule: Schedule) -> dict[str, dict[str,
         }
         for name, task, cron in jobs
     }
+    return entries | {"llm-queue": LLM_QUEUE}

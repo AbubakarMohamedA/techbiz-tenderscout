@@ -110,6 +110,17 @@ Never use production credentials on your machine.
    Crawling code runs inside `scheduling.runs.portal_run()` and calls `run.progress()` after every
    page: that saves the counters and keeps the portal's lock. Until the crawlers exist (FR-009,
    FR-011) the scheduled crawls only record `SKIPPED` runs.
+   State after FR-005: Claude is reached only through the queue in `tenderscout.llm` (ADR 0012).
+   A feature registers a `TaskKind`, calls `queue.enqueue(...)` and reads `llm_task.output` once the
+   row is DONE. Never call a client directly: that would skip the checkpoint and the budget stop.
+   Beat looks at the queue every minute; the Claude worker is
+   `.venv/bin/celery --workdir src -A config worker -Q llm -c 4`. Claude is off in dev and in the
+   tests (`LLM_PRODUCTION_MODE=off`), and every test gets the fake client (`fake_llm` fixture).
+   Subscription mode needs the Claude Code CLI (`claude`) on the PATH and
+   `CLAUDE_CODE_OAUTH_TOKEN_FILE`; API mode needs `ANTHROPIC_API_KEY_FILE` and a price for every
+   model in `config/settings.yaml` (`llm.prices_usd_per_million`). Pause and resume messages for the
+   owner wait in the `notification` table until FR-043 sends them. Check A22 by hand (costs money):
+   export both `*_FILE` settings, then `make live`.
    Later FRs add their own setup steps here: `playwright install chromium` (crawler FRs).
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

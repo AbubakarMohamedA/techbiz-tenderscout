@@ -54,6 +54,11 @@ ALLOWED_FIELDS = frozenset(
         "problems",
         "portal",
         "mode",
+        "task",
+        "model",
+        "tokensIn",
+        "tokensOut",
+        "sessionId",
     }
 )
 

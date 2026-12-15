@@ -3,6 +3,7 @@ config.settings.base. DJANGO_SETTINGS_MODULE must be set: there is no default he
 never runs with the wrong environment by accident.
 
     celery --workdir src -A config worker -Q crawl -c 1
+    celery --workdir src -A config worker -Q llm -c 4      # Claude tasks (FR-005, ADR 0012)
     celery --workdir src -A config beat
 """
 

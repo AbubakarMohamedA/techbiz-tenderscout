@@ -107,7 +107,8 @@ class LlmTask(Row):
     model = text()
     status = text()
     attempts = integer(default=0)
-    resume_after = timestamptz()  # set from the usage-limit reset time
+    # WAITING_LIMIT: the reset time. PENDING: not before this. RUNNING: end of the lease.
+    resume_after = timestamptz()
     output = jsonb()
     tokens_in = integer()
     tokens_out = integer()
@@ -118,7 +119,10 @@ class LlmTask(Row):
 
     class Meta:
         db_table = "llm_task"
-        constraints = [check_in("llm_task", "status", LLM_TASK_STATUSES)]
+        constraints = [
+            check_in("llm_task", "status", LLM_TASK_STATUSES),
+            unique("llm_task", "input_hash"),  # one row per input (ADR 0012)
+        ]
         indexes = [
             models.Index(
                 fields=["status", "priority", "resume_after"],
