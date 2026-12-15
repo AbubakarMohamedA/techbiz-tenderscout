@@ -1,11 +1,12 @@
 # Secret-scan settings: gitleaks' default rules. The allow-list covers only paths that .gitignore
 # keeps out of the repository (virtual environment, build output, tool caches), so `gitleaks dir .`
 # on a developer machine reports what would be committed. CI scans the git history, where these
-# paths never exist.
+# paths never exist. The second list covers two harmless shapes in the golden fixtures (FR-075), only
+# in those files: checklist names (item_key) and the SHA-256 of the source texts.
 [extend]
 useDefault = true
 
-[allowlist]
+[[allowlists]]
 description = "git-ignored, never committed"
 paths = [
   '''^\.venv/''',
@@ -15,4 +16,15 @@ paths = [
   '''^graft/''',
   '''(^|/)__pycache__/''',
   '''^\.(mypy|ruff|pytest)_cache/''',
+]
+
+[[allowlists]]
+description = "golden fixtures: checklist names and file hashes"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^tests/golden/(T\d\d/expected|sources)\.json$''']
+regexes = [
+  '''^\s*"item_key": "[a-z0-9_]+",?\s*$''',
+  '''^\s*"[^"]+\.txt": "[0-9a-f]{64}",?\s*$''',
 ]

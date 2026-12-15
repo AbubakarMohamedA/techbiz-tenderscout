@@ -1,0 +1,5088 @@
+{
+ "tid": "T04",
+ "schema_version": "1.0",
+ "identity": {
+  "title": {
+   "value": "Request for Proposal for Provision for the Upgrade and Enhancement of the Integrated Political Parties Management System (IPPMS) in Preparation for the 2027 General Elections",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 1,
+    "snippet": "REQUEST FOR PROPOSAL FOR PROVISION FOR THE UPGRADE AND ENHANCEMENT OF THE INTEGRATED POLITICAL PARTIES MANAGEMENT SYSTEM (IPPMS) IN PREPARATION FOR THE 2027"
+   }
+  },
+  "reference": {
+   "value": "ORPP/OT/02/2026-2027",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 1,
+    "snippet": "TENDER NO: ORPP/OT/02/2026-2027"
+   }
+  },
+  "procuring_entity": {
+   "value": "Office of the Registrar of Political Parties (ORPP)",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 2,
+    "snippet": "The Office of the Registrar of Political Parties invites sealed tenders"
+   }
+  },
+  "entity_type": "REGULATOR",
+  "portal": "PPIP",
+  "funding": {
+   "value": "Not stated; the contract form only says ORPP has set aside a budget (GoK-funded entity, no donor named)",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 73,
+    "snippet": "the ORPP has set aside a budget and funds toward the cost of the Services"
+   },
+   "note": "Standard contract-form wording; no source of funds, budget or estimate is stated anywhere (ITC 14.1(b) estimate not given in the Data Sheet)"
+  },
+  "procurement_rules": "PPADA_2015_REGS_2020",
+  "method": "RFP",
+  "method_detail": "Open national RFP without EOI/shortlist (notice: 'Open National competitive method'), PPRA standard RFP for consultancy services, QCBS 80/20, technical pass mark 80 (out of 80), single stage, technical and financial proposals in separate inner envelopes, physical submission only, lump-sum contract form",
+  "portal_category": "CONSULTANCY",
+  "market": "NATIONAL",
+  "reserved_group": "NONE",
+  "lots_count": 1,
+  "documents": [
+   {
+    "file": "1796283208087-tender-notice.pdf.txt",
+    "role": "notice (1-page open tender notice)"
+   },
+   {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "role": "tender document (RFP: invitation, ITC, Data Sheet with evaluation criteria, technical and financial forms, ToR, GCC/SCC, contract form)",
+    "standard_template": "PPRA Standard Request for Proposals for consultancy services (lump-sum contract variant; version not printed)"
+   }
+  ]
+ },
+ "timeline": {
+  "issued": {
+   "value": "2026-12-03",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 1,
+    "snippet": "Tender Date: 3rd December, 2026"
+   }
+  },
+  "clarification_deadline": {
+   "value": "2026-12-10",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 22,
+    "snippet": "Clarifications may be requested no later than [7] days prior to the submission deadline"
+   },
+   "note": "Computed: 7 days before 2026-12-17T11:00+03:00; no time of day stated"
+  },
+  "pre_bid_meeting": null,
+  "site_visit": null,
+  "submission_deadline": {
+   "value": "2026-12-17T11:00:00+03:00",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 22,
+    "snippet": "DATE: THURSDAY, 17TH DECEMBER, 2026 TIME: 11:00 AM"
+   }
+  },
+  "opening": {
+   "value": "2026-12-17T11:00:00+03:00",
+   "cite": {
+    "file": "1796283208087-tender-notice.pdf.txt",
+    "page": 1,
+    "snippet": "Tenders will be opened immediately thereafter in the presence of the tenderers"
+   },
+   "note": "At the ORPP Boardroom (notice); technical proposals only, financial envelopes opened later (ITC 23.4, at least 3 business days after technical results)"
+  },
+  "bid_validity_days": {
+   "value": 120,
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 22,
+    "snippet": "Proposals must remain valid for [120] days after the proposal submission deadline"
+   },
+   "note": "Valid to 2027-04-16"
+  },
+  "expected_award": null,
+  "contract_duration": null,
+  "implementation_period": {
+   "value": null,
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 68,
+    "snippet": "Election-critical components shall be prioritized to ensure that the most time-sensitive statutory processes"
+   },
+   "note": "No period stated: the bidder proposes the schedule (TECH-5); SCC 14.1 expiry left as template '[insert time period, e.g.: twelve months]'"
+  },
+  "addenda": []
+ },
+ "submission": {
+  "channel": "PHYSICAL",
+  "how_to_submit": [
+   {
+    "value": "Download the RFP from PPIP (tenders.go.ke) or www.orpp.or.ke and immediately email the firm's particulars to [contact removed] to receive clarifications and addenda",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 2,
+     "snippet": "Tenderers who download the tender document must forward their particulars immediately to [contact removed]"
+    }
+   },
+   {
+    "value": "Send any clarification request in writing to [contact removed] at least 7 days before the deadline (by 2026-12-10)",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 22,
+     "snippet": "Clarifications may be requested no later than [7] days prior to the submission deadline"
+    }
+   },
+   {
+    "value": "1st inner envelope (Technical Proposal): Power of Attorney, TECH-1 (with Certificate of Independent Proposal Determination), TECH-2, TECH-3, TECH-4, TECH-5, TECH-6, TECH-7 mandatory documents (plus TECH-8 self-declarations and Code of Ethics), with no price information",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 21,
+     "snippet": "1st Inner Envelope with the Technical Proposal"
+    }
+   },
+   {
+    "value": "2nd inner envelope (Financial Proposal): FIN-1 Financial Proposal Submission Form and FIN-2 Summary of Costs (and the Price Schedule Summary, FIN-3A, FIN-4 breakdowns), prices in KES only",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 21,
+     "snippet": "2nd Inner Envelope with the Financial Proposal"
+    }
+   },
+   {
+    "value": "Serialise every page chronologically 1,2,3... from the cover page to the last attachment",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 2,
+     "snippet": "The Tenderer shall chronologically serialize all pages of the tender documents submitted"
+    }
+   },
+   {
+    "value": "Authorised representative signs the submission letters and initials all pages; attach the written power of attorney to the Technical Proposal",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 12,
+     "snippet": "shall initial all pages of both. The authorization shall be in the form"
+    }
+   },
+   {
+    "value": "Submit one (1) original proposal marked ORIGINAL, technical and financial in separate envelopes",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 22,
+     "snippet": "One (1) original Proposal; [Technical and financial proposal documents in separate"
+    }
+   },
+   {
+    "value": "Place both inner envelopes in one sealed outer envelope bearing the assignment name and reference, addressed to ORPP, with the warning 'DO NOT OPEN BEFORE 17th December, 2026'; inner envelopes also bear ORPP's and the firm's name and address",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 12,
+     "snippet": "DO NOT OPEN BEFORE 17th December, 2026"
+    }
+   },
+   {
+    "value": "Use plain sealed envelopes bearing only the tender number and title",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 2,
+     "snippet": "plain sealed envelopes clearly bearing only tender number and title"
+    }
+   },
+   {
+    "value": "Deposit in the Tender Box at the ORPP reception, 1st Floor, Lion Place Building, off Waiyaki Way, Nairobi, before Thursday 17 December 2026 at 11:00 EAT; electronic tenders are not permitted and late tenders are returned unopened",
+    "cite": {
+     "file": "1796283208087-tender-notice.pdf.txt",
+     "page": 1,
+     "snippet": "be deposited in the Tender Box at the ORPP reception area on 1 st Floor, Lion Place Building, off Waiyaki Way"
+    }
+   },
+   {
+    "value": "Optionally attend the opening in the ORPP Boardroom immediately after the deadline",
+    "cite": {
+     "file": "1796283208087-tender-notice.pdf.txt",
+     "page": 1,
+     "snippet": "who choose to attend the opening at the ORPP’s Boardroom"
+    }
+   }
+  ],
+  "envelopes": {
+   "value": "Two inner envelopes (1st: Technical Proposal; 2nd: Financial Proposal) inside one sealed outer envelope",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 21,
+    "snippet": "Financial Proposal to be submitted together with Technical Proposal [separate envelopes]"
+   },
+   "note": "ITC 18.2 (standard text) instead describes an 'ORIGINAL' envelope holding both proposals and a 'COPIES' envelope; the Data Sheet governs"
+  },
+  "copies": {
+   "value": "One (1) original only; no copies or soft copy required",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 22,
+    "snippet": "One (1) original Proposal; [Technical and financial proposal documents in separate"
+   }
+  },
+  "format_rules": [
+   {
+    "value": "Every page serialised; failure is a mandatory-stage rejection (PPADA s.74(1)(i))",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 24,
+     "snippet": "serialized on each page of the bid submitted, Sec.74.1. i. of the"
+    }
+   },
+   {
+    "value": "Plain envelopes bearing only the tender number and title",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 2,
+     "snippet": "plain sealed envelopes clearly bearing only tender number and title"
+    }
+   },
+   {
+    "value": "Submission letters signed; all pages initialled by the authorised signatory; alterations initialled",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 12,
+     "snippet": "Any modifications, revisions, interlineations, erasures, or overwriting shall be valid"
+    }
+   },
+   {
+    "value": "Technical Proposal must contain no financial information (otherwise non-responsive)",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 11,
+     "snippet": "A Technical Proposal containing material financial information shall be declared non"
+    }
+   },
+   {
+    "value": "Only one CV per Key Expert position; no alternative Key Experts",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 11,
+     "snippet": "Only one CV shall be submitted for each Key Expert position"
+    }
+   },
+   {
+    "value": "Confidential business information to be marked 'CONFIDENTIAL'",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 11,
+     "snippet": "Consultants shall mark as “CONFIDENTIAL” information in their"
+    }
+   },
+   {
+    "value": "Self-declarations SD1/SD2 signed with title, date and bidder official stamp; Code of Ethics declaration witnessed",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 42,
+     "snippet": "Bidder Official Stamp"
+    }
+   }
+  ],
+  "language": {
+   "value": "English",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 8,
+    "snippet": "exchanged between the Consultant and the ORPP shall be written in the English"
+   }
+  },
+  "currency": {
+   "value": "KES",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 22,
+    "snippet": "The Financial Proposal shall be stated in Kenya shillings only."
+   }
+  },
+  "address": {
+   "value": "Office of the Registrar of Political Parties, 1st Floor Reception, Lion Place Building, off Waiyaki Way, P.O. Box 1131-00606 Sarit Centre, Nairobi",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 22,
+    "snippet": "1st Floor Reception, Lion Place Building Off Waiyaki Way"
+   }
+  },
+  "clarification_channel": {
+   "value": "Email [contact removed] (Head of Supply Chain Management, 2nd Floor, Lion Place)",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 22,
+    "snippet": "The contact information for requesting clarifications is"
+   }
+  }
+ },
+ "lots": [
+  {
+   "lot_no": "1",
+   "title": {
+    "value": "Upgrade and Enhancement of the Integrated Political Parties Management System (IPPMS) in preparation for the 2027 General Elections (single lot)",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 1,
+     "snippet": "ENHANCEMENT OF THE INTEGRATED POLITICAL PARTIES MANAGEMENT SYSTEM (IPPMS) IN PREPARATION FOR THE 2027"
+    }
+   },
+   "scope": "Single consolidated assignment: IPPMS core upgrade, membership register certification module (new), party lists certification module (new), independent candidates module (enhance), party officials and specimen signatures module (enhance), political parties and elections monitoring tool (web + Android, incorporate and enhance), common QR-code verification framework, integrations (IPRS, eCitizen, IEBC, SMS/email, IAM/SSO), security/VAPT, performance, data migration, testing, training, documentation, BC/DR, source-code handover, warranty/support.",
+   "rules": [
+    {
+     "value": "One proposal per consultant; participating in more than one proposal disqualifies all of them",
+     "cite": {
+      "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+      "page": 8,
+      "snippet": "If a Consultant, including any Joint Venture member, submits"
+     }
+    },
+    {
+     "value": "Joint ventures not applicable (single firm)",
+     "cite": {
+      "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+      "page": 21,
+      "snippet": "Joint Venture (JV) shall be: NOT APPLICABLE"
+     }
+    },
+    {
+     "value": "The initiatives are consolidated into one project for one provider",
+     "cite": {
+      "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+      "page": 56,
+      "snippet": "should be consolidated into one comprehensive IPPMS Upgrade project to be undertaken by"
+     }
+    }
+   ]
+  }
+ ],
+ "requirements": [
+  {
+   "stage": "MANDATORY",
+   "code": "DS22.1(i)",
+   "requirement_type": "REGISTRATION_CERT",
+   "text": "Valid Registration Certificate / Certificate of Incorporation",
+   "normalised": {
+    "must_be_valid": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Certificate of Incorporation or Business Registration certificate (TECH-7 a)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 24,
+    "snippet": "Valid Registration Certificate/ Certificate of Incorporation"
+   },
+   "confidence": 0.95,
+   "issuer": "BRS/eCitizen"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "DS22.1(ii)",
+   "requirement_type": "TAX_COMPLIANCE",
+   "text": "Valid Tax Compliance certificate",
+   "normalised": {
+    "must_be_valid_on": "closing_date",
+    "foreign_firms": "similar body in home country"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "KRA Tax Compliance Certificate (TECH-7 b)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 24,
+    "snippet": "ii)      Valid Tax Compliance"
+   },
+   "confidence": 0.95,
+   "issuer": "KRA"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "DS22.1(iii)",
+   "requirement_type": "SINGLE_BUSINESS_PERMIT",
+   "text": "Valid Business Permit (from the County Government)",
+   "normalised": {
+    "must_be_valid": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "County single business permit (TECH-7 c)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 24,
+    "snippet": "iii)      Valid Business Permit"
+   },
+   "confidence": 0.95,
+   "issuer": "County government"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "DS22.1(iv)",
+   "requirement_type": "AUDITED_ACCOUNTS",
+   "text": "Audited accounts for the last three consecutive years 2023, 2024 and 2025",
+   "normalised": {
+    "years": [
+     2023,
+     2024,
+     2025
+    ],
+    "count": 3,
+    "consecutive": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Audited financial statements FY2023, FY2024, FY2025 (TECH-7 d)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 24,
+    "snippet": "Provide Audited Accounts for the last three (3) consecutive"
+   },
+   "confidence": 0.95,
+   "issuer": "Certified public accountant (ICPAK)"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "DS22.1(v)",
+   "requirement_type": "PAGINATION_SERIALISATION",
+   "text": "Tender submitted in the required format and serialised on each page (PPADA s.74(1)(i))",
+   "normalised": {
+    "rule": "every page numbered 1,2,3... cover to last attachment"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Physical check of the bid"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 24,
+    "snippet": "The Tender MUST be submitted in the required format and"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "DS22.1(vi)",
+   "requirement_type": "CR12_DIRECTORS",
+   "text": "Copy of a valid CR12 issued within 6 months of tender closure (sole proprietors: copy of National ID instead)",
+   "normalised": {
+    "issued_within_months": 6,
+    "reference_date": "2026-12-17",
+    "issued_on_or_after": "2026-06-17",
+    "sole_proprietor_alternative": "national ID copy"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "CR12 from BRS (TECH-7 e)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 24,
+    "snippet": "Copy of a valid CR 12 issued within 6 months of tender closure"
+   },
+   "confidence": 0.95,
+   "issuer": "BRS/eCitizen"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "DS22.1(vii)",
+   "requirement_type": "TENDER_SECURITY",
+   "text": "Tender security of KES 150,000, original instrument from a CBK-licensed bank or a PPRA-approved insurance company, valid 150 days from tender opening (30 days beyond the 120-day validity)",
+   "normalised": {
+    "amount_kes": 150000,
+    "forms": [
+     "bank guarantee",
+     "insurance guarantee"
+    ],
+    "valid_days_from_opening": 150,
+    "valid_until": "2027-05-16",
+    "original_required": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Original tender security (TECH-7 f)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 24,
+    "snippet": "Tender security of (KES. 150,000.00) valid for 30 days beyond"
+   },
+   "confidence": 0.95,
+   "issuer": "Bank licensed by CBK or PPRA-approved insurer"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "DS6.3",
+   "requirement_type": "TENDER_SECURITY",
+   "text": "Data Sheet 6.3 restates the KES 150,000 tender security for all tenders (original instrument, valid 150 days from opening)",
+   "normalised": {
+    "amount_kes": 150000
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Original tender security"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 21,
+    "snippet": "All Tenders must be accompanied by Tender Security of Ksh 150,000/= (One Hundred and"
+   },
+   "confidence": 0.95,
+   "issuer": "Bank licensed by CBK or PPRA-approved insurer"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC22.2(a)",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Required number of copies of the Technical Proposal submitted",
+   "normalised": {
+    "copies": 1,
+    "original_only": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Bid package"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 13,
+    "snippet": "Firm has submitted the required number of copies of the Technical Proposals"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC22.2(b)",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "A sealed financial proposal submitted",
+   "normalised": {
+    "separate_sealed_envelope": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "2nd inner envelope"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 13,
+    "snippet": "Firm has submitted a sealed financial proposal"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC22.2(c)",
+   "requirement_type": "BID_VALIDITY",
+   "text": "Proposal valid for the required number of days (120 days after the submission deadline)",
+   "normalised": {
+    "days": 120,
+    "valid_until": "2027-04-16"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-1 declaration (b)",
+    "FIN-1 validity statement"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 13,
+    "snippet": "The Proposal is valid for the required number of days"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC22.2(d)",
+   "requirement_type": "POWER_OF_ATTORNEY",
+   "text": "Technical Proposal signed by the person with power of attorney, without material deviation, reservation or omission",
+   "normalised": {
+    "form": "written power of attorney attached to the Technical Proposal"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Power of attorney (no template in the RFP)",
+    "Signed TECH-1"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 13,
+    "snippet": "The Technical Proposal is signed by the person with power of attorney"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC22.2(e)",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Technical Proposal complete with all forms and required documentary evidence",
+   "normalised": {
+    "forms": [
+     "TECH-1",
+     "TECH-2",
+     "TECH-3",
+     "TECH-4",
+     "TECH-5",
+     "TECH-6",
+     "TECH-7"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "All Section 3 forms"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 14,
+    "snippet": "The Technical Proposal is complete with all the forms and required documentary"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC22.2(f)",
+   "requirement_type": "TAX_COMPLIANCE",
+   "text": "Valid tax compliance certificate or tax exemption certificate issued by KRA (Kenyan firms)",
+   "normalised": {
+    "alternative": "tax exemption certificate"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "KRA TCC"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 14,
+    "snippet": "A valid tax compliance certificate or tax exemption certificate issued by the"
+   },
+   "confidence": 0.95,
+   "issuer": "KRA"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC22.2(g)",
+   "requirement_type": "ELIGIBILITY_NATIONALITY",
+   "text": "Key Experts are from eligible countries",
+   "normalised": {
+    "ineligible": "countries Kenya prohibits commercial relations with or under UN Chapter VII sanctions (ITC 6.6(b))"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CVs (TECH-6B country of citizenship)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 14,
+    "snippet": "Key Experts are from eligible countries"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC22.2(h)/DS14(d)",
+   "requirement_type": "KEY_EXPERT_EXCLUSIVITY",
+   "text": "Key Experts do not appear in more than one proposal (Data Sheet: Applicable)",
+   "normalised": {
+    "applies": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "Signed CV availability certification"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 22,
+    "snippet": "Key Experts shall not appear in more than one proposal: Applicable"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC22.2(j)",
+   "requirement_type": "INSOLVENCY_DECLARATION",
+   "text": "Consultant not insolvent, in receivership, bankrupt or being wound up",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "TECH-1 declaration (f)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 14,
+    "snippet": "The Consultant is not insolvent, in receivership, bankrupt or in the process"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC22.2(k)",
+   "requirement_type": "SELF_DECLARATION_NO_CORRUPTION",
+   "text": "Consultant, sub-consultants and experts have not engaged in or been convicted of corrupt or fraudulent practices",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form SD2",
+    "TECH-1 declaration (e)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 14,
+    "snippet": "have not engaged in or been convicted of corrupt or fraudulent practices"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC22.2(l)",
+   "requirement_type": "SELF_DECLARATION_NOT_DEBARRED",
+   "text": "Consultant neither precluded from contracting nor debarred by PPRA",
+   "normalised": {
+    "check": "PPRA debarment list (DS 6.6(a))"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form SD1",
+    "TECH-1 declaration (l)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 14,
+    "snippet": "The Consultant is neither precluded from entering into a Contract nor debarred by PPRA"
+   },
+   "confidence": 0.95,
+   "issuer": "PPRA"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC22.2(m)",
+   "requirement_type": "NO_PUBLIC_OFFICIALS",
+   "text": "Firm has not proposed employing public officials, civil servants or employees of public institutions",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CVs",
+    "Team composition TECH-6A"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 14,
+    "snippet": "The firm has not proposed employing public officials, civil servants and"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC22.2(n)",
+   "requirement_type": "CONFLICT_OF_INTEREST_DECLARATION",
+   "text": "Consultant, sub-consultants and experts have no conflicts of interest",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "TECH-1 declaration (c)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 14,
+    "snippet": "The Consultant, its sub-consultants and experts have no conflicts of interest"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC6.4",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "ORPP public officers, their relatives, business associates and firms they control are not eligible",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "TECH-1 eligibility declaration"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 7,
+    "snippet": "Public Officers of ORPP, their Spouses, Child, Parent, Brothers or Sister"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "DS6.2",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Joint ventures not applicable: bid as a single firm (sub-consultants need ORPP written approval)",
+   "normalised": {
+    "jv_allowed": false
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "TECH-1 (no JV paragraph)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 21,
+    "snippet": "Joint Venture (JV) shall be: NOT APPLICABLE"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC5.2/TECH-7(k)",
+   "requirement_type": "CERT_INDEPENDENT_TENDER_DETERMINATION",
+   "text": "Signed Certificate of Independent Proposal Determination (Competition Act 2010)",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Certificate of Independent Proposal Determination (attached to TECH-1)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 6,
+    "snippet": "complete and sign the “Certificate of Independent Proposal Determination”"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "TECH-1",
+   "requirement_type": "FORM_OF_TENDER_SIGNED",
+   "text": "Technical Proposal Submission Form signed by the authorised representative",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form TECH-1"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 29,
+    "snippet": "FORM TECH-1: TECHNICAL PROPOSAL SUBMISSION FORM"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "TECH-8 SD1",
+   "requirement_type": "SELF_DECLARATION_NOT_DEBARRED",
+   "text": "Self-declaration (Form SD1) that the tenderer, directors and subcontractors are not debarred under Part IV of PPADA",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form SD1 signed and stamped"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 42,
+    "snippet": "SELF DECLARATION THAT THE PERSON/TENDERER IS NOT DEBARRED IN THE"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "TECH-8 SD2",
+   "requirement_type": "SELF_DECLARATION_NO_CORRUPTION",
+   "text": "Self-declaration (Form SD2) that the tenderer will not engage in any corrupt or fraudulent practice",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form SD2 signed and stamped"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 43,
+    "snippet": "SELF DECLARATION THAT THE PERSON/TENDERER WILL NOT ENGAGE IN ANY"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "TECH-8 Code of Ethics",
+   "requirement_type": "SELF_DECLARATION_ETHICS",
+   "text": "Declaration and commitment to the Code of Ethics for persons in public procurement, witnessed",
+   "normalised": {
+    "witness": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Signed declaration with company seal and witness"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 44,
+    "snippet": "DECLARATION AND COMMITMENT TO THE CODE OF ETHICS"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC15.1",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Technical Proposal must not contain material financial information",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Bid review"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 11,
+    "snippet": "A Technical Proposal containing material financial information shall be declared non"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC15.2",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "No alternative Key Experts: only one CV per Key Expert position",
+   "normalised": {
+    "cv_per_position": 1
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "TECH-6B CVs"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 11,
+    "snippet": "Only one CV shall be submitted for each Key Expert position"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC12.3",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Every Key Expert must be available and have confirmed inclusion at submission (else proposal disqualified)",
+   "normalised": {
+    "signed_cv_certification": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "Signed CV certification of availability (TECH-6B)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 9,
+    "snippet": "was included in the Proposal without his/her confirmation"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITC18.5",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Proposal received at the address before the deadline; late proposals rejected and returned unopened",
+   "normalised": {
+    "deadline": "2026-12-17T11:00:00+03:00"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Delivery receipt"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 12,
+    "snippet": "after the deadline shall be declared late and rejected"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "DS22.3",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "Minimum technical score to pass: 80 (the published table totals 80 points)",
+   "normalised": {
+    "pass_mark": 80,
+    "table_total": 80,
+    "pass_pct_of_total": 100
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical score"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 23,
+    "snippet": "The minimum technical score (St) required to pass is: 80"
+   },
+   "confidence": 0.8
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-1(a)",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "General experience in software/system development and implementation: 10+ years = 5, 8-9 = 4, 6-7 = 3, 5 = 2, <5 = 0",
+   "normalised": {
+    "bands": {
+     "10+": 5,
+     "8-9": 4,
+     "6-7": 3,
+     "5": 2,
+     "<5": 0
+    },
+    "unit": "years"
+   },
+   "is_pass_fail": false,
+   "max_score": 5,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Certificate of incorporation",
+    "TECH-2 organisation"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 24,
+    "snippet": "10 years or more relevant experience in software/system"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-1(b)",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "Similar (comparable) assignments: 5+ = 10, 4 = 8, 3 = 6, 2 = 4, 1 = 2, 0 = 0",
+   "normalised": {
+    "bands": {
+     "5+": 10,
+     "4": 8,
+     "3": 6,
+     "2": 4,
+     "1": 2,
+     "0": 0
+    },
+    "within_years": null,
+    "min_value_kes": null
+   },
+   "is_pass_fail": false,
+   "max_score": 10,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Signed contracts, completion certificates, reference letters (TECH-2, TECH-7 g)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 24,
+    "snippet": "5 or more comparable assignments- 10mks"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-1(c)(a)",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "Specialised experience: government, electoral or regulatory information systems (2 marks)",
+   "normalised": {
+    "sector": "government/electoral/regulatory"
+   },
+   "is_pass_fail": false,
+   "max_score": 2,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Contracts/completion certificates/reference letters"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 25,
+    "snippet": "Government, electoral or regulatory information systems- 2mks"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-1(c)(b)",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "Specialised experience: large-scale membership/registration or identity-management systems (2 marks)",
+   "normalised": {
+    "domain": "membership/registration/identity"
+   },
+   "is_pass_fail": false,
+   "max_score": 2,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Contracts/completion certificates/reference letters"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 25,
+    "snippet": "Large-scale membership/registration or identity-management"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-1(c)(c)",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "Specialised experience: certification/document verification/QR-based verification systems (2 marks)",
+   "normalised": {
+    "domain": "QR/document verification"
+   },
+   "is_pass_fail": false,
+   "max_score": 2,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Contracts/completion certificates/reference letters"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 25,
+    "snippet": "Certification/document     verification/QR-based     verification"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-1(c)(d)",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "Specialised experience: system integration/API development involving multiple external systems (2 marks)",
+   "normalised": {
+    "domain": "multi-system integration/API"
+   },
+   "is_pass_fail": false,
+   "max_score": 2,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Contracts/completion certificates/reference letters"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 25,
+    "snippet": "System integration/API development involving multiple external"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-1(c)(e)",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "Specialised experience: election monitoring, field-data collection or mobile application (2 marks)",
+   "normalised": {
+    "domain": "election monitoring/field data/mobile"
+   },
+   "is_pass_fail": false,
+   "max_score": 2,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Contracts/completion certificates/reference letters"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 25,
+    "snippet": "Election monitoring, field-data collection or mobile application"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-1 evidence",
+   "requirement_type": "CLIENT_REFERENCES",
+   "text": "Experience evidence: signed contracts, completion certificates, reference letters or other verifiable documents",
+   "normalised": {
+    "evidence_types": [
+     "signed contract",
+     "completion certificate",
+     "reference letter"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "TECH-7 g"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 25,
+    "snippet": "Evidence shall include signed contracts, completion certificates"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-2A",
+   "requirement_type": "KEY_STAFF",
+   "text": "Project Manager/Team Leader: relevant Bachelor's; 10+ years; 5+ years managing large-scale software projects; government/electoral/regulatory/mission-critical systems; relevant professional certification; 3+ comparable projects managed",
+   "normalised": {
+    "role": "Project Manager/Team Leader",
+    "degree": "Bachelor's",
+    "min_years": 10,
+    "min_years_pm_large_software": 5,
+    "min_comparable_projects": 3,
+    "certification": "relevant professional certification (not named)"
+   },
+   "is_pass_fail": false,
+   "max_score": 8,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CV (TECH-6B)",
+    "Degree and professional certificates (TECH-7 h, i)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 25,
+    "snippet": "At least 5 years' experience managing large-scale software"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-2B",
+   "requirement_type": "KEY_STAFF",
+   "text": "Solution Architect: relevant Bachelor's; 8+ years solution/system architecture; enterprise-scale design; secure, scalable, integrated architectures; architecture certification where applicable",
+   "normalised": {
+    "role": "Solution Architect",
+    "degree": "Bachelor's",
+    "min_years": 8
+   },
+   "is_pass_fail": false,
+   "max_score": 4,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CV",
+    "certificates"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 25,
+    "snippet": "At least 8 years' experience in solution/system architecture"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-2C",
+   "requirement_type": "KEY_STAFF",
+   "text": "Software Developer(s): competence in proposed stack (preference C#/.NET, Angular, REST APIs, MS SQL Server); Bachelor's; 5+ years; C#/.NET; Angular; enterprise/mission-critical; secure coding/API",
+   "normalised": {
+    "role": "Software Developer(s)",
+    "degree": "Bachelor's",
+    "min_years": 5,
+    "stack": [
+     "C#/.NET",
+     "Angular",
+     "REST",
+     "MS SQL Server"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": 4,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CVs",
+    "certificates"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 25,
+    "snippet": "with preference for C#/.NET,"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-2D",
+   "requirement_type": "KEY_STAFF",
+   "text": "Quality Assurance/Test Lead: Bachelor's; 5+ years testing; enterprise system testing; performance, load and integration testing; security/UAT",
+   "normalised": {
+    "role": "QA/Test Lead",
+    "degree": "Bachelor's",
+    "min_years": 5
+   },
+   "is_pass_fail": false,
+   "max_score": 4,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CV",
+    "certificates"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 26,
+    "snippet": "At least 5 years' software testing experience"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-2E",
+   "requirement_type": "KEY_STAFF",
+   "text": "Mobile Application Developer: Bachelor's/diploma; 5+ years mobile; Android; offline-first/field-data apps; API integration",
+   "normalised": {
+    "role": "Mobile Application Developer",
+    "degree": "Bachelor's or diploma",
+    "min_years": 5,
+    "platform": "Android"
+   },
+   "is_pass_fail": false,
+   "max_score": 4,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CV",
+    "certificates"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 26,
+    "snippet": "At least 5 years' mobile application development experience"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-2F",
+   "requirement_type": "KEY_STAFF",
+   "text": "Implementation & Support Engineer: Bachelor's/certification; 5+ years; deployment and infrastructure; virtualisation, monitoring, backup, DR; secure production deployment/CI-CD",
+   "normalised": {
+    "role": "Implementation & Support Engineer",
+    "min_years": 5
+   },
+   "is_pass_fail": false,
+   "max_score": 4,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CV",
+    "certificates"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 26,
+    "snippet": "Experience in virtualization, monitoring, backup and disaster"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-2G",
+   "requirement_type": "KEY_STAFF",
+   "text": "UI/UX Specialist: relevant qualification; 3+ years; enterprise/government systems; responsive and accessible design",
+   "normalised": {
+    "role": "UI/UX Specialist",
+    "min_years": 3
+   },
+   "is_pass_fail": false,
+   "max_score": 2,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CV",
+    "portfolio"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 26,
+    "snippet": "Demonstrated responsive and accessible UI/UX design experience"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-3A",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Detailed methodology from inception to post-implementation support: inception/requirements/BPA; development methodology and design; membership certification; party-list certification; independent candidate module; party officials and signature verification; monitoring; data migration and quality; testing/UAT/QA; deployment, stabilisation and support",
+   "normalised": {
+    "sub_items": 10
+   },
+   "is_pass_fail": false,
+   "max_score": 10,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4",
+    "TECH-5"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 26,
+    "snippet": "The bidder shall provide a detailed methodology demonstrating how the"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-3B",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "System architecture, security, integration and technology approach: enterprise architecture; scalability/HA; cybersecurity and secure development; data protection; API integration; QR verification architecture; database integrity; BC/DR",
+   "normalised": {
+    "sub_items": 8
+   },
+   "is_pass_fail": false,
+   "max_score": 5,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 27,
+    "snippet": "System architecture, security, integration and technology approach"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-3C",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Knowledge transfer, training, support and sustainability: user training; ICT admin knowledge transfer; documentation/manuals; reduced vendor dependency",
+   "normalised": {
+    "sub_items": 4
+   },
+   "is_pass_fail": false,
+   "max_score": 5,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 27,
+    "snippet": "Knowledge transfer, training, support and sustainability"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "P2-3D",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Risk management and QA: project risks; election-period continuity and contingency; quality management; security/data-protection risk; change management and stakeholder engagement",
+   "normalised": {
+    "sub_items": 5
+   },
+   "is_pass_fail": false,
+   "max_score": 5,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 27,
+    "snippet": "Election-period continuity and contingency planning"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-Core-1",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Configurable common workflow and approval engine: submission, automated validation, officer review, query, correction/resubmission, supervisory review, recommendation, approval, certification, finalisation; HQ and devolved processing",
+   "normalised": {
+    "tier": "BACKEND_API",
+    "system": [
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)",
+     "ORPP officers' back-office web application (review, verification, certification, approval)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4 methodology"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 59,
+    "snippet": "The workflow engine shall support submission"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-Core-2",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Role-based access control with segregation of duties and complete audit trail (create, modify, verify, approve, certify, download)",
+   "normalised": {},
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 59,
+    "snippet": "The system shall incorporate a comprehensive role-based access control mechanism"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-Core-3",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Database review and optimisation for high volumes: indexing, query optimisation, archiving, integrity controls, no duplication across modules",
+   "normalised": {
+    "tier": "BACKEND_API",
+    "system": [
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 59,
+    "snippet": "The consultant shall undertake database indexing, query optimization, data archiving"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-MRC-1",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Membership Register Certification: party official uploads/submits register online, gets unique reference, tracks status and answers queries; automated validation (duplicates, ID validation, mandatory fields, comparison with ORPP membership data)",
+   "normalised": {
+    "legal_basis": "Elections Act s.28, s.28A",
+    "tier": "BACKEND_API",
+    "system": [
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)",
+     "Political party and applicant self-service portal (register and list submission, signatories, independent candidate applications)",
+     "ORPP officers' back-office web application (review, verification, certification, approval)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 60,
+    "snippet": "Upon submission, the system shall generate a"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-MRC-2",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Centralised identity and membership index to detect persons in more than one party register; flag, keep verification history and officer decision",
+   "normalised": {
+    "tier": "BACKEND_API",
+    "system": [
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)",
+     "ORPP officers' back-office web application (review, verification, certification, approval)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 60,
+    "snippet": "The system shall maintain a centralized identity and membership"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-MRC-3",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Certification reference per register and record; secure QR code per certified membership record; print-ready certified register PDF with references, page numbering, security features; management reports",
+   "normalised": {
+    "outputs": [
+     "PDF"
+    ],
+    "tier": "BACKEND_API",
+    "system": [
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)",
+     "Common QR-code and document verification service",
+     "ORPP officers' back-office web application (review, verification, certification, approval)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 60,
+    "snippet": "Each certified membership record shall incorporate a"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-PLC-1",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Party Lists Certification: online submission per election/position; validation of identity, party membership, duplicates within and across party lists, composition, gender, special interest categories, ordering; manual referral when inconclusive; lock after certification",
+   "normalised": {
+    "legal_basis": "Elections Act s.34, 35, 35A",
+    "tier": "BACKEND_API",
+    "system": [
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)",
+     "Political party and applicant self-service portal (register and list submission, signatories, independent candidate applications)",
+     "ORPP officers' back-office web application (review, verification, certification, approval)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 61,
+    "snippet": "validation of other statutory requirements, including the composition of the list, gender requirements"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-PLC-2",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Unique verification reference and QR per party-list entry; certified lists in PDF and Excel; history of submitted, amended, certified, rejected and superseded lists",
+   "normalised": {
+    "outputs": [
+     "PDF",
+     "Excel"
+    ],
+    "tier": "BACKEND_API",
+    "system": [
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)",
+     "Common QR-code and document verification service",
+     "ORPP officers' back-office web application (review, verification, certification, approval)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 61,
+    "snippet": "shall also provide an Excel version for authorized administrative use"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-IC-1",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Independent Candidates: full electronic lifecycle; automated validation; devolved county/regional review restricted by jurisdiction; HQ review; Registrar final approval with audit of decision",
+   "normalised": {
+    "legal_basis": "Elections Act s.32, 33",
+    "tier": "BACKEND_API",
+    "system": [
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)",
+     "Political party and applicant self-service portal (register and list submission, signatories, independent candidate applications)",
+     "ORPP officers' back-office web application (review, verification, certification, approval)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 62,
+    "snippet": "The module shall support devolved processing at county or regional level"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-IC-2",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Automatic PDF clearance letter with Registrar's signature (or approved electronic representation), security features and QR linked to a verification service; consolidated register for sharing with IEBC",
+   "normalised": {
+    "outputs": [
+     "PDF"
+    ],
+    "tier": "BACKEND_API",
+    "system": [
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)",
+     "Common QR-code and document verification service",
+     "ORPP officers' back-office web application (review, verification, certification, approval)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 62,
+    "snippet": "Upon approval, the system shall automatically generate a clearance letter in PDF format"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-PO-1",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Party Officials: authoritative historical register of officials; submission, verification and approval of authorised signatories and specimen signatures with versioning; revoked/expired signatures cannot validate later documents",
+   "normalised": {
+    "legal_basis": "Elections Act s.31",
+    "tier": "BACKEND_API",
+    "system": [
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)",
+     "Political party and applicant self-service portal (register and list submission, signatories, independent candidate applications)",
+     "ORPP officers' back-office web application (review, verification, certification, approval)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 63,
+    "snippet": "The system shall provide secure facilities for capturing, storing and managing specimen signatures"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-PO-2",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Nomination-certificate verification facility for ORPP field officers, IEBC officers and approved stakeholders (QR, unique reference, digital signatures); records of elected/nominated persons and elected independent candidates per election cycle",
+   "normalised": {
+    "tier": "BACKEND_API",
+    "system": [
+     "Common QR-code and document verification service",
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 63,
+    "snippet": "The module shall provide a verification facility through which authorized ORPP field officers, IEBC"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-MON-1",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Political Parties and Elections Monitoring Tool: web application plus Android app with online/offline capture and sync; incident capture (time, GPS, county/constituency/ward, party, type, severity), categorisation, assignment, escalation, resolution; evidence (photos, videos, documents) with integrity metadata; weekly/monthly/final reports; dashboards; Election Day operations",
+   "normalised": {
+    "platforms": [
+     "web",
+     "Android"
+    ],
+    "offline": true,
+    "tier": "MOBILE",
+    "system": [
+     "Elections monitoring Android app (offline-first field capture)",
+     "Elections monitoring web application (incident management, reports)",
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 64,
+    "snippet": "The monitoring solution shall comprise a web-based application and an Android mobile application"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-STACK",
+   "requirement_type": "TECH_SPEC_COMPLIANCE",
+   "text": "Preferred stack: C#/.NET backend, Angular web, Android mobile, Microsoft SQL Server; alternatives only with clear justification and compatibility with ORPP's ICT environment",
+   "normalised": {
+    "backend": "C#/.NET",
+    "web": "Angular",
+    "mobile": "Android",
+    "database": "MS SQL Server",
+    "alternatives_allowed": "with justification",
+    "tier": "BACKEND_API",
+    "system": [
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)",
+     "ORPP officers' back-office web application (review, verification, certification, approval)",
+     "Political party and applicant self-service portal (register and list submission, signatories, independent candidate applications)",
+     "Common QR-code and document verification service",
+     "Elections monitoring Android app (offline-first field capture)",
+     "Elections monitoring web application (incident management, reports)",
+     "Integration layer (IPRS, eCitizen, IEBC, SMS/email gateways, IAM/SSO)",
+     "Reports, dashboards and management information",
+     "Data migration and data quality"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4 technology approach"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 64,
+    "snippet": "The preferred technology stack shall comprise C#/.NET for the backend, Angular for the web"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-QR",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Common QR-code verification framework across modules: secure token (no personal data in the code), verification against ORPP records returning genuine/valid/revoked/superseded/invalid; anti-manipulation controls",
+   "normalised": {
+    "tier": "BACKEND_API",
+    "system": [
+     "Common QR-code and document verification service",
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 65,
+    "snippet": "The QR code shall preferably contain a secure unique token or reference rather than directly exposing"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-INT",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Secure integrations (APIs with authN/authZ, encryption, logging, monitoring) with IPRS, eCitizen where applicable, IEBC interfaces, SMS and email gateways, IAM and SSO; full API documentation and testing",
+   "normalised": {
+    "systems": [
+     "IPRS",
+     "eCitizen",
+     "IEBC",
+     "SMS gateway",
+     "email gateway",
+     "IAM/SSO"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 65,
+    "snippet": "The system shall be capable of integrating with IPRS, eCitizen services where applicable, IEBC"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-SEC",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Security by design (authN, authZ, encryption, sessions, audit, input validation, secure APIs); secure SDLC; vulnerability assessment and penetration testing before production; Data Protection Act compliance and minimal exposure of personal data",
+   "normalised": {
+    "vapt_before_production": true,
+    "law": "Data Protection Act 2019",
+    "tier": "IDENTITY_SECURITY",
+    "system": [
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)",
+     "ORPP officers' back-office web application (review, verification, certification, approval)",
+     "Political party and applicant self-service portal (register and list submission, signatories, independent candidate applications)",
+     "Common QR-code and document verification service",
+     "Elections monitoring Android app (offline-first field capture)",
+     "Elections monitoring web application (incident management, reports)",
+     "Integration layer (IPRS, eCitizen, IEBC, SMS/email gateways, IAM/SSO)",
+     "Reports, dashboards and management information",
+     "Data migration and data quality"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4",
+    "testing and security reports"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 65,
+    "snippet": "shall undertake vulnerability assessment and penetration testing before"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-PERF",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Performance analysis and optimisation; load and stress testing with realistic volumes and concurrency; sizing, load balancing, caching, backup and high availability recommendations",
+   "normalised": {
+    "targets": null,
+    "tier": "INFRA_DEVOPS",
+    "system": [
+     "Hosting, BC/DR and deployment (ORPP infrastructure)",
+     "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Load test report"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 66,
+    "snippet": "The system shall be subjected to load and stress testing using realistic transaction volumes"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-MIG",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Data profiling, cleansing, mapping, migration and reconciliation; preserve history; no production data changed without authorisation, backup and audit",
+   "normalised": {},
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Migration and reconciliation report"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 66,
+    "snippet": "the consultant shall undertake data profiling"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-TEST",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "Comprehensive testing strategy: functional, system, integration, regression, security, VAPT, performance, load, mobile, QR verification and UAT; no production deployment until acceptance criteria met and critical defects resolved",
+   "normalised": {},
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Test strategy, test cases, defect log"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 66,
+    "snippet": "The consultant shall prepare and implement a comprehensive testing strategy covering functional"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-TRAIN",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "Training for ORPP staff, political party users, monitoring officers and system administrators; materials, user manuals, admin guides; knowledge transfer to ORPP ICT",
+   "normalised": {
+    "audiences": [
+     "ORPP staff",
+     "political party users",
+     "monitoring officers",
+     "system administrators"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Training materials, attendance"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 66,
+    "snippet": "The consultant shall provide comprehensive training to ORPP staff, political party users"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-DOC",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "Technical and user documentation; hand over complete source code, database scripts, configuration and deployment scripts, API documentation",
+   "normalised": {
+    "source_code_handover": true
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Documentation set",
+    "source code repository"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 67,
+    "snippet": "Complete source code, database scripts, configuration files, deployment scripts, API documentation"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-BCDR",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Business continuity and DR: backup, recovery, redundancy, failover; consultant proposes RPO/RTO per component; DR test before final acceptance",
+   "normalised": {
+    "rpo_rto": "proposed by bidder"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "DR plan and test report"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 67,
+    "snippet": "The consultant shall propose suitable Recovery Point Objectives and Recovery Time Objectives"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-PM",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Dedicated project team; phased implementation (inception, review, requirements validation, architecture/design, development, integration and migration, testing, deployment, training, stabilisation); detailed schedule with critical milestones; election-critical components prioritised",
+   "normalised": {},
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "TECH-4",
+    "TECH-5"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 67,
+    "snippet": "The consultant shall provide a dedicated project team and shall undertake the assignment through"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-KP",
+   "requirement_type": "KEY_STAFF",
+   "text": "ToR team also includes Senior Software Developers, Database Specialist, Cybersecurity Specialist (5+ years), Business Analyst and DevOps/Infrastructure Specialist (not separately scored)",
+   "normalised": {
+    "roles": [
+     "Database Specialist",
+     "Cybersecurity Specialist",
+     "Business Analyst",
+     "DevOps/Infrastructure Specialist"
+    ],
+    "cybersecurity_min_years": 5
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "TECH-6A",
+    "CVs"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 67,
+    "snippet": "Application Developer, Cybersecurity Specialist, Quality Assurance/Test Lead, Business Analyst"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-FIRM",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "Firm should preferably have 10+ years in software development and large-scale systems with sensitive information and high volumes; experience in government/regulatory/electoral/financial environments",
+   "normalised": {
+    "preferred_min_years": 10
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "TECH-2"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 68,
+    "snippet": "The firm should preferably have at least ten years of"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-SLA",
+   "requirement_type": "SUPPORT_SLA",
+   "text": "Post-implementation warranty and technical support for an agreed period; bidder proposes SLA with severity-based response/resolution times and escalation for election-critical incidents",
+   "normalised": {
+    "warranty_period": null,
+    "tier": "INFRA_DEVOPS",
+    "system": [
+     "Hosting, BC/DR and deployment (ORPP infrastructure)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Proposed SLA"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "The consultant shall propose a Service Level Agreement defining response and resolution times"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR-ACC",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "Acceptance only after requirements implemented, critical defects resolved, integrations working, security met, reports validated, QR verification tested, documentation, source code and knowledge transfer complete",
+   "normalised": {},
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Acceptance certificate"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 70,
+    "snippet": "The system shall be accepted only after ORPP has confirmed that the approved requirements have been"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "FIN-1",
+   "requirement_type": "PRICE_SCHEDULE",
+   "text": "Financial Proposal Submission Form: total in words and figures including all taxes, estimated local taxes, validity, no commissions",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form FIN-1"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 47,
+    "snippet": "FORM FIN-1: FINANCIAL PROPOSAL SUBMISSION FORM"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "FIN-2",
+   "requirement_type": "PRICE_SCHEDULE",
+   "text": "Summary of Costs: remuneration, reimbursables, taxes, total matching FIN-1",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form FIN-2"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 49,
+    "snippet": "FORM FIN-2: SUMMARY OF COSTS"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "Price Schedule",
+   "requirement_type": "CURRENCY_TAX",
+   "text": "Price Schedule Summary (S/No, description, unit, qty, unit cost, total) with sub-total, 16% VAT and grand total",
+   "normalised": {
+    "vat_pct": 16
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Price Schedule Summary"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 51,
+    "snippet": "Add 16% VAT"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "DS16.4",
+   "requirement_type": "CURRENCY_TAX",
+   "text": "Financial Proposal stated in Kenya shillings only",
+   "normalised": {
+    "currency": "KES"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "FIN-1, FIN-2"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 22,
+    "snippet": "The Financial Proposal shall be stated in Kenya shillings only."
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "ITC16.1",
+   "requirement_type": "PRICE_SCHEDULE",
+   "text": "Itemised and priced financial proposal (remuneration and reimbursables); referring to minimum fee instruments is non-responsive",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "FIN-3A, FIN-4"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 11,
+    "snippet": "does not submit itemized and priced financial proposal"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "DS29.1",
+   "requirement_type": "AWARD_METHOD",
+   "text": "QCBS: Sf = 100 x Fm/F; S = St x 0.80 + Sf x 0.20; highest combined score invited to negotiate",
+   "normalised": {
+    "qcbs_weights": {
+     "technical": 0.8,
+     "financial": 0.2
+    },
+    "financial_formula": "Sf = 100*Fm/F"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Evaluation"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 23,
+    "snippet": "Sf = 100 x Fm/ F, in which “Sf” is the financial score"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "ITC24.3",
+   "requirement_type": "OTHER_FINANCIAL",
+   "text": "Lump-sum: all prices deemed included; no arithmetic correction or price adjustment; total net of taxes in FIN-1 is the offered price",
+   "normalised": {},
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "FIN-1"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 15,
+    "snippet": "neither arithmetical correction or price adjustments shall be made"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "ITC27",
+   "requirement_type": "OTHER_FINANCIAL",
+   "text": "Abnormally low price: written clarification and detailed price analysis; rejection if capability not shown",
+   "normalised": {},
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Price analysis on request"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 16,
+    "snippet": "the ORPP shall seek written clarification from the firm"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "FIN-1 commissions",
+   "requirement_type": "OTHER_FINANCIAL",
+   "text": "Declare commissions/gratuities to agents (none paid)",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "FIN-1 statement"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 47,
+    "snippet": "No commissions or gratuities have been or are to be paid by us to agents"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "ITC32.3",
+   "requirement_type": "OTHER_POST_QUALIFICATION",
+   "text": "Confirm availability of all Key Experts before negotiations; failure may reject the proposal",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "Written confirmation of Key Experts"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 18,
+    "snippet": "confirm the availability of all Key Experts included in the Proposal as a pre-requisite"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "ITC32.1",
+   "requirement_type": "POWER_OF_ATTORNEY",
+   "text": "Negotiating representative must hold written power of attorney to negotiate and sign",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Power of attorney"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 18,
+    "snippet": "must have written power of attorney to negotiate and sign a Contract"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "ITC34.1",
+   "requirement_type": "OTHER_POST_QUALIFICATION",
+   "text": "Sign and return the negotiated contract within 21 days of the Letter of Award",
+   "normalised": {
+    "days": 21
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Signed contract"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 19,
+    "snippet": "within Twenty-One (21) Days from the date of the Letter of Award"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "GCC24.1/SCC24.1",
+   "requirement_type": "PROFESSIONAL_INDEMNITY_INSURANCE",
+   "text": "Professional liability insurance (SCC template: not less than the contract ceiling) and other insurances in place before commencing services",
+   "normalised": {
+    "min_cover": "not less than total contract ceiling (template text)"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Insurance certificates"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 81,
+    "snippet": "The Consultant shall ensure that such insurance is in place prior to commencing"
+   },
+   "confidence": 0.7,
+   "issuer": "Insurer"
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "SCC13.1",
+   "requirement_type": "OTHER_POST_QUALIFICATION",
+   "text": "Written statement signed by each Key Expert confirming availability to start",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "Signed statements"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 88,
+    "snippet": "submitted to the ORPP in writing as a written statement signed by each Key"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "GCC40.2.1",
+   "requirement_type": "OTHER_POST_QUALIFICATION",
+   "text": "Advance payment only against an advance payment bank guarantee (amount left blank in SCC 40.2.1)",
+   "normalised": {
+    "amount": null
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Advance payment guarantee (Appendix D, not included)"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 85,
+    "snippet": "an advance payment shall be made against an advance payment bank guarantee"
+   },
+   "confidence": 0.7,
+   "issuer": "Bank"
+  }
+ ],
+ "evaluation": {
+  "method": "QCBS",
+  "stages": [
+   {
+    "value": "Phase one: mandatory/statutory requirements, yes/no; only firms meeting all advance to phase two",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 24,
+     "snippet": "Only firms meeting the mandatory criteria will be advanced to phase II"
+    }
+   },
+   {
+    "value": "Phase two: technical scoring of experience (25), key personnel (30), methodology (25) = 80; minimum 80 to pass",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 28,
+     "snippet": "Grand Total                                                                 80"
+    }
+   },
+   {
+    "value": "Notification of technical results; public opening of financial proposals of qualified firms, at least 3 business days later",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 15,
+     "snippet": "no less than three (3) Business Days from the date of"
+    }
+   },
+   {
+    "value": "Financial evaluation and QCBS combination (80/20)",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 23,
+     "snippet": "S = St x T% + Sf x P%."
+    }
+   },
+   {
+    "value": "Negotiations with the highest-ranked consultant (technical; lump-sum price not negotiated)",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 17,
+     "snippet": "will be notified and invited for"
+    }
+   },
+   {
+    "value": "Notification of intention to award, standstill, letter of award, contract signing",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 17,
+     "snippet": "Notification of Intention to enter into a Contract/Notification of Award"
+    }
+   }
+  ],
+  "technical_pass_mark": {
+   "value": 80,
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 23,
+    "snippet": "The minimum technical score (St) required to pass is: 80"
+   },
+   "note": "The published scoring table totals 80 (25+30+25), so a pass requires full marks on every criterion unless the score is rescaled to 100 (not stated)"
+  },
+  "weights": {
+   "value": {
+    "technical": 0.8,
+    "financial": 0.2
+   },
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 23,
+    "snippet": "T = 0.80"
+   }
+  },
+  "criteria": [
+   {
+    "code": "P2-1(a)",
+    "criterion": "General experience in software/system development and implementation",
+    "max_points": 5,
+    "how_scored": "10+ years = 5; 8-9 = 4; 6-7 = 3; 5 = 2; <5 = 0",
+    "how_to_max": "Firm with 10 or more years of relevant software/system development and implementation, shown by incorporation date and dated contracts",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 24,
+     "snippet": "10 years or more relevant experience in software/system"
+    }
+   },
+   {
+    "code": "P2-1(b)",
+    "criterion": "Similar assignments",
+    "max_points": 10,
+    "how_scored": "5+ comparable = 10; 4 = 8; 3 = 6; 2 = 4; 1 = 2; none = 0",
+    "how_to_max": "Five or more comparable assignments, each with signed contract, completion certificate or reference letter (no period or value set)",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 24,
+     "snippet": "5 or more comparable assignments- 10mks"
+    }
+   },
+   {
+    "code": "P2-1(c)",
+    "criterion": "Relevant specialised experience",
+    "max_points": 10,
+    "how_scored": "2 marks each: (a) government/electoral/regulatory IS; (b) large-scale membership/registration/identity; (c) certification/document/QR verification; (d) multi-system integration/API; (e) election monitoring/field data/mobile app",
+    "how_to_max": "At least one evidenced project in each of the five domains",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 25,
+     "snippet": "Relevant Specialized Experience – 10 Marks"
+    }
+   },
+   {
+    "code": "P2-2A",
+    "criterion": "Project Manager/Team Leader",
+    "max_points": 8,
+    "how_scored": "Six attributes (a-f); no sub-scale published",
+    "how_to_max": "Bachelor's; 10+ years; 5+ years managing large software projects; government/electoral/mission-critical; a professional certification (e.g. PMP/PRINCE2, not named); 3+ comparable projects",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 25,
+     "snippet": "Project Manager/Team Leader"
+    }
+   },
+   {
+    "code": "P2-2B",
+    "criterion": "Solution Architect",
+    "max_points": 4,
+    "how_scored": "Five attributes (a-e); no sub-scale",
+    "how_to_max": "Bachelor's; 8+ years architecture; enterprise-scale; secure/scalable/integrated; architecture certification (e.g. TOGAF)",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 25,
+     "snippet": "At least 8 years' experience in solution/system architecture"
+    }
+   },
+   {
+    "code": "P2-2C",
+    "criterion": "Software Developer(s)",
+    "max_points": 4,
+    "how_scored": "Seven attributes (a-g); no sub-scale",
+    "how_to_max": "Developers with Bachelor's, 5+ years, proven C#/.NET and Angular, enterprise apps, secure coding/API",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 26,
+     "snippet": "Demonstrated C#/.NET experience"
+    }
+   },
+   {
+    "code": "P2-2D",
+    "criterion": "Quality Assurance/Test Lead",
+    "max_points": 4,
+    "how_scored": "Five attributes (a-e); no sub-scale",
+    "how_to_max": "Bachelor's, 5+ years testing, enterprise, performance/load/integration, security/UAT",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 26,
+     "snippet": "Quality Assurance/Test Lead"
+    }
+   },
+   {
+    "code": "P2-2E",
+    "criterion": "Mobile Application Developer",
+    "max_points": 4,
+    "how_scored": "Five attributes (a-e); no sub-scale",
+    "how_to_max": "Degree/diploma, 5+ years mobile, Android, offline-first field data, API integration",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 26,
+     "snippet": "Mobile Application Developer"
+    }
+   },
+   {
+    "code": "P2-2F",
+    "criterion": "Implementation & Support Engineer",
+    "max_points": 4,
+    "how_scored": "Five attributes (a-e); no sub-scale",
+    "how_to_max": "Degree/certification, 5+ years, deployment/infra, virtualisation/monitoring/backup/DR, CI/CD",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 26,
+     "snippet": "Implementation & Support Engineer"
+    }
+   },
+   {
+    "code": "P2-2G",
+    "criterion": "UI/UX Specialist",
+    "max_points": 2,
+    "how_scored": "Four attributes (a-d); no sub-scale",
+    "how_to_max": "Relevant qualification, 3+ years, government/enterprise UI, responsive and accessible design portfolio",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 26,
+     "snippet": "UI/UX Specialist"
+    }
+   },
+   {
+    "code": "P2-3A",
+    "criterion": "Technical methodology and implementation plan",
+    "max_points": 10,
+    "how_scored": "Ten topics (a-j); no sub-scale",
+    "how_to_max": "Address all ten topics specifically: inception/BPA, dev methodology, each of the four modules, monitoring, migration, testing/UAT, deployment/support",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 26,
+     "snippet": "The bidder shall provide a detailed methodology demonstrating how the"
+    }
+   },
+   {
+    "code": "P2-3B",
+    "criterion": "System architecture, security, integration and technology approach",
+    "max_points": 5,
+    "how_scored": "Eight topics (a-h); no sub-scale",
+    "how_to_max": "Architecture diagrams and approach covering all eight: architecture, HA, secure SDLC, data protection, API integration, QR verification, DB integrity, BC/DR",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 27,
+     "snippet": "System architecture, security, integration and technology approach"
+    }
+   },
+   {
+    "code": "P2-3C",
+    "criterion": "Knowledge transfer, training, support and sustainability",
+    "max_points": 5,
+    "how_scored": "Four topics (a-d); no sub-scale",
+    "how_to_max": "Training plan per audience, admin KT, manuals list, vendor-independence plan (source code, docs)",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 27,
+     "snippet": "Knowledge transfer, training, support and sustainability"
+    }
+   },
+   {
+    "code": "P2-3D",
+    "criterion": "Risk management and quality assurance",
+    "max_points": 5,
+    "how_scored": "Five topics (a-e); no sub-scale",
+    "how_to_max": "Risk register, election-period contingency, QM method, security risk, change management/stakeholder plan",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 27,
+     "snippet": "Risk management and quality assurance"
+    }
+   }
+  ],
+  "demo_or_presentation": null,
+  "tie_break": null,
+  "preferences": [
+   {
+    "value": "No margin of preference in consultant selection; no reservation in this tender (open eligibility)",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 8,
+     "snippet": "no margin of preference shall be allowed in the selection of consultants"
+    }
+   }
+  ],
+  "abnormally_low_bid_rule": {
+   "value": "ORPP seeks written clarification and a detailed price analysis; rejects if capability for the price is not shown (ITC 27)",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 16,
+    "snippet": "the ORPP shall reject the firm's proposal"
+   }
+  }
+ },
+ "award": {
+  "award_basis": {
+   "value": "QCBS: highest combined score S = 0.8 St + 0.2 Sf, recommended for award after negotiation",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 70,
+    "snippet": "The award will be on Quality and Cost Based Selection (QCBS) Method"
+   }
+  },
+  "post_qualification": [
+   {
+    "value": "Key Experts' availability confirmed before negotiations",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 18,
+     "snippet": "confirm the availability of all Key Experts included in the Proposal as a pre-requisite"
+    }
+   },
+   {
+    "value": "Combined technical and financial evaluation report and internal approvals before notification",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 17,
+     "snippet": "The evaluation committee shall prepare a combined technical and financial evaluation"
+    }
+   }
+  ],
+  "negotiation": {
+   "value": "Technical negotiations (ToR, methodology, ORPP inputs, SCC, description of services); financial negotiation of taxes only; QCBS lump-sum rates and total not negotiated",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 18,
+    "snippet": "the unit rates and the total price stated in the Financial Proposal for a Lump-"
+   }
+  },
+  "notification": {
+   "value": "Notification of Intention to Award to every unsuccessful consultant: winner, price, reasons, standstill expiry, debrief/complaint instructions",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 17,
+    "snippet": "Notification of Intention to Award the Contract to the"
+   }
+  },
+  "standstill_days": null,
+  "performance_security": null,
+  "advance_payment_security": {
+   "value": "Advance payment bank guarantee in the amount/currency of the advance, released when fully set off (SCC 40.2.1 amounts blank; Appendix D form not included)",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 93,
+    "snippet": "The bank guarantee will be released when the advance payment has been"
+   }
+  },
+  "contract_signing": {
+   "value": "Letter of Award after standstill and negotiations; sign and return the contract within 21 days; signing before proposal validity expires",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 19,
+    "snippet": "within Twenty-One (21) Days from the date of the Letter of Award"
+   }
+  },
+  "debriefing_and_complaints": {
+   "value": "Debriefing/complaint during the standstill; procedure to be 'as indicated in the Data Sheet' but the Data Sheet is silent (PPARB route under PPADA s.167 applies by law; not stated)",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 18,
+    "snippet": "The procedure for appeal and the authority to"
+   }
+  },
+  "award_publication": {
+   "value": "Awarded contract published on the ORPP website and the official procurement tender portal (PPIP)",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 20,
+    "snippet": "The awarded Contract shall be published on the ORPP's website with free access if"
+   }
+  }
+ },
+ "contract": {
+  "contract_type": {
+   "value": "Lump-sum consultancy contract (PPRA standard form)",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 73,
+    "snippet": "FORM OF CONTRACT - LUMP-SUM"
+   }
+  },
+  "payment_terms": [
+   {
+    "value": "Lump-sum instalments against deliverables in Appendix A per an SCC payment schedule (the SCC contains no schedule)",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 84,
+     "snippet": "The payments under this Contract shall be made in lump-sum installments against"
+    }
+   },
+   {
+    "value": "Payment within 60 days of receipt of deliverable and invoice; may be withheld pending approval",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 85,
+     "snippet": "The ORPP shall pay the Consultant within sixty"
+    }
+   },
+   {
+    "value": "Final payment after final report approved; deemed approved after 90 days without comments",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 85,
+     "snippet": "ninety (90) calendar days after receipt of the final report"
+    }
+   },
+   {
+    "value": "Advance payment possible against bank guarantee, offset in equal portions (amount blank)",
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 93,
+     "snippet": "The advance payment will be set off by the ORPP in equal portions against"
+    }
+   }
+  ],
+  "price_basis": {
+   "value": "Fixed lump-sum price; changes only with agreed scope change",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 84,
+    "snippet": "The Contract price is fixed and is set forth in the SCC"
+   }
+  },
+  "taxes": {
+   "value": "Consultant bears all taxes unless SCC says otherwise; proposal inclusive of taxes; price schedule adds 16% VAT; SCC 38.1/39.1 tax options left as template",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 84,
+    "snippet": "The Consultant, Sub-consultants and Experts are responsible for meeting any and all"
+   }
+  },
+  "liquidated_damages": null,
+  "retention": null,
+  "warranty_defects": {
+   "value": "Post-implementation warranty and support for 'an agreed period' (not stated)",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "The consultant shall provide an agreed period of post-implementation warranty"
+   }
+  },
+  "support_sla": {
+   "value": "Bidder proposes SLA with severity-based response/resolution; election-critical incidents highest priority",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "Critical incidents affecting statutory or election-critical services"
+   }
+  },
+  "insurance": {
+   "value": "Professional liability (SCC template: not less than contract ceiling, amount blank), third-party, employer's liability/WIBA; in place before services start",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 90,
+    "snippet": "Professional liability insurance, with a minimum coverage"
+   }
+  },
+  "termination": {
+   "value": "ORPP may terminate on 30 days' notice for default/insolvency, 60 days at its sole discretion, 5 days if Key Experts not confirmed; 14 days for corruption; consultant on 30 days for non-payment beyond 45 days",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 78,
+    "snippet": "If the ORPP, in its sole discretion and for any reason whatsoever, decides to"
+   }
+  },
+  "governing_law_disputes": {
+   "value": "Law of Kenya; amicable settlement (14 days) then arbitration under UNCITRAL rules per SCC 44.1 (appointing authority and seat left as template placeholders)",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 87,
+    "snippet": "The Contract shall be construed in accordance with the law of Kenya"
+   }
+  },
+  "subcontracting_jv": {
+   "value": "No subcontracting without justification and ORPP written approval; JV not applicable",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 10,
+    "snippet": "shall not subcontract the whole or part of the Services without"
+   }
+  }
+ },
+ "ip_source_code": {
+  "source_code_delivered": {
+   "value": true,
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 67,
+    "snippet": "Complete source code, database scripts, configuration files, deployment scripts, API documentation"
+   },
+   "note": "Full source, DB scripts, configuration, deployment scripts, API docs and materials needed to maintain and further develop, at completion"
+  },
+  "ownership": {
+   "value": "ORPP: all software, data, documents prepared under the contract become and remain ORPP's absolute property; consultant may keep a copy but not use it for unrelated purposes without approval",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 82,
+    "snippet": "shall be confidential and become and remain the absolute property of the ORPP"
+   }
+  },
+  "escrow": null,
+  "licensing": {
+   "value": "Third-party licence agreements need ORPP prior written approval; no open-source or licensing policy stated",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 82,
+    "snippet": "If license agreements are necessary or appropriate between the Consultant and third"
+   }
+  },
+  "handover_and_knowledge_transfer": {
+   "value": "Structured knowledge-transfer and exit process so ORPP ICT can maintain the system; training and admin guides",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "The consultant shall undertake a structured knowledge-transfer and exit process"
+   }
+  },
+  "data_ownership_residency": {
+   "value": "Data Protection Act and ORPP data-protection policies; personal data only to authorised users, not exposed via QR, reports or APIs; hosting location not stated (existing ORPP ICT environment implied)",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 65,
+    "snippet": "compliance with the Data Protection Act and applicable ORPP data protection policies"
+   }
+  }
+ },
+ "systems": [
+  {
+   "name": "IPPMS core platform and business services (workflow engine, RBAC, audit, four business modules)",
+   "kind": "API_SERVICE",
+   "users": [
+    "ORPP officers (HQ and county)",
+    "Registrar",
+    "political party officials",
+    "independent candidate applicants",
+    "system administrators"
+   ],
+   "build_type": "UPGRADE_EXISTING",
+   "existing_system": "IPPMS in production (party registration, membership, officials, independent candidates); stack not stated, preferred stack C#/.NET + MS SQL Server",
+   "kit_category": "4-Full-Stack",
+   "suggested_kits": [
+    "K10",
+    "K08"
+   ],
+   "kit_reason": "K10 (ASP.NET Core) matches the preferred C#/.NET backend and SQL Server; its Blazor UI is not used (Angular preferred). K08 only if ORPP accepted a justified alternative stack.",
+   "tiers": [
+    "BACKEND_API",
+    "IDENTITY_SECURITY",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "IPRS",
+    "IEBC",
+    "SMS gateway",
+    "email gateway",
+    "IAM/SSO"
+   ],
+   "modules": [
+    "configurable workflow and approval engine",
+    "RBAC with segregation of duties and jurisdiction scoping",
+    "audit trail",
+    "membership register certification (new)",
+    "centralised identity and membership index, cross-party duplicate detection",
+    "party lists certification (new) with statutory validation (gender, special interests, ordering)",
+    "independent candidates lifecycle (enhance)",
+    "party officials and specimen signatures with versioning (enhance)",
+    "elected/nominated persons register",
+    "document generation (PDF/Excel)",
+    "database optimisation and archiving"
+   ],
+   "non_functional": [
+    "high volumes during 2027 elections",
+    "load and stress tested",
+    "VAPT before production",
+    "Data Protection Act 2019",
+    "BC/DR with proposed RPO/RTO"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 59,
+    "snippet": "The service provider shall upgrade the existing IPPMS architecture to provide a scalable and modular"
+   }
+  },
+  {
+   "name": "ORPP officers' back-office web application (review, verification, certification, approval)",
+   "kind": "STAFF_WEB_APP",
+   "users": [
+    "ORPP HQ officers",
+    "county/regional officers",
+    "supervisors",
+    "Registrar"
+   ],
+   "build_type": "UPGRADE_EXISTING",
+   "existing_system": "IPPMS web application (technology not stated)",
+   "kit_category": "2-Web-Frontend",
+   "suggested_kits": [
+    "K06",
+    "K10"
+   ],
+   "kit_reason": "K06 (Angular) is the ToR's preferred web technology; K10 as fallback if the existing UI is .NET server-rendered.",
+   "tiers": [
+    "FRONTEND_WEB",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "IPPMS core API"
+   ],
+   "modules": [
+    "work queues per module",
+    "record verification and query/resubmission",
+    "supervisory review",
+    "Registrar approval and e-signature",
+    "management reports",
+    "user and role administration"
+   ],
+   "non_functional": [
+    "responsive and accessible UI",
+    "jurisdiction-restricted access"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 60,
+    "snippet": "The certification workflow shall enable ORPP officers to review the submitted register"
+   }
+  },
+  {
+   "name": "Political party and applicant self-service portal (register and list submission, signatories, independent candidate applications)",
+   "kind": "CITIZEN_WEB_PORTAL",
+   "users": [
+    "authorised political party officials",
+    "independent candidate applicants"
+   ],
+   "build_type": "UPGRADE_EXISTING",
+   "existing_system": "IPPMS party-facing functions (membership, officials, independent candidates)",
+   "kit_category": "2-Web-Frontend",
+   "suggested_kits": [
+    "K06",
+    "K10"
+   ],
+   "kit_reason": "Same Angular front end family as the back office (K06); shares the K10 API.",
+   "tiers": [
+    "FRONTEND_WEB",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "IPPMS core API",
+    "eCitizen (where applicable)",
+    "SSO"
+   ],
+   "modules": [
+    "log in and select election/certification process",
+    "upload/submit membership register",
+    "prepare/upload party lists with supporting documents",
+    "submit/update authorised officials and specimen signatures",
+    "independent candidate application and tracking",
+    "reference number tracking and query responses"
+   ],
+   "non_functional": [
+    "peak load near statutory deadlines",
+    "file upload validation"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 59,
+    "snippet": "The module shall provide an online interface through which an authorized political party official can"
+   }
+  },
+  {
+   "name": "Common QR-code and document verification service",
+   "kind": "API_SERVICE",
+   "users": [
+    "ORPP field officers",
+    "IEBC officers",
+    "approved stakeholders",
+    "authorised verifiers"
+   ],
+   "build_type": "NEW_BUILD",
+   "kit_category": "4-Full-Stack",
+   "suggested_kits": [
+    "K10",
+    "K08"
+   ],
+   "kit_reason": "Small .NET service plus verification page (K10); tokens signed server-side, verification against SQL Server records.",
+   "tiers": [
+    "BACKEND_API",
+    "FRONTEND_WEB",
+    "IDENTITY_SECURITY",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "IPPMS core records",
+    "PDF generation"
+   ],
+   "modules": [
+    "secure token generation (no personal data in QR)",
+    "verification endpoint and page: genuine/valid/revoked/superseded/invalid",
+    "anti-tamper and rate limiting",
+    "certified register, party list, clearance letter and nomination certificate verification"
+   ],
+   "non_functional": [
+    "minimal personal data exposure",
+    "high load on Election Day"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 65,
+    "snippet": "The framework shall be applicable to membership records, certified membership registers, party-list"
+   }
+  },
+  {
+   "name": "Elections monitoring Android app (offline-first field capture)",
+   "kind": "MOBILE_ANDROID",
+   "users": [
+    "ORPP monitoring officers"
+   ],
+   "build_type": "UPGRADE_EXISTING",
+   "existing_system": "Political Parties and Elections Monitoring Tool 'previously developed' (unclear whether built or only specified)",
+   "kit_category": "1-Mobile-App",
+   "suggested_kits": [
+    "K02",
+    "K01"
+   ],
+   "kit_reason": "ToR asks for an Android app: K02 (Kotlin native) fits directly; K01 (Flutter) only if iOS is later wanted.",
+   "tiers": [
+    "MOBILE",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "IPPMS core sync API"
+   ],
+   "modules": [
+    "online/offline capture",
+    "secure on-device storage and sync",
+    "incident form (time, GPS, county/constituency/ward, party, type, severity)",
+    "photo/video/document evidence with metadata",
+    "escalation"
+   ],
+   "non_functional": [
+    "limited connectivity",
+    "evidence integrity",
+    "device security"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 64,
+    "snippet": "The mobile application shall support both online and offline data capture"
+   }
+  },
+  {
+   "name": "Elections monitoring web application (incident management, reports)",
+   "kind": "STAFF_WEB_APP",
+   "users": [
+    "ORPP supervisors",
+    "HQ management"
+   ],
+   "build_type": "UPGRADE_EXISTING",
+   "kit_category": "2-Web-Frontend",
+   "suggested_kits": [
+    "K06",
+    "K10"
+   ],
+   "kit_reason": "Angular (K06) web app on the same .NET API (K10).",
+   "tiers": [
+    "FRONTEND_WEB",
+    "BACKEND_API",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "IPPMS core API",
+    "SMS/email notifications"
+   ],
+   "modules": [
+    "incident categorisation, assignment, escalation, follow-up, resolution",
+    "evidence management",
+    "weekly, monthly and final monitoring reports",
+    "Election Day operations"
+   ],
+   "non_functional": [
+    "scalability on Election Day"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 64,
+    "snippet": "The system shall support incident reporting, categorization, assignment, escalation, follow-up and"
+   }
+  },
+  {
+   "name": "Integration layer (IPRS, eCitizen, IEBC, SMS/email gateways, IAM/SSO)",
+   "kind": "INTEGRATION_LAYER",
+   "users": [
+    "IPPMS modules",
+    "IEBC (data sharing)"
+   ],
+   "build_type": "UPGRADE_EXISTING",
+   "existing_system": "existing integrations to be reviewed (not listed)",
+   "kit_category": "3-Web-Backend",
+   "suggested_kits": [
+    "K10",
+    "K08"
+   ],
+   "kit_reason": "Keep integrations in the .NET stack (K10) behind adapters; K08 as alternative.",
+   "tiers": [
+    "INTEGRATION",
+    "IDENTITY_SECURITY",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "IPRS",
+    "eCitizen",
+    "IEBC",
+    "SMS gateway",
+    "email gateway",
+    "IAM",
+    "SSO"
+   ],
+   "modules": [
+    "IPRS identity validation",
+    "IEBC exchange (lists, clearances, candidate register)",
+    "notifications",
+    "SSO/IAM",
+    "API documentation and monitoring"
+   ],
+   "non_functional": [
+    "authN/authZ, encryption, logging and monitoring on all interfaces"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 65,
+    "snippet": "The system shall be capable of integrating with IPRS, eCitizen services where applicable, IEBC"
+   }
+  },
+  {
+   "name": "Reports, dashboards and management information",
+   "kind": "DATA_WAREHOUSE_BI",
+   "users": [
+    "ORPP management",
+    "Registrar"
+   ],
+   "build_type": "UPGRADE_EXISTING",
+   "kit_category": "7-Data-Analytics",
+   "suggested_kits": [
+    "K24",
+    "K22"
+   ],
+   "kit_reason": "Power BI (K24) suits a SQL Server estate; K22 SQL modelling if dashboards stay in-app.",
+   "tiers": [
+    "DATA_ANALYTICS",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "IPPMS SQL Server database"
+   ],
+   "modules": [
+    "certification statistics (submitted, verified, certified, rejected, queried)",
+    "incident trends by county/constituency/ward/party/severity",
+    "candidate and party-list status"
+   ],
+   "non_functional": [
+    "validated before acceptance"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 64,
+    "snippet": "It shall provide dashboards enabling ORPP management to monitor incidents and trends by"
+   }
+  },
+  {
+   "name": "Data migration and data quality",
+   "kind": "OTHER",
+   "users": [
+    "ORPP ICT"
+   ],
+   "build_type": "UPGRADE_EXISTING",
+   "kit_category": "7-Data-Analytics",
+   "suggested_kits": [
+    "K23",
+    "K22"
+   ],
+   "kit_reason": "Python (K23) for profiling, cleansing and reconciliation scripts; K22 SQL models for checks.",
+   "tiers": [
+    "DATA_ANALYTICS",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "existing IPPMS database"
+   ],
+   "modules": [
+    "profiling",
+    "cleansing",
+    "mapping",
+    "migration",
+    "reconciliation reports"
+   ],
+   "non_functional": [
+    "history preserved",
+    "no unauthorised production changes"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 66,
+    "snippet": "Where existing data requires migration or restructuring"
+   }
+  },
+  {
+   "name": "Hosting, BC/DR and deployment (ORPP infrastructure)",
+   "kind": "INFRASTRUCTURE_HOSTING",
+   "users": [
+    "ORPP ICT"
+   ],
+   "build_type": "HARDWARE_OR_SERVICE",
+   "kit_category": "NONE",
+   "suggested_kits": [],
+   "kit_reason": "Infrastructure sizing, backup/failover and DR testing on ORPP's environment; no kit, but the kits' CI/CD and Docker conventions apply.",
+   "tiers": [
+    "INFRA_DEVOPS"
+   ],
+   "integrations": [
+    "ORPP data centre/hosting (not stated)"
+   ],
+   "modules": [
+    "sizing, load balancing, caching",
+    "backup and recovery",
+    "redundancy and failover",
+    "DR test before acceptance",
+    "CI/CD to production"
+   ],
+   "non_functional": [
+    "high availability",
+    "RPO/RTO proposed by bidder"
+   ],
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 67,
+    "snippet": "The consultant shall develop and implement appropriate business continuity and disaster recovery"
+   }
+  }
+ ],
+ "build_verdict": {
+  "is_software_development": true,
+  "buildable_by_us_in_principle": true,
+  "reason": "Bespoke upgrade of a government web system (workflow, certification modules, QR verification, integrations) plus an offline-first Android app, in a preferred C#/.NET + Angular + SQL Server + Android stack that maps to K10, K06 and K02. Not COTS. Risks are firm-level (80/80 pass mark, election deadline, access to the existing IPPMS code), not technical.",
+  "systems_to_build": 9,
+  "tender_project_needed": true
+ },
+ "forms": [
+  {
+   "form_id": "POA",
+   "name": "Power of Attorney to sign the Proposal (no template provided)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Directors/board of the consultant",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "authorised person",
+    "scope: sign, initial, negotiate"
+   ],
+   "prefillable_by_bot": "company name, directors, signatory from company profile",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 21,
+    "snippet": "Power of Attorney to sign the Proposal"
+   }
+  },
+  {
+   "form_id": "TECH-1",
+   "name": "Technical Proposal Submission Form",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised representative",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "location, date",
+    "addressee",
+    "assignment name",
+    "RFP date",
+    "sub-consultants list",
+    "declarations a-l (truth, validity, no conflict, eligibility, anti-corruption, not insolvent, fair employment, not debarred, Key Experts, binding)",
+    "commencement date (refers to non-existent DS 32.2)"
+   ],
+   "prefillable_by_bot": "all except signature; tender reference and title",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 29,
+    "snippet": "FORM TECH-1: TECHNICAL PROPOSAL SUBMISSION FORM"
+   }
+  },
+  {
+   "form_id": "CIPD",
+   "name": "Certificate of Independent Proposal Determination",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised representative",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "tender name and number",
+    "tenderer name",
+    "disclosure option (independent / disclosed consultations)",
+    "name, title, date, signature"
+   ],
+   "prefillable_by_bot": "names, tender details; default 'independent' option",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 31,
+    "snippet": "CERTIFICATE OF INDEPENDENT PROPOSAL DETERMINATION"
+   }
+  },
+  {
+   "form_id": "TECH-2",
+   "name": "Consultant's Organization and Experience",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised representative",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "A: organisation description",
+    "B per assignment: name, value, country, duration (months), client, staff-months, contact address, email, value of firm's services, start/completion dates, associated staff-months, role, senior staff, narrative, services provided",
+    "name of firm, name and title of signatory"
+   ],
+   "prefillable_by_bot": "from portfolio/project register",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 35,
+    "snippet": "FORM TECH-2: CONSULTANT'S ORGANIZATION AND EXPERIENCE"
+   }
+  },
+  {
+   "form_id": "TECH-3",
+   "name": "Comments and Suggestions (on ToR; on counterpart staff and facilities)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised representative",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "A: improvements to ToR",
+    "B: counterpart staff and facilities"
+   ],
+   "prefillable_by_bot": "draft text from open questions",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 36,
+    "snippet": "FORM TECH-3: COMMENT SAND SUGGESTIONS"
+   }
+  },
+  {
+   "form_id": "TECH-4",
+   "name": "Description of Approach, Methodology and Work Plan",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised representative",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "technical approach and methodology",
+    "work plan",
+    "organisation and staffing"
+   ],
+   "prefillable_by_bot": "draft methodology from systems/tiers analysis",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 36,
+    "snippet": "FORM TECH-4: DESCRIPTION OF APPROACH, METHODOLOGY, AND WORKPLAN"
+   }
+  },
+  {
+   "form_id": "TECH-5",
+   "name": "Work Schedule and Planning for Deliverables (bar chart)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised representative",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "N°",
+    "deliverable",
+    "months 1..n",
+    "total"
+   ],
+   "prefillable_by_bot": "deliverable list D-1..D-17 from the ToR (the template's example rows are SME market reports from another RFP)",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 37,
+    "snippet": "FORM TECH-5: WORK SCHEDULE AND PLANNING FOR DELIVERABLES"
+   }
+  },
+  {
+   "form_id": "TECH-6A",
+   "name": "Team Composition, Assignment and Key Experts' Inputs",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised representative",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "N°",
+    "name",
+    "position",
+    "input per deliverable (home/field, person-months)",
+    "total home/field/total",
+    "key and non-key subtotals"
+   ],
+   "prefillable_by_bot": "names and positions from staff register",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 38,
+    "snippet": "FORM TECH- 6A: TEAM COMPOSITION, ASSIGNMENT, AND KEY EXPERTS'"
+   }
+  },
+  {
+   "form_id": "TECH-6B",
+   "name": "Curriculum Vitae (one per Key Expert)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Expert and authorised representative",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "position title and no.",
+    "name",
+    "date of birth",
+    "citizenship",
+    "education",
+    "employment record (period, employer/title/references, country, activities)",
+    "memberships and publications",
+    "languages",
+    "adequacy: tasks vs prior work",
+    "contact",
+    "certification of availability, signature, date"
+   ],
+   "prefillable_by_bot": "from staff CV database",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 39,
+    "snippet": "FORM TECH-6 B: CURRICULUM VITAE (CV)"
+   }
+  },
+  {
+   "form_id": "TECH-7",
+   "name": "Mandatory Support Documents",
+   "envelope": "TECHNICAL",
+   "signed_by": "n/a (attachments)",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "a incorporation/registration",
+    "b tax compliance",
+    "c business permit",
+    "d audited accounts 2023-2025",
+    "e CR12 (<6 months) or ID",
+    "f tender security KES 150,000",
+    "g similar assignments evidence",
+    "h academic certificates",
+    "i professional certificates",
+    "j professional memberships",
+    "k Certificate of Independent Proposal Determination"
+   ],
+   "prefillable_by_bot": "Compliance Register status per item",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 41,
+    "snippet": "FORM TECH-7: MANDATORY SUPPORT DOCUMENTS"
+   }
+  },
+  {
+   "form_id": "SD1",
+   "name": "Self-declaration not debarred (PPADA Part IV)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Company Secretary/CEO/MD/Principal Officer/Director",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "name, P.O. Box, residence",
+    "position",
+    "company",
+    "tender no. and title",
+    "procuring entity",
+    "title, signature, date",
+    "bidder official stamp"
+   ],
+   "prefillable_by_bot": "all except signature",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 42,
+    "snippet": "FORM SD1"
+   }
+  },
+  {
+   "form_id": "SD2",
+   "name": "Self-declaration not to engage in corrupt or fraudulent practice",
+   "envelope": "TECHNICAL",
+   "signed_by": "CEO/MD/Principal Officer/Director",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "name, P.O. Box, residence",
+    "position",
+    "company",
+    "tender no. and title",
+    "procuring entity",
+    "title, signature, date",
+    "stamp"
+   ],
+   "prefillable_by_bot": "all except signature",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 43,
+    "snippet": "FORM SD 2 SELF DECLARATION THAT THE PERSON/TENDERER WILL NOT ENGAGE IN ANY"
+   }
+  },
+  {
+   "form_id": "ETHICS",
+   "name": "Declaration and Commitment to the Code of Ethics",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory",
+   "witness_or_commissioner": true,
+   "fields_or_columns": [
+    "person",
+    "firm",
+    "name, sign, position, address, telephone, email, date",
+    "company seal",
+    "witness name, sign, date"
+   ],
+   "prefillable_by_bot": "all except signatures",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 44,
+    "snippet": "DECLARATION AND COMMITMENT TO THE CODE OF ETHICS"
+   }
+  },
+  {
+   "form_id": "TECH-9",
+   "name": "Tender-Securing Declaration Form (included although a KES 150,000 security is required)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Director/partner/sole proprietor",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "date",
+    "tender no.",
+    "purchaser",
+    "suspension period",
+    "start date",
+    "signature, capacity, name, tenderer, date, seal"
+   ],
+   "prefillable_by_bot": "details; whether to submit it is an open question",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 45,
+    "snippet": "FORM TECH - 9: TENDER-SECURING DECLARATION FORM"
+   }
+  },
+  {
+   "form_id": "FIN-1",
+   "name": "Financial Proposal Submission Form",
+   "envelope": "FINANCIAL",
+   "signed_by": "Authorised representative",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "location, date",
+    "total amount in words and figures incl. taxes",
+    "estimated local taxes",
+    "validity",
+    "no-commissions statement",
+    "signature, full name, title, consultant name, capacity, address, phone, email"
+   ],
+   "prefillable_by_bot": "all except amounts and signature",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 47,
+    "snippet": "FORM FIN-1: FINANCIAL PROPOSAL SUBMISSION FORM"
+   }
+  },
+  {
+   "form_id": "FIN-2",
+   "name": "Summary of Costs",
+   "envelope": "FINANCIAL",
+   "signed_by": "Authorised representative",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "item",
+    "cost (local currency KES)",
+    "remuneration",
+    "reimbursables",
+    "subtotal",
+    "taxes by type (VAT, withholding)",
+    "total taxes",
+    "total cost (= FIN-1)"
+   ],
+   "prefillable_by_bot": "structure only",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 49,
+    "snippet": "FORM FIN-2: SUMMARY OF COSTS"
+   }
+  },
+  {
+   "form_id": "PSS",
+   "name": "Price Schedule Summary",
+   "envelope": "FINANCIAL",
+   "signed_by": "Authorised representative",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "S/No",
+    "service description",
+    "unit of measure",
+    "qty",
+    "unit cost",
+    "total price",
+    "sub total",
+    "add 16% VAT",
+    "grand total"
+   ],
+   "prefillable_by_bot": "rows from deliverables list",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 51,
+    "snippet": "PRICE SCHEDULE SUMMARY"
+   }
+  },
+  {
+   "form_id": "FIN-3A",
+   "name": "Breakdown of Remuneration",
+   "envelope": "FINANCIAL",
+   "signed_by": "Authorised representative",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "no",
+    "name",
+    "position (as TECH-6)",
+    "person-month rate",
+    "time input (from TECH-6)",
+    "amount per currency"
+   ],
+   "prefillable_by_bot": "names/positions/inputs from TECH-6A",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 52,
+    "snippet": "FORM FIN-3A: BREAKDOWN OF REMUNERATION"
+   }
+  },
+  {
+   "form_id": "FIN-3B",
+   "name": "Consultant's Representations regarding Costs and Charges (time-based only; not applicable to this lump-sum RFP but not deleted)",
+   "envelope": "FINANCIAL",
+   "signed_by": "Authorised representative",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "consultant",
+    "country",
+    "assignment",
+    "date",
+    "confirmations a-e",
+    "signature, name, title, date"
+   ],
+   "prefillable_by_bot": "n/a",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 53,
+    "snippet": "FORM FIN 3B: CONSULTANT'S REPRESENTATIONS REGARDING COSTS AND"
+   }
+  },
+  {
+   "form_id": "FIN-3C",
+   "name": "Costs and charges table (time-based only)",
+   "envelope": "FINANCIAL",
+   "signed_by": "Authorised representative",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "name",
+    "position",
+    "basic remuneration rate",
+    "social charge",
+    "overhead",
+    "subtotal",
+    "profit",
+    "away from home allowance",
+    "proposed fixed rate"
+   ],
+   "prefillable_by_bot": "n/a",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 54,
+    "snippet": "This Form FIN 3C shall be used for Time-Based contracts only"
+   }
+  },
+  {
+   "form_id": "FIN-4",
+   "name": "Breakdown of Reimbursable Expenses",
+   "envelope": "FINANCIAL",
+   "signed_by": "Authorised representative",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "N°",
+    "type of reimbursable expense",
+    "unit",
+    "unit cost",
+    "qty",
+    "amount per currency",
+    "total"
+   ],
+   "prefillable_by_bot": "typical rows (per diem, communication, training)",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 55,
+    "snippet": "FORM FIN-4 BREAKDOWN OF REIMBURSABLE"
+   }
+  },
+  {
+   "form_id": "CONTRACT",
+   "name": "Form of Contract - Lump-Sum (with GCC, SCC, Appendices A-D)",
+   "envelope": "POST_AWARD",
+   "signed_by": "Authorised representatives of ORPP and consultant",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "contract no.",
+    "description",
+    "date",
+    "parties",
+    "appendices A ToR, B Key Experts, C price breakdown, D advance payment guarantee",
+    "signatures"
+   ],
+   "prefillable_by_bot": "consultant details",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 73,
+    "snippet": "FORM OF CONTRACT - LUMP-SUM"
+   }
+  }
+ ],
+ "deliverables": [
+  {
+   "value": "Inception report",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "an inception report"
+   }
+  },
+  {
+   "value": "Validated business and technical requirements",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "validated business and technical requirements"
+   }
+  },
+  {
+   "value": "System architecture and detailed technical design",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "System architecture and detailed technical design"
+   }
+  },
+  {
+   "value": "Enhanced IPPMS core functionality",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "enhanced IPPMS core functionality"
+   }
+  },
+  {
+   "value": "Political Party Membership Register Certification Module",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "the Political Party Membership Register Certification Module"
+   }
+  },
+  {
+   "value": "Party Lists Certification Module",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "the Party Lists Certification Module"
+   }
+  },
+  {
+   "value": "Enhanced Independent Candidates Management Module",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "the enhanced Independent Candidates Management Module"
+   }
+  },
+  {
+   "value": "Enhanced Party Officials Management Module",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "the enhanced Party Officials Management Module"
+   }
+  },
+  {
+   "value": "Integrated Political Parties and Elections Monitoring Tool (web + Android)",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "the integrated Political Parties and Elections Monitoring Tool"
+   }
+  },
+  {
+   "value": "QR-code verification framework",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "the QR-code verification framework"
+   }
+  },
+  {
+   "value": "System integrations; reports and dashboards; migrated and reconciled data",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "required system integrations; reports and dashboards; migrated and reconciled data"
+   }
+  },
+  {
+   "value": "Testing and security reports",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "testing and security reports"
+   }
+  },
+  {
+   "value": "Production deployment; system and user documentation",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "production deployment; system and user documentation"
+   }
+  },
+  {
+   "value": "Training materials; source code and deployment materials",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "training materials; source code and deployment materials"
+   }
+  },
+  {
+   "value": "Disaster recovery documentation",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "disaster recovery documentation"
+   }
+  },
+  {
+   "value": "Knowledge transfer",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "16. knowledge transfer; and"
+   }
+  },
+  {
+   "value": "Initial post-go-live support report",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "an initial post-go-live support report"
+   }
+  },
+  {
+   "value": "Proposed SLA and post-implementation warranty/support for an agreed period",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 69,
+    "snippet": "The consultant shall propose a Service Level Agreement defining response and resolution times"
+   }
+  },
+  {
+   "value": "Disaster recovery test before final acceptance",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 67,
+    "snippet": "shall conduct disaster recovery testing before"
+   }
+  }
+ ],
+ "key_staff": [
+  {
+   "role": "Project Manager/Team Leader",
+   "min_qualification": "Relevant Bachelor's degree (ToR: ICT, CS, IS, SE, PM or related)",
+   "min_years": 10,
+   "certifications": [
+    "relevant professional certification (unnamed)"
+   ],
+   "points": 8,
+   "tier": "QA_TEST",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 25,
+    "snippet": "At least 10 years' relevant professional experience"
+   }
+  },
+  {
+   "role": "Solution Architect",
+   "min_qualification": "Relevant Bachelor's degree",
+   "min_years": 8,
+   "certifications": [
+    "relevant architecture certification, where applicable"
+   ],
+   "points": 4,
+   "tier": "BACKEND_API",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 25,
+    "snippet": "Relevant architecture certification, where applicable"
+   }
+  },
+  {
+   "role": "Software Developer(s)",
+   "min_qualification": "Relevant Bachelor's degree",
+   "min_years": 5,
+   "certifications": [],
+   "points": 4,
+   "tier": "BACKEND_API",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 26,
+    "snippet": "At least 5 years' software development experience"
+   }
+  },
+  {
+   "role": "Quality Assurance/Test Lead",
+   "min_qualification": "Relevant Bachelor's degree",
+   "min_years": 5,
+   "certifications": [],
+   "points": 4,
+   "tier": "QA_TEST",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 26,
+    "snippet": "At least 5 years' software testing experience"
+   }
+  },
+  {
+   "role": "Mobile Application Developer",
+   "min_qualification": "Relevant Bachelor's degree/diploma",
+   "min_years": 5,
+   "certifications": [],
+   "points": 4,
+   "tier": "MOBILE",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 26,
+    "snippet": "Demonstrated Android development experience"
+   }
+  },
+  {
+   "role": "Implementation & Support Engineer",
+   "min_qualification": "Relevant Bachelor's degree/certification",
+   "min_years": 5,
+   "certifications": [],
+   "points": 4,
+   "tier": "INFRA_DEVOPS",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 26,
+    "snippet": "Experience in secure production deployment/CI-CD"
+   }
+  },
+  {
+   "role": "UI/UX Specialist",
+   "min_qualification": "Relevant qualification",
+   "min_years": 3,
+   "certifications": [],
+   "points": 2,
+   "tier": "FRONTEND_WEB",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 26,
+    "snippet": "At least 3 years' relevant experience"
+   }
+  },
+  {
+   "role": "Database Specialist (ToR only, not scored)",
+   "min_qualification": "Not stated",
+   "min_years": null,
+   "certifications": [],
+   "points": null,
+   "tier": "BACKEND_API",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 68,
+    "snippet": "The Database Specialist should have substantial experience in Microsoft SQL Server"
+   }
+  },
+  {
+   "role": "Cybersecurity Specialist (ToR only, not scored)",
+   "min_qualification": "Relevant professional qualifications",
+   "min_years": 5,
+   "certifications": [
+    "relevant professional qualifications (unnamed)"
+   ],
+   "points": null,
+   "tier": "IDENTITY_SECURITY",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 68,
+    "snippet": "The Cybersecurity Specialist should possess relevant professional qualifications and at least five years"
+   }
+  },
+  {
+   "role": "Business Analyst (ToR only, not scored)",
+   "min_qualification": "Not stated",
+   "min_years": null,
+   "certifications": [],
+   "points": null,
+   "tier": "QA_TEST",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 68,
+    "snippet": "The Business Analyst should have substantial experience in requirements gathering"
+   }
+  },
+  {
+   "role": "DevOps/Infrastructure Specialist (ToR only; scored role is Implementation & Support Engineer)",
+   "min_qualification": "Not stated",
+   "min_years": null,
+   "certifications": [],
+   "points": null,
+   "tier": "INFRA_DEVOPS",
+   "cite": {
+    "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+    "page": 68,
+    "snippet": "The DevOps/Infrastructure Specialist should possess experience in application deployment"
+   }
+  }
+ ],
+ "checklist": {
+  "method_checklist": "RFP",
+  "items": [
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "can_reach_technical_pass_mark",
+    "question": "Can we realistically score 80 of the 80 technical points (every criterion at full marks)?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 23,
+     "snippet": "The minimum technical score (St) required to pass is: 80"
+    },
+    "threshold": "80/80"
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "firm_experience_years",
+    "question": "Has the firm 10 or more years of relevant software/system development and implementation?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 24,
+     "snippet": "10 years or more relevant experience in software/system"
+    },
+    "threshold": ">=10 years for 5/5"
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "similar_contracts_count_value",
+    "question": "Do we have 5 or more comparable assignments with signed contracts, completion certificates or reference letters?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 24,
+     "snippet": "5 or more comparable assignments- 10mks"
+    },
+    "threshold": ">=5 for 10/10"
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "experience_government_electoral_regulatory",
+    "question": "Have we delivered a government, electoral or regulatory information system?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 25,
+     "snippet": "Government, electoral or regulatory information systems- 2mks"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "experience_registration_identity_system",
+    "question": "Have we delivered a large-scale membership/registration or identity-management system?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 25,
+     "snippet": "Large-scale membership/registration or identity-management"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "experience_qr_document_verification",
+    "question": "Have we delivered a certification/document verification or QR-based verification system?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 25,
+     "snippet": "Certification/document     verification/QR-based     verification"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "experience_multi_system_integration",
+    "question": "Have we delivered system integration/API work involving multiple external systems?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 25,
+     "snippet": "System integration/API development involving multiple external"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "experience_field_data_mobile_app",
+    "question": "Have we delivered an election monitoring, field-data collection or mobile application?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 25,
+     "snippet": "Election monitoring, field-data collection or mobile application"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "dotnet_angular_sqlserver_android_capability",
+    "question": "Can our team deliver in C#/.NET, Angular, MS SQL Server and native Android (the preferred stack)?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 64,
+     "snippet": "The preferred technology stack shall comprise C#/.NET for the backend, Angular for the web"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "key_staff_team_available",
+    "question": "Do we have named, available Key Experts for all 7 scored roles plus the ToR roles (DB, cybersecurity, BA, DevOps) who appear in no other proposal?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 22,
+     "snippet": "Key Experts shall not appear in more than one proposal: Applicable"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "pm_10y_large_software_3_projects",
+    "question": "Has our Project Manager a relevant Bachelor's, 10+ years, 5+ years managing large software projects, government/mission-critical experience, a professional certification and 3+ comparable projects?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 25,
+     "snippet": "Evidence of managing at least 3 comparable projects"
+    },
+    "threshold": "8 points"
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "key_staff_solution_architect",
+    "question": "Has our Solution Architect a Bachelor's, 8+ years architecture and an architecture certification?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 25,
+     "snippet": "At least 8 years' experience in solution/system architecture"
+    },
+    "threshold": "4 points"
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "key_staff_android_offline_first",
+    "question": "Has our mobile developer 5+ years, Android and offline-first field-data experience?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 26,
+     "snippet": "Experience with offline-first/mobile field-data collection"
+    },
+    "threshold": "4 points"
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "jv_partner_needed",
+    "question": "Can we bid alone (JV not applicable; sub-consultants only with justification)?",
+    "stage": "PROCESS",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 21,
+     "snippet": "Joint Venture (JV) shall be: NOT APPLICABLE"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "no_conflict_future_supply",
+    "question": "Are we willing to be barred from later goods/non-consulting work (e.g. support or hosting) resulting from this consultancy (GCC 21.1.3)?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 80,
+     "snippet": "shall be disqualified from providing"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "can_deliver_before_2027_elections",
+    "question": "Can we deliver the election-critical modules in time for the 2027 statutory timelines, given no contract period is stated?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 68,
+     "snippet": "Election-critical components shall be prioritized to ensure that the most"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "certificate_of_incorporation",
+    "question": "Do we hold a certificate of incorporation/registration?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 24,
+     "snippet": "Valid Registration Certificate/ Certificate of Incorporation"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "tax_compliance_valid",
+    "question": "Is our KRA Tax Compliance Certificate valid at closing (17 Dec 2026)?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 24,
+     "snippet": "ii)      Valid Tax Compliance"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "single_business_permit_valid",
+    "question": "Do we hold a valid county single business permit?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 24,
+     "snippet": "iii)      Valid Business Permit"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "audited_accounts_3y",
+    "question": "Do we have audited accounts for 2023, 2024 and 2025?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 24,
+     "snippet": "Provide Audited Accounts for the last three (3) consecutive"
+    },
+    "threshold": "FY2023-2025"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "cr12_recent",
+    "question": "Do we have a CR12 issued on or after 17 June 2026?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 24,
+     "snippet": "Copy of a valid CR 12 issued within 6 months of tender closure"
+    },
+    "threshold": "<=6 months"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "tender_security_bank_guarantee",
+    "question": "Can we obtain an original KES 150,000 tender security from a CBK-licensed bank or PPRA-approved insurer valid to 16 May 2027?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 24,
+     "snippet": "Tender security of (KES. 150,000.00) valid for 30 days beyond"
+    },
+    "threshold": "KES 150,000; 150 days from opening"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "power_of_attorney_commissioned",
+    "question": "Do we have a written power of attorney for the signatory?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 13,
+     "snippet": "The Technical Proposal is signed by the person with power of attorney"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "cert_independent_tender_determination",
+    "question": "Have we signed the Certificate of Independent Proposal Determination?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 6,
+     "snippet": "complete and sign the “Certificate of Independent Proposal Determination”"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "self_declaration_not_debarred",
+    "question": "Is the firm (and its directors and subcontractors) free of PPRA debarment and has SD1 been signed?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 42,
+     "snippet": "SELF DECLARATION THAT THE PERSON/TENDERER IS NOT DEBARRED IN THE"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "self_declaration_no_corruption",
+    "question": "Have we signed SD2 (no corrupt or fraudulent practice)?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 43,
+     "snippet": "SELF DECLARATION THAT THE PERSON/TENDERER WILL NOT ENGAGE IN ANY"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "code_of_ethics_declaration",
+    "question": "Have we signed and had witnessed the Code of Ethics declaration?",
+    "stage": "MANDATORY",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 44,
+     "snippet": "DECLARATION AND COMMITMENT TO THE CODE OF ETHICS"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "no_public_officials_in_team",
+    "question": "Is our team free of public officials, civil servants and public-institution employees?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 14,
+     "snippet": "The firm has not proposed employing public officials, civil servants and"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "key_staff_credentials_verifiable",
+    "question": "Do we hold signed CVs, academic and professional certificates for every Key Expert?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 41,
+     "snippet": "Consultant to insert copies of the required relevant academic certificates"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "completion_certificates_available",
+    "question": "Do we hold contracts/completion certificates/reference letters for every claimed assignment?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 25,
+     "snippet": "Evidence shall include signed contracts, completion certificates"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "workplan_gantt",
+    "question": "Have we prepared the TECH-5 bar-chart work plan with the ToR deliverables (not the template's SME examples)?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 37,
+     "snippet": "FORM TECH-5: WORK SCHEDULE AND PLANNING FOR DELIVERABLES"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "methodology_covers_all_subitems",
+    "question": "Does TECH-4 address every sub-item of criteria 3A-3D (27 topics)?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 27,
+     "snippet": "Election-period continuity and contingency planning"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "no_price_in_technical",
+    "question": "Is the technical proposal free of any price information?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 11,
+     "snippet": "A Technical Proposal containing material financial information shall be declared non"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "price_schedule_completed",
+    "question": "Are FIN-1, FIN-2, the Price Schedule Summary (with 16% VAT), FIN-3A and FIN-4 complete and consistent in KES?",
+    "stage": "FINANCIAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 49,
+     "snippet": "FORM FIN-2: SUMMARY OF COSTS"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "particulars_sent_to_pe",
+    "question": "Have we emailed our particulars to [contact removed] after downloading?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 2,
+     "snippet": "must forward their particulars immediately to [contact removed]"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "clarifications_sent_by_deadline",
+    "question": "Have we sent clarification questions by 10 Dec 2026?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 22,
+     "snippet": "Clarifications may be requested no later than [7] days prior to the submission deadline"
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "pagination_serialised",
+    "question": "Is every page serialised from cover to last attachment?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 2,
+     "snippet": "The Tenderer shall chronologically serialize all pages of the tender documents submitted"
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "all_pages_initialled",
+    "question": "Are all pages initialled and submission letters signed by the authorised representative?",
+    "stage": "MANDATORY",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 12,
+     "snippet": "shall initial all pages of both"
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "envelopes_sealed_marked",
+    "question": "Are technical and financial proposals in separate sealed inner envelopes inside a plain sealed outer envelope marked with the reference and 'DO NOT OPEN BEFORE 17th December, 2026'?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 12,
+     "snippet": "DO NOT OPEN BEFORE 17th December, 2026"
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "bid_validity_120_days",
+    "question": "Does the proposal state 120 days validity (to 16 Apr 2027)?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 22,
+     "snippet": "Proposals must remain valid for [120] days after the proposal submission deadline"
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "physical_delivery_before_deadline",
+    "question": "Will the original be in the ORPP tender box (Lion Place, 1st floor) before 11:00 on 17 Dec 2026?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 22,
+     "snippet": "DATE: THURSDAY, 17TH DECEMBER, 2026 TIME: 11:00 AM"
+    }
+   },
+   {
+    "phase": "OPENING_EVALUATION",
+    "item_key": "attend_bid_opening",
+    "question": "Will we attend the technical opening and later the public financial opening?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 15,
+     "snippet": "Consultant's attendance at the opening of the Financial Proposals"
+    }
+   },
+   {
+    "phase": "OPENING_EVALUATION",
+    "item_key": "clarification_response_ready",
+    "question": "Can we answer written clarifications and justify an abnormally low price with a price analysis?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 16,
+     "snippet": "the ORPP shall seek written clarification from the firm"
+    }
+   },
+   {
+    "phase": "AWARD",
+    "item_key": "key_experts_confirmed_for_negotiation",
+    "question": "Can we confirm all Key Experts' availability before negotiations?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 18,
+     "snippet": "confirm the availability of all Key Experts included in the Proposal as a pre-requisite"
+    }
+   },
+   {
+    "phase": "AWARD",
+    "item_key": "negotiation_poa",
+    "question": "Will our negotiator hold a written power of attorney to negotiate and sign?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 18,
+     "snippet": "must have written power of attorney to negotiate and sign a Contract"
+    }
+   },
+   {
+    "phase": "AWARD",
+    "item_key": "debrief_complaint_window_tracked",
+    "question": "Are we tracking the standstill expiry and complaint route from the notification?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 17,
+     "snippet": "instructions on how to request a debriefing and/or submit a complaint during the standstill"
+    }
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "contract_signed_within_21_days",
+    "question": "Can we sign and return the contract within 21 days of the Letter of Award?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 19,
+     "snippet": "within Twenty-One (21) Days from the date of the Letter of Award"
+    },
+    "threshold": "21 days"
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "professional_liability_insurance",
+    "question": "Can we hold professional liability insurance up to the contract ceiling before services start?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 90,
+     "snippet": "Professional liability insurance, with a minimum coverage"
+    }
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "wiba_employer_liability_insurance",
+    "question": "Do we hold employer's liability/WIBA cover for our experts?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 90,
+     "snippet": "employer’s liability and workers’ compensation insurance in respect of"
+    }
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "advance_payment_guarantee",
+    "question": "Can we provide an advance payment bank guarantee if an advance is agreed?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 85,
+     "snippet": "an advance payment shall be made against an advance payment bank guarantee"
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "independent_vapt_before_uat",
+    "question": "Can we commission VAPT before production deployment?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 65,
+     "snippet": "shall undertake vulnerability assessment and penetration testing before"
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "dpa_2019_compliance",
+    "question": "Can we meet the Data Protection Act duties (no personal data exposed via QR, reports or APIs)?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 65,
+     "snippet": "compliance with the Data Protection Act and applicable ORPP data protection policies"
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "source_code_handover_gov_repo",
+    "question": "Will we hand over complete source code, DB scripts, configuration and deployment scripts at completion?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 67,
+     "snippet": "Complete source code, database scripts, configuration files, deployment scripts, API documentation"
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "dr_test_before_acceptance",
+    "question": "Can we design BC/DR with RPO/RTO and run a DR test before final acceptance?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 67,
+     "snippet": "shall conduct disaster recovery testing before"
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "cashflow_60_day_payment",
+    "question": "Can we finance work with deliverable payments up to 60 days after invoice (90 days for final)?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt",
+     "page": 85,
+     "snippet": "The ORPP shall pay the Consultant within sixty"
+    }
+   }
+  ]
+ },
+ "bot_implications": {
+  "where_information_sits": [
+   "Notice (separate 1-page PDF): reference, eligibility OPEN, closing 17 Dec 2026 11:00, tender box, opening at ORPP Boardroom.",
+   "RFP p1-3 (cover, Section 1 invitation): tender date 3 Dec 2026, RFP for consultancy, particulars-email rule, plain envelopes, serialisation, physical only.",
+   "RFP p5-21 Section 2(A) ITC (standard text): eligibility, ITC 22.2 eligibility/mandatory list (p13-14), QCBS process, notification, standstill, negotiations, award, publication.",
+   "RFP p21-28 Section 2(B) Data Sheet: JV, tender security, envelope contents, validity, clarifications, KES, deadline, MANDATORY DOCUMENTS (DS 22.1, p22-23), pass mark 80 and QCBS formula (p23), and the full evaluation criteria Phase One/Phase Two (p24-28) - the scoring table is inside the Data Sheet, not a separate Section III.",
+   "RFP p29-46 Section 3 technical forms (TECH-1 to TECH-9, SD1, SD2, Code of Ethics).",
+   "RFP p46-55 Section 4 financial forms (FIN-1, FIN-2, Price Schedule Summary with 16% VAT, FIN-3A/B/C, FIN-4).",
+   "RFP p56-70 Section 5 ToR: background, legal framework, scope by module, stack, QR framework, integrations, security, performance, migration, testing, training, documentation, BC/DR, key personnel, firm experience, deliverables, warranty, IP, acceptance.",
+   "RFP p71-95 Sections 6-8: lump-sum contract form, GCC (payment 60/90 days, termination, IP clause 27), SCC largely unfilled template."
+  ],
+  "extraction_difficulties": [
+   "No scanned pages; all text extractable.",
+   "The pass mark (80) equals the table total (80): the bot must store both and flag when pass_mark >= total; §11.9 rescaling to 100 would wrongly show a 100% pass threshold as 'pass mark 80'.",
+   "Key-staff and methodology criteria list attributes without sub-scales (e.g. PM 8 points for six bullets): the estimated-score engine needs a default split rule.",
+   "Mandatory list appears twice (DS 22.1 on p22-23 and Phase One on p24) with identical text: deduplicate by code.",
+   "Template residue: TECH-5 sample deliverables are SME market reports; TECH-1 cites DS 32.2 and ITT 3.14 that do not exist; ITC 18.2 describes ORIGINAL/COPIES envelopes against the Data Sheet's single original; FIN-3B/3C time-based forms left in a lump-sum RFP; Tender-Securing Declaration included while a security is required.",
+   "SCC is an unfilled template (addresses, effectiveness, commencement days, expiry, insurance amounts, advance payment, interest, arbitration body): contract facts must be stored as 'to be negotiated', not extracted as values.",
+   "The Data Sheet's evaluation section is introduced only as 'indicated in the evaluation criteria' and headed PHASE ONE / PHASE TWO, not 'Section III': section-title search must include these labels."
+  ],
+  "new_requirement_types": [
+   "KEY_EXPERT_EXCLUSIVITY",
+   "NO_PUBLIC_OFFICIALS",
+   "CONFLICT_OF_INTEREST_DECLARATION",
+   "INSOLVENCY_DECLARATION",
+   "CERT_INDEPENDENT_TENDER_DETERMINATION",
+   "SELF_DECLARATION_NO_CORRUPTION",
+   "ELIGIBILITY_NATIONALITY",
+   "OTHER_FINANCIAL",
+   "OTHER_POST_QUALIFICATION",
+   "PROFESSIONAL_INDEMNITY_INSURANCE"
+  ],
+  "data_model_gaps": [
+   "tender.technical_table_total (80) next to technical_passmark, and a flag pass_mark_equals_total.",
+   "tender.preferred_tech_stack (backend, web, mobile, database, alternatives_allowed) to match against kits and staff skills.",
+   "tender.particulars_registration_email (bidders must email particulars after download to get addenda).",
+   "tender.outer_envelope_label text (e.g. 'DO NOT OPEN BEFORE 17th December, 2026').",
+   "tender.key_expert_exclusivity (Key Experts may not appear in another proposal) for staff conflict checks across our own bids.",
+   "contract.unfilled_scc_fields[] (terms left for negotiation) and contract.post_consultancy_conflict_bar (GCC 21.1.3).",
+   "tender.template_defects[] (contradictory or leftover template text) feeding the clarification letter (§13.8).",
+   "tender.audited_accounts_years (explicit list 2023-2025) rather than a count."
+  ],
+  "blueprint_corrections": [
+   "Appendix G key-staff table lists 'PMP or PRINCE2' for the ORPP Project Manager; the RFP says only 'Relevant professional certification' (p25).",
+   "Appendix G M9 lists the Confidential Business Questionnaire as seen in ORPP; the ORPP RFP has no such form (only TECH-1, the Certificate of Independent Proposal Determination, SD1, SD2, Code of Ethics, Tender-Securing Declaration).",
+   "Appendix G G.2 says 'pass mark 75-80 in these tenders'; for ORPP the 80 is out of an 80-point table (100%), not out of 100. §11.9.1 'scaled to 100' must scale the pass mark too.",
+   "§9.7.3 / §15.8 assume a 14-day review window and standstill; this RFP's Data Sheet states neither the standstill days nor the complaint procedure, though ITC 31 and 37 defer to it.",
+   "§10.1 places the scoring table in Section III; in this PPRA consultancy RFP it sits at the end of the Data Sheet (Section 2B, p24-28).",
+   "Appendix G M10/M8 imply a power-of-attorney template; this RFP requires a PoA but provides no form."
+  ],
+  "portal_quirks": [
+   "Listed on PPIP and the ORPP website; submission is physical only ('Electronic Tenders will not be permitted'); Data Sheet 1(j) says the e-procurement system shall NOT be used, so no e-GP flow.",
+   "The tender document is free; bidders must email particulars to [contact removed] to receive addenda: the bot cannot see addenda sent only by email.",
+   "14 calendar days from tender date (3 Dec) to closing (17 Dec) with clarifications closing 10 Dec."
+  ]
+ },
+ "risks_red_flags": [
+  "Technical pass mark 80 equals the maximum technical score 80: any lost point fails the bid unless ORPP rescales; ask for clarification.",
+  "Very short window: issued 3 Dec 2026, closes 17 Dec 2026; clarifications close 10 Dec 2026.",
+  "Large, election-critical scope (4 modules, QR framework, Android monitoring app, integrations with IPRS/IEBC/eCitizen) with no contract period, budget or payment schedule stated.",
+  "No performance security, liquidated damages, retention or warranty period stated; SCC left as template: terms will be set at negotiation.",
+  "Consultancy contract form: GCC 21.1.3 may bar the winner from later goods/non-consulting services (e.g. support or hosting) related to the project.",
+  "Contradictions: Tender-Securing Declaration form vs mandatory KES 150,000 security; ITC 18.2 ORIGINAL/COPIES envelopes vs one original; JV not applicable vs JV wording in forms.",
+  "Access to the existing IPPMS code, documentation and the monitoring tool's state is unknown; upgrade risk if the current stack differs from C#/.NET/Angular.",
+  "Template leftovers (SME market report deliverables in TECH-5; non-existent DS 32.2, ITT 3.14) show a hastily adapted document."
+ ],
+ "open_questions": [
+  "The technical table totals 80 and the pass mark is 80: is the pass mark 80% of the score (64/80) or must bidders score full marks?",
+  "What is the contract/implementation period and the deadline for go-live of the election-critical modules?",
+  "What is the budget or estimated cost (ITC 14.1(b))?",
+  "Is a performance security required, and if so what amount and form?",
+  "What is the standstill period and the complaint procedure (ITC 31.1 and 37.1 refer to the Data Sheet, which is silent)?",
+  "What is the payment schedule against deliverables, and will an advance payment be offered (SCC 40.2.1 blank)?",
+  "What warranty/support period is required after go-live, and is it priced within the lump sum?",
+  "Should the Tender-Securing Declaration (TECH-9) be submitted in addition to, or instead of, the KES 150,000 tender security?",
+  "Are copies required, or only one original (ITC 18.2 mentions a 'COPIES' envelope)?",
+  "What is the current IPPMS technology stack, hosting and size (users, records), and will source code and documentation be available to bidders or only after award?",
+  "Does the Political Parties and Elections Monitoring Tool exist as software, or only as earlier technical specifications?",
+  "Will GCC 21.1.3 (disqualification from follow-on goods/non-consulting services) apply? SCC 21.1.3 Yes/No is unticked.",
+  "Where will the upgraded IPPMS be hosted (ORPP data centre, government cloud) and are data residency requirements beyond the Data Protection Act expected?",
+  "Which IEBC interfaces and eCitizen services exist today, and who provides IPRS and SSO access?",
+  "What insurance amounts apply (SCC 24.1 left blank) and which arbitration body and seat (SCC 44.1 placeholders)?",
+  "Which professional certifications count for the Project Manager and Solution Architect (unnamed), and how are the attribute-based key staff points split?",
+  "Is there a minimum period or value for 'comparable assignments' (TECH-2 leaves the number of years blank)?",
+  "What date should TECH-1 commencement refer to (it cites Data Sheet 32.2, which does not exist)?"
+ ],
+ "verified_by": null,
+ "verified_on": null
+}

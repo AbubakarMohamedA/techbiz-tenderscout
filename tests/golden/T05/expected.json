@@ -1,0 +1,3236 @@
+{
+ "tid": "T05",
+ "schema_version": "1.0",
+ "identity": {
+  "title": {
+   "value": "Request for Expression of Interest for provision of Enterprise Resource Planning system and implementation services for Central Bank of Kenya",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 1,
+    "snippet": "REQUEST FOR EXPRESSION OF INTEREST FOR PROVISION OF"
+   }
+  },
+  "reference": {
+   "value": "CBK/EOI/001/2026-2027",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 1,
+    "snippet": "CBK/EOI/001/2026-2027"
+   }
+  },
+  "procuring_entity": {
+   "value": "Central Bank of Kenya",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 2,
+    "snippet": "Name of Procuring Entity - Central Bank of Kenya"
+   }
+  },
+  "entity_type": "REGULATOR",
+  "portal": "ENTITY_WEBSITE",
+  "funding": {
+   "value": "Not stated; issued under the PPADA 2015 (presumed CBK own budget)",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 3,
+    "snippet": "This EOI is issued under the Public Procurement and Asset Disposal Act, 2015"
+   },
+   "note": "No source-of-funds statement; see open questions."
+  },
+  "procurement_rules": "PPADA_2015_REGS_2020",
+  "method": "EOI",
+  "method_detail": "Expression of Interest (eligibility screening, Yes/No compliance against 8 Section-5 items) for a COTS ERP + EPM solution with implementation services; the follow-up ('second phase', Addendum 1 Q9-Q10) is not named (RFP/tender not stated); physical submission only; no price at this stage; not an invitation to tender.",
+  "portal_category": "NON_CONSULTANCY",
+  "market": "INTERNATIONAL",
+  "reserved_group": "NONE",
+  "lots_count": 1,
+  "documents": [
+   {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "role": "EOI document: cover, notice, terms of reference (scope, functional modules, integration, hosting/security), evaluation criteria, submission instructions, general conditions (7 pages)",
+    "standard_template": "None (CBK's own EOI format; no PPRA standard forms)"
+   },
+   {
+    "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+    "role": "Addendum No. 1 dated 8 Dec 2026: 11 clarifications incl. new closing date 15 Dec 2026 10:00 (scanned, 2 pages, OCR text)"
+   }
+  ]
+ },
+ "timeline": {
+  "issued": {
+   "value": "2026-12-03",
+   "cite": {
+    "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+    "page": 1,
+    "snippet": "Central Bank of Kenya website: www.centralbank.go.ke"
+   },
+   "note": "Addendum: published on PPIP and the CBK website on 3rd December 2026 (OCR renders '3rd' as '3\"4'); confirmed visually on the scanned page."
+  },
+  "clarification_deadline": {
+   "value": "2026-12-11",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "no later than [Four"
+   },
+   "note": "Rule: 4 days before the closing date, by email. Computed from the addendum closing date 15 Dec 2026 (no time stated). Against the original 11 Dec closing it would have been 7 Dec. The bracketed '[Four (4)]' is an unfilled template placeholder."
+  },
+  "pre_bid_meeting": null,
+  "site_visit": null,
+  "submission_deadline": {
+   "value": "2026-12-15T10:00:00+03:00",
+   "cite": {
+    "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+    "page": 1,
+    "snippet": "The tender closing date will be 15"
+   },
+   "note": "Addendum 1 Q1 (prevails). Conflicts: cover p1 and Section 6.2 p7 say 11 Dec 2026 10:30; notice p2 says 15 Dec 2026 10:30."
+  },
+  "opening": {
+   "value": "2026-12-15T10:00:00+03:00",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 2,
+    "snippet": "The EOI will be opened immediately after the deadline date and time"
+   },
+   "note": "Opened immediately after the (amended) deadline, publicly, at CBK Head Office, Senior Staff Canteen, 6th Floor."
+  },
+  "bid_validity_days": null,
+  "expected_award": null,
+  "contract_duration": null,
+  "implementation_period": null,
+  "addenda": [
+   {
+    "value": {
+     "no": 1,
+     "date": "2026-12-08",
+     "items": 11,
+     "changes": [
+      "closing date 15 Dec 2026 10:00",
+      "standard forms not applicable",
+      "JV may meet requirements 3-8 collectively + letter of intent",
+      "foreign JV member tax certificate accepted",
+      "remote vendor support permitted",
+      "single response for requirements 5 and 7"
+     ]
+    },
+    "cite": {
+     "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+     "page": 2,
+     "snippet": "Deputy Director, Head of Procurement"
+    }
+   }
+  ]
+ },
+ "submission": {
+  "channel": "PHYSICAL",
+  "how_to_submit": [
+   {
+    "value": "Download the EOI free of charge from www.centralbank.go.ke or PPIP (www.tenders.go.ke), with Addendum No. 1",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "may be viewed and downloaded free of charge from the Bank's website"
+    }
+   },
+   {
+    "value": "Optional: to discuss the Bank's current ERP, sign the Bank's NDA and book an appointment with the Head of Procurement",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "must first sign the Bank's NDA"
+    }
+   },
+   {
+    "value": "Send clarification requests to [contact removed] no later than 4 days before closing",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "Clarification requests will be submitted through [contact removed]"
+    }
+   },
+   {
+    "value": "Prepare a written EOI in English, pages serialised, in the order of the EOI (Section 5 items 1-8, one answer for 5 and 7); no standard forms",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "Submissions shall be in English, with pages serialized"
+    }
+   },
+   {
+    "value": "If a JV: attach a letter of intent signed by both parties; each partner provides requirements 1 and 2",
+    "cite": {
+     "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+     "page": 1,
+     "snippet": "letter of intent signed by both parties"
+    }
+   },
+   {
+    "value": "Deposit in the Green Tender Box No. 3, main entrance, ground floor, CBK, Haile Selassie Avenue (or post to Director, General Services Department, P.O. Box 60000-00200 Nairobi) so as to be received by 15 Dec 2026 10:00",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 2,
+     "snippet": "deposited in the Green Tender"
+    }
+   },
+   {
+    "value": "Electronic responses are not permitted",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "Electronic response will not be permitted"
+    }
+   },
+   {
+    "value": "Optionally attend the public opening immediately after closing, Senior Staff Canteen, 6th Floor, CBK Head Office (bring identification)",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "has personal identification documents at the"
+    }
+   }
+  ],
+  "envelopes": null,
+  "copies": null,
+  "format_rules": [
+   {
+    "value": "Written form, English, pages serialised, follow the order",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "with pages serialized, and follow the order"
+    }
+   },
+   {
+    "value": "Standard tender submission forms (CBQ, SD1, SD2, Code of Ethics, submission form) are not applicable to this EOI",
+    "cite": {
+     "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+     "page": 1,
+     "snippet": "standard tender submission forms"
+    }
+   }
+  ],
+  "language": {
+   "value": "English",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "Submissions shall be in English"
+   }
+  },
+  "currency": null,
+  "address": {
+   "value": "Green Tender Box No. 3, main entrance, ground floor, Central Bank of Kenya, Haile Selassie Avenue, Nairobi; or by post to Director, General Services Department, Central Bank of Kenya, P.O. Box 60000-00200, Nairobi",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 2,
+    "snippet": "Box No. 3 at the main entrance of ground floor of Central Bank of Kenya along Haile Selassie"
+   }
+  },
+  "clarification_channel": {
+   "value": "Email [contact removed], attention Deputy Director, Head of Procurement; answers shared with all applicants without naming the source",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "Responses will be shared with all applicants without naming the"
+   }
+  }
+ },
+ "lots": [
+  {
+   "lot_no": "1",
+   "title": {
+    "value": "Provision of Enterprise Resource Planning system and implementation services for Central Bank of Kenya (single EOI)",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 2,
+     "snippet": "ENTERPRISE RESOURCE PLANNING SYSTEM AND IMPLEMENTATION SERVICES"
+    }
+   },
+   "scope": "One integrated ERP + EPM platform (budgeting & performance, financials, procurement & SCM with PPADA e-procurement, project management, asset maintenance, HCM incl. Kenyan payroll, travel & expenses, platform) with implementation services, integrations (core banking, KEPSS/RTGS, Government systems) and hosting in Kenya. No lots.",
+   "rules": [
+    {
+     "value": "Single integrated solution; JV or individual solution provider may apply",
+     "cite": {
+      "file": "1796314626916-express-of-interest.pdf.txt",
+      "page": 3,
+      "snippet": "The Bank seeks a proposed single integrated solution that delivers one source of truth"
+     }
+    }
+   ]
+  }
+ ],
+ "requirements": [
+  {
+   "stage": "MANDATORY",
+   "code": "S5-1",
+   "requirement_type": "REGISTRATION_CERT",
+   "text": "Documentary evidence of the company's Certificate of Incorporation or Business Registration Certificate (legal structure); in a JV all partners must meet it",
+   "normalised": {
+    "evaluated_at": "EOI",
+    "scoring": "Compliance Yes OR No",
+    "jv_rule": "EACH_PARTNER",
+    "documents_accepted": [
+     "certificate_of_incorporation",
+     "business_registration_certificate"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Certificate of Incorporation or Business Registration Certificate (copy)"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "Documentary evidence of the company’s Certificate of Incorporation or Business"
+   },
+   "confidence": 0.97,
+   "issuer": "BRS (Kenya) or company registry of the country of incorporation"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S5-2",
+   "requirement_type": "TAX_COMPLIANCE",
+   "text": "Copy of the company's current Certificate of Tax Compliance issued by the tax authority in the country of jurisdiction, valid at least up to the date of tender opening, or an exemption letter from the relevant tax authority; in a JV all partners must meet it",
+   "normalised": {
+    "evaluated_at": "EOI",
+    "scoring": "Compliance Yes OR No",
+    "must_be_valid_on": "opening_date",
+    "opening_date": "2026-12-15",
+    "jv_rule": "EACH_PARTNER",
+    "alternatives": [
+     "tax exemption letter from the relevant tax authority"
+    ],
+    "foreign_jv_member": "certificate from the country of incorporation accepted (Addendum 1, Q5)"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Tax Compliance Certificate (copy)",
+    "or tax exemption letter"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "Copy of the company’s current Certificate of Tax Compliance issued by Tax"
+   },
+   "confidence": 0.97,
+   "issuer": "KRA (Kenyan firms); tax authority of the country of incorporation (foreign JV members)"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S5-2-ADD5",
+   "requirement_type": "TAX_COMPLIANCE",
+   "text": "Addendum 1 Q5: for a JV member incorporated outside Kenya, a tax compliance certificate issued by its country of incorporation satisfies Requirement 2",
+   "normalised": {
+    "modifies": "S5-2",
+    "applies_to": "JV member incorporated outside Kenya"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "JV_MEMBER",
+   "evidence": [
+    "Home-country tax compliance certificate"
+   ],
+   "cite": {
+    "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+    "page": 1,
+    "snippet": "tax compliance certificate issued by the country of"
+   },
+   "confidence": 0.9,
+   "issuer": "Tax authority of the country of incorporation"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S5-3",
+   "requirement_type": "COMPANY_PROFILE",
+   "text": "Provide company profile",
+   "normalised": {
+    "evaluated_at": "EOI",
+    "scoring": "Compliance Yes OR No",
+    "jv_rule": "JV_COLLECTIVELY"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Company profile"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "Provide company profile"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S5-4",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "Demonstrate relevant technical and operational experience (no count, value, period or sector stated)",
+   "normalised": {
+    "evaluated_at": "EOI",
+    "scoring": "Compliance Yes OR No",
+    "count": null,
+    "within_years": null,
+    "min_value_kes": null,
+    "jv_rule": "JV_COLLECTIVELY",
+    "numbering_note": "the number 4 is printed below this text in the table; read as requirement 4"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Reference projects (contracts, completion certificates, client references: form not specified)"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "Demonstrate relevant technical and operational experience"
+   },
+   "confidence": 0.75
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S5-5",
+   "requirement_type": "LOCAL_REPRESENTATIVE",
+   "text": "Evidence of a local presence or a local partner in Kenya capable of providing on-site support, local certified staff and support model",
+   "normalised": {
+    "evaluated_at": "EOI",
+    "scoring": "Compliance Yes OR No",
+    "jv_rule": "JV_COLLECTIVELY",
+    "elements": [
+     "local presence or local partner in Kenya",
+     "on-site support capability",
+     "local certified staff",
+     "support model"
+    ],
+    "duplicate_of": "S5-7 (Addendum 1 Q11: a single response suffices)"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Kenyan office evidence or local-partner agreement",
+    "list of local certified staff",
+    "support model description"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "Evidence of a local presence or a local partner in Kenya capable of providing on"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S5-6",
+   "requirement_type": "MANUFACTURER_AUTHORISATION",
+   "text": "Evidence of proposed ERP product or authorized partnerships",
+   "normalised": {
+    "evaluated_at": "EOI",
+    "scoring": "Compliance Yes OR No",
+    "jv_rule": "JV_COLLECTIVELY",
+    "accepts": [
+     "own ERP product",
+     "authorised partnership with the ERP OEM"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "OEM partner certificate or authorisation letter",
+    "or evidence of own ERP product"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "Evidence of proposed ERP product or authorized partnerships"
+   },
+   "confidence": 0.85,
+   "issuer": "ERP OEM"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S5-7",
+   "requirement_type": "LOCAL_REPRESENTATIVE",
+   "text": "Requirement 7 repeats requirement 5 (local presence or local partner in Kenya); Addendum 1 Q11: a single response for requirements 5 and 7 suffices",
+   "normalised": {
+    "evaluated_at": "EOI",
+    "scoring": "Compliance Yes OR No",
+    "duplicate_of": "S5-5"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Same evidence as S5-5"
+   ],
+   "cite": {
+    "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+    "page": 2,
+    "snippet": "A single response for requirements 5 and 7"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S5-8",
+   "requirement_type": "FINANCIAL_CAPACITY",
+   "text": "Demonstrate financial capacity (no threshold or evidence type stated)",
+   "normalised": {
+    "evaluated_at": "EOI",
+    "scoring": "Compliance Yes OR No",
+    "min_turnover_kes": null,
+    "evidence_type": null,
+    "jv_rule": "JV_COLLECTIVELY"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Audited accounts / bank statements / line of credit (type not specified)"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "Demonstrate financial capacity."
+   },
+   "confidence": 0.75
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ADD1-Q4",
+   "requirement_type": "JV_LETTER_OF_INTENT",
+   "text": "In a JV, requirements other than 1 and 2 may be met by the JV collectively, and a letter of intent signed by both parties is required at EOI stage",
+   "normalised": {
+    "applies_if": "joint venture",
+    "jv_rule_req_1_2": "EACH_PARTNER",
+    "jv_rule_req_3_8": "JV_COLLECTIVELY",
+    "signatories": "all JV parties"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "JV_MEMBER",
+   "evidence": [
+    "JV letter of intent signed by both parties"
+   ],
+   "cite": {
+    "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+    "page": 1,
+    "snippet": "be met by the JV collectively and a signed"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "N-3",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Firms may apply as a joint venture or as an individual solution provider",
+   "normalised": {
+    "jv_allowed": true,
+    "consortium_allowed": true
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 2,
+    "snippet": "submit their proposal solution in a form of a joint venture or"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S6-2",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Completed EOI must be delivered (written form, deposited in the Green Tender Box No. 3 or posted) by the deadline; electronic responses are not permitted",
+   "normalised": {
+    "channel": "PHYSICAL",
+    "deadline": "2026-12-15T10:00:00+03:00",
+    "electronic_allowed": false
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Sealed hard-copy EOI"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "Electronic response will not be permitted."
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S6-4",
+   "requirement_type": "PAGINATION_SERIALISATION",
+   "text": "Submissions shall be in English, with pages serialized, and follow the order (of Section 5)",
+   "normalised": {
+    "language": "English",
+    "serialised": true,
+    "order": "as the EOI (Section 5 order assumed)"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Serialised, ordered EOI"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "Submissions shall be in English, with pages serialized, and follow the order."
+   },
+   "confidence": 0.8
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.1-RESP",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Applicants shall describe their integration approach, standards supported (e.g. ISO 20022, REST APIs, secure file transfer) and any comparable integrations delivered at central banks or commercial banks",
+   "normalised": {
+    "evaluated_at": "EOI (content to include; not scored)",
+    "standards": [
+     "ISO 20022",
+     "REST APIs",
+     "secure file transfer"
+    ],
+    "comparable_clients": [
+     "central banks",
+     "commercial banks"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Integration approach narrative",
+    "list of comparable bank integrations"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Applicants shall describe their integration approach, standards supported (for example ISO 20022"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.2.1-RESP",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "Hosting on a local public cloud in Kenya is preferred; applicants shall name the proposed cloud provider and data-centre locations; on-premises or hybrid alternatives may be proposed with justification",
+   "normalised": {
+    "preferred": "local public cloud in Kenya",
+    "must_state": [
+     "cloud provider",
+     "data-centre locations"
+    ],
+    "alternatives": [
+     "on-premises",
+     "hybrid (with justification)"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Hosting proposal naming provider and data centres"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Hosting on a local public cloud in Kenya is preferred. Applicants shall name the proposed"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.2.3",
+   "requirement_type": "TECH_SPEC_COMPLIANCE",
+   "text": "The proposed product shall be proven and commercially available, with the proposed version in production at comparable institutions",
+   "normalised": {
+    "cots": true,
+    "reference_sites_required": "comparable institutions (not defined)"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Reference sites running the proposed version"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "The proposed product shall be proven and commercially available, with the proposed version"
+   },
+   "confidence": 0.85,
+   "issuer": "ERP OEM / reference clients"
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S6-6",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "Applicants who wish to discuss the Bank's current ERP deployment must first sign the Bank's NDA and book an appointment (optional)",
+   "normalised": {
+    "optional": true,
+    "precondition": "signed CBK NDA"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Signed CBK NDA"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "Applicants who wish to discuss the Bank's current ERP deployment must first sign the Bank's NDA"
+   },
+   "confidence": 0.9,
+   "issuer": "Central Bank of Kenya"
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "EPM-01",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Budgeting & Performance / Budget Planning & Forecasting: Multi-dimensional, driver-based budgeting; rolling forecasts; what-if scenarios; predictive analytics",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Budgeting & Performance",
+    "module": "Budget Planning & Forecasting",
+    "system": "epm"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "EPM-01        Multi-dimensional, driver-based budgeting; rolling"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "EPM-02",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Budgeting & Performance / Project & Capital Opex Budgeting: Multi-year WBS budgeting; capital evaluation (NPV, IRR, payback); investment prioritization; posting to ERP subledgers",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Budgeting & Performance",
+    "module": "Project & Capital Opex Budgeting",
+    "system": "epm"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "Multi-year WBS budgeting; capital evaluation (NPV"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "EPM-03",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Budgeting & Performance / Budget Approval & Governance: Planning units; top-down and bottom-up approvals; adjustment tracking; audit logs; baseline locking",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Budgeting & Performance",
+    "module": "Budget Approval & Governance",
+    "system": "epm"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "Budget Approval EPM-03        Planning units; top-down and bottom-up approvals"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "FIN-01",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Financials / General Ledger: Multi-currency, multi-ledger accounting; real-time consolidation; journals; subledger accounting rules; reporting",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Financials",
+    "module": "General Ledger",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "General Ledger    FIN-01    Multi-currency, multi-ledger accounting"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "FIN-02",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Financials / Payables: OCR invoice capture; 2-, 3- and 4-way matching against POs, receipts, and inspections; payment batches",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Financials",
+    "module": "Payables",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "OCR invoice capture; 2-, 3- and 4-way matching"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "FIN-03",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Financials / Fixed Assets: Full asset lifecycle with multi-book accounting and warranty tracking",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Financials",
+    "module": "Fixed Assets",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "Full asset lifecycle with multi-book accounting"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "FIN-04",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Financials / Lease Accounting: IFRS 16 lease accounting; right-of-use assets; lease liability schedules",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Financials",
+    "module": "Lease Accounting",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "IFRS 16 lease accounting; right-of-use assets"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "FIN-05",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Financials / Cost Accounting: Inventory costing; overhead allocation; landed costs; variances",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Financials",
+    "module": "Cost Accounting",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "Inventory costing; overhead allocation; landed costs"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "FIN-06",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Financials / Period Close: Period Close orchestration; automated reconciliation; exception management; sequential close",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Financials",
+    "module": "Period Close",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "Period Close orchestration; automated reconciliation"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "SCM-01",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Procurement & SCM / Requisitions: Self-service requests; catalogues and punch-out; real-time funds check; approvals; PO conversion",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Procurement & SCM",
+    "module": "Requisitions",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "Self-service requests; catalogues and punch-out"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "SCM-02",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Procurement & SCM / Purchasing: PO lifecycle; amendments; blanket and contract agreements; delivery scheduling",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Procurement & SCM",
+    "module": "Purchasing",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "PO lifecycle; amendments; blanket and contract"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "SCM-03",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Procurement & SCM / Inventory Management: Multi-location stock; lot and serial control; cycle counts; min-max planning; transfers",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Procurement & SCM",
+    "module": "Inventory Management",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "Multi-location stock; lot and serial control; cycle counts"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "SCM-04",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Procurement & SCM / Sourcing: RFI, RFP, Open Tender and RFQ events; bidding portal; multi-stage blind evaluation; award to contract",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Procurement & SCM",
+    "module": "Sourcing",
+    "system": "eprocurement_supplier_portal"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "RFI, RFP, Open Tender and RFQ events; bidding portal"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "SCM-05",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Procurement & SCM / Supplier Portal: Supplier self-registration; profile and bank account details updates; PO visibility; e-invoicing",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Procurement & SCM",
+    "module": "Supplier Portal",
+    "system": "eprocurement_supplier_portal"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "Supplier self-registration; profile and bank account"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "SCM-06",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Procurement & SCM / Procurement Self-Service: Simple ordering app for staff who need little training",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Procurement & SCM",
+    "module": "Procurement Self-Service",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "Simple ordering app for staff who need little training"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "SCM-07",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Procurement & SCM / e-Procurement & PPADA Compliance: Integration with national e-GP system; statutory procurement methods, AGPO, PPRA reporting (Section 3.2)",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Procurement & SCM",
+    "module": "e-Procurement & PPADA Compliance",
+    "system": "eprocurement_supplier_portal"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "Integration with national e-GP system; statutory"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PRJ-01",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Project Management / Project Management: WBS; resource scheduling; cost collection; billing; revenue recognition",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Project Management",
+    "module": "Project Management",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "WBS; resource scheduling; cost collection; billing"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "MNT-01",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Asset Maintenance / Asset Maintenance: Preventive and corrective work orders; asset hierarchies; spares; safety rules",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Asset Maintenance",
+    "module": "Asset Maintenance",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "Preventive and corrective work orders; asset hierarchies"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "HCM-01",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Human Capital / Core HR: Workforce records for permanent and seconded staff; organization structures; assignments; employment history",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Human Capital",
+    "module": "Core HR",
+    "system": "hcm_payroll"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "Workforce records for permanent and seconded staff"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "HCM-02",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Human Capital / Recruiting: Applicant tracking; job posting; career site; interviews; offers",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Human Capital",
+    "module": "Recruiting",
+    "system": "hcm_payroll"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "Applicant tracking; job posting; career site; interviews"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "HCM-03",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Human Capital / HR Help Desk: HR service requests; ticket routing; SLAs; knowledge base",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Human Capital",
+    "module": "HR Help Desk",
+    "system": "hcm_payroll"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "HR service requests; ticket routing; SLAs; knowledge"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "HCM-04",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Human Capital / HCM Controls: Segregation-of-duties analysis; sensitive transaction monitoring; compliance auditing",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Human Capital",
+    "module": "HCM Controls",
+    "system": "hcm_payroll"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Segregation-of-duties analysis; sensitive transaction"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "HCM-05",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Human Capital / Talent Management: Performance reviews; goals; succession; 360-degree feedback",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Human Capital",
+    "module": "Talent Management",
+    "system": "hcm_payroll"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Performance reviews; goals; succession; 360-degree"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "HCM-06",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Human Capital / Learning Management: Compliance training; course scheduling; completions",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Human Capital",
+    "module": "Learning Management",
+    "system": "hcm_payroll"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Compliance training; course scheduling; completions"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "HCM-07",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Human Capital / Payroll: Kenyan statutory payroll for permanent and seconded staff; integration with GL and payment systems",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Human Capital",
+    "module": "Payroll",
+    "system": "hcm_payroll"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Kenyan statutory payroll for permanent and seconded"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "TAE-01",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Travel & Expenses / Travel & Expenses: Travel and expense claims; cash advances; receipt capture; approvals; disbursement",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Travel & Expenses",
+    "module": "Travel & Expenses",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Travel and expense claims; cash advances; receipt"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PLT-01",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Platform / Integrations: Connectors and APIs, including CBK payment systems and core banking (Section 4.1)",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Platform",
+    "module": "Integrations",
+    "system": "integration_layer"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Connectors and APIs, including CBK payment systems"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PLT-02",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Platform / Document Management: Attachments across all modules; in-context preview; secure repository",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Platform",
+    "module": "Document Management",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Attachments across all modules; in-context preview"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PLT-03",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Platform / Workflow (BPM): Configurable multi-tier, parallel and rule-based approvals",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Platform",
+    "module": "Workflow (BPM)",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Configurable multi-tier, parallel and rule-based approvals"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PLT-04",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Platform / Rules Engine: Real-time validation; subledger accounting rules; automation",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Platform",
+    "module": "Rules Engine",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Real-time validation; subledger accounting rules"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PLT-05",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Platform / Extensibility: Custom fields and UI rules without changing source code",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "pillar": "Platform",
+    "module": "Extensibility",
+    "system": "erp_core"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Custom fields and UI rules without changing source code"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.1-a",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Hold records for permanent and seconded staff, capturing each secondee's parent institution, secondment start and end dates and applicable allowances, with access ending automatically on expiry",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "hcm_payroll",
+    "permanent_staff": 1500
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "secondment start and end dates and applicable allowances, with access ending automatically"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.1-b",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Provide employee and manager self-service, including leave, time and attendance",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "hcm_payroll",
+    "permanent_staff": null
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Provide employee and manager self-service, including leave, time and attendance"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.1-c",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Administer staff benefits, loans, medical schemes, and pensions",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "hcm_payroll",
+    "permanent_staff": null
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Administer staff benefits, loans, medical schemes, and pensions"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.1-d",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Run payroll with statutory deductions (PAYE, SHIF, NSSF, Affordable Housing Levy), updating automatically when rates change",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "hcm_payroll",
+    "permanent_staff": null
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Run payroll with statutory deductions (PAYE, SHIF, NSSF, Affordable Housing Levy)"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.1-e",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Produce statutory returns and remittance files for KRA, SHA and NSSF",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "hcm_payroll",
+    "permanent_staff": null
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Produce statutory returns and remittance files for KRA, SHA and NSSF"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.1-f",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Post payroll to the general ledger and disburse through CBK payment systems",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "hcm_payroll",
+    "permanent_staff": null
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Post payroll to the general ledger and disburse through CBK payment systems"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.2-0",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "The e-Procurement module (SCM-07) shall comply fully with the PPADA 2015 and with PPRA circulars, Standard Tender Documents and National Treasury directives on the e-GP system",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "eprocurement_supplier_portal"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "PPRA circulars, Standard Tender Documents and National Treasury directives on the e-GP"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.2-1",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Integrate with the national e-GP system at egpkenya.go.ke, exchanging procurement plans, tenders, awards, contracts and payments data, so that no procurement is conducted outside the Government system",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "eprocurement_supplier_portal"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Integrate with the national e-GP system at egpkenya.go.ke"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.2-2",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Support all procurement methods under the Act: open tender, restricted tender, direct procurement, RFQ, RFP, framework agreements, specially permitted procurement and low-value procurement",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "eprocurement_supplier_portal"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Support all procurement methods under the Act, including open tender, restricted tender"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.2-3",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Enforce the AGPO reservation of at least 30% for youth, women and persons with disabilities, with reporting",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "eprocurement_supplier_portal",
+    "agpo_min_pct": 30
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "Enforce the Access to Government Procurement Opportunities (AGPO) reservation of at"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.2-4",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Apply thresholds and approval authorities in line with the PPADA 2015, with configurable workflows",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "eprocurement_supplier_portal"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Apply thresholds and approval authorities in line with the Public Procurement and Asset"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.2-5",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Support procurement committees (opening, evaluation and professional opinion, Inspection Committee, Contract implementation team), each with digital signatures and time stamps",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "eprocurement_supplier_portal"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Inspection Committee, Contract implementation team each with digital signatures and time"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.2-6",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Manage statutory timelines, including the 14-day standstill period before contract signing",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "eprocurement_supplier_portal",
+    "standstill_days": 14
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Manage statutory timelines, including the 14-day standstill period before contract signing"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.2-7",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Publish tender notices and contract awards on PPIP, directly or through the e-GP system",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "eprocurement_supplier_portal"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Publish tender notices and contract awards on the Public Procurement Information Portal"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.2-8",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Support supplier self-registration and prequalification, with verification against KRA, the Business Registration Service and other Government registries",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "eprocurement_supplier_portal"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Support supplier self-registration and prequalification, with verification against KRA"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.2-9",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Generate statutory reports to PPRA, including quarterly reports and procurement records under Section 68 of the Act",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "eprocurement_supplier_portal"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Generate statutory reports to PPRA, including quarterly reports and procurement records"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.2-10",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Keep a complete, tamper-evident audit trail and preserve records for at least six years",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "eprocurement_supplier_portal",
+    "retention_years_min": 6
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Keep a complete, tamper-evident audit trail and preserve records for at least six years"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.2-11",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Support preferences and margins of preference for local and citizen contractors as provided by the Act",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "eprocurement_supplier_portal"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Support preferences and margins of preference for local and citizen contractors"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.2-12",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Manage disposal of assets through electronic auctions and other approved methods",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "eprocurement_supplier_portal"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Manage disposal of assets through electronic auctions and other approved methods"
+   },
+   "confidence": 0.92
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.1-a",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Integrate securely, in real time or near real time, with the Bank's core banking application for posting transactions, account balances and GL reconciliation",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "integration_layer",
+    "targets": [
+     "core banking"
+    ],
+    "latency": "real time or near real time"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "core banking application, for posting transactions, account balances, and"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.1-b",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Integrate with the Bank's payment systems, including KEPSS/RTGS and other CBK payment and settlement platforms, for supplier payments, payroll disbursement and receipts",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "integration_layer",
+    "targets": [
+     "KEPSS/RTGS"
+    ],
+    "latency": "real time or near real time"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Kenya Electronic Payment and Settlement"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.1-c",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Integrate with treasury, document management and business intelligence systems",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "integration_layer",
+    "targets": [
+     "treasury",
+     "DMS",
+     "BI"
+    ],
+    "latency": "real time or near real time"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Treasury, document management, and business intelligence systems"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.1-d",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Integrate with Government systems: e-GP, IFMIS where required, KRA iTax and eTIMS, and the Integrated Population Registration System",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "integration_layer",
+    "targets": [
+     "e-GP",
+     "IFMIS",
+     "KRA iTax",
+     "KRA eTIMS",
+     "IPRS"
+    ],
+    "latency": "real time or near real time"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Government systems, including the e-GP system, IFMIS where required, KRA iTax and"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.1-e",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Integrate with other Bank systems such as the Pensions System and the Clinic system",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "system": "integration_layer",
+    "targets": [
+     "pensions system",
+     "clinic system"
+    ],
+    "latency": "real time or near real time"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Integrations with other Bank systems like the Pensions System, Clinic system"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.2.2",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "All Bank data shall remain in Kenya, in line with the Data Protection Act 2019 and CBK data-localisation requirements (Addendum 1 Q6: remote vendor support is permitted)",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "data_residency": "Kenya"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "All Bank data shall remain in Kenya, in line with the Data Protection Act, 2019 and CBK data"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.2.4",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Role-based access control, single sign-on, multi-factor authentication, and full audit logging",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Role-based access control, single sign-on, multi-factor authentication, and full audit logging"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.2.5",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Encryption of data at rest and in transit; disaster recovery with defined RTO and RPO",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "rto": null,
+    "rpo": null
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Encryption of data at rest and in transit; disaster recovery with defined recovery time and"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.2.6",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Compliance with the Computer Misuse and Cybercrimes Act 2018, ISO/IEC 27001 and CBK cybersecurity guidelines",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)",
+    "standards": [
+     "ISO/IEC 27001"
+    ],
+    "laws": [
+     "Computer Misuse and Cybercrimes Act 2018"
+    ],
+    "note": "solution compliance, not stated as a firm certificate"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Compliance with the Computer Misuse and Cybercrimes Act, 2018, ISO/IEC 27001 and CBK"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.2.7",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Mobile access, built-in analytics dashboards, a clear product roadmap and vendor support in Kenya",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Mobile access, built-in analytics dashboards, a clear product roadmap and vendor support in"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.2.6-SUPPORT",
+   "requirement_type": "SUPPORT_SLA",
+   "text": "Remote vendor support access is permitted (Addendum 1 Q6); vendor support in Kenya required (4.2.7)",
+   "normalised": {
+    "remote_support_allowed": true,
+    "local_support_required": true
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+    "page": 2,
+    "snippet": "Remote vendor support is permitted"
+   },
+   "confidence": 0.8
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "OBJ-2.4",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Full compliance with the PPADA 2015, the PFM Act 2012, IPSAS/IFRS, the Employment Act 2007, the Data Protection Act 2019 and applicable tax laws",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 3,
+    "snippet": "Ensure full compliance with the PPADA 2015, the PFM Act 2012, IPSAS/IFRS, the"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "OBJ-2.6",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Reduce total cost of ownership and improve user experience, including self-service and mobile access",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 3,
+    "snippet": "Reduce total cost of ownership and improve user experience, including self-service and"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "BG-1",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "One integrated ERP platform; the solution must manage permanent (about 1,500) and seconded staff, including time-bound access for seconded staff",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 3,
+    "snippet": "The solution must manage both groups, including time-bound access for seconded"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "BG-2",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Alignment with Government public finance reforms, including mandatory electronic procurement integration with the national e-GP system",
+   "normalised": {
+    "evaluated_at": "not at EOI stage (solution scope for the next phase)"
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 3,
+    "snippet": "electronic procurement integration with the national Electronic Government Procurement System"
+   },
+   "confidence": 0.85
+  }
+ ],
+ "evaluation": {
+  "method": "YES_NO",
+  "stages": [
+   {
+    "value": "EOI eligibility examination: firms checked against the eligibility criteria and other requirements in the EOI (Section 5, Compliance Yes OR No)",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "At this stage of evaluation firms will be examined to ensure they meet the eligibility criteria"
+    }
+   },
+   {
+    "value": "Second phase (not defined in the documents; seconded-staff and user numbers to be shared then)",
+    "cite": {
+     "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+     "page": 2,
+     "snippet": "will be shared"
+    }
+   }
+  ],
+  "technical_pass_mark": null,
+  "weights": null,
+  "criteria": [
+   {
+    "code": "S5-1",
+    "criterion": "Certificate of Incorporation / Business Registration (all JV partners)",
+    "max_points": null,
+    "how_scored": "Compliance Yes OR No (pass/fail)",
+    "how_to_max": "Copy of the certificate of every firm (each JV partner)",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "Registration Certificate (Legal structure)"
+    }
+   },
+   {
+    "code": "S5-2",
+    "criterion": "Current tax compliance certificate valid to opening date, or exemption letter (all JV partners)",
+    "max_points": null,
+    "how_scored": "Compliance Yes OR No (pass/fail)",
+    "how_to_max": "KRA TCC valid on/after 15 Dec 2026 for Kenyan firms; home-country certificate for foreign JV members",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "Authority in the country of Jurisdiction valid at least up to the date of tender opening"
+    }
+   },
+   {
+    "code": "S5-3",
+    "criterion": "Company profile",
+    "max_points": null,
+    "how_scored": "Compliance Yes OR No (pass/fail)",
+    "how_to_max": "Current profile showing ERP/EPM implementation business, offices, staff and clients",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "Provide company profile"
+    }
+   },
+   {
+    "code": "S5-4",
+    "criterion": "Relevant technical and operational experience",
+    "max_points": null,
+    "how_scored": "Compliance Yes OR No (pass/fail)",
+    "how_to_max": "Reference ERP implementations, ideally at central or commercial banks / public sector (no threshold stated)",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "Demonstrate relevant technical and operational experience"
+    }
+   },
+   {
+    "code": "S5-5",
+    "criterion": "Local presence or local partner in Kenya with on-site support, local certified staff and support model",
+    "max_points": null,
+    "how_scored": "Compliance Yes OR No (pass/fail)",
+    "how_to_max": "Kenyan office or partner agreement + named certified staff count + support model",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "local certified staff and support model"
+    }
+   },
+   {
+    "code": "S5-6",
+    "criterion": "Evidence of proposed ERP product or authorised partnerships",
+    "max_points": null,
+    "how_scored": "Compliance Yes OR No (pass/fail)",
+    "how_to_max": "OEM partner certificate/authorisation for the proposed ERP+EPM product",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "Evidence of proposed ERP product or authorized partnerships"
+    }
+   },
+   {
+    "code": "S5-7",
+    "criterion": "Local presence or local partner in Kenya (duplicate of 5; single response suffices per Addendum 1 Q11)",
+    "max_points": null,
+    "how_scored": "Compliance Yes OR No (pass/fail)",
+    "how_to_max": "Same as 5",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "site support, local certified staff and support model"
+    }
+   },
+   {
+    "code": "S5-8",
+    "criterion": "Demonstrate financial capacity",
+    "max_points": null,
+    "how_scored": "Compliance Yes OR No (pass/fail)",
+    "how_to_max": "Audited accounts / turnover / bank reference (type not stated)",
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "Demonstrate financial capacity"
+    }
+   }
+  ],
+  "demo_or_presentation": null,
+  "tie_break": null,
+  "preferences": [],
+  "abnormally_low_bid_rule": null
+ },
+ "award": {
+  "award_basis": {
+   "value": "No award at EOI stage: the EOI is not an invitation to tender and creates no obligation to award; its purpose is to establish service providers (shortlisting implied but not stated)",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "This EOI is not an invitation to tender and creates no obligation on the Bank to award a contract"
+   }
+  },
+  "post_qualification": [],
+  "negotiation": null,
+  "notification": null,
+  "standstill_days": null,
+  "performance_security": null,
+  "advance_payment_security": null,
+  "contract_signing": null,
+  "debriefing_and_complaints": null,
+  "award_publication": null
+ },
+ "contract": {
+  "contract_type": null,
+  "payment_terms": [],
+  "price_basis": null,
+  "taxes": null,
+  "liquidated_damages": null,
+  "retention": null,
+  "warranty_defects": null,
+  "support_sla": null,
+  "insurance": null,
+  "termination": null,
+  "governing_law_disputes": null,
+  "subcontracting_jv": {
+   "value": "JVs and consortia allowed; requirements 1-2 by every partner, 3-8 by the JV collectively, with a letter of intent signed by both parties at EOI stage",
+   "cite": {
+    "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+    "page": 1,
+    "snippet": "In case of Joint venture the requirement may"
+   }
+  }
+ },
+ "ip_source_code": {
+  "source_code_delivered": null,
+  "ownership": null,
+  "escrow": null,
+  "licensing": {
+   "value": "COTS: proven, commercially available product with the proposed version in production at comparable institutions; extensibility without changing source code; licence model not stated",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "proven and commercially available"
+   }
+  },
+  "handover_and_knowledge_transfer": null,
+  "data_ownership_residency": {
+   "value": "All Bank data remain in Kenya (DPA 2019, CBK data-localisation); local public cloud in Kenya preferred; remote vendor support permitted (Addendum 1 Q6); EOI information handled under the DPA 2019",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "All Bank data shall remain in Kenya"
+   }
+  }
+ },
+ "systems": [
+  {
+   "name": "ERP core: Financials, Procurement & SCM, Project Management, Asset Maintenance, Travel & Expenses and platform services (workflow, rules, DMS, extensibility)",
+   "kind": "ERP",
+   "users": [
+    "CBK finance, procurement, projects, facilities and administration staff (about 1,500 permanent staff + secondees in total; ERP user count to be shared in the second phase)",
+    "approvers and management"
+   ],
+   "build_type": "IMPLEMENT_COTS",
+   "existing_system": "A current ERP exists; details confidential, shared only under NDA",
+   "kit_category": "6-ERP",
+   "suggested_kits": [
+    "K19",
+    "K18",
+    "K20"
+   ],
+   "kit_reason": "A proven commercially available tier-1 ERP is required (4.2.3). K19 Oracle first: the module vocabulary (EPM, subledger accounting rules, Period Close orchestration, punch-out, HCM Controls, HR Help Desk) matches a tier-1 cloud suite of that kind; K18 SAP (done, CAP/ABAP) is the equally plausible alternative; K20 Odoo only for configuration skills. The kits help with configuration and extensions, not the licensed product.",
+   "tiers": [
+    "ERP_CONFIG",
+    "IDENTITY_SECURITY",
+    "DATA_ANALYTICS",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "core banking",
+    "KEPSS/RTGS and CBK payment platforms",
+    "treasury",
+    "document management",
+    "BI",
+    "KRA iTax/eTIMS",
+    "IFMIS (where required)"
+   ],
+   "modules": [
+    "FIN-01 GL",
+    "FIN-02 Payables",
+    "FIN-03 Fixed Assets",
+    "FIN-04 Lease (IFRS 16)",
+    "FIN-05 Cost Accounting",
+    "FIN-06 Period Close",
+    "SCM-01 Requisitions",
+    "SCM-02 Purchasing",
+    "SCM-03 Inventory",
+    "SCM-06 Procurement Self-Service",
+    "PRJ-01 Projects",
+    "MNT-01 Asset Maintenance",
+    "TAE-01 Travel & Expenses",
+    "PLT-02 DMS",
+    "PLT-03 Workflow",
+    "PLT-04 Rules Engine",
+    "PLT-05 Extensibility"
+   ],
+   "non_functional": [
+    "IPSAS/IFRS, PFM Act 2012",
+    "RBAC, SSO, MFA, full audit logging",
+    "SoD and audit trails",
+    "encryption at rest/in transit",
+    "DR with defined RTO/RPO",
+    "data in Kenya",
+    "ISO/IEC 27001, CBK cybersecurity guidelines, CMCA 2018",
+    "real-time reporting"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "The Proposed solution shall deliver the modules below on one unified ERP and EPM platform"
+   }
+  },
+  {
+   "name": "Enterprise Performance Management (budgeting, forecasting, capital budgeting, budget approval)",
+   "kind": "ERP",
+   "users": [
+    "budget office, finance and planning units",
+    "management"
+   ],
+   "build_type": "IMPLEMENT_COTS",
+   "kit_category": "6-ERP",
+   "suggested_kits": [
+    "K19",
+    "K18",
+    "K24"
+   ],
+   "kit_reason": "EPM is a module of the same COTS platform ('one unified ERP and EPM platform'); K19/K18 as for the ERP core; K24 Power-BI only for reporting add-ons.",
+   "tiers": [
+    "ERP_CONFIG",
+    "DATA_ANALYTICS",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "ERP subledgers / GL"
+   ],
+   "modules": [
+    "EPM-01 Budget Planning & Forecasting",
+    "EPM-02 Project & Capital Opex Budgeting",
+    "EPM-03 Budget Approval & Governance"
+   ],
+   "non_functional": [
+    "audit logs and baseline locking",
+    "predictive analytics"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 3,
+    "snippet": "Enterprise Performance Management (EPM) Solution with implementation services"
+   }
+  },
+  {
+   "name": "Human Capital Management and Kenyan statutory payroll (permanent and seconded staff)",
+   "kind": "ERP",
+   "users": [
+    "HR and payroll officers",
+    "about 1,500 permanent staff and seconded staff (self-service)",
+    "managers"
+   ],
+   "build_type": "CUSTOMISE_COTS",
+   "kit_category": "6-ERP",
+   "suggested_kits": [
+    "K19",
+    "K18",
+    "K20"
+   ],
+   "kit_reason": "COTS HCM configured with Kenyan statutory localisation (PAYE, SHIF, NSSF, AHL, KRA/SHA/NSSF returns) and a secondee model with automatic access expiry: configuration/extension work on the chosen suite.",
+   "tiers": [
+    "ERP_CONFIG",
+    "INTEGRATION",
+    "IDENTITY_SECURITY",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "GL",
+    "CBK payment systems (payroll disbursement)",
+    "KRA",
+    "SHA",
+    "NSSF",
+    "Pensions System",
+    "Clinic system",
+    "IPRS"
+   ],
+   "modules": [
+    "HCM-01 Core HR",
+    "HCM-02 Recruiting",
+    "HCM-03 HR Help Desk",
+    "HCM-04 HCM Controls",
+    "HCM-05 Talent",
+    "HCM-06 Learning",
+    "HCM-07 Payroll",
+    "3.1 secondee records with automatic access expiry",
+    "benefits, loans, medical, pensions",
+    "leave, time and attendance self-service"
+   ],
+   "non_functional": [
+    "Employment Act 2007",
+    "Data Protection Act 2019",
+    "statutory rates update automatically"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "The proposed HCM and Payroll modules shall"
+   }
+  },
+  {
+   "name": "e-Procurement, sourcing and supplier portal (PPADA 2015 compliant, integrated with national e-GP and PPIP)",
+   "kind": "ERP",
+   "users": [
+    "CBK procurement staff and committees",
+    "suppliers (external self-registration, bidding, e-invoicing)"
+   ],
+   "build_type": "CUSTOMISE_COTS",
+   "kit_category": "6-ERP",
+   "suggested_kits": [
+    "K19",
+    "K18",
+    "K08"
+   ],
+   "kit_reason": "COTS sourcing/supplier portal plus Kenya-specific extensions (all PPADA methods, AGPO 30%, thresholds, committees with digital signatures, 14-day standstill, PPRA s.68 reports, e-auction disposal); e-GP/PPIP/KRA/BRS connectors could be built with K08 if the suite has no adapter.",
+   "tiers": [
+    "ERP_CONFIG",
+    "INTEGRATION",
+    "FRONTEND_WEB",
+    "IDENTITY_SECURITY",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "e-GP (egpkenya.go.ke)",
+    "PPIP",
+    "KRA",
+    "Business Registration Service",
+    "other Government registries"
+   ],
+   "modules": [
+    "SCM-04 Sourcing",
+    "SCM-05 Supplier Portal",
+    "SCM-07 e-Procurement & PPADA Compliance",
+    "3.2 items 1-12"
+   ],
+   "non_functional": [
+    "tamper-evident audit trail",
+    "records kept at least 6 years",
+    "digital signatures and time stamps"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 5,
+    "snippet": "The e-Procurement module (SCM-07) shall comply fully with"
+   }
+  },
+  {
+   "name": "Integration layer (core banking, KEPSS/RTGS, treasury, DMS, BI, e-GP, IFMIS, KRA iTax/eTIMS, IPRS, pensions, clinic)",
+   "kind": "INTEGRATION_LAYER",
+   "users": [
+    "CBK systems",
+    "Government systems",
+    "ICT staff"
+   ],
+   "build_type": "NEW_BUILD",
+   "kit_category": "3-Web-Backend",
+   "suggested_kits": [
+    "K08",
+    "K09",
+    "K07"
+   ],
+   "kit_reason": "Connectors/APIs to CBK and Government systems (ISO 20022, REST, SFTP) are custom adapters around the ERP: K08 NestJS for typed API/message adapters and contract tests; K09 Django or K07 Laravel as alternatives. Interface specs are not public (e-GP specs given only during the project).",
+   "tiers": [
+    "INTEGRATION",
+    "BACKEND_API",
+    "IDENTITY_SECURITY",
+    "INFRA_DEVOPS",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "core banking",
+    "KEPSS/RTGS",
+    "other CBK payment and settlement platforms",
+    "treasury",
+    "document management",
+    "BI",
+    "e-GP",
+    "IFMIS",
+    "KRA iTax",
+    "KRA eTIMS",
+    "IPRS",
+    "Pensions System",
+    "Clinic system"
+   ],
+   "modules": [
+    "PLT-01 Integrations",
+    "4.1 a-e"
+   ],
+   "non_functional": [
+    "real time or near real time",
+    "secure (encryption in transit)",
+    "ISO 20022, REST APIs, secure file transfer"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "The Proposed solution shall be integrated securely, in real time or near real time, with"
+   }
+  },
+  {
+   "name": "Employee/manager self-service and mobile access (incl. simple procurement ordering app)",
+   "kind": "MOBILE_CROSS_PLATFORM",
+   "users": [
+    "all staff incl. secondees",
+    "managers/approvers"
+   ],
+   "build_type": "IMPLEMENT_COTS",
+   "kit_category": "1-Mobile-App",
+   "suggested_kits": [
+    "K01",
+    "K02"
+   ],
+   "kit_reason": "The suite's own mobile/self-service apps are expected (4.2.7 'mobile access'); K01 Flutter (then K02 Android) only if a custom companion app is chosen.",
+   "tiers": [
+    "MOBILE",
+    "FRONTEND_WEB",
+    "IDENTITY_SECURITY",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "ERP/HCM APIs",
+    "SSO/MFA"
+   ],
+   "modules": [
+    "SCM-06 Procurement Self-Service",
+    "3.1 leave, time and attendance self-service",
+    "TAE-01 receipt capture",
+    "approvals"
+   ],
+   "non_functional": [
+    "little training needed",
+    "SSO + MFA"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Mobile access, built-in analytics dashboards"
+   }
+  },
+  {
+   "name": "Management reporting and analytics (real-time dashboards, predictive analytics)",
+   "kind": "DATA_WAREHOUSE_BI",
+   "users": [
+    "management",
+    "finance",
+    "HR",
+    "procurement (PPRA/AGPO reports)"
+   ],
+   "build_type": "IMPLEMENT_COTS",
+   "kit_category": "7-Data-Analytics",
+   "suggested_kits": [
+    "K22",
+    "K24",
+    "K23"
+   ],
+   "kit_reason": "Built-in analytics of the suite are required; integration with the Bank's existing BI (4.1) could use K22 dbt/PostgreSQL models or K24 Power BI; K23 Python for data migration/validation if needed.",
+   "tiers": [
+    "DATA_ANALYTICS",
+    "INTEGRATION",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "Bank BI systems"
+   ],
+   "modules": [
+    "real-time management reporting",
+    "built-in dashboards",
+    "statutory reports (PPRA, AGPO, KRA/SHA/NSSF)"
+   ],
+   "non_functional": [
+    "data in Kenya"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 3,
+    "snippet": "Deliver real-time management reporting and analytics"
+   }
+  },
+  {
+   "name": "Hosting and disaster recovery (local public cloud in Kenya preferred; on-premises or hybrid with justification)",
+   "kind": "INFRASTRUCTURE_HOSTING",
+   "users": [
+    "CBK ICT"
+   ],
+   "build_type": "HARDWARE_OR_SERVICE",
+   "kit_category": "NONE",
+   "suggested_kits": [],
+   "kit_reason": "Cloud/data-centre service, no kit.",
+   "tiers": [
+    "INFRA_DEVOPS",
+    "IDENTITY_SECURITY"
+   ],
+   "integrations": [],
+   "modules": [
+    "production",
+    "DR with RTO/RPO"
+   ],
+   "non_functional": [
+    "all data in Kenya",
+    "encryption",
+    "DR"
+   ],
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "Hosting on a local public cloud in Kenya is preferred"
+   }
+  }
+ ],
+ "build_verdict": {
+  "is_software_development": true,
+  "buildable_by_us_in_principle": false,
+  "reason": "Implementation of a proven, commercially available ERP+EPM suite already in production at comparable institutions (4.2.3), with OEM product/partnership evidence at EOI (S5-6); the kits give configuration and integration skills but not the licensed product. Only the integration adapters are custom-buildable, and their specs (e-GP, core banking) are not public. This is an EOI with no RFP or specs yet.",
+  "systems_to_build": 1,
+  "tender_project_needed": false
+ },
+ "forms": [
+  {
+   "form_id": "S5-TABLE",
+   "name": "Section 5 evaluation criteria (No / Requirements / Compliance Yes OR No): the EOI response is organised in this order",
+   "envelope": "TECHNICAL",
+   "signed_by": "Not stated",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "No",
+    "Requirements",
+    "Compliance (Yes OR No)"
+   ],
+   "prefillable_by_bot": "Rows 1-2 (certificate, TCC with expiry) and 3 (company profile) from the Compliance Register; rows 4-8 are narratives with attachments",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "Compliance"
+   }
+  },
+  {
+   "form_id": "JV-LOI",
+   "name": "Joint venture letter of intent (no template)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Both (all) JV parties",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "parties",
+    "intent to form JV",
+    "lead partner (not stated)",
+    "signatures"
+   ],
+   "prefillable_by_bot": "Our company details only",
+   "cite": {
+    "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+    "page": 1,
+    "snippet": "a signed letter of intent to form the"
+   }
+  },
+  {
+   "form_id": "CBK-NDA",
+   "name": "CBK Non-Disclosure Agreement (Bank's template, not in the documents)",
+   "envelope": "OTHER",
+   "signed_by": "Applicant's authorised signatory",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "not provided"
+   ],
+   "prefillable_by_bot": "Company name and signatory",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 3,
+    "snippet": "sign a Non-Disclosure Agreement (NDA) with the Bank"
+   }
+  }
+ ],
+ "deliverables": [
+  {
+   "value": "EOI stage: a written EOI covering Section 5 items 1-8 (no price)",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "Applicants shall meet the following requirements"
+   }
+  },
+  {
+   "value": "Solution (later phase): one unified ERP and EPM platform with the modules EPM-01..PLT-05",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 4,
+    "snippet": "Detailed requirements for each proposed module are as detailed below"
+   }
+  },
+  {
+   "value": "Integrations with CBK and Government systems (Section 4.1)",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "4.1 Integration with CBK Payment Systems and Core Banking"
+   }
+  },
+  {
+   "value": "Hosting in Kenya with DR (Section 4.2)",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "4.2 Hosting and Security"
+   }
+  },
+  {
+   "value": "Product roadmap and vendor support in Kenya",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 6,
+    "snippet": "a clear product roadmap and vendor support in"
+   }
+  }
+ ],
+ "key_staff": [
+  {
+   "role": "Local certified support staff (on-site support in Kenya)",
+   "min_qualification": "Not stated ('local certified staff'; certification not named)",
+   "min_years": null,
+   "certifications": [
+    "certification in the proposed ERP product (implied, not named)"
+   ],
+   "points": null,
+   "tier": "ERP_CONFIG",
+   "cite": {
+    "file": "1796314626916-express-of-interest.pdf.txt",
+    "page": 7,
+    "snippet": "local certified staff and support model"
+   }
+  }
+ ],
+ "checklist": {
+  "method_checklist": "EOI",
+  "items": [
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "oem_partner_authorisation",
+    "question": "Are we the OEM or an authorised partner of an ERP+EPM suite covering all Section 3 modules, able to show evidence?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "Evidence of proposed ERP product or authorized partnerships"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "erp_version_in_production_comparable",
+    "question": "Is the proposed product version in production at institutions comparable to a central bank?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 6,
+     "snippet": "with the proposed version in production at comparable institutions"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "erp_implementation_experience",
+    "question": "Can we demonstrate relevant ERP implementation (technical and operational) experience?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "Demonstrate relevant technical and operational experience"
+    },
+    "threshold": "No count/value stated"
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "core_banking_payment_integration_experience",
+    "question": "Have we delivered comparable integrations (ISO 20022, REST, SFTP) at central or commercial banks?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 6,
+     "snippet": "any comparable integrations delivered at central banks or"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "kenya_implementation_capacity",
+    "question": "Do we have a local presence or local partner in Kenya with on-site support, local certified staff and a support model?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "local certified staff and support model"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "financial_capacity_demonstrated",
+    "question": "Can we demonstrate financial capacity for an ERP programme of this size (no threshold stated)?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "Demonstrate financial capacity."
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "jv_partner_needed",
+    "question": "Do we need a JV partner (ERP OEM partner or local partner) to meet requirements 3-8?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+     "page": 1,
+     "snippet": "In case of Joint venture the requirement may"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "data_residency_kenya",
+    "question": "Can all Bank data (incl. DR copies) stay in Kenya?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 6,
+     "snippet": "All Bank data shall remain in Kenya"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "kenya_cloud_provider_named",
+    "question": "Can we name a local public cloud provider and Kenyan data-centre locations (or justify on-premises/hybrid)?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 6,
+     "snippet": "Applicants shall name the proposed cloud provider and data-center locations"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "egp_integration_capability",
+    "question": "Can our solution integrate with the national e-GP (egpkenya.go.ke) and enforce PPADA methods, AGPO 30% and PPRA reporting?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 5,
+     "snippet": "Integrate with the national e-GP system at egpkenya.go.ke"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "kenyan_statutory_payroll",
+    "question": "Does our payroll handle PAYE, SHIF, NSSF, Affordable Housing Levy and KRA/SHA/NSSF returns?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 5,
+     "snippet": "Run payroll with statutory deductions (PAYE, SHIF, NSSF, Affordable Housing Levy)"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "solution_iso27001_cbk_cyber",
+    "question": "Can the solution evidence ISO/IEC 27001, CMCA 2018 and CBK cybersecurity guideline compliance?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 6,
+     "snippet": "ISO/IEC 27001 and CBK"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "certificate_of_incorporation",
+    "question": "Do we (and every JV partner) hold a Certificate of Incorporation/Business Registration?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "Registration Certificate (Legal structure)"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "tax_compliance_valid",
+    "question": "Is our (and every JV partner's) tax compliance certificate valid on the opening date 15 Dec 2026 (home-country certificate for foreign partners)?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "valid at least up to the date of tender opening"
+    },
+    "threshold": "valid >= 2026-12-15"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "company_profile_current",
+    "question": "Do we have a current company profile?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "Provide company profile"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "jv_letter_of_intent_signed",
+    "question": "If a JV: do we have a letter of intent signed by both parties?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+     "page": 1,
+     "snippet": "letter of intent signed by both parties"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "integration_approach_described",
+    "question": "Have we written the integration approach, standards and comparable bank integrations (4.1)?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 6,
+     "snippet": "Applicants shall describe their integration approach"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "nda_signed_for_briefing",
+    "question": "If we want the current-ERP briefing: have we signed the CBK NDA and booked an appointment?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "book an appointment through the contact below"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "clarification_sent_by_deadline",
+    "question": "Were clarification requests sent to [contact removed] at least 4 days before closing?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "days before the closing date"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "pagination_serialised",
+    "question": "Is the EOI in English, every page serialised and in the Section 5 order?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "with pages serialized, and follow the order"
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "physical_delivery_before_deadline",
+    "question": "Will the hard-copy EOI be in Green Tender Box No. 3 before 15 Dec 2026 10:00 (no electronic submission)?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+     "page": 1,
+     "snippet": "2026 at 10:00am"
+    },
+    "threshold": "2026-12-15T10:00:00+03:00"
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "attend_bid_opening",
+    "question": "Will we attend the public opening (6th Floor Senior Staff Canteen) with ID?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 2,
+     "snippet": "Senior Staff Canteen on 6th Floor"
+    }
+   },
+   {
+    "phase": "OPENING_EVALUATION",
+    "item_key": "eoi_all_criteria_yes",
+    "question": "Does our EOI answer Yes, with evidence, to all Section 5 items 1-8?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796314626916-express-of-interest.pdf.txt",
+     "page": 7,
+     "snippet": "Applicants shall meet the following requirements"
+    }
+   },
+   {
+    "phase": "AWARD",
+    "item_key": "shortlist_followup_tracked",
+    "question": "Are we tracking CBK's shortlist / second-phase invitation (seconded staff and user numbers shared then)?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt",
+     "page": 2,
+     "snippet": "during the second phase"
+    }
+   }
+  ]
+ },
+ "bot_implications": {
+  "where_information_sits": [
+   "Cover (EOI p1): title, reference CBK/EOI/001/2026-2027, original closing date (11 Dec 2026 10:30, superseded).",
+   "Notice (EOI p2): invitation, JV allowed, contact, delivery box and address, closing 15 Dec 2026 10:30, opening venue.",
+   "Terms of Reference (EOI p3-6): background (1,500 staff + secondees, NDA for current ERP), objectives, functional scope table with module IDs EPM/FIN/SCM/PRJ/MNT/HCM/TAE/PLT (p4-5), 3.1 payroll, 3.2 e-procurement (p5-6), 4.1 integrations and 4.2 hosting/security (p6) incl. 'Applicants shall' response items.",
+   "Section 5 Evaluation criteria (EOI p7): the only evaluation content: 8 Yes/No rows (no scoring, no pass mark).",
+   "Section 6 Submission instructions and Section 7 General conditions (EOI p7): channel, language, pagination, clarification rule, NDA, 'not an invitation to tender'.",
+   "Addendum No. 1 (scanned, OCR'd, p1-2): Q&A table that changes closing date, JV rules, tax rule for foreign partners, forms not applicable, remote support, duplicate requirement."
+  ],
+  "extraction_difficulties": [
+   "Three closing dates: 11 Dec 10:30 (cover p1, Section 6.2 p7), 15 Dec 10:30 (notice p2), 15 Dec 10:00 (Addendum 1 Q1). The bot must apply addendum precedence and flag the internal conflict.",
+   "Addendum is a scanned image; OCR text exists but loses superscripts ('3rd' -> '3\"4', '15th' -> '15\"') and the row numbers 6-9 of the Q&A table; facts were checked visually against the source PDF.",
+   "Section 5 table: row numbers are printed below the requirement text in the extracted layer (e.g. 'Demonstrate relevant technical and operational experience' then '4'), so a naive row parser shifts requirements 4-8 by one.",
+   "Section 5 requirements 5 and 7 are identical (confirmed by Addendum Q11): the deduplication step must not drop the code.",
+   "Clarification deadline is a relative rule in an unfilled template bracket ('[Four (4)] days before the closing date'); must be computed against the amended closing date.",
+   "Functional scope table wraps pillar names across lines ('Budgeting & Performance &Opex Budgeting'); module ID column is the reliable key.",
+   "Typos that defeat strict matching: office hours '09:00am to5:00am', 'The interested may may', 'will be incorporate only with applicants'.",
+   "Most of the document (Section 3-4) is solution scope for a later phase, not EOI evaluation criteria; only 'Applicants shall describe/name' sentences ask for EOI content. The extractor needs an 'evaluated_at' flag."
+  ],
+  "new_requirement_types": [
+   "COMPANY_PROFILE",
+   "JV_LETTER_OF_INTENT"
+  ],
+  "data_model_gaps": [
+   "tender: closing date history with source and precedence (cover vs notice vs addendum) - only closing_at exists.",
+   "tender: clarification_deadline_rule (relative 'N days before closing') to recompute when the closing date moves.",
+   "tender: forms_not_applicable / standard_forms_required flag (EOI said PPRA standard forms do not apply).",
+   "requirement: jv_rule (EACH_PARTNER vs JV_COLLECTIVELY) and foreign-partner evidence alternatives.",
+   "requirement: evaluated_at (EOI vs later phase) to separate eligibility items from solution scope.",
+   "tender: nda_gated_information (current-system details available only after signing the entity's NDA) and booking contact.",
+   "tender: hosting_preference / data_residency and remote_support_allowed.",
+   "tender_link: EOI follow-up is called 'second phase' (not RFP); link type should allow EOI_TO_NEXT_PHASE."
+  ],
+  "blueprint_corrections": [
+   "Management Summary/§4 (line ~264), §14 Deadline Board example and Appendix G give the CBK EOI closing as 11 Dec 2026 10:30; Addendum No. 1 moved it to 15 Dec 2026 10:00 (the notice already said 15 Dec 10:30). The bot must re-read addenda before alerting.",
+   "§9.7.1 row 2 treats EOI -> RFP as consultancy selection (s.116-127) with an RFP to shortlisted firms; this EOI is for COTS ERP supply and implementation (Non-Consultancy) and never says RFP or shortlist - CBK declined to confirm (Addendum Q2 'Refer to section 7'). Label as 'EOI -> next phase (unspecified)'.",
+   "§8.6 / FR-059 EOI draft ('firm profile, experience, key staff; no price'): this EOI asks no key staff but asks OEM product/partnership evidence, local presence and support model, financial capacity, an integration approach and the named cloud provider/data centres; the EOI draft must be built from Section 5 plus every 'Applicants shall' sentence.",
+   "Appendix G M8/M9 (self-declarations, Form of Tender, CBQ): Addendum Q3 says standard tender submission forms are not applicable to an EOI; the EOI checklist must not inherit OPEN-tender forms.",
+   "Appendix G T10 lists ISO/IEC 27001 for CBK as a firm-level technical item; the EOI asks for solution compliance with ISO/IEC 27001 (4.2.6), not a firm certificate.",
+   "Appendix G M2 for CBK: the tax requirement accepts an exemption letter and, for foreign JV members, the home-country certificate (Addendum Q5); not only KRA.",
+   "§13.7 B (physical submission: copies, envelopes, labels): this EOI states none of these (the hard-copy question in Addendum Q3 went unanswered); the checklist must show 'not stated' and propose a clarification."
+  ],
+  "portal_quirks": [
+   "Published on both PPIP (www.tenders.go.ke) and the CBK website on 3 Dec 2026; files from the CBK e-tender page carry numeric prefixes (1796314626916-...).",
+   "Listed on a CBK 'etender' page, yet electronic responses are not permitted: physical box submission only.",
+   "Addendum carries the classification footer 'C2: CBK - Official' and is a scanned PDF.",
+   "Addendum Q3 refers to 'the revised document', suggesting an earlier version of the EOI existed; only one version is in tender/etender."
+  ]
+ },
+ "risks_red_flags": [
+  "Closing 15 Dec 2026 10:00 (one day after this analysis); internal date conflicts (11 vs 15 Dec, 10:30 vs 10:00) could cause a late or early submission.",
+  "Brand leaning: the module list and naming (EPM, subledger accounting rules, Period Close orchestration, punch-out, HCM Controls, HR Help Desk) read like a tier-1 cloud ERP suite's feature catalogue; non-matching OEMs may struggle at the next phase.",
+  "High entry barrier: proposed version must be in production at comparable institutions and OEM partnership evidence is required at EOI.",
+  "Evaluation is Yes/No without thresholds for experience and financial capacity: subjective judgment by the committee; no shortlist size or rules.",
+  "Current-ERP details, seconded-staff numbers, ERP user counts and e-GP interface specs are withheld (NDA / second phase / during the project): estimating effort is not possible yet.",
+  "Data migration from the current ERP is not mentioned anywhere although a current ERP exists.",
+  "e-GP integration interface availability is unconfirmed (Addendum Q8: details only during the project) yet 'no procurement outside the Government system' is required.",
+  "Number of hard copies and envelope rules not stated even after a direct question (Addendum Q3)."
+ ],
+ "open_questions": [
+  "Which closing time applies: 15 Dec 2026 10:00 (Addendum 1) or 10:30 (notice p2)? Cover and Section 6.2 still say 11 Dec 2026 10:30.",
+  "How many hard copies (original + copies) and must the EOI be in a sealed, labelled envelope? Is a soft copy required? (Addendum Q3 not answered.)",
+  "Is the EOI used to shortlist firms for an RFP or a restricted tender, how many will be shortlisted, and what is the 'second phase'? (Addendum Q2 only refers to Section 7.)",
+  "What evidence and threshold demonstrate 'relevant technical and operational experience' (number, value, period, sector of ERP implementations)?",
+  "What evidence and threshold demonstrate 'financial capacity' (audited accounts for how many years, minimum turnover, bank reference)?",
+  "Does 'evidence of proposed ERP product' require an OEM manufacturer authorisation letter specific to CBK, or is a general partner certificate enough?",
+  "What does 'comparable institutions' mean for 4.2.3 (central banks, commercial banks, public sector, size)?",
+  "Who must sign the EOI and is a power of attorney needed? Is the EOI to be stamped?",
+  "Does the data-residency rule cover DR copies, non-production environments and anonymised reporting data? (Addendum Q6 answered only 'as per 4.2'.)",
+  "Is hosting in a Kenyan third-party data centre (private/dedicated cloud) or the Bank's own data centre acceptable where no Kenyan public-cloud region exists? (Addendum Q7 not answered.)",
+  "Is data migration from the current ERP in scope, and which systems will be replaced?",
+  "What are the RTO/RPO targets, availability and performance requirements?",
+  "What is the source of funds and the budget for the programme?",
+  "What contract terms (duration, licences vs subscription, support period, IP of custom extensions/integrations, source code of custom work, escrow) will apply in the next phase?",
+  "Can the e-GP integration specification be shared before proposals so that bidders can price it? (Addendum Q8: only during the project.)",
+  "What are the clarification deadline and office hours exactly ('[Four (4)] days', '09:00am to5:00am')?",
+  "Is the EOI open to foreign firms bidding alone, or only within a JV with a Kenyan partner?"
+ ],
+ "verified_by": null,
+ "verified_on": null
+}

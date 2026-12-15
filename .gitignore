@@ -17,6 +17,9 @@ compliance_status.yaml
 /exports/
 /data/
 
+# Make settings of one machine, such as the folder of the golden source texts (FR-075)
+/local.mk
+
 # Virtual environment, tool caches and build output (installed from requirements-dev.txt)
 .venv/
 /.tools/

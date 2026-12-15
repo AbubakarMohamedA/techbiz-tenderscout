@@ -1,0 +1,31 @@
+# Golden fixtures: 21 analysed tenders
+
+> **Held back: T03, T05, T10, T12, T14, T18, T21.** If you write or tune prompts, patterns,
+> keywords or rules, do not open these folders, and do not search through them. They are the fair
+> test (blueprint §8.3.3). The loaders refuse them unless you pass `include_held_back=True`, which
+> only an evaluation may do. Use the other 14.
+
+`make evaluate` checks the fixtures and measures the bot against them. Decisions: ADR 0009.
+
+| File | What it is |
+|---|---|
+| `<TID>/expected.json` | The analysis of one tender, with contact details removed |
+| `schema.json` | Its schema: the analysis schema plus `verified_by` and `verified_on` |
+| `split.json` | Which tenders are held back |
+| `sources.json` | SHA-256 of every cited source text. The texts are third-party documents and are **not in Git** |
+| `numbers_to_check.json` | Numbers in `normalised` that the quoted words do not state. `PAGE`: they are elsewhere on the cited page. `NOT_FOUND`: calculated, or wrong |
+
+## Checking a fixture (blueprint §8.3.3)
+
+**No fixture has been checked by a person yet**, so none can be used to pass A2, A5, A13 or A31.
+
+Order: T21, T12, T08, T04, then T01, T02, T03, then the rest. Compare with the tender documents:
+is a mandatory item missing, is a threshold wrong, is the pass mark right? Look at the tender's
+entries in `numbers_to_check.json` as well.
+
+Correct `expected.json` where needed, then fill in `verified_by` (role or staff ID, not a name) and
+`verified_on` (`YYYY-MM-DD`). Only the person who checked may fill these in. After a correction,
+`make evaluate` shows which entries of `numbers_to_check.json` to add or remove.
+
+Every citation was found in its source. That proves the words are there. It does not prove that
+they support the requirement, or that the list is complete.

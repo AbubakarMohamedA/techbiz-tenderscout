@@ -17,6 +17,7 @@ dependencies = [
   "pydantic==2.14.4",              # typed config/*.yaml models (blueprint §5.3)
   "pyyaml==6.0.5",                 # reads config/*.yaml (safe_load only)
   "boto3==1.45.0",                 # S3-compatible object storage client (blueprint §7, FR-003)
+  "jsonschema==4.26.0",            # checks the golden fixtures against their schema (FR-075)
 ]
 
 [dependency-groups]
@@ -32,6 +33,7 @@ dev = [
   "pip-audit==2.10.1",
   "moto[s3]==5.2.7",               # in-process S3 fake for unit tests (FR-003)
   "types-boto3[s3]==1.44.23",      # boto3 type stubs for mypy
+  "types-jsonschema==4.26.0.20261006",  # jsonschema type stubs for mypy
 ]
 
 [tool.ruff]

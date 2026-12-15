@@ -1,0 +1,1151 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "tests/golden/schema.json",
+ "title": "Golden fixture: one analysed tender",
+ "description": "The tender analysis schema (tender/templates/analysis.schema.json, version 1.0) plus verified_by and verified_on. Both empty means: made by a machine, not checked by a person, and not usable for a go-live check (blueprint 8.3.3).",
+ "type": "object",
+ "required": [
+  "tid",
+  "identity",
+  "timeline",
+  "submission",
+  "lots",
+  "requirements",
+  "evaluation",
+  "award",
+  "contract",
+  "ip_source_code",
+  "systems",
+  "build_verdict",
+  "forms",
+  "deliverables",
+  "key_staff",
+  "checklist",
+  "bot_implications",
+  "open_questions",
+  "verified_by",
+  "verified_on"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "citation": {
+   "type": "object",
+   "required": [
+    "file",
+    "page",
+    "snippet"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "file": {
+     "type": "string",
+     "description": "Text file name in tender/work/<TID>/text/"
+    },
+    "page": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "PDF page (=== PAGE n ===); null for spreadsheets"
+    },
+    "sheet": {
+     "type": "string",
+     "description": "Spreadsheet sheet, for e-GP bidding forms"
+    },
+    "snippet": {
+     "type": "string",
+     "minLength": 8,
+     "maxLength": 300,
+     "description": "Words copied exactly from that page or sheet, so the validator can find them"
+    }
+   }
+  },
+  "cited_value": {
+   "type": "object",
+   "required": [
+    "value",
+    "cite"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "value": {},
+    "cite": {
+     "$ref": "#/$defs/citation"
+    },
+    "note": {
+     "type": "string"
+    }
+   }
+  },
+  "cited_or_absent": {
+   "description": "A cited value, or null when the documents do not say (then list it in open_questions)",
+   "oneOf": [
+    {
+     "$ref": "#/$defs/cited_value"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  }
+ },
+ "properties": {
+  "tid": {
+   "type": "string",
+   "pattern": "^T[0-9]{2}$"
+  },
+  "schema_version": {
+   "const": "1.0"
+  },
+  "identity": {
+   "type": "object",
+   "required": [
+    "title",
+    "reference",
+    "procuring_entity",
+    "entity_type",
+    "portal",
+    "funding",
+    "procurement_rules",
+    "method",
+    "portal_category",
+    "market",
+    "reserved_group",
+    "lots_count"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "title": {
+     "$ref": "#/$defs/cited_value"
+    },
+    "reference": {
+     "$ref": "#/$defs/cited_value"
+    },
+    "procuring_entity": {
+     "$ref": "#/$defs/cited_value"
+    },
+    "entity_type": {
+     "enum": [
+      "MINISTRY_STATE_DEPARTMENT",
+      "STATE_CORPORATION",
+      "COUNTY",
+      "CONSTITUTIONAL_INDEPENDENT_OFFICE",
+      "REGULATOR",
+      "UNIVERSITY_COLLEGE",
+      "OTHER"
+     ]
+    },
+    "portal": {
+     "enum": [
+      "EGP",
+      "PPIP",
+      "ENTITY_WEBSITE",
+      "OTHER"
+     ]
+    },
+    "funding": {
+     "$ref": "#/$defs/cited_value",
+     "description": "GoK, World Bank IDA/IBRD (loan/credit no.), AfDB, own funds..."
+    },
+    "procurement_rules": {
+     "enum": [
+      "PPADA_2015_REGS_2020",
+      "WORLD_BANK_PROCUREMENT_REGULATIONS",
+      "OTHER_DEVELOPMENT_PARTNER",
+      "MIXED",
+      "UNKNOWN"
+     ]
+    },
+    "method": {
+     "enum": [
+      "OPEN",
+      "EOI",
+      "RFP",
+      "RFB",
+      "RFQ",
+      "FRAMEWORK",
+      "REGISTRATION",
+      "TWO_STAGE",
+      "RESTRICTED",
+      "DIRECT",
+      "OTHER"
+     ]
+    },
+    "method_detail": {
+     "type": "string",
+     "description": "e.g. 'RFP, information systems design-supply-install, without prequalification, single-stage two-envelope'"
+    },
+    "portal_category": {
+     "enum": [
+      "GOODS",
+      "WORKS",
+      "CONSULTANCY",
+      "NON_CONSULTANCY",
+      "UNKNOWN"
+     ]
+    },
+    "market": {
+     "enum": [
+      "NATIONAL",
+      "INTERNATIONAL",
+      "UNKNOWN"
+     ]
+    },
+    "reserved_group": {
+     "enum": [
+      "NONE",
+      "AGPO_YOUTH",
+      "AGPO_WOMEN",
+      "AGPO_PWD",
+      "AGPO_ANY",
+      "LOCAL_ONLY",
+      "UNKNOWN"
+     ]
+    },
+    "lots_count": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "documents": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "file",
+       "role"
+      ],
+      "properties": {
+       "file": {
+        "type": "string"
+       },
+       "role": {
+        "type": "string",
+        "description": "notice, tender document (SPD), ToR, addendum, bidding form (e-GP xlsx), BoQ..."
+       },
+       "standard_template": {
+        "type": "string",
+        "description": "e.g. 'PPRA SDTD for Non-Consulting Services 2022', 'World Bank SPD Information Systems (single-stage)'"
+       }
+      }
+     }
+    }
+   }
+  },
+  "timeline": {
+   "type": "object",
+   "description": "ISO 8601 with +03:00 (blueprint §10.5). Each key cited or null.",
+   "required": [
+    "issued",
+    "clarification_deadline",
+    "pre_bid_meeting",
+    "site_visit",
+    "submission_deadline",
+    "opening",
+    "bid_validity_days",
+    "expected_award",
+    "contract_duration",
+    "addenda"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "issued": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "clarification_deadline": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "pre_bid_meeting": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "site_visit": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "submission_deadline": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "opening": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "bid_validity_days": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "expected_award": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "contract_duration": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "implementation_period": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "addenda": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/cited_value"
+     }
+    }
+   }
+  },
+  "submission": {
+   "type": "object",
+   "required": [
+    "channel",
+    "how_to_submit",
+    "envelopes",
+    "copies",
+    "format_rules",
+    "language",
+    "currency"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "channel": {
+     "enum": [
+      "EGP",
+      "PHYSICAL",
+      "EMAIL",
+      "ENTITY_PORTAL",
+      "PHYSICAL_AND_ELECTRONIC",
+      "UNKNOWN"
+     ]
+    },
+    "how_to_submit": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/cited_value"
+     },
+     "description": "Steps in order, as the blueprint §13.7 'How to submit' box will show them"
+    },
+    "envelopes": {
+     "$ref": "#/$defs/cited_or_absent",
+     "description": "e.g. two envelopes: technical, financial"
+    },
+    "copies": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "format_rules": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/cited_value"
+     },
+     "description": "pagination/serialisation, binding, signing/stamping, file size, sealing, labelling"
+    },
+    "language": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "currency": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "address": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "clarification_channel": {
+     "$ref": "#/$defs/cited_or_absent"
+    }
+   }
+  },
+  "lots": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "lot_no",
+     "title",
+     "scope",
+     "rules"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "lot_no": {
+      "type": "string"
+     },
+     "title": {
+      "$ref": "#/$defs/cited_value"
+     },
+     "scope": {
+      "type": "string"
+     },
+     "rules": {
+      "type": "array",
+      "items": {
+       "$ref": "#/$defs/cited_value"
+      },
+      "description": "bid for one/several lots, award caps, combined bids"
+     }
+    }
+   }
+  },
+  "requirements": {
+   "type": "array",
+   "description": "Every requirement from preliminary/mandatory to post-qualification, blueprint §10.4 fields kept. Keep the tender's own numbering in code.",
+   "items": {
+    "type": "object",
+    "required": [
+     "stage",
+     "code",
+     "requirement_type",
+     "text",
+     "normalised",
+     "is_pass_fail",
+     "max_score",
+     "lot_no",
+     "level",
+     "evidence",
+     "cite",
+     "confidence"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "stage": {
+      "enum": [
+       "MANDATORY",
+       "TECHNICAL",
+       "FINANCIAL",
+       "POST_QUALIFICATION"
+      ]
+     },
+     "code": {
+      "type": "string"
+     },
+     "requirement_type": {
+      "type": "string",
+      "description": "A blueprint §10.3 value; a new value only if none fits (list it in bot_implications.new_requirement_types)"
+     },
+     "text": {
+      "type": "string"
+     },
+     "normalised": {
+      "type": "object",
+      "description": "Machine values: count, within_years, min_value_kes, validity rule, issuer..."
+     },
+     "is_pass_fail": {
+      "type": "boolean"
+     },
+     "max_score": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "lot_no": {
+      "type": "string",
+      "description": "lot number or ALL"
+     },
+     "level": {
+      "enum": [
+       "FIRM",
+       "JV_MEMBER",
+       "KEY_STAFF",
+       "PRODUCT",
+       "PROPOSAL",
+       "OTHER"
+      ]
+     },
+     "evidence": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "What proves it: certificate (issuer), form id, letter, CV, reference letter, audited accounts..."
+     },
+     "issuer": {
+      "type": "string",
+      "description": "KRA, BRS/eCitizen, ICTA, ODPC, PPRA/Treasury (AGPO), county, bank/insurer, OEM..."
+     },
+     "cite": {
+      "$ref": "#/$defs/citation"
+     },
+     "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     }
+    }
+   }
+  },
+  "evaluation": {
+   "type": "object",
+   "required": [
+    "method",
+    "stages",
+    "technical_pass_mark",
+    "weights",
+    "criteria",
+    "tie_break",
+    "preferences"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "method": {
+     "enum": [
+      "YES_NO",
+      "SCORED",
+      "QCBS",
+      "QBS",
+      "FBS",
+      "LCS",
+      "LOWEST_EVALUATED",
+      "RATED_CRITERIA_LCC",
+      "MOST_ADVANTAGEOUS",
+      "UNKNOWN"
+     ]
+    },
+    "stages": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/cited_value"
+     },
+     "description": "In order: preliminary, technical, financial, post-qualification, demo, negotiation..."
+    },
+    "technical_pass_mark": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "weights": {
+     "$ref": "#/$defs/cited_or_absent",
+     "description": "e.g. {technical: 0.8, financial: 0.2}"
+    },
+    "criteria": {
+     "type": "array",
+     "description": "The scoring table as published",
+     "items": {
+      "type": "object",
+      "required": [
+       "code",
+       "criterion",
+       "max_points",
+       "how_scored",
+       "cite"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "criterion": {
+        "type": "string"
+       },
+       "max_points": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "how_scored": {
+        "type": "string",
+        "description": "the sub-scale: e.g. '3+ projects = 10, 2 = 6, 1 = 3'"
+       },
+       "how_to_max": {
+        "type": "string",
+        "description": "What a bid must show to get full marks"
+       },
+       "cite": {
+        "$ref": "#/$defs/citation"
+       }
+      }
+     }
+    },
+    "demo_or_presentation": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "tie_break": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "preferences": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/cited_value"
+     },
+     "description": "margin of preference, AGPO, local content"
+    },
+    "abnormally_low_bid_rule": {
+     "$ref": "#/$defs/cited_or_absent"
+    }
+   }
+  },
+  "award": {
+   "type": "object",
+   "required": [
+    "award_basis",
+    "notification",
+    "standstill_days",
+    "performance_security",
+    "contract_signing",
+    "debriefing_and_complaints"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "award_basis": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "post_qualification": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/cited_value"
+     }
+    },
+    "negotiation": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "notification": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "standstill_days": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "performance_security": {
+     "$ref": "#/$defs/cited_or_absent",
+     "description": "% or amount, form, issuer, validity, deadline after notification"
+    },
+    "advance_payment_security": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "contract_signing": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "debriefing_and_complaints": {
+     "$ref": "#/$defs/cited_or_absent",
+     "description": "PPARB (14 days) or World Bank complaint procedure"
+    },
+    "award_publication": {
+     "$ref": "#/$defs/cited_or_absent",
+     "description": "where the award is published (for the bot's award-linking, blueprint §15.3)"
+    }
+   }
+  },
+  "contract": {
+   "type": "object",
+   "required": [
+    "contract_type",
+    "payment_terms",
+    "price_basis",
+    "taxes",
+    "liquidated_damages",
+    "retention",
+    "warranty_defects",
+    "support_sla",
+    "insurance",
+    "termination",
+    "governing_law_disputes"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "contract_type": {
+     "$ref": "#/$defs/cited_or_absent",
+     "description": "lump sum, time-based, framework call-off, unit rate"
+    },
+    "payment_terms": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/cited_value"
+     },
+     "description": "milestones and %"
+    },
+    "price_basis": {
+     "$ref": "#/$defs/cited_or_absent",
+     "description": "fixed or adjustable, inclusive of taxes"
+    },
+    "taxes": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "liquidated_damages": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "retention": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "warranty_defects": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "support_sla": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "insurance": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "termination": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "governing_law_disputes": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "subcontracting_jv": {
+     "$ref": "#/$defs/cited_or_absent"
+    }
+   }
+  },
+  "ip_source_code": {
+   "type": "object",
+   "required": [
+    "source_code_delivered",
+    "ownership",
+    "escrow",
+    "licensing",
+    "handover_and_knowledge_transfer",
+    "data_ownership_residency"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "source_code_delivered": {
+     "$ref": "#/$defs/cited_or_absent",
+     "description": "true/false and what exactly: full source, build scripts, documentation, credentials"
+    },
+    "ownership": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "escrow": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "licensing": {
+     "$ref": "#/$defs/cited_or_absent",
+     "description": "open source rules, perpetual licences, per-user, COTS"
+    },
+    "handover_and_knowledge_transfer": {
+     "$ref": "#/$defs/cited_or_absent"
+    },
+    "data_ownership_residency": {
+     "$ref": "#/$defs/cited_or_absent",
+     "description": "Data Protection Act 2019, hosting in Kenya / government data centre"
+    }
+   }
+  },
+  "systems": {
+   "type": "array",
+   "description": "Each system or application the tender wants, one entry each (a citizen web portal, an officers' back office, an Android app, an integration layer...). Map each to the Project-Kits category and kit, and to the tiers that can be built and tested separately.",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "kind",
+     "users",
+     "build_type",
+     "kit_category",
+     "suggested_kits",
+     "tiers",
+     "integrations",
+     "modules",
+     "cite"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "CITIZEN_WEB_PORTAL",
+       "STAFF_WEB_APP",
+       "PUBLIC_WEBSITE",
+       "MOBILE_ANDROID",
+       "MOBILE_IOS",
+       "MOBILE_CROSS_PLATFORM",
+       "USSD",
+       "SMS",
+       "DESKTOP",
+       "API_SERVICE",
+       "INTEGRATION_LAYER",
+       "IDENTITY_IAM",
+       "DATA_WAREHOUSE_BI",
+       "ERP",
+       "CRM",
+       "DOCUMENT_MANAGEMENT",
+       "PAYMENT",
+       "INFRASTRUCTURE_HOSTING",
+       "SECURITY_PRODUCT",
+       "OTHER"
+      ]
+     },
+     "users": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "citizens, officers, admins, partner agencies..."
+     },
+     "build_type": {
+      "enum": [
+       "NEW_BUILD",
+       "UPGRADE_EXISTING",
+       "CUSTOMISE_COTS",
+       "IMPLEMENT_COTS",
+       "SUPPORT_MAINTENANCE",
+       "LICENCES_ONLY",
+       "HARDWARE_OR_SERVICE"
+      ]
+     },
+     "existing_system": {
+      "type": "string",
+      "description": "for upgrades: what exists today (stack, vendor) if the documents say"
+     },
+     "kit_category": {
+      "enum": [
+       "1-Mobile-App",
+       "2-Web-Frontend",
+       "3-Web-Backend",
+       "4-Full-Stack",
+       "5-Desktop-App",
+       "6-ERP",
+       "7-Data-Analytics",
+       "NONE"
+      ]
+     },
+     "suggested_kits": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^K[0-9]{2}$"
+      },
+      "description": "Project-Kits K01-K24 that fit; first is the recommendation"
+     },
+     "kit_reason": {
+      "type": "string"
+     },
+     "tiers": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "FRONTEND_WEB",
+        "MOBILE",
+        "DESKTOP",
+        "BACKEND_API",
+        "INTEGRATION",
+        "DATA_ANALYTICS",
+        "IDENTITY_SECURITY",
+        "INFRA_DEVOPS",
+        "ERP_CONFIG",
+        "QA_TEST"
+       ]
+      }
+     },
+     "integrations": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "eCitizen, IPRS, KRA iTax, IFMIS, M-Pesa/Paybill, Maisha Namba/NIIMS, Judiciary, Huduma, KeNHA..."
+     },
+     "modules": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "non_functional": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "availability, performance, security, accessibility, languages, data residency"
+     },
+     "cite": {
+      "$ref": "#/$defs/citation"
+     }
+    }
+   }
+  },
+  "build_verdict": {
+   "type": "object",
+   "required": [
+    "is_software_development",
+    "buildable_by_us_in_principle",
+    "reason",
+    "systems_to_build",
+    "tender_project_needed"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "is_software_development": {
+     "type": "boolean"
+    },
+    "buildable_by_us_in_principle": {
+     "type": "boolean",
+     "description": "a team with the Project-Kits stacks could build and deliver it (ignoring firm-level compliance)"
+    },
+    "reason": {
+     "type": "string"
+    },
+    "systems_to_build": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "tender_project_needed": {
+     "type": "boolean",
+     "description": "true if tender-project/<tid> repos should be generated"
+    }
+   }
+  },
+  "forms": {
+   "type": "array",
+   "description": "Every form/schedule the bidder fills in. For e-GP, the xlsx bidding forms with their columns.",
+   "items": {
+    "type": "object",
+    "required": [
+     "form_id",
+     "name",
+     "envelope",
+     "signed_by",
+     "fields_or_columns",
+     "cite"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "form_id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "envelope": {
+      "enum": [
+       "TECHNICAL",
+       "FINANCIAL",
+       "BOTH",
+       "PRE_AWARD",
+       "POST_AWARD",
+       "OTHER"
+      ]
+     },
+     "signed_by": {
+      "type": "string"
+     },
+     "witness_or_commissioner": {
+      "type": "boolean"
+     },
+     "fields_or_columns": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "prefillable_by_bot": {
+      "type": "string",
+      "description": "which fields the bot could fill from the Compliance Register/company profile"
+     },
+     "cite": {
+      "$ref": "#/$defs/citation"
+     }
+    }
+   }
+  },
+  "deliverables": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/cited_value"
+   },
+   "description": "reports, phases, documentation, training, go-live, source code, warranty"
+  },
+  "key_staff": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "role",
+     "min_qualification",
+     "min_years",
+     "certifications",
+     "points",
+     "cite"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "role": {
+      "type": "string"
+     },
+     "min_qualification": {
+      "type": "string"
+     },
+     "min_years": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "certifications": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "points": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "tier": {
+      "type": "string",
+      "description": "which development tier this person mainly serves"
+     },
+     "cite": {
+      "$ref": "#/$defs/citation"
+     }
+    }
+   }
+  },
+  "checklist": {
+   "type": "object",
+   "description": "Bid-to-award checklist for this tender (blueprint §15.10): true/false questions about the bidder, grouped by phase. These items feed the method checklists in the synthesis job.",
+   "required": [
+    "method_checklist",
+    "items"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "method_checklist": {
+     "enum": [
+      "OPEN",
+      "EOI",
+      "RFP",
+      "RFQ",
+      "FRAMEWORK",
+      "REGISTRATION",
+      "TWO_STAGE",
+      "RESTRICTED"
+     ]
+    },
+    "items": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "phase",
+       "item_key",
+       "question",
+       "stage",
+       "deal_breaker",
+       "cite"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "phase": {
+        "enum": [
+         "DECIDE_TO_BID",
+         "PREPARE",
+         "SUBMIT",
+         "OPENING_EVALUATION",
+         "AWARD",
+         "CONTRACT_SIGNING",
+         "DELIVERY"
+        ]
+       },
+       "item_key": {
+        "type": "string",
+        "description": "Stable snake_case key shared across tenders, e.g. tax_compliance_valid, icta_accreditation_software, tender_security_bank_guarantee"
+       },
+       "question": {
+        "type": "string",
+        "description": "A true/false question about us"
+       },
+       "stage": {
+        "enum": [
+         "MANDATORY",
+         "TECHNICAL",
+         "FINANCIAL",
+         "POST_QUALIFICATION",
+         "PROCESS"
+        ]
+       },
+       "threshold": {
+        "type": "string"
+       },
+       "deal_breaker": {
+        "type": "boolean",
+        "description": "false means the bid is rejected or cannot be awarded"
+       },
+       "cite": {
+        "oneOf": [
+         {
+          "$ref": "#/$defs/citation"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "bot_implications": {
+   "type": "object",
+   "required": [
+    "where_information_sits",
+    "extraction_difficulties",
+    "new_requirement_types",
+    "data_model_gaps",
+    "blueprint_corrections",
+    "portal_quirks"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "where_information_sits": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "section titles and page ranges per stage (extends blueprint §10.1)"
+    },
+    "extraction_difficulties": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "scanned pages, tables split across pages, conflicting dates, forms only in xlsx..."
+    },
+    "new_requirement_types": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "data_model_gaps": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "facts the bot must store that blueprint §7 has no field for"
+    },
+    "blueprint_corrections": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "where this tender contradicts an assumption in the blueprint (cite the blueprint section)"
+    },
+    "portal_quirks": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "risks_red_flags": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "open_questions": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "What the documents do not say or contradict; each a candidate clarification question"
+  },
+  "verified_by": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Role or staff ID of the person who checked the fixture against the documents, never a name"
+  },
+  "verified_on": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Date of that check, YYYY-MM-DD"
+  }
+ }
+}

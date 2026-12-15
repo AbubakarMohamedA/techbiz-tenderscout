@@ -7,6 +7,13 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-075: golden fixtures and evaluation harness. `tests/golden/` holds the expected results of the 21
+  analysed tenders, without contact details, with a schema, the hashes of the source texts, the
+  numbers a person must check and the seven held-back tenders. `tenderscout.evaluation` checks the
+  fixtures (schema, citations, numbers), normalises types and pass marks, and measures recorded
+  answers: mandatory recall with every miss by tender and code, wrong thresholds, citations, method
+  and software labels. No go-live check passes while a fixture is unchecked by a person.
+  `make evaluate`, `make golden-import`, `GOLDEN_SOURCE_DIR`. New dependency `jsonschema`. ADR 0009.
 - FR-003: object storage. `common.storage.ObjectStore` for any S3-compatible server (boto3): SSE-S3
   on every object, SHA-256 of every file in its metadata and checked on read, no second object for
   the same bytes, clear errors for missing settings, a missing bucket, refused credentials or an

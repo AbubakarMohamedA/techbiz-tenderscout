@@ -1,0 +1,5136 @@
+{
+ "tid": "T06",
+ "schema_version": "1.0",
+ "identity": {
+  "title": {
+   "value": "Supply, installation, commissioning and maintenance of a Customer Relationship Management (CRM) system",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 25,
+    "snippet": "The name of the Contract is: SUPPLY, INSTALLATION, COMMISSIONING AND MAINTENANCE OF A CUSTOMER RELATIONSHIP MANAGEMENT (CRM) SYSTEM"
+   }
+  },
+  "reference": {
+   "value": "KRC/2026/3006/600",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 25,
+    "snippet": "The reference number of the Invitation for Tenders is: KRC/2026/3006/600"
+   }
+  },
+  "procuring_entity": {
+   "value": "Kenya Reinsurance Corporation Ltd (Kenya Re)",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 25,
+    "snippet": "The Procuring Entity is: KENYA REINSURANCE CORPORATION LTD"
+   }
+  },
+  "entity_type": "STATE_CORPORATION",
+  "portal": "ENTITY_WEBSITE",
+  "funding": {
+   "value": "Not stated in the documents; procurement is under the Public Procurement and Asset Disposal Act 2015",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 7,
+    "snippet": "KENYA RE requires compliance with the provisions of the Public Procurement and Asset Disposal Act"
+   },
+   "note": "No source-of-funds statement anywhere in the document; presumed Kenya Re own budget (open question)."
+  },
+  "procurement_rules": "PPADA_2015_REGS_2020",
+  "method": "OPEN",
+  "method_detail": "Open national competitive tender, single stage, one sealed outer envelope holding an ORIGINAL and a COPY (technical and price together, no separate financial envelope); PPRA standard tender document for supply and installation of information systems (GCC/SCC of the IS SPD), Section III rewritten by Kenya Re: mandatory pass/fail, Yes/No technical compliance (Sections A-F), scored technical section (pass 80/100), pass/fail demo, pass/fail reference site visits, then lowest evaluated price.",
+  "portal_category": "GOODS",
+  "market": "NATIONAL",
+  "reserved_group": "NONE",
+  "lots_count": 1,
+  "documents": [
+   {
+    "file": "1796792169861-rfp.pdf.txt",
+    "role": "tender document (whole set: invitation, ITT, TDS, evaluation criteria, forms, price schedule, requirements, GCC, SCC, contract forms, appended Kenya Re policies)",
+    "standard_template": "PPRA Standard Tender Document for Supply and Installation of Information Systems (ITT/GCC/SCC structure), adapted by Kenya Re"
+   }
+  ]
+ },
+ "timeline": {
+  "issued": null,
+  "clarification_deadline": {
+   "value": "2026-12-16T10:00:00+03:00",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 25,
+    "snippet": "to reach the Kenya Re not later than 16TH DEC 2026 at 10:00 Hrs"
+   }
+  },
+  "pre_bid_meeting": null,
+  "site_visit": {
+   "value": "Not applicable (no pre-bid site visit)",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 25,
+    "snippet": "SITE VISITS: Not Applicable"
+   },
+   "note": "Distinct from the post-technical reference-site visits in the Evaluation Scoring table."
+  },
+  "submission_deadline": {
+   "value": "2026-12-22T10:00:00+03:00",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 26,
+    "snippet": "The deadline for Tender submission is 22nd December 2026 at 10:00 am"
+   }
+  },
+  "opening": {
+   "value": "2026-12-22T10:00:00+03:00",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 26,
+    "snippet": "Date: 22nd December 2026 at 10:00 am"
+   }
+  },
+  "bid_validity_days": {
+   "value": 120,
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 25,
+    "snippet": "The Tender validity period shall be 120 days."
+   }
+  },
+  "expected_award": null,
+  "contract_duration": {
+   "value": "One year (prices prevail during a one-year contract period)",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 59,
+    "snippet": "The prices in the above table will prevail during the contract period of one year"
+   },
+   "note": "Conflicts with the 36-month GCC warranty and with price line 9 'Annual support and maintenance after warranty'."
+  },
+  "implementation_period": null,
+  "addenda": []
+ },
+ "submission": {
+  "channel": "PHYSICAL",
+  "how_to_submit": [
+   {
+    "value": "After downloading, e-mail the firm's particulars to [contact removed] so that clarifications and addenda reach you",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 4,
+     "snippet": "Tenderers who download the tender document must forward their particulars immediately to [contact removed]"
+    }
+   },
+   {
+    "value": "Send clarification questions in writing (e-mail) to reach Kenya Re by 16 Dec 2026 10:00",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 25,
+     "snippet": "E-mail: [contact removed], to reach the Kenya Re not later than 16TH DEC 2026 at 10:00 Hrs"
+    }
+   },
+   {
+    "value": "Prepare one ORIGINAL and one COPY of the whole tender",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 26,
+     "snippet": "In addition to the original of the Tender, the number of copies is: 2 [one original and one copy]"
+    }
+   },
+   {
+    "value": "Bind and paginate every page, including attachments, numerically 1..n to the last page",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 29,
+     "snippet": "Properly bound (spiral or perfect cover, hard copy or case bound)"
+    }
+   },
+   {
+    "value": "Sign the original and copy by the authorised person and attach the written authorisation; initial every page with entries or amendments",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 16,
+     "snippet": "shall be signed by a person duly authorized to sign on behalf of the Tenderer. This authorization shall consist of a written"
+    }
+   },
+   {
+    "value": "Put the ORIGINAL and the COPIES in separate sealed inner envelopes bearing the entity's and tenderer's names and addresses and the tender name and number",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 16,
+     "snippet": "bear the name and Reference number of the Tender"
+    }
+   },
+   {
+    "value": "Seal both in a single outer envelope marked with the tender number and title",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 4,
+     "snippet": "The Original and Copy of the tender should be sealed in a single outer envelope, clearly marked"
+    }
+   },
+   {
+    "value": "Deliver by hand to the tender box, 16th floor, Reinsurance Plaza, Aga Khan Walk & Taifa Road, Nairobi, before 22 Dec 2026 10:00; no electronic tenders",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 4,
+     "snippet": "Completed tenders must be delivered to the address below on or before 10.00 AM on 22ND"
+    }
+   },
+   {
+    "value": "If the package does not fit the tender box, have it received and registered by the Supply Chain Office",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 26,
+     "snippet": "A tender package or container that cannot fit in the tender box shall be received and registered by the Supply Chain Office."
+    }
+   },
+   {
+    "value": "Attend the public opening at the same place immediately after the deadline (optional)",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 4,
+     "snippet": "Tenders will be publicly opened in the presence of the Tenderers' designated representatives"
+    }
+   }
+  ],
+  "envelopes": {
+   "value": "Single sealed outer envelope containing separate sealed inner envelopes marked ORIGINAL and COPIES (technical and price together)",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 16,
+    "snippet": "Within the single envelope, package or container, the Tenderer shall place the following"
+   }
+  },
+  "copies": {
+   "value": "One original and one copy",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 26,
+    "snippet": "the number of copies is: 2 [one original and one copy]"
+   }
+  },
+  "format_rules": [
+   {
+    "value": "Serialise every page to the last page (PPADA 2015 s.74(1)(i)), numerals 1, 2, 3 ... n",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 29,
+     "snippet": "The bid document must be serialized up to the last page as articulated in the PPADA 2015 Section 74"
+    }
+   },
+   {
+    "value": "Each page of the submission must carry a number in chronological order",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 29,
+     "snippet": "each page of the tender submission must have a number, and the numbers must be in chronological order"
+    }
+   },
+   {
+    "value": "Form of Tender on the tenderer's letterhead",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 42,
+     "snippet": "The Tenderer must prepare this Form of Tender on stationery with its letter head"
+    }
+   },
+   {
+    "value": "Mandatory forms must be filled, signed and stamped",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 28,
+     "snippet": "Duly filled signed and stamped Certificate of independent tender"
+    }
+   },
+   {
+    "value": "Technical compliance answers must be substantive; 'OK', 'YES', tick or 'Compliant' is non-responsive",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 30,
+     "snippet": "The use of such words as OK, YES, Tick, Compliant etc. will be considered non-responsive."
+    }
+   },
+   {
+    "value": "Typed or indelible ink; alterations initialled by the signatory",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 16,
+     "snippet": "The original and all copies of the Tender shall be typed or written in indelible ink"
+    }
+   },
+   {
+    "value": "Price schedule in indelible ink; alterations initialled",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 59,
+     "snippet": "in indelible ink, and any alterations necessary due to errors, etc., shall be initialed by the"
+    }
+   },
+   {
+    "value": "Mark confidential business information 'CONFIDENTIAL'",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 15,
+     "snippet": "information in their Tenders which is con"
+    }
+   }
+  ],
+  "language": {
+   "value": "English",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 11,
+    "snippet": "shall be written in English Language"
+   }
+  },
+  "currency": {
+   "value": "Kenya Shillings only, same currency throughout",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 26,
+    "snippet": "Prices shall be quoted in Kenya Currency. Please use same currency throughout the"
+   }
+  },
+  "address": {
+   "value": "Managing Director, Kenya Reinsurance Corporation Ltd, P.O. Box 30271-00100 Nairobi; Reinsurance Plaza, Aga Khan Walk & Taifa Road, 16th floor",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 26,
+    "snippet": "Reinsurance Plaza, along Aga Khan Walk & Taifa Road, 16th floor."
+   }
+  },
+  "clarification_channel": {
+   "value": "E-mail [contact removed] (tel [contact removed]); Kenya Re answers all tenderers individually",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 25,
+    "snippet": "The Kenya Re shall forward the response to all the individual tenderers"
+   }
+  }
+ },
+ "lots": [
+  {
+   "lot_no": "1",
+   "title": {
+    "value": "Single contract: CRM system supply, installation, commissioning and maintenance",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 25,
+     "snippet": "The number and identification of lots (contracts) comprising this Invitation for Tenders is:"
+    },
+    "note": "TDS value is '[N/A' - no lots."
+   },
+   "scope": "Whole tender, one contract, one supplier for all items.",
+   "rules": [
+    {
+     "value": "All items to one bidder (only one bidder awarded)",
+     "cite": {
+      "file": "1796792169861-rfp.pdf.txt",
+      "page": 26,
+      "snippet": "The lowest Evaluated Bidders shall be awarded to supply all Items (Only one"
+     }
+    }
+   ]
+  }
+ ],
+ "requirements": [
+  {
+   "stage": "MANDATORY",
+   "code": "T1-1",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Bid documents: one original and one copy",
+   "normalised": {
+    "original": 1,
+    "copies": 1
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "bid set"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 28,
+    "snippet": "One Original & and One Copy"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-2",
+   "requirement_type": "REGISTRATION_CERT",
+   "text": "Certificate of Incorporation",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Certificate of Incorporation"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 28,
+    "snippet": "Bidders should provide their Certificate of Incorporation."
+   },
+   "confidence": 0.95,
+   "issuer": "BRS/eCitizen"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-3",
+   "requirement_type": "TAX_COMPLIANCE",
+   "text": "Valid and current KRA Tax Compliance Certificate",
+   "normalised": {
+    "must_be_valid_on": "closing_date"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "KRA Tax Compliance Certificate"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 28,
+    "snippet": "Valid and Current Tax Compliance - Certificate from the Kenya Revenue"
+   },
+   "confidence": 0.95,
+   "issuer": "KRA"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-4",
+   "requirement_type": "CR12_DIRECTORS",
+   "text": "Copy of CR12 (directors, beneficial owners, proprietor or partners) issued within the last one year",
+   "normalised": {
+    "issued_within_months": 12
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "CR12"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 28,
+    "snippet": "issued within the last one year and showing the list of directors"
+   },
+   "confidence": 0.95,
+   "issuer": "BRS/eCitizen"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-5",
+   "requirement_type": "FORM_OF_TENDER_SIGNED",
+   "text": "Form of Tender in the format provided, filled, signed and stamped",
+   "normalised": {
+    "signed": true,
+    "stamped": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Form of Tender (Section IV)"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 28,
+    "snippet": "Fill and submit the Form of Tender in the format provided duly filled"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-6",
+   "requirement_type": "PRICE_SCHEDULE",
+   "text": "Price Schedule filled and submitted in the format provided",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Price Schedule Form",
+    "Table 4 Financial Proposal"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 28,
+    "snippet": "Must fill and submit the Price Schedule applicable in the format provided."
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-7",
+   "requirement_type": "CLIENT_REFERENCES",
+   "text": "3 recommendation letters on official letterheads for successful implementations of the proposed product in the financial industry, with contact persons; at least 2 from insurance (one preferably reinsurance); all implemented within the last 5 years",
+   "normalised": {
+    "count": 3,
+    "min_insurance": 2,
+    "preferred_reinsurance": 1,
+    "within_years": 5,
+    "sector": "financial",
+    "product": "proposed product"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "reference letters on client letterhead with contact person"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 28,
+    "snippet": "Provide 3 recommendation letters on official letterheads for successful"
+   },
+   "confidence": 0.95,
+   "issuer": "clients"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-8",
+   "requirement_type": "DEMO_PRESENTATION",
+   "text": "Free proof of concept or demo of the product's insurance/reinsurance features if need be; use cases shared 1 week before the demo",
+   "normalised": {
+    "free": true,
+    "notice_days": 7,
+    "conditional": "if need be"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "POC/demo"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 28,
+    "snippet": "Bidder should provide a free POC or demo to showcase the relevant"
+   },
+   "confidence": 0.8
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-9",
+   "requirement_type": "MANUFACTURER_AUTHORISATION",
+   "text": "Valid manufacturer/distributor authorisation, dealership or vendor partnership for the proposed platform (MAF or partnership)",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "MAF",
+    "OEM partnership certificate"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 28,
+    "snippet": "Valid manufacturer/distributor authorization, manufacturer dealership or"
+   },
+   "confidence": 0.95,
+   "issuer": "OEM"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-10",
+   "requirement_type": "TENDER_SECURITY",
+   "text": "Tender security KES 600,000 as a guarantee by an IRA-licensed insurer (listed by PPRA) or by a CBK-licensed financial institution, valid 154 days from tender closure",
+   "normalised": {
+    "amount_kes": 600000,
+    "validity_days": 154,
+    "valid_from": "closing_date",
+    "forms": [
+     "insurance guarantee",
+     "bank/financial institution guarantee"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "tender security guarantee (original)"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 28,
+    "snippet": "Tender Security of Kenya Shillings Six Hundred Thousand"
+   },
+   "confidence": 0.8,
+   "issuer": "bank (CBK-licensed) or insurer (IRA-licensed)"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-11",
+   "requirement_type": "CERT_INDEPENDENT_TENDER_DETERMINATION",
+   "text": "Certificate of Independent Tender Determination, filled, signed and stamped",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Certificate of Independent Tender Determination"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 28,
+    "snippet": "Duly filled signed and stamped Certificate of independent tender"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-12(i)",
+   "requirement_type": "SELF_DECLARATION_NOT_DEBARRED",
+   "text": "Self-declaration (SD1) that the tenderer is not debarred under PPADA 2015",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form SD1"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 28,
+    "snippet": "person/tenderer is not debarred in the matter of the public"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-12(ii)",
+   "requirement_type": "SELF_DECLARATION_NO_CORRUPTION",
+   "text": "Self-declaration (SD2) that the tenderer will not engage in corrupt or fraudulent practice",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form SD2"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 28,
+    "snippet": "person/tenderer will not engage in any corrupt or fraudulent practice"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-12(iii)",
+   "requirement_type": "SELF_DECLARATION_ETHICS",
+   "text": "Declaration and commitment to the Code of Ethics (witnessed)",
+   "normalised": {
+    "witness": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Declaration and Commitment to the Code of Ethics"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 28,
+    "snippet": "Duly filled signed and stamped declaration and commitment to the"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-13",
+   "requirement_type": "TENDERER_INFORMATION_FORM",
+   "text": "Tenderer Information Form, filled, signed and stamped",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Tenderer Information Form"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 29,
+    "snippet": "Duly filled signed and stamped Tenderer Information Form in the format"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-14",
+   "requirement_type": "CONFIDENTIAL_BUSINESS_QUESTIONNAIRE",
+   "text": "Confidential Business Questionnaire, filled, signed and stamped",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Confidential Business Questionnaire"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 29,
+    "snippet": "Duly filled signed and stamped Confidential Business Questionnaire in"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "T1-15",
+   "requirement_type": "PAGINATION_SERIALISATION",
+   "text": "Bid serialised to the last page (PPADA s.74(1)(i)), properly bound, numeric pagination 1..n",
+   "normalised": {
+    "numbering": "1..n",
+    "binding": [
+     "spiral",
+     "perfect",
+     "case bound"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "bound, paginated bid"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 29,
+    "snippet": "The bid document must be serialized up to the last page as articulated in the"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "TDS-ITT3.11a",
+   "requirement_type": "ICTA_ACCREDITATION",
+   "text": "Tenderers to be registered with the ICT Authority (category and grade not stated)",
+   "normalised": {
+    "category": null,
+    "grade": null
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "ICTA accreditation certificate"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 25,
+    "snippet": "registered with - Information Communication"
+   },
+   "confidence": 0.7,
+   "issuer": "ICTA"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "TDS-ITT3.11b",
+   "requirement_type": "CA_LICENCE",
+   "text": "Tenderers to be registered with the Communications Authority of Kenya (licence category not stated)",
+   "normalised": {
+    "licence_category": null
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "CA licence"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 25,
+    "snippet": "Technology Authority and Communication Authority of Kenya."
+   },
+   "confidence": 0.65,
+   "issuer": "Communications Authority of Kenya"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "TDS-ITT17.1",
+   "requirement_type": "BID_VALIDITY",
+   "text": "Tender valid 120 days from the submission deadline; shorter validity is rejected",
+   "normalised": {
+    "days": 120,
+    "from": "submission_deadline"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Form of Tender (validity statement)"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 25,
+    "snippet": "The Tender validity period shall be 120 days."
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITT19.3",
+   "requirement_type": "POWER_OF_ATTORNEY",
+   "text": "Written authorisation of the signatory attached to the tender",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "power of attorney / board resolution"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 16,
+    "snippet": "shall be signed by a person duly authorized to sign on behalf of the Tenderer. This authorization shall consist of a written"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITT3.7",
+   "requirement_type": "SELF_DECLARATION_NOT_DEBARRED",
+   "text": "Tenderer must not be debarred by PPRA (list on www.ppra.go.ke)",
+   "normalised": {
+    "check": "PPRA debarment list"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "PPRA debarred list check",
+    "Form SD1"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 25,
+    "snippet": "A list of debarred firms and individuals is available on the PPRA"
+   },
+   "confidence": 0.85,
+   "issuer": "PPRA"
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A1",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Unified customer view combining data from multiple sources across all touchpoints; give examples",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 30,
+    "snippet": "data from multiple sources to provide a unified and complete view of customers"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A2",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Native out-of-the-box insurance/reinsurance data model (policies, coverages, claims, treaties)",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 30,
+    "snippet": "the-box data model for insurance and reinsurance operations"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A3",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Entire view of cedant and broker interactions from initiation to premium payment, claims settlement and renewals with real-time balances",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 30,
+    "snippet": "a cedant’s and broker’s interactions from initiation to payment of premiums"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A4",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "360-degree view of cedant/broker relationship across policies, treaties, claims, communications",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 31,
+    "snippet": "view of a cedant or broker relationship across policies, treaties, claims and communications"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A5",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Multi-level organisational hierarchies without custom object design",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 31,
+    "snippet": "represent multi-level organizational hierarchies"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A6",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Cross-department collaboration on the same stakeholder without disconnected records",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 31,
+    "snippet": "departments to collaborate around the same stakeholder or engagement without creating disconnected records"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A7",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Out-of-the-box integration governance, monitoring and error handling",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 31,
+    "snippet": "The platform should provide out-of-the-box integration governance, monitoring and error handling"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A8",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Real-time and batch integrations with actuarial, reserving or regulatory systems",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 31,
+    "snippet": "batch integrations with external actuarial, reserving or regulatory systems"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A9",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Native integration architecture for rating engines, reinsurance systems, payment processors, regulatory reporting tools",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 31,
+    "snippet": "native integration architecture for connecting to external rating engines"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A10",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Pre-built connectors/accelerators for insurance systems (policy admin, bordereaux, SWIFT)",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 31,
+    "snippet": "pre-built connectors or accelerators for insurance- industry systems"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A11",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Built-in integration governance, monitoring and error handling (repeat of A7)",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 31,
+    "snippet": "The platform should offer built-in integration governance, monitoring and error handling"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A12",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Integrated case management, alerts and notifications",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 31,
+    "snippet": "The platform should provide integrated case management, alerts and notifications."
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A13",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Engagement summaries of emails and tasks with actions and timelines",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 31,
+    "snippet": "engagement summaries of emails and tasks, with actions and timelines"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A14",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Integrated reports and operational dashboards with drill-down",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 31,
+    "snippet": "integrated reports and operational dashboards with drill-down features"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A15",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Secure portal for external customers, cedants and agents",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 32,
+    "snippet": "secure portal through which external customers, cedants and agents can collaborate"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A16",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "AI-enabled relationship management and BI incl. agent-assisted workflows and autonomous AI agents",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 32,
+    "snippet": "AI-enabled relationship management and business intelligence, including agent- assisted workflows"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A17",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Task and follow-up management linked to cases",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 32,
+    "snippet": "Task & Follow-up Management Enable task assignment, due dates, and reminders linked to cases."
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A18",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Service reports (volumes, case types, SLA performance, resolution rates)",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 32,
+    "snippet": "Service Reports Generate reports on service volumes, case types, SLA"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A19",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Supervisor dashboard (escalations, overdue tickets, workload)",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 32,
+    "snippet": "Supervisor Dashboard Supervisors should see escalated cases, overdue tickets"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A20",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Case history and notes recorded and timestamped",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 32,
+    "snippet": "Case History & Notes All actions, communications, and notes related to a case"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A21",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Stakeholder profile management with full engagement history",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 32,
+    "snippet": "Profile Management Maintain stakeholder profiles and show their complete engagement history"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A22",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Communication tracking (email/SMS/calls) within each case",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 32,
+    "snippet": "Communication Tracking Log inbound and outbound communications (email/SMS/calls)"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A23",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Audit trail of all user activity and case history",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 32,
+    "snippet": "Audit Trail Track all user activity and case history for accountability."
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A24",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Role-based access control",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 32,
+    "snippet": "Role-Based Access Control Restrict access to features and cases based on user roles."
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A25",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Mobile-friendly interface",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 32,
+    "snippet": "Mobile-Friendly Interface CRM should be accessible and usable on mobile devices."
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A26",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Customer feedback/satisfaction rating after case closure",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 32,
+    "snippet": "Customer Feedback Collection Allow feedback or satisfaction rating after case closure"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A27",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Lead scoring by behaviour and engagement",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 32,
+    "snippet": "Lead Scoring Automatically assign scores to leads based on behavior and engagement levels."
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A28",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Internal referral workflow across departments without losing history",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 33,
+    "snippet": "Internal Referral Workflow Users should be able to refer cases internally to another department"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A29",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Web-based access via modern browsers with secure remote access",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 33,
+    "snippet": "Web-Based Access CRM should be accessible via modern web browsers and support secure remote access."
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A30",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Deployment on cloud and on-premise within Kenya Re infrastructure",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 33,
+    "snippet": "Allow deployment on cloud and On- Premise within KenyaRe’s internal infrastructure."
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A31",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Configurable many-to-many stakeholder relationship mapping without custom coding",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 33,
+    "snippet": "configurable many-to-many stakeholder relationship mapping and relationship intelligence"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A32",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Metadata-driven configuration so business users create entities, workflows, forms, dashboards without development",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 33,
+    "snippet": "metadata-driven configuration enabling business users to create entities, relationships, workflows"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A33",
+   "requirement_type": "TECH_SPEC_COMPLIANCE",
+   "text": "Certified enterprise application marketplace with at least 5,000 third-party extensions",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A",
+    "min_marketplace_extensions": 5000
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 33,
+    "snippet": "certified enterprise application marketplace with at least 5,000 third-party business extensions"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A34",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Embedded AI across CRM, analytics, forecasting, engagement, workflow without separate AI platforms",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 33,
+    "snippet": "embedded AI capabilities across CRM, analytics, forecasting, stakeholder engagement"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "A35",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Declarative workflow automation: at least 80% of processes configurable graphically",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "A",
+    "min_declarative_pct": 80
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 33,
+    "snippet": "declarative workflow automation where at least 80% of business processes can be configured"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "B1",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Amounts in original transaction currency (KES, USD, EUR, GBP, others) stored per record",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "B"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 34,
+    "snippet": "premium, claim, payment and balance amounts in their original transaction currency"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "B2",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Simultaneous reporting in KES and reporting currencies with dated, versioned exchange rates",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "B"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 34,
+    "snippet": "report simultaneously in the functional currency (KES) and in one or more reporting currencies"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "B3",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Import daily exchange rates (incl. CBK), manual overrides with approval and audit trail",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "B"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 34,
+    "snippet": "import and maintain daily exchange rates from approved sources"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "B4",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Unrealised FX revaluation of open balances; month/quarter/year-end reconciliation",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "B"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 34,
+    "snippet": "unrealized foreign- exchange revaluation of open balances"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "B5",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Real-time balances and ageing per counterparty in original and reporting currency",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "B"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 34,
+    "snippet": "real-time balances and ageing per counterparty"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "B6",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Per-currency rounding and decimal-precision rules",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "B"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 34,
+    "snippet": "rounding and decimal-precision rules and be configured per currency"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "B7",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Account statements for cedants/brokers in settlement currency showing rate applied",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "B"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 34,
+    "snippet": "account statements for cedants and brokers in their settlement currency"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "C1",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Connect to core reinsurance system and KYC module via documented APIs, real-time and batch; core stays source of truth",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "C"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 34,
+    "snippet": "connect to the core reinsurance system and KYC module through documented APIs"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "C2",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Native/certified connectors for Oracle DB and Oracle ERP/finance; state versions, methods, licensing",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "C"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 35,
+    "snippet": "native or certified connectors for Oracle databases and Oracle ERP/finance applications"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "C3",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Hybrid architecture with private connectivity (VPN, private link, API gateway)",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "C"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 35,
+    "snippet": "hybrid architecture in which on-premises systems and cloud-hosted services are integrated securely"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "C4",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Integration middleware/messaging with monitoring, retry, dead-letter handling",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "C"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 35,
+    "snippet": "integration middleware or messaging support"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "C5",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Single customer master identifier with sync, source-of-truth and conflict rules",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "C"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 35,
+    "snippet": "single customer master identifier across systems"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "C6",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Integrate with Office 365, Oracle EBS, SICS, calendar, Laserfiche ECM, Active Directory, SSO (SAML/OIDC), PBX",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "C"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 35,
+    "snippet": "Office 365), Oracle EBS suite, SICS database and application, calendar, Laserfiche ECM"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "C7",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Sandbox environments, API documentation and integration test tools during implementation",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "C"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 35,
+    "snippet": "sandbox environments, API documentation and integration test tools"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "C8",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Versioned APIs with backward compatibility and deprecation policy",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "C"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 35,
+    "snippet": "versioned APIs with backward compatibility and a documented deprecation policy"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "C9",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "SLA configuration of response/resolution timelines per service charter",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "C"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 35,
+    "snippet": "SLA Configuration - The solution should allow configuration of response/resolution timelines"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "C10",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Auto-escalation of unresolved cases after SLA deadline",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "C"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 35,
+    "snippet": "auto-escalate unresolved cases to supervisors after the SLA deadline is missed"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "C11",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Native Microsoft 365, Outlook, Teams, SharePoint, Entra ID integration",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "C"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 35,
+    "snippet": "native Microsoft 365, Outlook, Teams, SharePoint and Microsoft Entra ID integration"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "C12",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Native partner, broker and stakeholder portals on the same security and data model",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "C"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 35,
+    "snippet": "native partner, broker and stakeholder portals using the same security and data model"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "D1",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Hosting in approved in-region or in-country cloud with contractual data, backup, log and support-access residency",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "D"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 36,
+    "snippet": "hosted in an approved in-region or in-country cloud location"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "D2",
+   "requirement_type": "DATA_PROTECTION_REGISTRATION",
+   "text": "Kenya Data Protection Act 2019 compliance: controller/processor roles, DPA, data-subject rights, breach notification",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "D"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 36,
+    "snippet": "comply with the Kenya Data Protection Act, 2019"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "D3",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Support IRA and CBK reporting and audit obligations with configurable retention",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "D"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 36,
+    "snippet": "reporting and audit obligations to the Insurance Regulatory Authority and the Central Bank of Kenya"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "D4",
+   "requirement_type": "CERTIFICATION_ISO",
+   "text": "OEM holds current ISO/IEC 27001 or SOC 2 Type II; encryption at rest/in transit; customer-managed keys",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "D"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response",
+    "OEM ISO/IEC 27001 certificate or SOC 2 Type II report"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 36,
+    "snippet": "hold current ISO/IEC 27001 certification or a SOC 2 Type II report"
+   },
+   "confidence": 0.9,
+   "issuer": "OEM"
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "D5",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "RBAC, segregation of duties, periodic access reviews, immutable audit logs",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "D"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 36,
+    "snippet": "segregation of duties, periodic access reviews and immutable audit logs"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "D6",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Unified record-, field- and role-level security across CRM, portals, workflows, analytics, mobile",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "D"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 36,
+    "snippet": "unified security model with record-level, field-level and role- based access controls"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "E1",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "About 200 named users and tens of millions of records without degradation, evidenced by reference deployments",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "E",
+    "named_users": 200
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response",
+    "reference deployments"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 37,
+    "snippet": "approximately 200 named users and tens of millions of customer records"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "E2",
+   "requirement_type": "SUPPORT_SLA",
+   "text": "Minimum 99.5% availability with service credits",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "E",
+    "availability_pct": 99.5
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 37,
+    "snippet": "minimum system availability level of 99.5%, with service credits for breaches"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "E3",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Acceptable response times for users in Africa, Middle East, Europe, Asia, Latin America; explain if cloud",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "E"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 37,
+    "snippet": "acceptable response times for users in Africa, the Middle East, Europe, Asia and Latin America"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "E4",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "State backup and DR arrangements including RPO and RTO",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "E"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 37,
+    "snippet": "backup and disaster- recovery arrangements, including the recovery point objective (RPO)"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "E5",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Proven multi-tenant cloud architecture for regulated financial institutions in multiple jurisdictions",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "E"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 37,
+    "snippet": "proven multi-tenant cloud architecture supporting regulated financial institutions"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "E6",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "Evidence of deployments in at least five insurance, reinsurance, banking or financial institutions",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "E",
+    "count": 5,
+    "sector": [
+     "insurance",
+     "reinsurance",
+     "banking",
+     "financial services"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Table 2 vendor response",
+    "reference deployments"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 37,
+    "snippet": "successful deployments in at least five insurance, reinsurance, banking or financial services institutions"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "F1",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Efficiency outcome: workflow automation and turnaround tracking (screenshot)",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "F",
+    "evidence": "screenshot of sample dashboard/report"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response",
+    "screenshot"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 37,
+    "snippet": "Efficiency: The solution should reduce manual steps through workflow automation"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "F2",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Revenue growth outcome: renewals, cross-sell, share of wallet, retention per counterparty (screenshot)",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "F",
+    "evidence": "screenshot of sample dashboard/report"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response",
+    "screenshot"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 38,
+    "snippet": "Revenue growth: The solution should show renewals, cross-sell opportunities, share of wallet"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "F3",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Relationship quality: 360 history, follow-ups, relationship health indicator (screenshot)",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "F",
+    "evidence": "screenshot of sample dashboard/report"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response",
+    "screenshot"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 38,
+    "snippet": "Relationship quality: The solution should provide a 360° interaction history"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "F4",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Compliance/risk visibility: KYC status with expiry alerts, exposure by counterparty, exceptions (screenshot)",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "F",
+    "evidence": "screenshot of sample dashboard/report"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response",
+    "screenshot"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 38,
+    "snippet": "show KYC status with expiry alerts, exposure by counterparty"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "F5",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Management and Board reporting: executive dashboards with drill-down (screenshot)",
+   "normalised": {
+    "answer": "YES/NO + substantive explanation",
+    "section": "F",
+    "evidence": "screenshot of sample dashboard/report"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Table 2 vendor response",
+    "screenshot"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 38,
+    "snippet": "Management and Board reporting: The solution should provide executive dashboards"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "TS-1",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "Firm experience, last 5 years: three similar insurance/reinsurance projects, 5 marks each; background checks",
+   "normalised": {
+    "count": 3,
+    "within_years": 5,
+    "sector": [
+     "insurance",
+     "reinsurance"
+    ],
+    "points_each": 5
+   },
+   "is_pass_fail": false,
+   "max_score": 15,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "project details",
+    "reference letters/contacts"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 38,
+    "snippet": "Evidence based skillset in undertaking three (3) similar projects by"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "TS-2",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Project methodology and plan: Gantt work plan (5), methodology and risk management (3), resource allocation, roles and reporting lines (2)",
+   "normalised": {
+    "gantt": 5,
+    "methodology_risk": 3,
+    "resources_roles": 2
+   },
+   "is_pass_fail": false,
+   "max_score": 10,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Gantt chart",
+    "methodology",
+    "risk plan",
+    "org chart"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 38,
+    "snippet": "Detailed work plan in the form of a Gantt chart. 5 Marks"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "TS-3",
+   "requirement_type": "KEY_STAFF",
+   "text": "Project Manager: degree in CS/IT/Engineering (2); 10+ yrs IT incl. 5 yrs managing CRM implementations, CV with 3 projects (6); PRINCE2/PMI or equivalent (2)",
+   "normalised": {
+    "role": "Project Manager",
+    "min_years": 10,
+    "min_crm_years": 5,
+    "projects": 3,
+    "certs": [
+     "PRINCE2",
+     "PMI"
+    ]
+   },
+   "is_pass_fail": false,
+   "max_score": 10,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CV",
+    "degree",
+    "PM certificate"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 39,
+    "snippet": "Must have at least 10 years of experience in IT, including 5 years managing CRM systems"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "TS-4",
+   "requirement_type": "KEY_STAFF",
+   "text": "System designer/developer/architect: degree (2); systems development certification e.g. CTA, CAA (5); CV with 3 CRM/API/integration projects (3)",
+   "normalised": {
+    "role": "System Architect",
+    "certs": [
+     "Certified Technical Architect",
+     "Certified Application Architect"
+    ],
+    "projects": 3
+   },
+   "is_pass_fail": false,
+   "max_score": 10,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CV",
+    "degree",
+    "architect certification"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 39,
+    "snippet": "Certified Technical Architect (CTA) Certified Application Architect (CAA)"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "TS-5",
+   "requirement_type": "KEY_STAFF",
+   "text": "Certified Integration Specialist: degree (2); database (Oracle, MS SQL) or integration certification (2); 3+ yrs (3); three insurance/reinsurance references (3)",
+   "normalised": {
+    "role": "Integration Specialist",
+    "min_years": 3,
+    "references": 3
+   },
+   "is_pass_fail": false,
+   "max_score": 10,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CV",
+    "degree",
+    "database/integration certificate",
+    "references"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 39,
+    "snippet": "Relevant database certifications (e.g. Oracle, MS SQL), Integration"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "TS-6",
+   "requirement_type": "KEY_STAFF",
+   "text": "Functional Consultant: degree in Business IT, Insurance or Finance (2); Service Cloud Consultant certification (2); 3+ yrs (3); three insurance/reinsurance references (3)",
+   "normalised": {
+    "role": "Functional Consultant",
+    "min_years": 3,
+    "certs": [
+     "Service Cloud Consultant"
+    ],
+    "references": 3
+   },
+   "is_pass_fail": false,
+   "max_score": 10,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CV",
+    "degree",
+    "Service Cloud Consultant certificate",
+    "references"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 39,
+    "snippet": "Service Cloud Consultant certification (2marks)"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "TS-7",
+   "requirement_type": "KEY_STAFF",
+   "text": "Data Migration Specialist: degree in ICT, Statistics, Data Science (2); Data Architect or equivalent certification (2); 3+ yrs (3); three insurance/reinsurance references (3)",
+   "normalised": {
+    "role": "Data Migration Specialist",
+    "min_years": 3,
+    "references": 3
+   },
+   "is_pass_fail": false,
+   "max_score": 10,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CV",
+    "degree",
+    "data architect certificate",
+    "references"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 39,
+    "snippet": "Data Architect or equivalent certification (2 Marks)"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "G2",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Native financial services/reinsurance data model as standard functionality; brief technical explanation and screenshots; demonstrated at demo stage",
+   "normalised": {
+    "evidence": [
+     "explanation",
+     "screenshots"
+    ],
+    "demo_pass_fail": true
+   },
+   "is_pass_fail": false,
+   "max_score": 5,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "technical explanation",
+    "screenshots"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 39,
+    "snippet": "Native financial services/reinsurance data model delivered as"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "G3",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Configurable 360-degree stakeholder relationship model, many-to-many; brief technical explanation and screenshots; demonstrated at demo stage",
+   "normalised": {
+    "evidence": [
+     "explanation",
+     "screenshots"
+    ],
+    "demo_pass_fail": true
+   },
+   "is_pass_fail": false,
+   "max_score": 5,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "technical explanation",
+    "screenshots"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 39,
+    "snippet": "Configurable 360-degree stakeholder relationship model"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "G4",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Certified enterprise marketplace with more than 5,000 applications and extensions; brief technical explanation and screenshots; demonstrated at demo stage",
+   "normalised": {
+    "evidence": [
+     "explanation",
+     "screenshots"
+    ],
+    "demo_pass_fail": true
+   },
+   "is_pass_fail": false,
+   "max_score": 3,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "technical explanation",
+    "screenshots"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 40,
+    "snippet": "Access to a certified enterprise marketplace with more than"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "G5",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "At least 80% of workflows, reports, data model extensions by declarative configuration; brief technical explanation and screenshots; demonstrated at demo stage",
+   "normalised": {
+    "evidence": [
+     "explanation",
+     "screenshots"
+    ],
+    "demo_pass_fail": true
+   },
+   "is_pass_fail": false,
+   "max_score": 3,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "technical explanation",
+    "screenshots"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 40,
+    "snippet": "Minimum 80% of workflows, reports and data model"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "G6",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Embedded native AI across CRM, workflow, analytics and forecasting; brief technical explanation and screenshots; demonstrated at demo stage",
+   "normalised": {
+    "evidence": [
+     "explanation",
+     "screenshots"
+    ],
+    "demo_pass_fail": true
+   },
+   "is_pass_fail": false,
+   "max_score": 3,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "technical explanation",
+    "screenshots"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 40,
+    "snippet": "Embedded native AI across CRM, workflow, analytics and"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "G7",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Native financial services/reinsurance data model (duplicate of G2); brief technical explanation and screenshots; demonstrated at demo stage",
+   "normalised": {
+    "evidence": [
+     "explanation",
+     "screenshots"
+    ],
+    "demo_pass_fail": true
+   },
+   "is_pass_fail": false,
+   "max_score": 3,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "technical explanation",
+    "screenshots"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 40,
+    "snippet": "G7 Native financial services/reinsurance data model delivered as"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "G8",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Configurable 360-degree stakeholder relationship model (duplicate of G3); brief technical explanation and screenshots; demonstrated at demo stage",
+   "normalised": {
+    "evidence": [
+     "explanation",
+     "screenshots"
+    ],
+    "demo_pass_fail": true
+   },
+   "is_pass_fail": false,
+   "max_score": 3,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "technical explanation",
+    "screenshots"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 40,
+    "snippet": "G8 Configurable 360-degree stakeholder relationship model"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "K1",
+   "requirement_type": "DEMO_PRESENTATION",
+   "text": "Bidders scoring above 80/100 demo the Section G functional areas; failing any G section disqualifies",
+   "normalised": {
+    "threshold": 80,
+    "comparison": "above",
+    "scope": "Section G"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "live demo"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 40,
+    "snippet": "Bidders who score above 80/100 technical score will be"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "TP-PASS",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "Technical pass mark 80/100 to proceed to demo",
+   "normalised": {
+    "pass_mark": 80,
+    "out_of": 100
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 40,
+    "snippet": "Pass mark: 80/ 100 will proceed to demo evaluation"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "PS",
+   "requirement_type": "PRICE_SCHEDULE",
+   "text": "Price schedule: annual cloud licences for about 60 named users with edition and product per line, modules, integration/API licences, sandboxes, vendor support plan, data storage/hosting, admin training (5), implementation lump sum, annual support after warranty, user training (about 60 users)",
+   "normalised": {
+    "named_users": 60,
+    "price_basis": "per year incl. VAT",
+    "lines": 10
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Price Schedule Form"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 58,
+    "snippet": "Quote recurring cloud licence costs for approximately 60 named users."
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "T4",
+   "requirement_type": "PRICE_SCHEDULE",
+   "text": "Financial Proposal Table 4: bid sum total for one year incl. VAT, transferred to the Form of Tender",
+   "normalised": {
+    "period": "one year",
+    "incl_vat": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Table 4"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 60,
+    "snippet": "BID SUM TOTAL FOR ONE YEAR (INCL VAT)"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "ITT31.1",
+   "requirement_type": "CURRENCY_TAX",
+   "text": "Prices in Kenya Shillings, inclusive of all applicable Kenyan taxes; foreign currency not allowed",
+   "normalised": {
+    "currency": "KES",
+    "incl_vat": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 60,
+    "snippet": "including all applicable Kenyan taxes"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "C-PRICE",
+   "requirement_type": "AWARD_METHOD",
+   "text": "Lowest evaluated price among bidders passing mandatory, technical, demo and site evaluations",
+   "normalised": {
+    "basis": "lowest_evaluated_price",
+    "gates": [
+     "mandatory",
+     "technical>=80",
+     "demo",
+     "site_visit"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 41,
+    "snippet": "provides the lowest evaluated price will be considered for award"
+   },
+   "confidence": 0.75
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "SITE",
+   "requirement_type": "SITE_VISIT_OFFICE",
+   "text": "Reference site visits and reference checks on sites in the recommendation letters, physically; pass/fail",
+   "normalised": {
+    "pass_fail": true,
+    "basis": "recommendation letters"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "reference sites",
+    "client contacts"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 40,
+    "snippet": "bidder will be evaluated on reference sites indicated in the"
+   },
+   "confidence": 0.95,
+   "issuer": "clients"
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "DD",
+   "requirement_type": "DUE_DILIGENCE",
+   "text": "Award subject to due diligence post-qualification on understanding and technical capacity",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "due diligence"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 40,
+    "snippet": "Award will be subject to due diligence post qualification."
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "ITT37",
+   "requirement_type": "DUE_DILIGENCE",
+   "text": "Post-qualification on documentary evidence of the tenderer itself (not affiliates or subcontractors)",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "documents submitted under ITT 15/16"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 22,
+    "snippet": "The determination shall not take into consideration the quali"
+   },
+   "confidence": 0.8
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "ITT3.12",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "JV tenderers must obtain Competition Authority exemption as a condition of award and signature (TDS: JV N/A)",
+   "normalised": {
+    "applies_if": "JV"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "JV_MEMBER",
+   "evidence": [
+    "Competition Authority exemption"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 9,
+    "snippet": "JVs will be required to seek for exemption from the Competition Authority."
+   },
+   "confidence": 0.6,
+   "issuer": "Competition Authority of Kenya"
+  }
+ ],
+ "evaluation": {
+  "method": "LOWEST_EVALUATED",
+  "stages": [
+   {
+    "value": "Preliminary examination: 15 mandatory documents, pass/fail",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 28,
+     "snippet": "Tenderers are required to submit copies of the following MANDATORY DOCUMENTS which will be used during"
+    }
+   },
+   {
+    "value": "Technical specification compliance, Yes/No, Sections A-F",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 30,
+     "snippet": "TECHNICAL SPECIFICATION (COMPLIANCE YES/NO)"
+    }
+   },
+   {
+    "value": "Technical evaluation, marked section, out of 100, pass 80",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 38,
+     "snippet": "TECHNICAL EVALUATION (MARKED SECTION)"
+    }
+   },
+   {
+    "value": "Demo of Section G, pass/fail",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "Demo evaluation will be a pass or fail, bidder who passes"
+    }
+   },
+   {
+    "value": "Reference site visits and reference checks, pass/fail",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "Site visit and reference checks"
+    }
+   },
+   {
+    "value": "Financial evaluation for bidders passing technical and demo",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "Proceeds only for bidders meeting the technical pass mark"
+    }
+   },
+   {
+    "value": "Due diligence post-qualification before award",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "Award will be subject to due diligence post qualification."
+    }
+   }
+  ],
+  "technical_pass_mark": {
+   "value": 80,
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 40,
+    "snippet": "Pass mark: 80/ 100 will proceed to demo evaluation"
+   },
+   "note": "Demo row says 'score above 80/100'; the stage table says pass mark 80/100."
+  },
+  "weights": null,
+  "criteria": [
+   {
+    "code": "TS-1",
+    "criterion": "Experience of the firm in the last five years (three similar insurance/reinsurance projects)",
+    "max_points": 15,
+    "how_scored": "5 marks per similar insurance/reinsurance project, up to 3 projects; background checks",
+    "how_to_max": "Three documented CRM projects in insurance/reinsurance completed within 5 years, with details and verifiable client contacts",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 38,
+     "snippet": "Experience of the firm in the last five (5) years – Evidence based."
+    }
+   },
+   {
+    "code": "TS-2",
+    "criterion": "Project methodology and plan",
+    "max_points": 10,
+    "how_scored": "Gantt work plan 5; methodology and risk management 3; resources, roles and reporting lines 2",
+    "how_to_max": "Detailed Gantt chart, implementation methodology with risk register, staffing/RACI and reporting lines",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 38,
+     "snippet": "Methodology of implementation and Risk Management approach. 3"
+    }
+   },
+   {
+    "code": "TS-3",
+    "criterion": "Project Manager",
+    "max_points": 10,
+    "how_scored": "Degree 2; 10 yrs IT incl. 5 yrs CRM implementations and CV with 3 projects 6; PRINCE2/PMI 2",
+    "how_to_max": "CS/IT/Engineering degree, 10+ yrs IT with 5+ yrs CRM project management, CV listing 3+ managed projects, PRINCE2/PMP",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 38,
+     "snippet": "The proposed Project Manager must have a bachelor’s or master’s degree"
+    }
+   },
+   {
+    "code": "TS-4",
+    "criterion": "System designer and developer / System Architect",
+    "max_points": 10,
+    "how_scored": "Degree 2; systems development certification (CTA, CAA etc.) 5; CV with 3 CRM/API/integration projects 3",
+    "how_to_max": "Degree plus CTA/CAA-type architect certification plus CV with 3 CRM, API and integration projects",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 39,
+     "snippet": "System designer and developer/System Architect"
+    }
+   },
+   {
+    "code": "TS-5",
+    "criterion": "Certified Integration Specialist",
+    "max_points": 10,
+    "how_scored": "Degree 2; database/integration certification 2; 3 yrs 3; three insurance/reinsurance references 3",
+    "how_to_max": "Degree, Oracle/MS SQL or integration certification, 3+ yrs, three completed insurance/reinsurance references",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 39,
+     "snippet": "Certified Integration Specialist"
+    }
+   },
+   {
+    "code": "TS-6",
+    "criterion": "Functional Consultant",
+    "max_points": 10,
+    "how_scored": "Degree 2; Service Cloud Consultant certification 2; 3 yrs 3; three insurance/reinsurance references 3",
+    "how_to_max": "Business IT/Insurance/Finance degree, Service Cloud Consultant certificate, 3+ yrs, three insurance/reinsurance references",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 39,
+     "snippet": "Degree in Business IT, Insurance or Finance (2 Marks)"
+    }
+   },
+   {
+    "code": "TS-7",
+    "criterion": "Data Migration Specialist",
+    "max_points": 10,
+    "how_scored": "Degree 2; Data Architect certification 2; 3 yrs 3; three insurance/reinsurance references 3",
+    "how_to_max": "ICT/Statistics/Data Science degree, data architect certification, 3+ yrs, three insurance/reinsurance references",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 39,
+     "snippet": "Degree in ICT, Statistics, Data Science (2 Marks)"
+    }
+   },
+   {
+    "code": "G2",
+    "criterion": "Native financial services/reinsurance data model as standard functionality",
+    "max_points": 5,
+    "how_scored": "Brief technical explanation and screenshots; full marks if shown as native/standard functionality; verified at demo",
+    "how_to_max": "Explanation plus screenshots of the native out-of-the-box feature in the proposed platform",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 39,
+     "snippet": "Native financial services/reinsurance data model delivered as"
+    }
+   },
+   {
+    "code": "G3",
+    "criterion": "Configurable 360-degree stakeholder relationship model, many-to-many",
+    "max_points": 5,
+    "how_scored": "Brief technical explanation and screenshots; full marks if shown as native/standard functionality; verified at demo",
+    "how_to_max": "Explanation plus screenshots of the native out-of-the-box feature in the proposed platform",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 39,
+     "snippet": "Configurable 360-degree stakeholder relationship model"
+    }
+   },
+   {
+    "code": "G4",
+    "criterion": "Certified enterprise marketplace with more than 5,000 applications and extensions",
+    "max_points": 3,
+    "how_scored": "Brief technical explanation and screenshots; full marks if shown as native/standard functionality; verified at demo",
+    "how_to_max": "Explanation plus screenshots of the native out-of-the-box feature in the proposed platform",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "Access to a certified enterprise marketplace with more than"
+    }
+   },
+   {
+    "code": "G5",
+    "criterion": "At least 80% of workflows, reports, data model extensions by declarative configuration",
+    "max_points": 3,
+    "how_scored": "Brief technical explanation and screenshots; full marks if shown as native/standard functionality; verified at demo",
+    "how_to_max": "Explanation plus screenshots of the native out-of-the-box feature in the proposed platform",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "Minimum 80% of workflows, reports and data model"
+    }
+   },
+   {
+    "code": "G6",
+    "criterion": "Embedded native AI across CRM, workflow, analytics and forecasting",
+    "max_points": 3,
+    "how_scored": "Brief technical explanation and screenshots; full marks if shown as native/standard functionality; verified at demo",
+    "how_to_max": "Explanation plus screenshots of the native out-of-the-box feature in the proposed platform",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "Embedded native AI across CRM, workflow, analytics and"
+    }
+   },
+   {
+    "code": "G7",
+    "criterion": "Native financial services/reinsurance data model (duplicate of G2)",
+    "max_points": 3,
+    "how_scored": "Brief technical explanation and screenshots; full marks if shown as native/standard functionality; verified at demo",
+    "how_to_max": "Explanation plus screenshots of the native out-of-the-box feature in the proposed platform",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "G7 Native financial services/reinsurance data model delivered as"
+    }
+   },
+   {
+    "code": "G8",
+    "criterion": "Configurable 360-degree stakeholder relationship model (duplicate of G3)",
+    "max_points": 3,
+    "how_scored": "Brief technical explanation and screenshots; full marks if shown as native/standard functionality; verified at demo",
+    "how_to_max": "Explanation plus screenshots of the native out-of-the-box feature in the proposed platform",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "G8 Configurable 360-degree stakeholder relationship model"
+    }
+   },
+   {
+    "code": "K1",
+    "criterion": "Demo evaluation of Section G functional areas",
+    "max_points": null,
+    "how_scored": "Pass/fail; failing any G section disqualifies",
+    "how_to_max": "Demonstrate every G item live on the proposed platform with the use cases shared a week before",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "Failing any of the G sections will lead to disqualification"
+    }
+   },
+   {
+    "code": "TABLE2",
+    "criterion": "Technical specification compliance (Sections A-F, Yes/No)",
+    "max_points": null,
+    "how_scored": "YES/NO per item by the evaluator; one-word answers non-responsive",
+    "how_to_max": "Substantive explanation per item with examples and screenshots (F items)",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 30,
+     "snippet": "by indicating YES or NO under the compliance column on"
+    }
+   }
+  ],
+  "demo_or_presentation": {
+   "value": "Pass/fail demo of Section G for bidders above 80/100; use cases shared 1 week before; POC/demo free of charge",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 28,
+    "snippet": "Demo/POC use cases will be shared 1 week prior to the demo date."
+   }
+  },
+  "tie_break": null,
+  "preferences": [
+   {
+    "value": "No margin of preference or reservation",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 26,
+     "snippet": "A margin of preference and/or reservation “shall not” apply"
+    }
+   }
+  ],
+  "abnormally_low_bid_rule": {
+   "value": "ITT 35: abnormally low tenders may be clarified and rejected",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 21,
+    "snippet": "An Abnormally Low Tender is one where the Tender price, in combination with other constituent elements"
+   }
+  }
+ },
+ "award": {
+  "award_basis": {
+   "value": "Lowest evaluated price among bidders who pass mandatory, technical (80/100), demo and site evaluations; one bidder for all items",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 41,
+    "snippet": "The tenderer who passes the required Mandatory, Technical score, demo, site evaluations and provides"
+   },
+   "note": "Conflicts with the Evaluation Scoring table, which awards to the bidder with the highest technical marks."
+  },
+  "post_qualification": [
+   {
+    "value": "Due diligence on understanding of requirements and technical capacity",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "This is to ascertain that the bidder to be awarded vividly understands the requirements"
+    }
+   },
+   {
+    "value": "Reference site visits, physically, pass/fail",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "recommendation letters presented physically. This will be a"
+    }
+   },
+   {
+    "value": "ITT 37: affirmative post-qualification determination is a prerequisite for award",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 22,
+     "snippet": "determination shall be a prerequisite for award of the Contract to the Tenderer"
+    }
+   }
+  ],
+  "negotiation": null,
+  "notification": {
+   "value": "Notification of Intention to Enter into a Contract to all tenderers before validity expiry, with winner, price, reasons, standstill end and complaint instructions",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 22,
+    "snippet": "Upon award of the contract and prior to the expiry of the Tender Validity Period the Procuring Entity shall"
+   }
+  },
+  "standstill_days": {
+   "value": 14,
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 23,
+    "snippet": "The Contract shall not be awarded earlier than the expiry of a Standstill Period of 14 days"
+   },
+   "note": "The Notification of Intention to Award form says ten (10) Business Days."
+  },
+  "performance_security": {
+   "value": "10% of the contract sum, before contract signing; within 21 days of the letter of award (ITT 44/46); GCC 13.3 says 28 days; bank guarantee form",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 26,
+    "snippet": "Performance security: 10% of the contract sum to be submitted by the winning firm before signing of the contract."
+   }
+  },
+  "advance_payment_security": {
+   "value": "Bank guarantee for the advance payment (SCC: 20% of contract price excl. recurrent costs) within 28 days of award notification",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 73,
+    "snippet": "Advance Payment Security in the amount and currency of the Advance Payment"
+   }
+  },
+  "contract_signing": {
+   "value": "Contract Agreement sent after 14-day standstill; tenderer signs and returns within 14 days",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 23,
+    "snippet": "Within fourteen (14) days of receipt of the Contract Agreement, the successful Tenderer shall sign"
+   }
+  },
+  "debriefing_and_complaints": {
+   "value": "Debrief within 5 days of written request; complaints by e-mail to the Managing Director ([contact removed]) per PPRA procedure; may challenge tender terms or award decision",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 26,
+    "snippet": "If a Tenderer wishes to make a Procurement-related Complaint, the Tenderer should submit"
+   }
+  },
+  "award_publication": {
+   "value": "Within 14 days of signing: entity notice boards, website and PPRA website",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 24,
+    "snippet": "Within fourteen days after signing the contract, the Procuring Entity shall publish and publicize the"
+   }
+  }
+ },
+ "contract": {
+  "contract_type": {
+   "value": "Information-system supply and installation contract (PPRA IS GCC), with recurring annual cloud licences and lump-sum implementation services",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 64,
+    "snippet": "Section VI - General Conditions of Contract"
+   }
+  },
+  "payment_terms": [
+   {
+    "value": "Advance payment 20% of contract price excluding recurrent costs, against advance payment security (SCC GCC 12.1(a))",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 100,
+     "snippet": "twenty percent (20%) of the entire Contract Price, exclusive of all Recurrent Costs"
+    },
+    "note": "OCR page (scanned SCC)."
+   },
+   {
+    "value": "IT, materials and goods (not custom software): 60% on delivery, 10% on installation, 10% on operational acceptance",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 100,
+     "snippet": "sixty percent (60%) of the total or pro-rata Contract Price for this category against"
+    },
+    "note": "OCR page; the template note texts were left in the SCC."
+   },
+   {
+    "value": "Custom software and materials: 60% on installation, 20% on operational acceptance",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 100,
+     "snippet": "twenty percent (20%) of the same price against Operational Acceptance."
+    },
+    "note": "OCR page."
+   },
+   {
+    "value": "Services other than training: 80% of pro-rata price monthly in arrears on approved invoices",
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 100,
+     "snippet": "eighty percent (80%) of the pro-rata Contract Price for services performed will be"
+    },
+    "note": "OCR page. Percentages do not add to 100% (template)."
+   }
+  ],
+  "price_basis": {
+   "value": "Fixed for the one-year contract period, inclusive of VAT",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 59,
+    "snippet": "The prices in the above table will prevail during the contract period of one year and will form part of the"
+   }
+  },
+  "taxes": {
+   "value": "All applicable Kenyan taxes included; supplier responsible for taxes and duties",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 60,
+    "snippet": "including all applicable Kenyan taxes"
+   }
+  },
+  "liquidated_damages": {
+   "value": "0.5% of contract price (excl. recurrent costs) per week of delay to operational acceptance, capped at 10% (SCC leaves GCC unchanged)",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 84,
+    "snippet": "liquidated damages at the rate of one half of one percent per week as a percentage of the Contract Price"
+   }
+  },
+  "retention": null,
+  "warranty_defects": {
+   "value": "36 months from operational acceptance (GCC 29.4; SCC no change); supplier starts defect repair within two weeks",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 84,
+    "snippet": "Acceptance of the System (or of any major component or Subsystem for which separate Operational Acceptance is provided for in the Contract) and shall extend for thirty-six (36) months."
+   }
+  },
+  "support_sla": {
+   "value": "After-sales service per a Service Level Agreement; vendor commits to 99.5% availability with service credits (E2)",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 25,
+    "snippet": "After sales service is: As per Service Level Agreement - SLA"
+   }
+  },
+  "insurance": {
+   "value": "Cargo, installation all-risks (110%), third-party liability (amount blank in SCC), other per SCC",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 89,
+    "snippet": "The Supplier shall at its expense take out and maintain in effect"
+   }
+  },
+  "termination": {
+   "value": "For convenience by the entity at any time; for supplier default, insolvency etc. (GCC 41)",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 94,
+    "snippet": "terminate the Contract for any reason by giving the Supplier a notice"
+   }
+  },
+  "governing_law_disputes": {
+   "value": "Laws of Kenya; mutual consultation 14 days, adjudicator if named, then arbitration (Kenyan supplier: under the laws of Kenya)",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 69,
+    "snippet": "The Contract shall be governed by and interpreted in accordance with the laws of Kenya."
+   }
+  },
+  "subcontracting_jv": {
+   "value": "JV not applicable (TDS 3.1 N/A); subcontractors from the approved list in Appendix 3 of the Contract Agreement",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 25,
+    "snippet": "Maximum number of members in the Joint Venture (JV) shall be: N/A"
+   }
+  }
+ },
+ "ip_source_code": {
+  "source_code_delivered": null,
+  "ownership": {
+   "value": "Standard software IP stays with its owner; IP in custom software and custom materials listed in Appendices 4 and 5 vests in Kenya Re (SCC: no change)",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 74,
+    "snippet": "The Intellectual Property Rights in all Standard Software and Standard Materials shall remain vested in the"
+   }
+  },
+  "escrow": {
+   "value": "Not required",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 74,
+    "snippet": "escrow arrangements shall NOT be required."
+   }
+  },
+  "licensing": {
+   "value": "Recurring cloud (SaaS) named-user licences, ~60 users, per year; GCC 16 non-exclusive, fully paid-up, irrevocable licence",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 58,
+    "snippet": "Quote recurring cloud licence costs for approximately 60 named users."
+   },
+   "note": "E1 says about 200 named users."
+  },
+  "handover_and_knowledge_transfer": {
+   "value": "Training of five administrators/technical staff and end-user training and change management (about 60 users, regional offices)",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 58,
+    "snippet": "Five (5) Administrator and technical training"
+   }
+  },
+  "data_ownership_residency": {
+   "value": "Approved in-region or in-country cloud with contractual residency of production data, backups, logs and support access; Kenya DPA 2019 compliance with a data processing agreement",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 36,
+    "snippet": "contractual commitments on where production data, backups, logs and support access reside"
+   }
+  }
+ },
+ "systems": [
+  {
+   "name": "Enterprise CRM platform (SaaS, configured for reinsurance stakeholder management)",
+   "kind": "CRM",
+   "users": [
+    "Kenya Re staff in Core Business, Legal, Finance, IT and other departments (about 60 licensed, up to about 200 named users)",
+    "supervisors and management/Board"
+   ],
+   "build_type": "IMPLEMENT_COTS",
+   "existing_system": "No CRM today; stakeholder data in individual records, e-mails and spreadsheets",
+   "kit_category": "6-ERP",
+   "suggested_kits": [
+    "K17",
+    "K21",
+    "K20"
+   ],
+   "kit_reason": "No kit is a CRM SaaS (the spec points at a Salesforce-class platform: Service Cloud, CTA/CAA, 5,000+ app marketplace). Closest kits are platform-configuration stacks: K17 Business Central (Microsoft Dynamics/AppSource ecosystem, native M365/Entra ID per C11), K21 Zoho (Zoho CRM), K20 Odoo (CRM module). They help only with configuration skills, not with the OEM/marketplace requirements.",
+   "tiers": [
+    "ERP_CONFIG",
+    "IDENTITY_SECURITY",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "Core reinsurance system (SICS)",
+    "KYC module",
+    "Oracle EBS / Oracle ERP and Oracle DB",
+    "Office 365 / Outlook / Teams / SharePoint",
+    "Microsoft Entra ID / Active Directory SSO (SAML/OIDC)",
+    "Laserfiche ECM",
+    "PBX",
+    "CBK exchange rates"
+   ],
+   "modules": [
+    "360-degree stakeholder view",
+    "insurance/reinsurance data model (policies, treaties, claims)",
+    "multi-level hierarchies and many-to-many relationships",
+    "case management, alerts, SLA and escalation",
+    "tasks and follow-ups",
+    "communication tracking (email/SMS/calls)",
+    "lead scoring",
+    "internal referral workflow",
+    "feedback collection",
+    "multi-currency balances, revaluation and statements",
+    "KYC status and expiry alerts",
+    "embedded AI and agent-assisted workflows",
+    "metadata-driven/declarative configuration"
+   ],
+   "non_functional": [
+    "about 200 named users, tens of millions of records",
+    "99.5% availability with service credits",
+    "global response times",
+    "backup/DR with stated RPO/RTO",
+    "multi-tenant cloud for regulated FIs",
+    "in-region/in-country hosting and data residency",
+    "Kenya DPA 2019",
+    "OEM ISO/IEC 27001 or SOC 2 Type II, encryption, customer-managed keys",
+    "RBAC, SoD, immutable audit logs",
+    "cloud and on-premise deployment (A30)",
+    "mobile-friendly and web access"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 62,
+    "snippet": "Kenya Reinsurance Corporation is seeking an enterprise Customer Relationship Management (CRM)"
+   }
+  },
+  {
+   "name": "Partner, broker and cedant portal (native to the CRM platform)",
+   "kind": "OTHER",
+   "users": [
+    "cedants",
+    "brokers",
+    "agents",
+    "external customers and partners"
+   ],
+   "build_type": "IMPLEMENT_COTS",
+   "kit_category": "6-ERP",
+   "suggested_kits": [
+    "K17",
+    "K21",
+    "K20"
+   ],
+   "kit_reason": "C12 requires a native portal on the CRM's own security and data model, so it is configured on the chosen CRM, not built with a web kit (K04/K11 would only fit a custom portal, which the spec excludes).",
+   "tiers": [
+    "ERP_CONFIG",
+    "IDENTITY_SECURITY",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "CRM core (same data model)"
+   ],
+   "modules": [
+    "secure collaboration with Kenya Re",
+    "case submission and tracking",
+    "account statements in settlement currency"
+   ],
+   "non_functional": [
+    "same record/field/role security as CRM (D6)"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 35,
+    "snippet": "native partner, broker and stakeholder portals using the same security and data model"
+   }
+  },
+  {
+   "name": "Integration layer (core reinsurance system, KYC, Oracle ERP, Microsoft 365, ECM, AD/SSO, PBX)",
+   "kind": "INTEGRATION_LAYER",
+   "users": [
+    "Kenya Re IT",
+    "system-to-system"
+   ],
+   "build_type": "IMPLEMENT_COTS",
+   "existing_system": "SICS core reinsurance system and KYC module (source of truth for policy, treaty, claims, KYC), Oracle EBS, Office 365, Laserfiche ECM, Active Directory, PBX",
+   "kit_category": "3-Web-Backend",
+   "suggested_kits": [
+    "K08",
+    "K19",
+    "K10"
+   ],
+   "kit_reason": "Integration is through the platform's native middleware (C4) plus mapping/adapters; K08 NestJS fits any custom adapter, queue, retry and dead-letter service, K19 the Oracle EBS side, K10 .NET for Microsoft-centric adapters.",
+   "tiers": [
+    "INTEGRATION",
+    "BACKEND_API",
+    "IDENTITY_SECURITY",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "SICS",
+    "KYC module",
+    "Oracle EBS / Oracle DB",
+    "Office 365, Outlook, Teams, SharePoint",
+    "Entra ID / Active Directory (SAML/OIDC)",
+    "Laserfiche ECM",
+    "PBX",
+    "CBK exchange-rate feed",
+    "SWIFT/bordereaux (pre-built connectors, A10)"
+   ],
+   "modules": [
+    "real-time and batch exchange",
+    "single customer master identifier and sync rules",
+    "monitoring, retry and dead-letter handling",
+    "versioned APIs",
+    "hybrid private connectivity (VPN/private link/API gateway)"
+   ],
+   "non_functional": [
+    "integration governance and monitoring",
+    "backward-compatible API versioning",
+    "sandbox and test tools"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 34,
+    "snippet": "connect to the core reinsurance system and KYC module through documented APIs"
+   }
+  },
+  {
+   "name": "Data migration and CRM analytics (dashboards, business outcome and regulatory reporting)",
+   "kind": "DATA_WAREHOUSE_BI",
+   "users": [
+    "management and Board",
+    "supervisors",
+    "compliance"
+   ],
+   "build_type": "IMPLEMENT_COTS",
+   "kit_category": "7-Data-Analytics",
+   "suggested_kits": [
+    "K23",
+    "K22",
+    "K24"
+   ],
+   "kit_reason": "Migration profiling, cleansing, deduplication and trial loads are scriptable with K23 Python and K22 dbt/SQL; dashboards are expected to be native to the CRM (A14, F1-F5), K24 Power BI only if Kenya Re accepts an external BI layer.",
+   "tiers": [
+    "DATA_ANALYTICS",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "legacy spreadsheets and records",
+    "SICS",
+    "Oracle EBS"
+   ],
+   "modules": [
+    "data profiling, cleansing, deduplication, trial migration",
+    "operational dashboards with drill-down",
+    "business outcome matrix F1-F5",
+    "IRA and CBK reporting with retention schedules",
+    "dual-currency reporting"
+   ],
+   "non_functional": [
+    "configurable retention",
+    "audit trail"
+   ],
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 58,
+    "snippet": "Data migration (profiling, cleansing, deduplication, trial migration)"
+   }
+  }
+ ],
+ "build_verdict": {
+  "is_software_development": true,
+  "buildable_by_us_in_principle": false,
+  "reason": "Software implementation of a proprietary SaaS CRM: the tender demands an out-of-the-box insurance/reinsurance data model, a certified marketplace of 5,000+ extensions, a proven multi-tenant cloud, OEM ISO 27001/SOC 2 and a manufacturer authorisation, so a custom build from the kits would fail A2, A33, E5, G2-G8 and T1-9. The work is configuration, integration and data migration on a licensed platform, done by an OEM partner.",
+  "systems_to_build": 0,
+  "tender_project_needed": false
+ },
+ "forms": [
+  {
+   "form_id": "FOT",
+   "name": "Form of Tender",
+   "envelope": "BOTH",
+   "signed_by": "Authorised signatory (on letterhead), stamped",
+   "fields_or_columns": [
+    "date",
+    "ITT no.",
+    "alternative no.",
+    "to (PE)",
+    "(a) no reservations",
+    "(b) eligibility",
+    "(c) tender-securing declaration not debarred",
+    "(d) conformity: description of IS services",
+    "(e) total price (words and figures)",
+    "(f) discounts and method",
+    "(g) validity",
+    "(h) performance security",
+    "(i) one tender per tenderer",
+    "(j) suspension and debarment",
+    "(k) state-owned enterprise option",
+    "(l) commissions, gratuities, fees",
+    "(m) binding contract",
+    "(n) not bound to accept",
+    "(o) fraud and corruption",
+    "(p) collusive practices",
+    "(q) code of ethical conduct",
+    "(r) list of forms completed",
+    "signatory name, title, signature, date"
+   ],
+   "prefillable_by_bot": "firm name, address, signatory, tender ref/title, standard declarations; not price",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 42,
+    "snippet": "Tender-Securing Declaration: We have not been debarred by the Authority"
+   }
+  },
+  {
+   "form_id": "CBQ",
+   "name": "Tenderer's Eligibility - Confidential Business Questionnaire",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory",
+   "fields_or_columns": [
+    "PE name",
+    "tenderer name",
+    "address (country, city, location, building, floor, postal, contact person and email)",
+    "tender reference",
+    "opening date/time",
+    "trade licence no. and expiry",
+    "maximum business value",
+    "sole proprietor details",
+    "partners (name, nationality, citizenship, % shares)",
+    "company type, nominal and issued capital",
+    "directors (name, nationality, citizenship, % shares)",
+    "interest of persons in the PE",
+    "conflict-of-interest disclosures 1-9",
+    "certification (name, title, signature, date)"
+   ],
+   "prefillable_by_bot": "company profile, directors and shareholding, address; conflict answers need confirmation",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 45,
+    "snippet": "TENDERER'S ELIGIBILITY-CONFIDENTIAL BUSINESS QUESTIONNAIRE"
+   }
+  },
+  {
+   "form_id": "CITD",
+   "name": "Certificate of Independent Tender Determination (printed twice, pp.48-49)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised agent",
+   "fields_or_columns": [
+    "PE name",
+    "tender name and number",
+    "tenderer name",
+    "disclosure option 5(a)/5(b)",
+    "name",
+    "title",
+    "date",
+    "signature"
+   ],
+   "prefillable_by_bot": "all except signature and the 5(a)/(b) choice",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 48,
+    "snippet": "CERTIFICATE OF INDEPENDENT TENDER DETERMINATION"
+   }
+  },
+  {
+   "form_id": "SD1",
+   "name": "Self-declaration: not debarred under PPADA 2015",
+   "envelope": "TECHNICAL",
+   "signed_by": "Company Secretary/CEO/MD/Principal Officer/Director, with official stamp",
+   "fields_or_columns": [
+    "name",
+    "P.O. Box",
+    "residence",
+    "republic",
+    "capacity",
+    "company",
+    "tender no.",
+    "tender title",
+    "PE",
+    "signature",
+    "date",
+    "title",
+    "stamp"
+   ],
+   "prefillable_by_bot": "all but signature/stamp",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 50,
+    "snippet": "SELF DECLARATION THAT THE PERSON/ TENDERER IS NOT DEBARRED"
+   }
+  },
+  {
+   "form_id": "SD2",
+   "name": "Self-declaration: no corrupt or fraudulent practice",
+   "envelope": "TECHNICAL",
+   "signed_by": "CEO/MD/Principal Officer/Director, with official stamp",
+   "fields_or_columns": [
+    "name",
+    "P.O. Box",
+    "residence",
+    "republic",
+    "capacity",
+    "company",
+    "tender no.",
+    "tender title",
+    "PE",
+    "signature",
+    "date",
+    "title",
+    "stamp"
+   ],
+   "prefillable_by_bot": "all but signature/stamp",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 51,
+    "snippet": "SELF DECLARATION THAT THE PERSON/TENDERER WILL NOT ENGAGE IN ANY CORRUPT OR FRAUDULENT"
+   }
+  },
+  {
+   "form_id": "ETHICS",
+   "name": "Declaration and Commitment to the Code of Ethics",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory, company seal; witnessed",
+   "witness_or_commissioner": true,
+   "fields_or_columns": [
+    "person",
+    "firm",
+    "authorised signatory name",
+    "signature",
+    "position",
+    "office address",
+    "telephone",
+    "e-mail",
+    "firm name",
+    "date",
+    "seal",
+    "witness name, signature, date"
+   ],
+   "prefillable_by_bot": "all but signatures",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 52,
+    "snippet": "DECLARATION AND COMMITMENT TO THE CODE OF ETHICS"
+   }
+  },
+  {
+   "form_id": "TSG",
+   "name": "Form of Tender Security - Demand Bank Guarantee",
+   "envelope": "TECHNICAL",
+   "signed_by": "Guarantor (bank/insurer)",
+   "fields_or_columns": [
+    "beneficiary",
+    "ITT no.",
+    "date",
+    "guarantee no.",
+    "guarantor",
+    "applicant",
+    "amount (KES 600,000)",
+    "expiry conditions"
+   ],
+   "prefillable_by_bot": "beneficiary, ITT no., applicant, amount; issued by bank/insurer",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 53,
+    "snippet": "FORM OF TENDER SECURITY - DEMAND BANK GUARANTEE"
+   }
+  },
+  {
+   "form_id": "TIF",
+   "name": "Tenderer Information Form",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory, stamped",
+   "fields_or_columns": [
+    "date",
+    "tender name and identification",
+    "alternative no.",
+    "page x of y",
+    "legal name",
+    "JV member names",
+    "country of registration",
+    "year of registration",
+    "legal address",
+    "authorised representative (name, address, phone, email)",
+    "attached: tax clearance, incorporation documents, JV letter, SOE autonomy",
+    "organisational chart, board of directors, beneficial ownership"
+   ],
+   "prefillable_by_bot": "all from company profile",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 54,
+    "snippet": "TENDERER INFORMATION FORM"
+   }
+  },
+  {
+   "form_id": "JVIF",
+   "name": "Tenderer's JV Members Information Form (JV not applicable)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory",
+   "fields_or_columns": [
+    "date",
+    "tender name",
+    "tenderer name",
+    "JV member name",
+    "country and year of registration",
+    "legal address",
+    "authorised representative",
+    "attachments",
+    "org chart, board, beneficial ownership"
+   ],
+   "prefillable_by_bot": "n/a (JV N/A)",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 55,
+    "snippet": "TENDERER’S JV MEMBERS INFORMATION FORM"
+   }
+  },
+  {
+   "form_id": "TABLE2",
+   "name": "Technical specification compliance table (Sections A-F) and marked section/Section G responses",
+   "envelope": "TECHNICAL",
+   "signed_by": "Tenderer",
+   "fields_or_columns": [
+    "#",
+    "key evaluation question",
+    "vendor response (substantive)",
+    "official use compliance YES/NO"
+   ],
+   "prefillable_by_bot": "question list and structure; answers from product documentation",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 31,
+    "snippet": "KEY EVALUATION QUESTIONS VENDOR RESPONSE"
+   }
+  },
+  {
+   "form_id": "PSF",
+   "name": "Price Schedule Form",
+   "envelope": "BOTH",
+   "signed_by": "Tenderer (alterations initialled)",
+   "fields_or_columns": [
+    "no.",
+    "item / cloud module (edition)",
+    "unit",
+    "qty",
+    "unit price per year (KES, incl. VAT)",
+    "lines: 1 CRM core licences (60 named users); 2 additional modules; 3 integration/API licences; 4 sandbox/test environments; 5 vendor support plan; 6 data storage and hosting; 7 five administrator and technical training; 8 lump sum PM/requirements/design, configuration/customisation/development, data migration, integration; 9 annual support and maintenance after warranty; 10 user training and change management",
+    "TOTAL"
+   ],
+   "prefillable_by_bot": "structure only",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 58,
+    "snippet": "ITEM / CLOUD MODULE (EDITION)"
+   }
+  },
+  {
+   "form_id": "T4",
+   "name": "Table 4 - Financial Proposal (bid sum for one year incl. VAT)",
+   "envelope": "BOTH",
+   "signed_by": "Tenderer",
+   "fields_or_columns": [
+    "bid sum",
+    "total for one year (incl. VAT)",
+    "transferred from the price schedule to the Form of Tender"
+   ],
+   "prefillable_by_bot": "structure only",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 60,
+    "snippet": "Table 4 – Financial Proposal"
+   }
+  },
+  {
+   "form_id": "NOA",
+   "name": "Notification of Award - Form of Acceptance",
+   "envelope": "POST_AWARD",
+   "signed_by": "Kenya Re",
+   "fields_or_columns": [
+    "tender date",
+    "contract",
+    "contract price",
+    "performance security within 28 days"
+   ],
+   "prefillable_by_bot": "n/a",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 113,
+    "snippet": "You are requested to furnish the Performance Security within 28 days"
+   }
+  },
+  {
+   "form_id": "CA",
+   "name": "Contract Agreement with Appendices 1-7 (Supplier's Representative, Adjudicator, Approved Subcontractors, Categories of Software, Custom Materials, Revised Price Schedules, Minutes of contract finalisation)",
+   "envelope": "POST_AWARD",
+   "signed_by": "Both parties",
+   "fields_or_columns": [
+    "parties",
+    "contract price",
+    "effective date",
+    "Appendix 1 Supplier's Representative",
+    "Appendix 2 Adjudicator",
+    "Appendix 3 approved subcontractors",
+    "Appendix 4 categories of software (standard/custom)",
+    "Appendix 5 custom materials",
+    "Appendix 6 revised price schedules",
+    "Appendix 7 contract amendments"
+   ],
+   "prefillable_by_bot": "supplier particulars",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 114,
+    "snippet": "THIS CONTRACT AGREEMENT is made on the"
+   }
+  },
+  {
+   "form_id": "PSEC",
+   "name": "Performance Security Form (Demand Bank Guarantee)",
+   "envelope": "POST_AWARD",
+   "signed_by": "Bank",
+   "fields_or_columns": [
+    "beneficiary",
+    "date",
+    "guarantee no.",
+    "guarantor",
+    "applicant",
+    "amount",
+    "reduction after operational acceptance",
+    "expiry"
+   ],
+   "prefillable_by_bot": "beneficiary, applicant, contract",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 123,
+    "snippet": "Performance Security Form (Demand Bank Guarantee)"
+   }
+  },
+  {
+   "form_id": "APSEC",
+   "name": "Advance Payment Security Demand Bank Guarantee",
+   "envelope": "POST_AWARD",
+   "signed_by": "Bank",
+   "fields_or_columns": [
+    "beneficiary",
+    "date",
+    "guarantee no.",
+    "guarantor",
+    "amount",
+    "reduction",
+    "expiry"
+   ],
+   "prefillable_by_bot": "beneficiary, applicant, contract",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 124,
+    "snippet": "Advance Payment Security Demand Bank Guarantee"
+   }
+  },
+  {
+   "form_id": "CERTS",
+   "name": "Installation Certificate and Operational Acceptance Certificate",
+   "envelope": "POST_AWARD",
+   "signed_by": "Kenya Re Project Manager",
+   "fields_or_columns": [
+    "date",
+    "ITT",
+    "contract",
+    "system/subsystem",
+    "date of installation/operational acceptance"
+   ],
+   "prefillable_by_bot": "n/a",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 126,
+    "snippet": "Operational Acceptance Certi"
+   }
+  },
+  {
+   "form_id": "CO",
+   "name": "Change Order forms 7.1-7.6 (Request for Change Proposal, Change Estimate Proposal, Estimate Acceptance, Change Proposal, Change Order, Application for Change Proposal)",
+   "envelope": "POST_AWARD",
+   "signed_by": "Kenya Re / Supplier per form",
+   "fields_or_columns": [
+    "date",
+    "ITT",
+    "contract",
+    "change description",
+    "cost/time estimate",
+    "acceptance"
+   ],
+   "prefillable_by_bot": "n/a",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 129,
+    "snippet": "Change Estimate Proposal Form (Supplier's Form head)"
+   }
+  }
+ ],
+ "deliverables": [
+  {
+   "value": "Recurring cloud licences for about 60 named users (core platform), additional modules and integration/API licences",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 58,
+    "snippet": "CRM core platform (Sales / Service cloud"
+   }
+  },
+  {
+   "value": "Sandbox/test environments, API documentation and integration test tools",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 58,
+    "snippet": "Sandbox / test environments"
+   }
+  },
+  {
+   "value": "Vendor support plan (premier or standard) and data storage/hosting in an approved region",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 58,
+    "snippet": "Premier or standard vendor support plan"
+   }
+  },
+  {
+   "value": "Project management, requirements and design; configuration, customisation and development",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 58,
+    "snippet": "Project management, requirements and"
+   }
+  },
+  {
+   "value": "Data migration: profiling, cleansing, deduplication, trial migration",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 58,
+    "snippet": "Data migration (profiling, cleansing, deduplication, trial migration)"
+   }
+  },
+  {
+   "value": "Integration with the core reinsurance system, KYC module and Oracle ERP",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 58,
+    "snippet": "Integration with core reinsurance system, KYC module and Oracle ERP"
+   }
+  },
+  {
+   "value": "Training of five administrators/technical staff; user training and change management for about 60 users including regional offices",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 58,
+    "snippet": "User training and change management"
+   }
+  },
+  {
+   "value": "Annual support and maintenance after warranty",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 58,
+    "snippet": "Annual support and maintenance after"
+   }
+  },
+  {
+   "value": "Project Plan: organisation and management (Gantt), implementation, training, testing/QA, warranty defect repair and support sub-plans",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 105,
+    "snippet": "Project Organization and Management Sub-Plan"
+   },
+   "note": "OCR page (SCC GCC 19.1)."
+  },
+  {
+   "value": "Monthly inspection/QA reports, monthly training test results, monthly log of service calls",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 105,
+    "snippet": "monthly inspection and quality assurance reports"
+   },
+   "note": "OCR page (SCC GCC 19.6)."
+  },
+  {
+   "value": "Data processing agreement and DPA 2019 support; backup/DR statement with RPO/RTO",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 36,
+    "snippet": "a data processing agreement, support for data-subject rights"
+   }
+  },
+  {
+   "value": "Installation and Operational Acceptance (certificates)",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 125,
+    "snippet": "Installation and Acceptance Certi"
+   }
+  }
+ ],
+ "key_staff": [
+  {
+   "role": "Project Manager",
+   "min_qualification": "Bachelor's or master's in Computer Science, IT, Engineering or related",
+   "min_years": 10,
+   "certifications": [
+    "PRINCE2",
+    "PMI (PMP)",
+    "equivalent"
+   ],
+   "points": 10,
+   "tier": "QA_TEST",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 39,
+    "snippet": "Must hold recognized ICT project management certifications such as"
+   }
+  },
+  {
+   "role": "System designer and developer / System Architect",
+   "min_qualification": "Master's or bachelor's in Computer Science, Engineering or related",
+   "min_years": null,
+   "certifications": [
+    "Certified Technical Architect (CTA)",
+    "Certified Application Architect (CAA)"
+   ],
+   "points": 10,
+   "tier": "ERP_CONFIG",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 39,
+    "snippet": "Master’s or bachelor’s degree in computer science, Engineering or"
+   }
+  },
+  {
+   "role": "Certified Integration Specialist",
+   "min_qualification": "Degree in Computer Science/IT/related",
+   "min_years": 3,
+   "certifications": [
+    "Oracle or MS SQL database certification",
+    "integration architect/developer certification"
+   ],
+   "points": 10,
+   "tier": "INTEGRATION",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 39,
+    "snippet": "Degree in Computer Science/IT/Related Field (2 marks)"
+   }
+  },
+  {
+   "role": "Functional Consultant",
+   "min_qualification": "Degree in Business IT, Insurance or Finance",
+   "min_years": 3,
+   "certifications": [
+    "Service Cloud Consultant"
+   ],
+   "points": 10,
+   "tier": "ERP_CONFIG",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 39,
+    "snippet": "Functional Consultant"
+   }
+  },
+  {
+   "role": "Data Migration Specialist",
+   "min_qualification": "Degree in ICT, Statistics, Data Science",
+   "min_years": 3,
+   "certifications": [
+    "Data Architect or equivalent"
+   ],
+   "points": 10,
+   "tier": "DATA_ANALYTICS",
+   "cite": {
+    "file": "1796792169861-rfp.pdf.txt",
+    "page": 39,
+    "snippet": "Data Migration Specialist"
+   }
+  }
+ ],
+ "checklist": {
+  "method_checklist": "OPEN",
+  "items": [
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "oem_partner_authorisation",
+    "question": "Are we an authorised partner/distributor of a CRM platform that meets the spec, able to obtain a MAF?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 28,
+     "snippet": "Valid manufacturer/distributor authorization, manufacturer dealership or"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "crm_platform_marketplace_5000",
+    "question": "Does our proposed platform have a certified marketplace with at least 5,000 extensions?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 33,
+     "snippet": "certified enterprise application marketplace with at least 5,000 third-party business extensions"
+    },
+    "threshold": "5,000+ extensions"
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "oem_iso27001_or_soc2",
+    "question": "Does the OEM hold current ISO/IEC 27001 or a SOC 2 Type II report?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 36,
+     "snippet": "hold current ISO/IEC 27001 certification or a SOC 2 Type II report"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "product_references_insurance_3",
+    "question": "Do we have 3 reference letters for the proposed product in financial services within 5 years, 2 from insurance?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 28,
+     "snippet": "All references should have been implemented within the last 5 years."
+    },
+    "threshold": "3 letters, >=2 insurance, <=5 years"
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "fi_deployments_5",
+    "question": "Can we evidence deployments in at least five insurance/reinsurance/banking/financial institutions?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 37,
+     "snippet": "successful deployments in at least five insurance, reinsurance, banking or financial services institutions"
+    },
+    "threshold": "5 institutions"
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "similar_projects_insurance_3_in_5y",
+    "question": "Do we have three similar insurance/reinsurance projects in the last 5 years?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 38,
+     "snippet": "Evidence based skillset in undertaking three (3) similar projects by"
+    },
+    "threshold": "3 projects, 5 marks each"
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "icta_accreditation_software",
+    "question": "Do we hold ICT Authority registration/accreditation?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 25,
+     "snippet": "registered with - Information Communication"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "ca_kenya_licence",
+    "question": "Are we registered/licensed with the Communications Authority of Kenya?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 25,
+     "snippet": "Technology Authority and Communication Authority of Kenya."
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "can_reach_technical_pass_mark",
+    "question": "Can we realistically score at least 80/100 in the marked section?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "Pass mark: 80/ 100 will proceed to demo evaluation"
+    },
+    "threshold": "80/100"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "certificate_of_incorporation",
+    "question": "Do we hold our Certificate of Incorporation?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 28,
+     "snippet": "Bidders should provide their Certificate of Incorporation."
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "tax_compliance_valid",
+    "question": "Is our KRA Tax Compliance Certificate valid at closing?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 28,
+     "snippet": "Valid and Current Tax Compliance - Certificate from the Kenya Revenue"
+    },
+    "threshold": "valid on 2026-12-22"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "cr12_recent",
+    "question": "Do we have a CR12 issued within the last 12 months?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 28,
+     "snippet": "issued within the last one year and showing the list of directors"
+    },
+    "threshold": "within 1 year"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "tender_security_bank_guarantee",
+    "question": "Can we obtain a KES 600,000 tender security from a CBK-licensed institution or IRA-licensed insurer valid 154 days?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 28,
+     "snippet": "Tender Security of Kenya Shillings Six Hundred Thousand"
+    },
+    "threshold": "KES 600,000, 154 days"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "form_of_tender_signed",
+    "question": "Have we filled, signed and stamped the Form of Tender on letterhead?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 28,
+     "snippet": "Fill and submit the Form of Tender in the format provided duly filled"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "price_schedule_completed",
+    "question": "Have we completed the Price Schedule and Table 4 (KES, incl. VAT)?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 28,
+     "snippet": "Must fill and submit the Price Schedule applicable in the format provided."
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "cert_independent_tender_determination",
+    "question": "Have we signed and stamped the Certificate of Independent Tender Determination?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 28,
+     "snippet": "Duly filled signed and stamped Certificate of independent tender"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "self_declaration_not_debarred",
+    "question": "Have we signed SD1 (not debarred)?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 28,
+     "snippet": "person/tenderer is not debarred in the matter of the public"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "self_declaration_no_corruption",
+    "question": "Have we signed SD2 (no corrupt practice)?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 28,
+     "snippet": "person/tenderer will not engage in any corrupt or fraudulent practice"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "code_of_ethics_declaration",
+    "question": "Have we signed and witnessed the Code of Ethics declaration?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 28,
+     "snippet": "Duly filled signed and stamped declaration and commitment to the"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "tenderer_information_form",
+    "question": "Have we completed the Tenderer Information Form with org chart, board list and beneficial ownership?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 29,
+     "snippet": "Duly filled signed and stamped Tenderer Information Form in the format"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "confidential_business_questionnaire",
+    "question": "Have we completed the Confidential Business Questionnaire?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 29,
+     "snippet": "Duly filled signed and stamped Confidential Business Questionnaire in"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "signatory_authorisation",
+    "question": "Do we have a written authorisation (power of attorney/board resolution) for the signatory?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 16,
+     "snippet": "shall be signed by a person duly authorized to sign on behalf of the Tenderer. This authorization shall consist of a written"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "technical_responses_substantive",
+    "question": "Has every Table 2 item (A1-F5) a substantive response, not 'Yes/OK/Compliant'?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 30,
+     "snippet": "The use of such words as OK, YES, Tick, Compliant etc. will be considered non-responsive."
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "outcome_screenshots_f1_f5",
+    "question": "Have we attached sample dashboard screenshots for F1-F5?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 37,
+     "snippet": "Tenderers must demonstrate, with a sample dashboard or report, how the solution measures"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "workplan_gantt",
+    "question": "Have we prepared a Gantt work plan, methodology with risk management and resource/roles plan?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 38,
+     "snippet": "Detailed work plan in the form of a Gantt chart. 5 Marks"
+    },
+    "threshold": "10 marks"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "pm_prince2_or_pmp",
+    "question": "Do we have a PM with a relevant degree, 10+ yrs IT incl. 5 yrs CRM projects, and PRINCE2/PMP?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 39,
+     "snippet": "Must hold recognized ICT project management certifications such as"
+    },
+    "threshold": "10 marks"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "crm_architect_certified",
+    "question": "Do we have a CRM architect with CTA/CAA-type certification and 3 CRM/API/integration projects?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 39,
+     "snippet": "Certified Technical Architect (CTA) Certified Application Architect (CAA)"
+    },
+    "threshold": "10 marks"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "integration_specialist_certified",
+    "question": "Do we have an integration specialist with database/integration certification, 3+ yrs and 3 insurance references?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 39,
+     "snippet": "Relevant database certifications (e.g. Oracle, MS SQL), Integration"
+    },
+    "threshold": "10 marks"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "functional_consultant_service_cloud",
+    "question": "Do we have a functional consultant with Service Cloud certification, 3+ yrs and 3 insurance references?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 39,
+     "snippet": "Service Cloud Consultant certification (2marks)"
+    },
+    "threshold": "10 marks"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "data_migration_specialist",
+    "question": "Do we have a data migration specialist with data architect certification, 3+ yrs and 3 insurance references?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 39,
+     "snippet": "Data Architect or equivalent certification (2 Marks)"
+    },
+    "threshold": "10 marks"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "data_residency_in_country",
+    "question": "Can the proposed cloud host production data, backups and logs in an approved in-region/in-country location?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 36,
+     "snippet": "hosted in an approved in-region or in-country cloud location"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "dpa_2019_compliance",
+    "question": "Can we sign a DPA and meet Kenya Data Protection Act 2019 duties (controller/processor, breach notification)?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 36,
+     "snippet": "comply with the Kenya Data Protection Act, 2019"
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "pagination_serialised",
+    "question": "Is every page serialised 1..n and the bid properly bound?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 29,
+     "snippet": "The bid document must be serialized up to the last page as articulated in the"
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "original_and_copy",
+    "question": "Have we prepared one original and one copy, marked and sealed in one outer envelope?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 4,
+     "snippet": "The Original and Copy of the tender should be sealed in a single outer envelope, clearly marked"
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "bid_validity_120_days",
+    "question": "Does our tender state validity of 120 days?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 25,
+     "snippet": "The Tender validity period shall be 120 days."
+    },
+    "threshold": "120 days"
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "physical_delivery_before_deadline",
+    "question": "Will the sealed bid reach the 16th-floor tender box, Reinsurance Plaza, before 22 Dec 2026 10:00?",
+    "stage": "PROCESS",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 4,
+     "snippet": "Late tenders will be rejected."
+    },
+    "threshold": "2026-12-22T10:00+03:00"
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "particulars_sent_to_pe",
+    "question": "Have we e-mailed our particulars to [contact removed] to receive addenda?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 4,
+     "snippet": "must forward their particulars immediately to [contact removed]"
+    }
+   },
+   {
+    "phase": "OPENING_EVALUATION",
+    "item_key": "demo_ready",
+    "question": "Can we run a free POC/demo of all Section G features with one week's notice?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "Failing any of the G sections will lead to disqualification"
+    }
+   },
+   {
+    "phase": "OPENING_EVALUATION",
+    "item_key": "reference_sites_available",
+    "question": "Will our reference clients host a physical site visit and reference check?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "bidder will be evaluated on reference sites indicated in the"
+    }
+   },
+   {
+    "phase": "AWARD",
+    "item_key": "due_diligence_ready",
+    "question": "Are we ready for post-qualification due diligence on our capacity?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 40,
+     "snippet": "Award will be subject to due diligence post qualification."
+    }
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "performance_security_10pct",
+    "question": "Can we provide a performance security of 10% of the contract sum before signing?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 26,
+     "snippet": "Performance security: 10% of the contract sum to be submitted by the winning firm before signing of the contract."
+    },
+    "threshold": "10% of contract sum"
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "advance_payment_guarantee",
+    "question": "Can we provide a bank guarantee for the 20% advance payment if we take it?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 73,
+     "snippet": "Advance Payment Security in the amount and currency of the Advance"
+    }
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "contract_signed_14_days",
+    "question": "Can we sign and return the contract within 14 days of receipt?",
+    "stage": "PROCESS",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 23,
+     "snippet": "Within fourteen (14) days of receipt of the Contract Agreement, the successful Tenderer shall sign"
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "insurance_third_party",
+    "question": "Do we hold or can we take out the insurances required by GCC 37?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 89,
+     "snippet": "The Supplier shall at its expense take out and maintain in effect"
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "warranty_36_months",
+    "question": "Can we carry a 36-month warranty after operational acceptance?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 84,
+     "snippet": "and shall extend for thirty-six (36) months."
+    },
+    "threshold": "36 months"
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "sla_99_5_availability",
+    "question": "Can we commit to 99.5% availability with service credits?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1796792169861-rfp.pdf.txt",
+     "page": 37,
+     "snippet": "minimum system availability level of 99.5%, with service credits for breaches"
+    },
+    "threshold": "99.5%"
+   }
+  ]
+ },
+ "bot_implications": {
+  "where_information_sits": [
+   "Invitation (p.4): channel (physical only), address, deadline, copies, sealing.",
+   "TDS (pp.25-26): reference, lots N/A, clarification deadline, ICTA and CA registration, MAF required, validity 120 days, tender security N/A (contradicted on p.28), copies, deadline/opening, currency, award to one bidder, performance security 10%, complaints e-mail.",
+   "Section III (pp.27-41): mandatory Table 1 (pp.28-29), Yes/No technical Table 2 Sections A-F (pp.30-38), marked section and Section G (pp.38-40), demo K1 and Evaluation Scoring table (p.40), price evaluation and selection steps (p.41).",
+   "Section IV forms (pp.42-60): Form of Tender, CBQ, CITD (twice), SD1, SD2, Code of Ethics, tender security form, Tenderer Information and JV forms, Appendix 1 Fraud and Corruption, Price Schedule (p.58), Table 4 (p.60).",
+   "Section V requirements (p.62): one page of background and stakeholders; the real specification is the Section III Table 2.",
+   "GCC (pp.64-98): IS SPD clauses (source code definition p.66, securities p.73, IP p.74, LDs p.84, warranty 36 months p.84, insurance p.90, termination p.95, disputes p.98).",
+   "SCC (pp.99-108, scanned, OCR text): unfilled template with notes; payment 20% advance and template milestones, project plan chapters, monthly reports.",
+   "Section VIII contract forms (pp.109-133); pp.134-139 scanned Kenya Re Quality, Information Security and Anti-Corruption policies (no requirements)."
+  ],
+  "extraction_difficulties": [
+   "20 pages were image-only (5-6, 61, 63, 100-108, 111, 134-139); OCR text appeared in the text file during this session (pages marked '(OCR)'). Only the SCC pages 100-108 matter; they were also read visually.",
+   "The technical specification sits inside Section III (Table 2), not in Section V; an extractor that looks for requirements only in Section V would find only background.",
+   "Scoring table rows are split across pages 38-40 and the per-staff marks are in free text '(2 marks)' inside each row; the staff block header says 10 marks for all staff, but each of five roles carries 10 marks (sum 50).",
+   "The scored total is 100 only when the five staff roles at 10 each (50) plus experience 15, methodology 10 and G2-G8 (25) are added; G1 is missing and G7/G8 duplicate G2/G3.",
+   "Conflicting values: tender security N/A (TDS) vs KES 600,000 (Table 1); standstill 14 days (ITT 42) vs 10 business days (notification form); performance security 21 days (ITT 44) vs 28 days (GCC 13.3, form of acceptance) vs 'before signing' (TDS); 60 named users (price schedule) vs 200 named users (E1); award 'highest marks' (scoring table) vs 'lowest evaluated price' (C. Price Evaluation, ITT 40).",
+   "Ligatures (ﬁ, ﬂ) in ITT/GCC text break naive string matching for words like 'specified', 'certificate'.",
+   "SCC is a template with blanks and drafting notes left in; an extractor must not read the drafting notes as contract terms."
+  ],
+  "new_requirement_types": [
+   "CERT_INDEPENDENT_TENDER_DETERMINATION (MANDATORY): signed certificate against collusion, separate mandatory line item.",
+   "SELF_DECLARATION_NO_CORRUPTION (MANDATORY): Form SD2, distinct from SD1 and the Code of Ethics declaration.",
+   "TENDERER_INFORMATION_FORM (MANDATORY): listed as its own mandatory item.",
+   "CA_LICENCE (MANDATORY): Communications Authority of Kenya registration/licence named in TDS ITT 3.11."
+  ],
+  "data_model_gaps": [
+   "tender.copies_required (int) and binding rule: the bot has submission_method but no count of original/copies.",
+   "Staged-gate evaluation: an ordered list of gates (mandatory -> Yes/No spec -> scored >=80 -> demo pass/fail -> reference site visit pass/fail -> price) with per-gate threshold; §7 has only tech_eval_method and passmark.",
+   "Demo/POC fields: demo_required, demo_threshold, demo_notice_days, demo_free_of_charge.",
+   "Reference-site visit as a post-technical gate (distinct from tender.site_visit_at, which is a pre-bid site visit).",
+   "Product-level requirements (OEM certification, marketplace size, multi-tenant cloud) need a 'product_profile' alongside compliance_item, because they are answered per proposed product/OEM, not per firm.",
+   "Tender security validity in days from closing (154 here) as a structured field, separate from bid validity.",
+   "Conflict records: the same fact with two values in the document (security, standstill, user count) needs a 'conflicts' list per tender so the email can flag clarification questions."
+  ],
+  "blueprint_corrections": [
+   "§10.1 says technical requirements are usually in the ToR/Schedule of Requirements; here they are in Section III (Table 2) and Section V is background only. The extractor must search Section III first for technical items.",
+   "§10.3 has no type for the Certificate of Independent Tender Determination, SD2 or Tenderer Information Form, which are mandatory line items here.",
+   "§9.7 / §13.7 assume e-GP or PPIP submission; this open tender (entity website + PPIP listing) is physical-only with 'Electronic Tenders will not be permitted'.",
+   "§11.9 estimated score assumes a published weighted score decides award; here the score is only a gate (80/100) and award is by lowest evaluated price after demo and site visit, so the estimated score must be shown as pass/fail probability, not rank."
+  ],
+  "portal_quirks": [
+   "Downloaded from the Kenya Re website (etender folder); the invitation names www.kenyare.go.ke and www.kenyare.co.ke and PPIP tenders.go.ke. Bidders must e-mail their particulars to receive addenda, so addenda may never reach the portal: the bot should watch the entity website too.",
+   "Single PDF holds everything, including scanned SCC and appended policy pages."
+  ]
+ },
+ "risks_red_flags": [
+  "Brand-leaning specification: Service Cloud Consultant, CTA/CAA certifications and a 5,000+ app marketplace point to one CRM vendor family, narrowing competition.",
+  "Very short window: clarifications by 16 Dec, submission 22 Dec 2026 (physical), over the holiday period.",
+  "Tender security contradiction (TDS N/A vs KES 600,000 mandatory): bidders who follow the TDS will be disqualified at preliminary stage.",
+  "Award rule contradiction (highest technical marks vs lowest evaluated price).",
+  "Demo threshold 'above 80/100' vs pass mark 80/100: a bidder scoring exactly 80 is ambiguous.",
+  "Reference site visits 'physically' to reference sites, possibly abroad, at bidder cost (not stated).",
+  "Licence quantity mismatch (60 vs 200 named users) makes price comparison unreliable.",
+  "SCC left as an unedited template (blank performance security %, insurance amount, arbitration rules), so contract risk is undefined until negotiation.",
+  "One-year price period with 36-month warranty and 'annual support after warranty' line: unclear what multi-year commitment is priced.",
+  "A30 asks for both cloud and on-premise deployment while D1/E5 require multi-tenant cloud."
+ ],
+ "open_questions": [
+  "What is the source of funds for this procurement (Kenya Re budget or other)?",
+  "What is the issue/publication date of the tender?",
+  "Is a tender security required (TDS ITT 18.1 says N/A; Table 1 item 10 requires KES 600,000 valid 154 days)? Which prevails?",
+  "Can the tender security be an insurance guarantee when the only form provided is a Demand Bank Guarantee?",
+  "How many named-user licences should be priced: about 60 (Price Schedule) or about 200 (E1)?",
+  "Is award to the highest technical score (Evaluation Scoring table) or to the lowest evaluated price (C. Price Evaluation, ITT 40)?",
+  "Does a technical score of exactly 80/100 qualify for the demo ('above 80/100' vs 'pass mark 80/100')?",
+  "The Evaluation Scoring table refers to 'Sections A to I'; Sections H and I do not exist and G1 is missing. Which items are scored?",
+  "G7 and G8 repeat G2 and G3; are they scored twice?",
+  "Is the standstill period 14 days (ITT 42.1) or ten business days (Notification form)?",
+  "Is the performance security due within 21 days (ITT 44/46), 28 days (GCC 13.3, Form of Acceptance) or before signing (TDS 46.3)?",
+  "What performance-security reduction applies after operational acceptance (SCC 13.3.4 blank)?",
+  "What third-party liability insurance amount applies (SCC 37.1(c) blank)?",
+  "Which arbitration rules apply to a foreign supplier (SCC 43.2.3 not selected) and who is the adjudicator appointing authority?",
+  "What interest applies to delayed payments (SCC 12.3 blank)?",
+  "What is the implementation period/operational acceptance deadline, needed for liquidated damages?",
+  "Contract duration: is it one year (price schedule) with a 36-month warranty, and how many years of 'annual support after warranty' should be priced?",
+  "Which ICTA category and grade, and which Communications Authority licence, are required (TDS ITT 3.11), and are they checked at the preliminary stage?",
+  "Is the POC/demo mandatory for all bidders at submission or only for those invited ('if need be')?",
+  "Who bears the cost of physical reference-site visits, and can reference sites be outside Kenya?",
+  "Must the solution be both cloud and on-premise (A30) or is SaaS-only acceptable (D1, E5)?",
+  "Is source code of custom configuration/extensions to be delivered, and which items fall under Appendix 4 'Custom Software'?",
+  "What data volumes and sources are to be migrated, and what integration interfaces does SICS expose?",
+  "No Manufacturer's Authorization form is included although ITT 16.2(a) refers to one; is any OEM letter format acceptable?",
+  "SCC items 1-6 are missing (Section VII jumps from 'Definitions' to item 7 Terms of Payment); are there special conditions for those clauses?",
+  "Is the tie-break rule for equal lowest evaluated prices as per PPADA/Regulations (not stated)?"
+ ],
+ "verified_by": null,
+ "verified_on": null
+}

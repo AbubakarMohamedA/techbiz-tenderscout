@@ -85,7 +85,14 @@ Never use production credentials on your machine.
    empty for AWS S3. The bucket must exist: the bot never creates it. Unit tests use moto. The test
    `tests/storage/test_s3_server.py` starts SeaweedFS 4.58 itself as the podman container
    `tenderscout-s3-test` on `127.0.0.1:18334` and removes it afterwards, or uses the server at
-   `S3_TEST_ENDPOINT`. Later FRs add
+   `S3_TEST_ENDPOINT`.
+   State after FR-075: `tests/golden/` holds the expected results of 21 analysed tenders. Read
+   `tests/golden/README.md` first: seven of them are held back from prompt work. The source texts
+   are third-party documents and are not in Git, so tell `make` once where your copy is:
+   `echo 'GOLDEN_SOURCE_DIR ?= /path/to/tender/work' > local.mk` (git-ignored; the folder holds
+   `<TID>/text/*.txt`; the default is `data/golden-sources`). Without it `make check` fails, because
+   the citations cannot be checked. `GOLDEN_SOURCE_DIR=none` skips that one test on purpose (CI has
+   no copy). To run `pytest` directly, export the variable. Later FRs add
    their own setup steps here: Redis in a container, `playwright install chromium`
    (crawler FRs). `PYTHON=/path/to/python3.14 make check` picks another
    interpreter for the first `.venv`.
@@ -104,6 +111,9 @@ check:
 
 quality:        # slower AI-quality tests on the evaluation set (classifier, extraction, citations)
 	pytest -m quality
+
+evaluate:       # golden fixtures (FR-075, ADR 0009): recall, thresholds, citations, go-live checks
+	python -m tenderscout.evaluation report     # recorded answers; make evaluate LIVE=1 asks Claude
 
 live:           # optional live checks against real portals/Claude (never in CI)
 	pytest -m live

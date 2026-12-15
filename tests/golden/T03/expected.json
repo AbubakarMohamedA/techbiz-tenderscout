@@ -1,0 +1,4901 @@
+{
+ "tid": "T03",
+ "schema_version": "1.0",
+ "identity": {
+  "title": {
+   "value": "Provision of Automation Services for Marriage Registration for the Office of the Attorney General",
+   "cite": {
+    "file": "1794907510277-tender-notiice.pdf.txt",
+    "page": 1,
+    "snippet": "Contract title: Provision of Automation Services for Marriage Registration for the Office"
+   }
+  },
+  "reference": {
+   "value": "KE-ICTA-580413-NC-RFB",
+   "cite": {
+    "file": "1794907510277-tender-notiice.pdf.txt",
+    "page": 1,
+    "snippet": "RFB Reference No.: KE-ICTA-580413-NC-RFB"
+   },
+   "note": "The cover page of the bidding document labels the same number 'RFP No' (1794907510252-terms-of-reference.pdf.txt p1)."
+  },
+  "procuring_entity": {
+   "value": "Information and Communications Technology Authority (ICTA), for the Office of the Attorney General (OAG, the Client)",
+   "cite": {
+    "file": "1794907510277-tender-notiice.pdf.txt",
+    "page": 1,
+    "snippet": "Employer: Information and Communications Technology Authority (ICTA)"
+   }
+  },
+  "entity_type": "STATE_CORPORATION",
+  "portal": "ENTITY_WEBSITE",
+  "funding": {
+   "value": "World Bank (IBRD loan / IDA credit) under the Kenya Digital Economy Acceleration Project (KDEAP); Loan No. 7289-KE and 7290-KE; financing agreement USD 390 million",
+   "cite": {
+    "file": "1794907510277-tender-notiice.pdf.txt",
+    "page": 1,
+    "snippet": "Loan No. /Credit No. KE-7289 and KE-7290"
+   }
+  },
+  "procurement_rules": "WORLD_BANK_PROCUREMENT_REGULATIONS",
+  "method": "RFB",
+  "method_detail": "World Bank Request for Bids, Non-Consulting Services SPD; international competitive procurement; no prequalification; single-stage, single envelope (original + copies, technical and price together); technical evaluation pass/fail; award to the substantially responsive bid with the lowest evaluated cost; post-qualification with optional live demonstration",
+  "portal_category": "NON_CONSULTANCY",
+  "market": "INTERNATIONAL",
+  "reserved_group": "NONE",
+  "lots_count": 1,
+  "documents": [
+   {
+    "file": "1794907510277-tender-notiice.pdf.txt",
+    "role": "notice (Specific Procurement Notice, 1 page)",
+    "standard_template": "World Bank Specific Procurement Notice - Request for Bids, Non-Consulting Services"
+   },
+   {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "role": "tender document (SPD) with ToR: Sections I-X, 333 pages; Section VII holds the OAG Terms of Reference v1.8 with Annexes A-O",
+    "standard_template": "World Bank SPD Request for Bids - Non-Consulting Services (Procurement Regulations for IPF Borrowers, Fifth Edition September 2023)"
+   }
+  ]
+ },
+ "timeline": {
+  "issued": {
+   "value": "2026-11-17",
+   "cite": {
+    "file": "1794907510277-tender-notiice.pdf.txt",
+    "page": 1,
+    "snippet": "Issued on: 17 November 2026"
+   }
+  },
+  "clarification_deadline": {
+   "value": "2026-12-31",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 36,
+    "snippet": "fourteen (14) days prior to the deadline for submission of Bids."
+   },
+   "note": "Computed: 14 days before 14 Jan 2027; no time of day stated. Employer responds no later than 7 days before the deadline (7 Jan 2027)."
+  },
+  "pre_bid_meeting": {
+   "value": "2026-12-02T10:00:00+03:00",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 35,
+    "snippet": "Date: Wednesday, 2 December 2026"
+   },
+   "note": "Pre-Bid Conference at ICTA, 12th Floor Telposta Towers, Kenyatta Avenue, Nairobi; attendance not stated as mandatory. Already past on the analysis date."
+  },
+  "site_visit": null,
+  "submission_deadline": {
+   "value": "2027-01-14T10:00:00+03:00",
+   "cite": {
+    "file": "1794907510277-tender-notiice.pdf.txt",
+    "page": 1,
+    "snippet": "on or before 10.00 a.m. EAT on 14th January 2027"
+   }
+  },
+  "opening": {
+   "value": "2027-01-14T10:00:00+03:00",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 38,
+    "snippet": "Floor/Room number: 12th Floor Boardroom, ICT Authority"
+   },
+   "note": "Public opening immediately at the deadline, 12th Floor Boardroom, Telposta Towers."
+  },
+  "bid_validity_days": {
+   "value": 120,
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 37,
+    "snippet": "The Proposal shall remain valid for a period of 120 calendar days after the"
+   },
+   "note": "BDS states the validity expires on Thursday 29 April 2027, but 120 days after 14 Jan 2027 is 14 May 2027 (conflict, see open questions)."
+  },
+  "expected_award": null,
+  "contract_duration": {
+   "value": "12 months implementation from commencement, then 24 months post-go-live support and a 24-month warranty / defects liability period from final acceptance",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 35,
+    "snippet": "The Intended Completion Date is: 12 months from commencement"
+   }
+  },
+  "implementation_period": {
+   "value": "12 months (Month 1 inception ... Month 12 pilot, cutover and go-live)",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 148,
+    "snippet": "11.1 Twelve-Month Development and Implementation Programme"
+   }
+  },
+  "addenda": []
+ },
+ "submission": {
+  "channel": "PHYSICAL",
+  "how_to_submit": [
+   {
+    "value": "On downloading the document, notify ICTA by e-mail ([contact removed]) with full contact details to receive notifications and addenda",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 5,
+     "snippet": "required to notify the Employer by e-mail with full contact details if they intended to participate"
+    }
+   },
+   {
+    "value": "Send written clarification requests to the Deputy Director Supply Chain Management, [contact removed], at least 14 days before the deadline",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 36,
+     "snippet": "Email address: [contact removed]"
+    }
+   },
+   {
+    "value": "Prepare one original bid (Letter of Bid on letterhead, priced Activity Schedule, bid security, power of attorney, qualification evidence, BDS 12.1(i) plans, Bid Response and Compliance Schedule) bound with the Letter of Bid and marked ORIGINAL",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 23,
+     "snippet": "bound with the volume containing the Form of Bid, and clearly marked"
+    }
+   },
+   {
+    "value": "Make two (2) copies marked COPIES",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 37,
+     "snippet": "In addition to the original of the Proposal, the number of copies is: Two (2)"
+    }
+   },
+   {
+    "value": "Enclose a flash drive with the full bid as searchable, copyable PDF in the bid envelope (hard-copy original prevails on discrepancy)",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 37,
+     "snippet": "In addition, a Flash Drive shall be enclosed, containing the full copy of the"
+    }
+   },
+   {
+    "value": "Sign the bid by the person holding a Power of Attorney drawn up by a Commissioner of Oaths (Notary Public for international bidders) with legal stamp/seal; JV: executed by all members appointing a Lead Partner",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 38,
+     "snippet": "The Power of Attorney shall be drawn up by Commissioner of Oaths (or"
+    }
+   },
+   {
+    "value": "Place the ORIGINAL and COPIES envelopes, each sealed, inside a single sealed outer envelope; mark inner and outer envelopes with the bidder's name and address, the Employer's address and the RFB identification",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 24,
+     "snippet": "The Bidder shall deliver the Bid in a single, sealed envelope."
+    }
+   },
+   {
+    "value": "Deliver by hand to the CEO, ICTA, 12th Floor Boardroom, Telposta Towers, Kenyatta Avenue, Nairobi before 10:00 EAT on 14 January 2027; electronic bids are not accepted; late bids are rejected",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 38,
+     "snippet": "have the option of submitting their Bids electronically"
+    }
+   },
+   {
+    "value": "Attend the public bid opening (same place and time) with a designated representative",
+    "cite": {
+     "file": "1794907510277-tender-notiice.pdf.txt",
+     "page": 1,
+     "snippet": "Bids will be publicly opened in the presence of the Bidders"
+    }
+   }
+  ],
+  "envelopes": {
+   "value": "Single sealed outer envelope containing sealed inner envelopes 'ORIGINAL' and 'COPIES' (technical and price together, no separate financial envelope)",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 24,
+    "snippet": "The Bidder shall deliver the Bid in a single, sealed envelope."
+   }
+  },
+  "copies": {
+   "value": "1 original + 2 copies + 1 flash drive (PDF)",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 37,
+    "snippet": "In addition to the original of the Proposal, the number of copies is: Two (2)"
+   }
+  },
+  "format_rules": [
+   {
+    "value": "Typed or in indelible ink, signed by the authorised person; every page with entries or amendments signed or initialled",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 23,
+     "snippet": "All pages of the Bid where entries or amendments have been made"
+    }
+   },
+   {
+    "value": "Inter-lineations, erasures or overwriting valid only if initialled by the signatory",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 23,
+     "snippet": "Any inter-lineation, erasures, or overwriting shall be valid only if they"
+    }
+   },
+   {
+    "value": "Letter of Bid on the bidder's letterhead with full name and business address",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 52,
+     "snippet": "The Bidder must prepare this Letter of Bid on stationery with its letterhead clearly showing"
+    }
+   },
+   {
+    "value": "Electronic copy on flash drive must be searchable/copyable PDF; on discrepancy the original hard copy prevails",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 38,
+     "snippet": "In case of any discrepancy between the electronic copy and the hard"
+    }
+   },
+   {
+    "value": "Mark confidential business information 'CONFIDENTIAL'",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 23,
+     "snippet": "Bidders shall mark as “CONFIDENTIAL” information in their Bids"
+    }
+   },
+   {
+    "value": "Bid Response and Compliance Schedule: each row needs Yes/No/Partial plus an explanation, assumptions, deviations and an exact proposal page/section cross-reference; restating the ToR is not accepted",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 164,
+     "snippet": "A Yes/No/Partial declaration alone is insufficient."
+    }
+   },
+   {
+    "value": "Code of Conduct form must be initialled and submitted, not substantially modified",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 66,
+     "snippet": "The Bidder shall initial and submit the Code of Conduct form as part of its bid."
+    }
+   }
+  ],
+  "language": {
+   "value": "English",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 36,
+    "snippet": "ITB 11.1 The language of the Proposal is: English."
+   }
+  },
+  "currency": {
+   "value": "Local-currency expenditure quoted in KES; other portions may be in foreign currency; evaluation converted to KES at the Central Bank of Kenya rate on the bid submission deadline",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 37,
+    "snippet": "The Proposer is required to quote in the currency of the Employer’s"
+   }
+  },
+  "address": {
+   "value": "Chief Executive Officer, ICTA, 12th Floor Boardroom, Telposta Towers, Kenyatta Avenue, Nairobi, Kenya",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 38,
+    "snippet": "Street Address: Telposta Towers, Kenyatta Avenue"
+   }
+  },
+  "clarification_channel": {
+   "value": "Written request to Deputy Director, Supply Chain Management, ICTA, P.O. Box 27150-00100, 12th Floor Telposta Towers; [contact removed]; [contact removed]",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 35,
+    "snippet": "Attention: Deputy Director, Supply Chain Management"
+   }
+  }
+ },
+ "lots": [
+  {
+   "lot_no": "1",
+   "title": {
+    "value": "Provision of Automation Services for Marriage Registration for the Office of the Attorney General (single contract)",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 35,
+     "snippet": "The name of the RFB is: Provision of Automation Services for Marriage"
+    }
+   },
+   "scope": "One integrated end-to-end package: automated back end behind eCitizen for marriage registration (civil, customary CM 1-8, Christian, Hindu, Islamic), notices/objections, CNI, special licence, certified copies, corrections, foreign marriages, offence prevention, divorce register, Ministers of Faith licensing, Registrar of Adoption Services; integrations; eCitizen data migration; Android field app; BI; deployment at Konza; training; 24 months support and warranty.",
+   "rules": [
+    {
+     "value": "Multiple contracts not applicable: one contract, no lots",
+     "cite": {
+      "file": "1794907510252-terms-of-reference.pdf.txt",
+      "page": 41,
+      "snippet": "(a) Award Criteria for Multiple Contracts [ITB 35.4]: (NOT APPLICABLE)"
+     }
+    },
+    {
+     "value": "Single integrated package; modules and integrations are not separate assignments",
+     "cite": {
+      "file": "1794907510252-terms-of-reference.pdf.txt",
+      "page": 108,
+      "snippet": "The assignment shall be procured as a single integrated end-to-end implementation package covering"
+     }
+    },
+    {
+     "value": "Alternative bids and alternative completion times not permitted",
+     "cite": {
+      "file": "1794907510252-terms-of-reference.pdf.txt",
+      "page": 37,
+      "snippet": "ITB 14.1 Alternative proposals shall not be considered."
+     }
+    }
+   ]
+  }
+ ],
+ "requirements": [
+  {
+   "stage": "MANDATORY",
+   "code": "S3-1 Legal Capacity",
+   "requirement_type": "REGISTRATION_CERT",
+   "text": "Copies of original documents defining the constitution or legal status: Certificate of Incorporation / Registration",
+   "normalised": {
+    "document": "certificate_of_incorporation",
+    "copies_of_originals": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Certificate of Incorporation / Registration"
+   ],
+   "issuer": "BRS/eCitizen (or country of registration)",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 42,
+    "snippet": "Copies of original documents - Certificate of Incorporation"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S3-1 Legal Capacity (place of business)",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Evidence of principal place of business: Lease Agreement or Title Deed or rent payment receipt",
+   "normalised": {
+    "any_of": [
+     "lease_agreement",
+     "title_deed",
+     "rent_receipt"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Lease agreement, title deed or rent receipt"
+   ],
+   "issuer": "Landlord / Lands registry",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 42,
+    "snippet": "Lease Agreement or Title"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S3-1 Bid Security / ITB 20.1",
+   "requirement_type": "TENDER_SECURITY",
+   "text": "Bid Security of KES 2,500,000 as an unconditional bank guarantee from a reputable bank in the Section IV form, valid 28 days beyond bid validity",
+   "normalised": {
+    "amount_kes": 2500000,
+    "form": "unconditional_bank_guarantee",
+    "valid_until_bds": "2027-05-27",
+    "valid_until_notice": "2027-06-02",
+    "template": "Section IV Form of Bid Security (Bank Guarantee), URDG 758",
+    "bid_securing_declaration_allowed": false
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Original bank guarantee (Section IV form)"
+   ],
+   "issuer": "Bank",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 42,
+    "snippet": "The Proposal Security shall - Proposal Security of Kes."
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S3-1 Power of Attorney / BDS ITB 21.3",
+   "requirement_type": "POWER_OF_ATTORNEY",
+   "text": "Written power of attorney of the signatory, drawn up by a Commissioner of Oaths (Notary Public for international bidders) with legal stamp/seal; for a JV, executed by all members appointing a Lead Partner",
+   "normalised": {
+    "witness": "commissioner_of_oaths_or_notary",
+    "jv_all_members": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Executed power of attorney"
+   ],
+   "issuer": "Commissioner for Oaths / Notary Public",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 42,
+    "snippet": "Written power of attorney of - Executed Power of"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S3-1 Banker's Authorization",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Authority to the Employer to seek references from the bidder's bankers",
+   "normalised": {
+    "document": "bank_reference_authorization"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Signed authorization letter naming banks (Qualification Information 1.9)"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 42,
+    "snippet": "Authority to the Employer to - Bidders Authorization"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ToR 16.2(1)",
+   "requirement_type": "FORM_OF_TENDER_SIGNED",
+   "text": "Properly completed and signed Letter of Bid",
+   "normalised": {
+    "form": "Letter of Bid (Section IV)"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Letter of Bid on letterhead"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 158,
+    "snippet": "1. Properly completed and signed Letter of Bid."
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ToR 16.2(4)",
+   "requirement_type": "REGISTRATION_CERT",
+   "text": "Eligibility, nationality and statutory company registration documents",
+   "normalised": {
+    "eligible_countries_excluded": "none"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Registration documents",
+    "Bidder Information Form"
+   ],
+   "issuer": "BRS/eCitizen",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 158,
+    "snippet": "4. Eligibility, nationality and statutory company registration documents."
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ToR 16.2(5) / 14.1",
+   "requirement_type": "TAX_COMPLIANCE",
+   "text": "Valid Tax Compliance Certificate (listed in the ToR preliminary list, not in Section III)",
+   "normalised": {
+    "must_be_valid_on": "closing_date",
+    "only_in": "ToR section 16.2 and 14.1"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Tax Compliance Certificate"
+   ],
+   "issuer": "KRA",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 158,
+    "snippet": "5. Valid Tax Compliance Certificate."
+   },
+   "confidence": 0.8
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ToR 16.2(6)",
+   "requirement_type": "SELF_DECLARATION_ETHICS",
+   "text": "No conflict-of-interest declaration",
+   "normalised": {
+    "form": "Letter of Bid item (b) or separate declaration"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Declaration"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 158,
+    "snippet": "6. No conflict-of-interest declaration."
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S3-6 JV Information / ToR 16.2(7)",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "For JVs: executed JV agreement (jointly and severally liable, member in charge nominated) or Letter of Intent signed by all members with the proposed agreement; maximum 3 members",
+   "normalised": {
+    "applies_if": "joint_venture",
+    "max_members": 3,
+    "joint_and_several": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "JV_MEMBER",
+   "evidence": [
+    "JV agreement or letter of intent",
+    "Bidder's JV Members Information Form"
+   ],
+   "issuer": "JV members",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 158,
+    "snippet": "7. Joint Venture Agreement or Letter of Intent, where applicable."
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "Letter of Bid (k) / ITB 4.5",
+   "requirement_type": "SELF_DECLARATION_NOT_DEBARRED",
+   "text": "Bidder and its subcontractors/suppliers not suspended or debarred by the World Bank Group (or cross-debarment), nor ineligible under Kenyan law or UN Security Council decision",
+   "normalised": {
+    "lists": [
+     "World Bank debarred firms list"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Letter of Bid declaration"
+   ],
+   "issuer": "World Bank (sanctions list check)",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 53,
+    "snippet": "Suspension and Debarment: We, along with any of our subcontractors"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S3-4 ES Past Performance",
+   "requirement_type": "ES_SEA_SH_DECLARATION",
+   "text": "Environmental and Social past performance declaration (no contract suspended/terminated or performance security called for ES reasons in the last 5 years)",
+   "normalised": {
+    "within_years": 5,
+    "form": "Environmental and Social Performance Declaration",
+    "per_jv_member": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "ES Performance Declaration form"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 44,
+    "snippet": "Environmental and Social (ES) past"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S3-4 SEA/SH Performance Declaration",
+   "requirement_type": "ES_SEA_SH_DECLARATION",
+   "text": "Executed Sexual Exploitation and Abuse / Sexual Harassment Performance Declaration (bidder, each JV member and each proposed subcontractor)",
+   "normalised": {
+    "form": "SEA/SH Performance Declaration",
+    "per_jv_member": true,
+    "per_subcontractor": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "SEA/SH Performance Declaration"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 44,
+    "snippet": "Bidders shall include with their bids the"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "BDS ITB 12.1(i) Code of Conduct",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Code of Conduct for the Supplier's Personnel (ES) using the Section IV form, without substantial modification",
+   "normalised": {
+    "form": "Code of Conduct for Service Provider's Personnel Form (ES)",
+    "initialled": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Initialled Code of Conduct form"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 36,
+    "snippet": "Code of Conduct for Supplier’s Personnel (ES)"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "BDS ITB 12.1(i) ES-MSIP",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Management Strategies and Implementation Plans for ES risks: signed E&S Code of Conduct and Labour Management Strategy (World Bank ESS2, ESS3, ESS10), non-discrimination, OHS for 47-county field work, e-waste plan, Stakeholder Engagement Plan alignment",
+   "normalised": {
+    "standards": [
+     "ESS2",
+     "ESS3",
+     "ESS10"
+    ],
+    "form": "Method Statement (ES-MSIP)"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "ES Management Strategies and Implementation Plans"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 36,
+    "snippet": "A signed E&S Code of Conduct and Labor Management Strategy adhering"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "BDS ITB 12.1(i) Cybersecurity plan",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "Cybersecurity & Privacy Management Plan: proposed security architecture, DPIA protocol under the Data Protection Act 2019, ISO 27001 proof of compliance, RBAC/MFA configurations and VAPT commitment before go-live",
+   "normalised": {
+    "includes": [
+     "security_architecture",
+     "dpia_protocol",
+     "iso27001_proof",
+     "rbac_mfa",
+     "vapt_commitment"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Cybersecurity & Privacy Management Plan",
+    "ISO 27001 evidence"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 36,
+    "snippet": "Cybersecurity & Privacy Management Plan: Proposed Security"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITB 19.1 / BDS",
+   "requirement_type": "BID_VALIDITY",
+   "text": "Bid valid 120 calendar days after the submission deadline (BDS: expiring 29 April 2027)",
+   "normalised": {
+    "days": 120,
+    "stated_expiry": "2027-04-29",
+    "computed_expiry": "2027-05-14"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Letter of Bid item (h)"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 37,
+    "snippet": "The Proposal shall remain valid for a period of 120 calendar days after the"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "S3-2 Financial Reports & Audits / ToR 16.2(8)",
+   "requirement_type": "AUDITED_ACCOUNTS",
+   "text": "Audited financial reports (profit and loss statements and auditor's reports) for the past 3 years: 2023, 2024 and 2025",
+   "normalised": {
+    "years": [
+     2023,
+     2024,
+     2025
+    ],
+    "count": 3
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Audited financial statements 2023-2025"
+   ],
+   "issuer": "Registered auditor (ICPAK)",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 42,
+    "snippet": "auditor’s reports for the past 3 years"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "S3-2 Historical Monetary Value",
+   "requirement_type": "FINANCIAL_CAPACITY",
+   "text": "Total monetary value of services performed for each of the last five years",
+   "normalised": {
+    "within_years": 5,
+    "form": "Qualification Information 1.2"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "5-year historical record"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 42,
+    "snippet": "Total monetary value of Services"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "S3-2 Working Capital & Credit",
+   "requirement_type": "LINE_OF_CREDIT",
+   "text": "Evidence of adequacy of working capital for this contract (lines of credit and other financial resources)",
+   "normalised": {
+    "evidence_types": [
+     "line_of_credit",
+     "cash",
+     "other_financial_resources"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Bank letters / credit lines"
+   ],
+   "issuer": "Bank",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 42,
+    "snippet": "Evidence of adequacy of working capital"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "S3-2 Minimum Annual Volume",
+   "requirement_type": "FINANCIAL_CAPACITY",
+   "text": "Minimum annual volume of services in any of the last five years: KES 292,365,000 or equivalent",
+   "normalised": {
+    "min_value_kes": 292365000,
+    "measure": "annual_volume_any_one_year",
+    "within_years": 5,
+    "jv_lead_min_kes": 116946000,
+    "jv_other_min_kes": 73091250
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "5-year financial record",
+    "audited accounts"
+   ],
+   "issuer": "Bidder / auditor",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 43,
+    "snippet": "292,365,000.00 or equivalent in a freely"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "S3-2 Access to Liquid Assets",
+   "requirement_type": "FINANCIAL_CAPACITY",
+   "text": "Liquid assets and/or credit facilities net of other commitments of at least KES 48,000,000",
+   "normalised": {
+    "min_value_kes": 48000000,
+    "jv_lead_min_kes": 19200000,
+    "jv_other_min_kes": 12000000
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Bank letters / credit lines"
+   ],
+   "issuer": "Bank",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 43,
+    "snippet": "Bidder shall be: Kes. 48,000,000.00 or"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S3-6 JV Minimum Qualification Aggregation",
+   "requirement_type": "FINANCIAL_CAPACITY",
+   "text": "JV figures added together; lead member at least 40% and each other member at least 25% of annual volume, experience and liquid assets; combined 100%",
+   "normalised": {
+    "lead_pct": 40,
+    "other_pct": 25,
+    "combined_pct": 100
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "JV_MEMBER",
+   "evidence": [
+    "Financial and technical data per member"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 46,
+    "snippet": "Min Annual Volume: KES 116,946,000.00; Combined:"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3-3 Similar Experience (General)",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "Experience in services of a similar nature and size for each of the last five years, services under way, and client contacts",
+   "normalised": {
+    "within_years": 5,
+    "form": "Qualification Information 1.3"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "5-year experience record with client contacts"
+   ],
+   "issuer": "Clients",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 43,
+    "snippet": "Experience in Services of a similar nature and"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3-3 Minimum Similar Contract Experience / ToR 16.2(11)",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "At least two service contracts of equivalent nature and complexity in the last 5 years, each at least 70% complete and each worth at least KES 129,940,000 (ToR 16.2 says 'successful completion')",
+   "normalised": {
+    "count": 2,
+    "within_years": 5,
+    "min_value_kes": 129940000,
+    "min_completion_pct": 70,
+    "per_contract": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Contracts",
+    "completion/progress certificates"
+   ],
+   "issuer": "Clients",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 43,
+    "snippet": "129,940,000.00 or equivalent in freely"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 16.2(10)",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "At least five years' experience in development, implementation, integration, deployment and/or support of information systems",
+   "normalised": {
+    "min_years": 5
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Firm profile",
+    "contracts"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 158,
+    "snippet": "10. At least five (5) years experience in development, implementation, integration,"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 16.2(12)",
+   "requirement_type": "CLIENT_REFERENCES",
+   "text": "Completion certificates, operational acceptance certificates or equivalent client evidence for the qualifying assignments",
+   "normalised": {
+    "for": "qualifying_assignments"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Completion / operational acceptance certificates"
+   ],
+   "issuer": "Clients",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 158,
+    "snippet": "12. Completion certificates, operational acceptance certificates or equivalent client evidence"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 14.3 / 18.2(5)",
+   "requirement_type": "CLIENT_REFERENCES",
+   "text": "Three professional reference letters from previous similar government projects",
+   "normalised": {
+    "count": 3,
+    "sector": "government"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Reference letters"
+   ],
+   "issuer": "Government clients",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 156,
+    "snippet": "Three professional references from similar government projects"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 14.3 / 18.2(6)",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "Proof of experience with secure Government or enterprise data-centre, cloud or hybrid deployment and infrastructure migration",
+   "normalised": {
+    "topic": "gov_datacentre_cloud_hybrid_deployment"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Project references"
+   ],
+   "issuer": "Clients",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 156,
+    "snippet": "Proof of experience with secure Government or enterprise data-centre, cloud or hybrid"
+   },
+   "confidence": 0.8
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3-3 Access to Essential Equipment / Table 1 item 4.2",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "Ownership of or valid enterprise access/licences to software development toolchains, CI/CD, automated testing suites, SAST/DAST, API load-testing tools, security evaluation platforms and staging infrastructure",
+   "normalised": {
+    "tools": [
+     "ci_cd",
+     "sast",
+     "dast",
+     "api_load_testing",
+     "staging_infrastructure"
+    ],
+    "form": "Qualification Information 1.4 / Equipment Acquisition Plan"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Licences / subscriptions",
+    "Equipment Acquisition Plan"
+   ],
+   "issuer": "Tool vendors",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 43,
+    "snippet": "The Bidder must demonstrate ownership of, or"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3-3 Key Site Management & Technical Personnel",
+   "requirement_type": "KEY_STAFF",
+   "text": "CVs and qualifications of: Project Manager, Solution Architect, Legal Expert, DB/Data Migration Specialist, Cybersecurity Specialist, Integration Specialist, QA Specialist and SEAH Expert (Table 2 details 7 of them: degree + 5 years each)",
+   "normalised": {
+    "roles": 8,
+    "min_years_each": 5
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CVs",
+    "degree and certification copies"
+   ],
+   "issuer": "Universities, PMI/Axelos, ISC2/ISACA/EC-Council, ISTQB, LSK",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 43,
+    "snippet": "Qualifications and experience of key site"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 14.1 Core team",
+   "requirement_type": "KEY_STAFF",
+   "text": "Core project team members with minimum 5 years' experience in digital government system development; legal compliance expert and data science/IT expert on the team",
+   "normalised": {
+    "min_years": 5,
+    "required_roles": [
+     "legal_compliance_expert",
+     "data_science_it_expert"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CVs",
+    "organisational chart"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 156,
+    "snippet": "Legal compliance expert on proposed team."
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 14.1 ISO 27001",
+   "requirement_type": "CERTIFICATION_ISO",
+   "text": "ISO 27001 certification or equivalent information security certification (BDS also asks for ISO 27001 proof of compliance in the cybersecurity plan)",
+   "normalised": {
+    "standard": "ISO/IEC 27001",
+    "equivalent_accepted": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "ISO 27001 certificate"
+   ],
+   "issuer": "Accredited certification body",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 156,
+    "snippet": "ISO 27001 certification or equivalent information security certification."
+   },
+   "confidence": 0.75
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 14.1 Marriage law understanding",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Demonstrated understanding of the Marriage Act 2014, subsidiary legislation and the Marriage (Customary Marriage) Rules 2017 in the proposal, with a legal compliance approach document",
+   "normalised": {
+    "laws": [
+     "Marriage Act 2014",
+     "Marriage (Customary Marriage) Rules 2017"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical proposal section",
+    "Legal compliance approach document"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 156,
+    "snippet": "Demonstrated understanding of Kenya Marriage Act 2014 and subsidiary legislation."
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 18.2(9)",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Statutory Compliance Plan: detailed approach to implementing the Customary Marriage Rules 2017 and the Marriage Act 2014",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Statutory Compliance Plan"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 163,
+    "snippet": "9. Statutory Compliance Plan: Detailed approach to implementing The Marriage (Customary"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 18.2(1),(7),(8)",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Technical proposal (approach, methodology, team, statutory form implementation), proposed timeline with milestones and a risk management plan",
+   "normalised": {
+    "documents": [
+     "technical_proposal",
+     "timeline",
+     "risk_management_plan"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical proposal",
+    "Work Plan form",
+    "Risk register"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 163,
+    "snippet": "7. Proposed project timeline with milestones"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 16.3 / 19",
+   "requirement_type": "TECH_SPEC_COMPLIANCE",
+   "text": "Bid Response and Compliance Schedule (72 rows) completed with Yes/No/Partial, explanation and exact proposal cross-reference; material deviation may make the bid non-responsive",
+   "normalised": {
+    "rows": 72,
+    "columns": [
+     "Requirement",
+     "Compliance (Yes/No/Partial)",
+     "Bidder Response / Remarks"
+    ],
+    "tier": "QA_TEST",
+    "system": [
+     "automated-registrar"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Completed compliance schedule"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 159,
+    "snippet": "The Bid Response Table shall be the primary technical compliance schedule."
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3 Table 1 item 1.1",
+   "requirement_type": "TECH_SPEC_COMPLIANCE",
+   "text": "Compliance undertaking with the Data Protection Act 2019, ODPC guidelines, privacy-by-design and encryption at rest and in transit",
+   "normalised": {
+    "law": "Data Protection Act 2019",
+    "system": [
+     "automated-registrar",
+     "integration-layer-ecitizen",
+     "field-operations-mobile-app",
+     "public-certificate-licence",
+     "reporting-analytics-kpi",
+     "ecitizen-data-migration"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Undertaking",
+    "design description"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 46,
+    "snippet": "Data Protection & Compliance undertaking with the Data"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3 Table 1 item 1.2",
+   "requirement_type": "TECH_SPEC_COMPLIANCE",
+   "text": "Full compliance undertaking with the Computer Misuse and Cybercrimes Act 2018 and ISO/IEC 27001 controls",
+   "normalised": {
+    "law": "Computer Misuse and Cybercrimes Act 2018",
+    "standard": "ISO/IEC 27001",
+    "tier": "IDENTITY_SECURITY"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Undertaking"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 46,
+    "snippet": "Full compliance undertaking with the Computer"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3 Table 1 item 1.3",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Commitment to RBAC and mandatory MFA for all administrative and privileged accounts",
+   "normalised": {
+    "controls": [
+     "RBAC",
+     "MFA"
+    ],
+    "tier": "IDENTITY_SECURITY",
+    "system": [
+     "automated-registrar",
+     "integration-layer-ecitizen",
+     "public-certificate-licence",
+     "reporting-analytics-kpi"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Security design"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 46,
+    "snippet": "Implementation commitment for Role-Based"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3 Table 1 item 1.4",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Written commitment and protocol schedule for independent VAPT, remediating all critical/high findings before UAT",
+   "normalised": {
+    "independent": true,
+    "before": "UAT"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "VAPT protocol schedule"
+   ],
+   "issuer": "Bidder / independent tester",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 47,
+    "snippet": "Written commitment and protocol schedule to"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3 Table 1 item 2.1",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Detailed technical design for marriage registration core workflows (CM 1-8): notice, objections, solemnization, certification, Registrar General approvals",
+   "normalised": {
+    "forms": "CM 1-8"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical design"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 47,
+    "snippet": "Detailed technical design fulfilling all functional"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3 Table 1 item 2.2",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Functional architecture for divorce decrees, licensed minister management and adoption orders under statutory timelines",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Functional architecture"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 47,
+    "snippet": "Functional architecture supporting digital"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3 Table 1 item 2.3",
+   "requirement_type": "TECH_SPEC_COMPLIANCE",
+   "text": "Proven capability to interface with eCitizen SSO, Paybill 222222, IPRS, Judiciary case systems, OAG LCMS and the Registrar of Societies",
+   "normalised": {
+    "integrations": [
+     "eCitizen SSO",
+     "Paybill 222222",
+     "IPRS",
+     "Judiciary",
+     "OAG LCMS",
+     "Registrar of Societies"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Integration design",
+    "past integration evidence"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 47,
+    "snippet": "Proven technical capability to interface"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3 Table 1 item 2.4",
+   "requirement_type": "TECH_SPEC_COMPLIANCE",
+   "text": "Integration with the Government EDRMS with tamper-evident audit logging; bidder shall not supply a separate EDRMS",
+   "normalised": {
+    "supply_edrms": false,
+    "system": [
+     "integration-layer-ecitizen",
+     "automated-registrar"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Integration design"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 47,
+    "snippet": "The bidder shall not supply a separate EDRMS."
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3 Table 1 item 3.1",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Technical architecture confirming deployment readiness for the Konza National Data Centre (or approved government cloud/hybrid)",
+   "normalised": {
+    "hosting": "Konza National Data Centre",
+    "system": [
+     "automated-registrar",
+     "integration-layer-ecitizen",
+     "public-certificate-licence"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical architecture"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 47,
+    "snippet": "Technical architecture confirming deployment"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3 Table 1 item 3.2",
+   "requirement_type": "SUPPORT_SLA",
+   "text": "Commitment to at least 99.9% uptime and response time under 2 seconds at peak",
+   "normalised": {
+    "uptime_pct": 99.9,
+    "response_s": 2,
+    "concurrent_users": 500,
+    "system": [
+     "automated-registrar",
+     "integration-layer-ecitizen",
+     "public-certificate-licence"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "SLA commitment"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 47,
+    "snippet": "Commitment to ≥ 99.9% system uptime"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3 Table 1 item 3.3",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Data migration methodology meeting at least 99.95% accuracy with zero data loss",
+   "normalised": {
+    "migration_accuracy_pct": 99.95,
+    "system": [
+     "ecitizen-data-migration"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Migration methodology"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 47,
+    "snippet": "Methodology meeting or exceeding the ≥"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3 Table 1 item 3.4",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Architecture guarantee of RTO at most 4 hours and RPO at most 15 minutes",
+   "normalised": {
+    "rto_hours": 4,
+    "rpo_minutes": 15,
+    "system": [
+     "automated-registrar",
+     "integration-layer-ecitizen",
+     "public-certificate-licence"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "DR architecture"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 48,
+    "snippet": "Architecture guarantee ensuring an RTO ≤ 4"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3 Table 1 item 4.1",
+   "requirement_type": "KEY_STAFF",
+   "text": "CVs and certifications for key experts (Project Manager, Lead Architect, Security Expert, Data Migration Specialist) meeting minimum experience",
+   "normalised": {
+    "roles": [
+     "Project Manager",
+     "Lead Architect",
+     "Security Expert",
+     "Data Migration Specialist"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CVs",
+    "certificates"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 48,
+    "snippet": "Submission of CVs and certifications for key"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "S3 Table 1 item 4.2",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "Proof of access/licences to enterprise CI/CD, SAST/DAST and API load testing tools 'as outlined in Schedule 3.4' (no Schedule 3.4 exists in the document)",
+   "normalised": {
+    "tools": [
+     "ci_cd",
+     "sast",
+     "dast",
+     "api_load_testing"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Licences / subscriptions"
+   ],
+   "issuer": "Tool vendors",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 48,
+    "snippet": "Proof of access/licenses to enterprise CI/CD"
+   },
+   "confidence": 0.8
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 16.2(13) / 6.5",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "Disclose material subcontractors, implementation partners, proprietary and third-party software, recurring licences, usage restrictions and migration costs",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Disclosure schedule",
+    "SBOM"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 158,
+    "snippet": "13. Disclosure of material subcontractors, implementation partners and proprietary or third-"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 16.2(14)",
+   "requirement_type": "MANUFACTURER_AUTHORISATION",
+   "text": "Evidence of authorization to supply, implement and support proprietary components, where applicable",
+   "normalised": {
+    "applies_if": "proprietary_components_proposed",
+    "tier": "INFRA_DEVOPS",
+    "system": [
+     "helpdesk-support-portal",
+     "automated-registrar"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Manufacturer/OEM authorization letter"
+   ],
+   "issuer": "OEM",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 158,
+    "snippet": "14. Evidence of authorization to supply, implement and support proprietary components,"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 16.2(15)",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "Adequate implementation and support capacity in Kenya",
+   "normalised": {
+    "country": "Kenya"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Kenya office / staff evidence"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 158,
+    "snippet": "15. Adequate implementation and support capacity in Kenya."
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S3-5 Subcontracting Proposals",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Details of proposals to subcontract components above 10% of the contract price; subcontractors' experience is not counted and non-qualifying subcontractors must be replaced",
+   "normalised": {
+    "threshold_pct": 10,
+    "subcontractor_experience_counted": false
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Qualification Information 1.6",
+    "subcontractor profiles"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 44,
+    "snippet": "Proposals for subcontracting components"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "S3-5 Litigation History",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Litigation record for the last five years; a consistent history of awards against the bidder or any JV member may disqualify",
+   "normalised": {
+    "within_years": 5,
+    "form": "Qualification Information 1.10"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Litigation statement"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 44,
+    "snippet": "Information regarding any litigation,"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 1.3 / 8.1",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "State the compute, storage, backup and network capacity the solution needs so Government can provision it at Konza (infrastructure not priced)",
+   "normalised": {
+    "hosting_priced": false
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Capacity sizing statement"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 94,
+    "snippet": "Bidders shall state the compute, storage, backup"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "Annex A.1",
+   "requirement_type": "TECH_SPEC_COMPLIANCE",
+   "text": "Propose and justify a modular monolith or service-oriented/microservices architecture; OpenAPI 3.x for all interfaces; rules externalised from code",
+   "normalised": {
+    "api_spec": "OpenAPI 3.x",
+    "workflow": "BPMN 2.0 or equivalent",
+    "tier": "BACKEND_API",
+    "system": [
+     "automated-registrar",
+     "integration-layer-ecitizen",
+     "public-certificate-licence"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Architecture justification"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 183,
+    "snippet": "The bidder shall propose either a modular monolith or service-oriented/microservices architecture and"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "Annex A.8",
+   "requirement_type": "TECH_SPEC_COMPLIANCE",
+   "text": "Submit a Government Architecture Compliance Matrix mapping ICT Authority principles and controls (GEA, GIF, ICTA standards) to the proposed architecture, with any exception requested explicitly",
+   "normalised": {
+    "standards": [
+     "GEA",
+     "GIF",
+     "ICTA Systems and Applications Standard",
+     "Information Security Standard",
+     "Data Centre Standard",
+     "Cloud Computing Standard",
+     "Electronic Records and Data Management Standards",
+     "IT Governance Standard",
+     "Kenya accessibility standard"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Government Architecture Compliance Matrix"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 185,
+    "snippet": "The bidder shall submit a Government Architecture Compliance Matrix mapping each applicable ICT"
+   },
+   "confidence": 0.8
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "Annex A.6",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "State whether Government trust/key-management services will be used or a bidder-supplied KMS/HSM (then included in the price)",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Statement in technical proposal"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 184,
+    "snippet": "whether it will use Government-provided trust and key-management services or supply its own key-"
+   },
+   "confidence": 0.8
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 5.8",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Secure field mobile app or PWA for officers; Android minimum; offline encrypted device-bound capture; any other platform stated and costed separately",
+   "normalised": {
+    "platform_min": "Android",
+    "offline": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Mobile solution description"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 119,
+    "snippet": "The field application shall support Android devices as the minimum requirement."
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 7",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "WCAG 2.1 AA accessibility with automated and manual testing and an accessibility compliance report before UAT; English and Swahili",
+   "normalised": {
+    "wcag": "2.1 AA",
+    "languages": [
+     "English",
+     "Swahili"
+    ],
+    "tier": "FRONTEND_WEB",
+    "system": [
+     "automated-registrar",
+     "public-certificate-licence",
+     "reporting-analytics-kpi"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Accessibility approach"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 141,
+    "snippet": "conformance with WCAG 2.1 Level AA"
+   },
+   "confidence": 0.8
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "ToR 13.3.2",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "Training of ~100 Marriage Officers, adoption users, 7 administrators and onboarding of about 2,427 Chiefs/Assistant Chiefs in clustered sessions; state delivery approach and include cost",
+   "normalised": {
+    "marriage_officers": 100,
+    "chiefs": 2427,
+    "admins": 7
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Training plan"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 152,
+    "snippet": "customary-marriage registration, estimated at approximately 2,427 officers"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "Section IV Activity Schedule",
+   "requirement_type": "PRICE_SCHEDULE",
+   "text": "Priced Activity Schedule (service no., description, unit, delivery date, quantity, unit price, total) signed by the bidder",
+   "normalised": {
+    "columns": 7
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Priced Activity Schedule"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 64,
+    "snippet": "Quantity and Unit price Total Price per Service"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "ToR 17",
+   "requirement_type": "PRICE_SCHEDULE",
+   "text": "Separate disclosure of: one-time module development (per module, CM 1-8 forms, offence prevention, objections, polygamy, conversion), eCitizen migration, integrations per system, licences, third-party services, training, 2 years support, 2-year warranty, taxes, Year 3-5 maintenance projection; hosting and digitisation not priced",
+   "normalised": {
+    "excluded": [
+     "hosting_infrastructure",
+     "scanning_ocr_digitisation"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Detailed cost breakdown"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 160,
+    "snippet": "Mandatory Pricing Transparency: The financial proposal shall use the prescribed pricing schedule and"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "ToR 10.4(4)",
+   "requirement_type": "PRICE_SCHEDULE",
+   "text": "Schedule of Professional Rates (KES per person-day) for 11 resource categories to price approved changes against a 10% change budget",
+   "normalised": {
+    "unit": "person-day",
+    "currency": "KES",
+    "change_budget_pct": 10
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Professional rates table"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 147,
+    "snippet": "Bidders shall provide unit professional rates for relevant personnel categories to provide an objective"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "ToR 13.2",
+   "requirement_type": "PRICE_SCHEDULE",
+   "text": "All licences, subscriptions, certificates, middleware, database, security and monitoring tools included in the bid price and paid upfront for 24 months after go-live",
+   "normalised": {
+    "licence_months_included": 24
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Price breakdown"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 151,
+    "snippet": "be included in the bid price and paid upfront by the contractor for twenty-four (24) months after go-"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "ITB 15.6 / BDS 15.7",
+   "requirement_type": "CURRENCY_TAX",
+   "text": "All duties, taxes and levies (as of 28 days before the deadline) included; prices fixed, not adjustable",
+   "normalised": {
+    "taxes_included": true,
+    "price_adjustment": false
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Letter of Bid price"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 19,
+    "snippet": "All duties, taxes, and other levies payable by the Service Provider"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "ToR 16.6 / Section III",
+   "requirement_type": "AWARD_METHOD",
+   "text": "Award to the substantially responsive bid with the lowest evaluated cost, including mandatory recurring costs during the evaluation period",
+   "normalised": {
+    "method": "lowest_evaluated_cost",
+    "margin_of_preference": false
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [],
+   "issuer": "ICTA",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 159,
+    "snippet": "The Contract shall be awarded to the Bidder whose Bid is substantially responsive and has the lowest"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "S3 Post-qualification 1",
+   "requirement_type": "DUE_DILIGENCE",
+   "text": "Client reference verification: direct validation of completion certificates, scope and past performance",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Client contacts reachable"
+   ],
+   "issuer": "Clients",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 49,
+    "snippet": "1. Client Reference Verification: Inspection and direct validation of completion certificates,"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "S3 Post-qualification 2",
+   "requirement_type": "DUE_DILIGENCE",
+   "text": "Key personnel audit: academic credentials, Advocate Roll, PMP, CISSP and employment records verified",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "Original certificates",
+    "employment records"
+   ],
+   "issuer": "Universities, LSK, PMI, ISC2",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 49,
+    "snippet": "2. Key Personnel Audit: Verification of academic credentials, professional registrations (Advocate"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "S3 Post-qualification 3",
+   "requirement_type": "DUE_DILIGENCE",
+   "text": "Licensing and software audit: all components, third-party libraries, subscriptions and deployment scripts, zero undisclosed dependencies",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "SBOM",
+    "licence list"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 49,
+    "snippet": "3. Licensing & Software Audit: Verification of all software components, third-party libraries,"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "S3 Post-qualification 4 / ToR 15",
+   "requirement_type": "DEMO_PRESENTATION",
+   "text": "Live practical solution demonstration of 7 scenarios (1, 1A, 2-6) by the lowest evaluated bidder if required; failure rejects the bid; existing platform allowed, no bespoke prototype required",
+   "normalised": {
+    "scenarios": [
+     "1 straight-through marriage registration",
+     "1A curable deficiency",
+     "2 Ministers of Faith licensing",
+     "3 historical record / EDRMS / certified copy / QR verification",
+     "4 divorce decree and LCMS",
+     "5 admin config, mobile offline, BI",
+     "6 adoption"
+    ],
+    "scored": false
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Live system"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 49,
+    "snippet": "4. Practical Solution Demonstration: The Employer may require the lowest evaluated"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "BDS ITB 45.1",
+   "requirement_type": "BENEFICIAL_OWNERSHIP",
+   "text": "Successful bidder submits the Beneficial Ownership Disclosure Form (25% shares/voting/board-appointment test) within 8 business days of the request",
+   "normalised": {
+    "days_business": 8,
+    "threshold_pct": 25,
+    "per_jv_member": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Beneficial Ownership Disclosure Form"
+   ],
+   "issuer": "Bidder",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 39,
+    "snippet": "ITB 45.1 The successful Proposer shall submit the Beneficial Ownership Disclosure"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "S3-4 SEA/SH Non-Disqualification Status",
+   "requirement_type": "ES_SEA_SH_DECLARATION",
+   "text": "At contract award the bidder (and each JV member) must not be disqualified by the Bank for SEA/SH non-compliance",
+   "normalised": {
+    "at": "contract_award"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Bank compliance status"
+   ],
+   "issuer": "World Bank",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 44,
+    "snippet": "At the time of Contract award, successful"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "ITB 38",
+   "requirement_type": "DUE_DILIGENCE",
+   "text": "Qualification of the lowest evaluated substantially responsive bidder confirmed against Section III; if it fails, the next lowest is examined",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [],
+   "issuer": "ICTA",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 30,
+    "snippet": "substantially responsive Bid is eligible and meets the qualifying"
+   },
+   "confidence": 0.85
+  }
+ ],
+ "evaluation": {
+  "method": "LOWEST_EVALUATED",
+  "stages": [
+   {
+    "value": "1. Preliminary and mandatory qualification (pass/fail)",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 158,
+     "snippet": "1. Preliminary and Mandatory Qualification Pass/Fail"
+    }
+   },
+   {
+    "value": "2. Mandatory technical compliance (pass/fail, Section III Table 1 items 1.1-4.2 and Bid Response Table)",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 158,
+     "snippet": "2. Mandatory Technical Compliance Pass/Fail"
+    }
+   },
+   {
+    "value": "3. Detailed technical responsiveness (pass/fail)",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 158,
+     "snippet": "3. Detailed Technical Responsiveness Pass/Fail"
+    }
+   },
+   {
+    "value": "4. Financial evaluation: lowest evaluated cost",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 158,
+     "snippet": "4. Financial Evaluation Lowest evaluated cost"
+    }
+   },
+   {
+    "value": "5. Post-qualification and due diligence of the lowest evaluated bidder, with optional live demonstration",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 49,
+     "snippet": "POST-QUALIFICATION & DUE DILIGENCE REQUIREMENTS"
+    }
+   }
+  ],
+  "technical_pass_mark": {
+   "value": "Pass/Fail: every item 1.1 to 4.2 must be Pass; one Fail disqualifies the bid from financial evaluation",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 49,
+    "snippet": "A bid passes technical evaluation only if every item (1.1 through 4.2)"
+   }
+  },
+  "weights": {
+   "value": "Not applicable: no technical/financial weighting; marks in the ToR indicate relative importance only and do not rank bids",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 158,
+    "snippet": "Marks indicate relative importance only and shall not be used to rank Bids."
+   }
+  },
+  "criteria": [
+   {
+    "code": "1.1",
+    "criterion": "Data Privacy Protection Compliance (DPA 2019, ODPC, privacy by design, encryption)",
+    "max_points": null,
+    "how_scored": "Pass/Fail",
+    "how_to_max": "Signed undertaking plus a design section showing privacy-by-design, DPIA, encryption at rest and in transit",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 46,
+     "snippet": "Data Protection & Compliance undertaking with the Data"
+    }
+   },
+   {
+    "code": "1.2",
+    "criterion": "Cybersecurity & Cybercrimes Act alignment, ISO/IEC 27001 controls",
+    "max_points": null,
+    "how_scored": "Pass/Fail",
+    "how_to_max": "Compliance undertaking plus ISO 27001 control mapping (and certificate if held)",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 46,
+     "snippet": "Full compliance undertaking with the Computer"
+    }
+   },
+   {
+    "code": "1.3",
+    "criterion": "Identity & Access Management: RBAC and mandatory MFA for privileged accounts",
+    "max_points": null,
+    "how_scored": "Pass/Fail",
+    "how_to_max": "Implementation commitment with RBAC model and MFA design",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 46,
+     "snippet": "Implementation commitment for Role-Based"
+    }
+   },
+   {
+    "code": "1.4",
+    "criterion": "VAPT & pre-commissioning security gate",
+    "max_points": null,
+    "how_scored": "Pass/Fail",
+    "how_to_max": "Written commitment and a dated protocol schedule for independent VAPT and remediation of critical/high findings before UAT",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 47,
+     "snippet": "Written commitment and protocol schedule to"
+    }
+   },
+   {
+    "code": "2.1",
+    "criterion": "Marriage Registration Core Module (CM 1-8)",
+    "max_points": null,
+    "how_scored": "Pass/Fail",
+    "how_to_max": "Detailed design covering notice, objections, solemnization, certification and Registrar General approvals for every marriage type and form CM 1-8",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 47,
+     "snippet": "Detailed technical design fulfilling all functional"
+    }
+   },
+   {
+    "code": "2.2",
+    "criterion": "Special Services (Divorce, Ministers, Adoptions)",
+    "max_points": null,
+    "how_scored": "Pass/Fail",
+    "how_to_max": "Functional architecture for divorce decrees, minister licensing and adoption orders with statutory timelines",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 47,
+     "snippet": "Functional architecture supporting digital"
+    }
+   },
+   {
+    "code": "2.3",
+    "criterion": "External System Integrations",
+    "max_points": null,
+    "how_scored": "Pass/Fail",
+    "how_to_max": "Evidence of proven integrations (eCitizen SSO, Paybill 222222, IPRS, Judiciary, LCMS, Registrar of Societies) and an IGRP-first integration design",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 47,
+     "snippet": "Proven technical capability to interface"
+    }
+   },
+   {
+    "code": "2.4",
+    "criterion": "Document & Records Management (EDRMS) integration",
+    "max_points": null,
+    "how_scored": "Pass/Fail",
+    "how_to_max": "EDRMS integration with tamper-evident audit logs; no separate EDRMS offered; interim store plan",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 47,
+     "snippet": "The bidder shall not supply a separate EDRMS."
+    }
+   },
+   {
+    "code": "3.1",
+    "criterion": "Konza National Data Centre hosting",
+    "max_points": null,
+    "how_scored": "Pass/Fail",
+    "how_to_max": "Architecture confirming Konza deployment readiness and portability to approved cloud/hybrid",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 47,
+     "snippet": "Technical architecture confirming deployment"
+    }
+   },
+   {
+    "code": "3.2",
+    "criterion": "System uptime and performance SLAs",
+    "max_points": null,
+    "how_scored": "Pass/Fail",
+    "how_to_max": "Commit to >= 99.9% uptime and < 2 s response at peak (500 concurrent users)",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 47,
+     "snippet": "Commitment to ≥ 99.9% system uptime"
+    }
+   },
+   {
+    "code": "3.3",
+    "criterion": "Data migration accuracy target",
+    "max_points": null,
+    "how_scored": "Pass/Fail",
+    "how_to_max": "Methodology reaching >= 99.95% with reconciliation, trial migration and rollback",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 47,
+     "snippet": "Methodology meeting or exceeding the ≥"
+    }
+   },
+   {
+    "code": "3.4",
+    "criterion": "Recovery objectives (RTO/RPO)",
+    "max_points": null,
+    "how_scored": "Pass/Fail",
+    "how_to_max": "DR architecture guaranteeing RTO <= 4 h, RPO <= 15 min",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 48,
+     "snippet": "Architecture guarantee ensuring an RTO ≤ 4"
+    }
+   },
+   {
+    "code": "4.1",
+    "criterion": "Key technical personnel qualifications",
+    "max_points": null,
+    "how_scored": "Pass/Fail",
+    "how_to_max": "CVs and certificates for every Table 2 role meeting degree, certification and 5+ years",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 48,
+     "snippet": "Submission of CVs and certifications for key"
+    }
+   },
+   {
+    "code": "4.2",
+    "criterion": "Essential toolchain & testing suites",
+    "max_points": null,
+    "how_scored": "Pass/Fail",
+    "how_to_max": "Licence/subscription proof for CI/CD, SAST/DAST and API load-testing tools",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 48,
+     "snippet": "Proof of access/licenses to enterprise CI/CD"
+    }
+   },
+   {
+    "code": "ToR 16.4.1 (TOC only)",
+    "criterion": "Relevant Experience of the Firm",
+    "max_points": 15,
+    "how_scored": "Listed only in the ToR table of contents ('Rated Technical Evaluation - 100 Marks'); the body says evaluation is pass/fail and marks are not used to rank bids",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 88,
+     "snippet": "16.4.1 Relevant Experience of the Firm - 15 Marks"
+    }
+   },
+   {
+    "code": "ToR 16.4.2 (TOC only)",
+    "criterion": "Understanding, Technical Approach and Methodology",
+    "max_points": 20,
+    "how_scored": "TOC only, not applied (see 16.4.1)",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 88,
+     "snippet": "16.4.2 Understanding, Technical Approach and Methodology - 20 Marks"
+    }
+   },
+   {
+    "code": "ToR 16.4.3 (TOC only)",
+    "criterion": "Solution Architecture and Technology",
+    "max_points": 15,
+    "how_scored": "TOC only, not applied",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 88,
+     "snippet": "16.4.3 Solution Architecture and Technology - 15 Marks"
+    }
+   },
+   {
+    "code": "ToR 16.4.4 (TOC only)",
+    "criterion": "Implementation Work Plan and Project Management",
+    "max_points": 10,
+    "how_scored": "TOC only, not applied",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 88,
+     "snippet": "16.4.4 Implementation Work Plan and Project Management - 10 Marks"
+    }
+   },
+   {
+    "code": "ToR 16.4.5 (TOC only)",
+    "criterion": "Integration, Interoperability and Data Migration",
+    "max_points": 10,
+    "how_scored": "TOC only, not applied",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 88,
+     "snippet": "16.4.5 Integration, Interoperability and Data Migration - 10 Marks"
+    }
+   },
+   {
+    "code": "ToR 16.4.6 (TOC only)",
+    "criterion": "Cybersecurity, Privacy, DR and Business Continuity",
+    "max_points": 10,
+    "how_scored": "TOC only, not applied",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 88,
+     "snippet": "16.4.6 Cybersecurity, Privacy, DR and Business Continuity - 10 Marks"
+    }
+   },
+   {
+    "code": "ToR 16.4.7 (TOC only)",
+    "criterion": "Key Technical Personnel",
+    "max_points": 15,
+    "how_scored": "TOC only, not applied",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 88,
+     "snippet": "16.4.7 Key Technical Personnel - 15 Marks"
+    }
+   },
+   {
+    "code": "ToR 16.4.8 (TOC only)",
+    "criterion": "Training, Knowledge Transfer and Support",
+    "max_points": 5,
+    "how_scored": "TOC only, not applied",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 88,
+     "snippet": "16.4.8 Training, Knowledge Transfer and Support - 5 Marks"
+    }
+   }
+  ],
+  "demo_or_presentation": {
+   "value": "Possible live demonstration by the lowest evaluated substantially responsive bidder of scenarios 1, 1A and 2-6; validates claims only, not scored; failure rejects the bid",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 159,
+    "snippet": "The demonstration shall validate claims made in the technical proposal and shall not constitute a"
+   }
+  },
+  "tie_break": null,
+  "preferences": [
+   {
+    "value": "No margin of preference",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 29,
+     "snippet": "34.1 A margin of preference shall not apply."
+    }
+   }
+  ],
+  "abnormally_low_bid_rule": {
+   "value": "ITB 37: written clarification and detailed price analysis requested; bid may be rejected if the bidder cannot show capacity to perform at the price",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 30,
+    "snippet": "An Abnormally Low Bid is one where the Bid price, in combination"
+   }
+  }
+ },
+ "award": {
+  "award_basis": {
+   "value": "Substantially responsive bid with the lowest evaluated cost (Most Advantageous Bid as defined in Section III)",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 49,
+    "snippet": "and financial qualification checks, the contract is awarded to the lowest evaluated bidder."
+   }
+  },
+  "post_qualification": [
+   {
+    "value": "Client reference verification",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 49,
+     "snippet": "1. Client Reference Verification: Inspection and direct validation of completion certificates,"
+    }
+   },
+   {
+    "value": "Key personnel audit",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 49,
+     "snippet": "2. Key Personnel Audit: Verification of academic credentials, professional registrations (Advocate"
+    }
+   },
+   {
+    "value": "Licensing and software audit (zero undisclosed dependencies)",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 49,
+     "snippet": "3. Licensing & Software Audit: Verification of all software components, third-party libraries,"
+    }
+   },
+   {
+    "value": "Practical solution demonstration (may be required)",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 49,
+     "snippet": "4. Practical Solution Demonstration: The Employer may require the lowest evaluated"
+    }
+   },
+   {
+    "value": "Verification of subcontractors, licensing and recurring costs, technical claims (ToR 16.7)",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 159,
+     "snippet": "Before award, the Purchaser may verify material information submitted by the bidder, including:"
+    }
+   }
+  ],
+  "negotiation": null,
+  "notification": {
+   "value": "Notification of Intention to Award sent to all bidders simultaneously (Section X form), starting the standstill period; then Letter of Acceptance",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 31,
+    "snippet": "The Employer shall send to each Bidder, the Notification of Intention"
+   }
+  },
+  "standstill_days": {
+   "value": "10 business days",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 31,
+    "snippet": "The Standstill Period shall be ten (10) Business Days"
+   },
+   "note": "Debriefing request within 3 business days of the notification; debriefing within 5 business days."
+  },
+  "performance_security": {
+   "value": "10% of the contract sum, bank guarantee (Section X form), in KES or an acceptable freely convertible currency, within 28 days of receiving the Letter of Acceptance",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 304,
+    "snippet": "The Performance Security required is 10% of the contract sum."
+   }
+  },
+  "advance_payment_security": {
+   "value": "Advance Payment Security form included in Section X, but the SCC payment schedule provides no advance payment",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 332,
+    "snippet": "ADVANCE PAYMENT GUARANTEE No.: [Insert guarantee reference number]"
+   }
+  },
+  "contract_signing": {
+   "value": "Sign, date and return the Contract Agreement within 28 days of receipt; Beneficial Ownership Disclosure within 8 business days of request",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 34,
+    "snippet": "Contract Agreement within twenty-eight (28) days of its receipt."
+   }
+  },
+  "debriefing_and_complaints": {
+   "value": "World Bank procedure: Procurement Regulations for IPF Borrowers Annex III; complaint in writing (email/fax) to the ICTA CEO, [contact removed]; may challenge the bidding document terms and the award decision (not PPARB)",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 39,
+    "snippet": "The procedures for making a Procurement-related Complaint are detailed"
+   }
+  },
+  "award_publication": {
+   "value": "Contract Award Notice within 10 business days of the Letter of Acceptance, on the Employer's website (or national newspaper/gazette) and on UNDB online, with beneficial ownership information",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 33,
+    "snippet": "43.3 The Contract Award Notice shall be published on the Employer’s"
+   }
+  }
+ },
+ "contract": {
+  "contract_type": {
+   "value": "Fixed lump-sum (World Bank GCC for Non-Consulting Services), milestone payments",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 294,
+    "snippet": "Price and shall be a fixed lump-sum including all Subcontractors"
+   }
+  },
+  "payment_terms": [
+   {
+    "value": "Phase 1 Inception and Mobilization: 10% on acceptance of the Inception Report",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 305,
+     "snippet": "Phase 1 – Inception and Mobilization: 10% of the Contract Price, on written"
+    }
+   },
+   {
+    "value": "Phase 2 BPR, SRS and System Requirements Validation: 10%",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 305,
+     "snippet": "Phase 2 – BPR Report, SRS and System Requirements Validation: 10% of"
+    }
+   },
+   {
+    "value": "Phase 3 System Architecture and Detailed Design: 10%",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 305,
+     "snippet": "Phase 3 – System Architecture and Detailed Design: 10% of the Contract"
+    }
+   },
+   {
+    "value": "Phase 4 Development and Configuration: 20%",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 305,
+     "snippet": "Phase 4 – Development and Configuration: 20% of the Contract Price, on"
+    }
+   },
+   {
+    "value": "Phase 5 Integration and Data Migration: 10%, incl. Data Migration Verification Report (>= 99.95%)",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 306,
+     "snippet": "Phase 5 – Integration and Data Migration: 10% of the Contract Price, on"
+    }
+   },
+   {
+    "value": "Phase 6 Testing, Security Assurance, UAT and Training: 10%, incl. final VAPT remediation report, UAT sign-off, training records",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 306,
+     "snippet": "Phase 6 – Testing, Security Assurance, UAT and Training: 10% of the"
+    }
+   },
+   {
+    "value": "Phase 7 Pilot, Rollout and Go-Live: 10% on Go-Live Commissioning Certificate",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 306,
+     "snippet": "Phase 7 – Pilot, Rollout and Go-Live: 10% of the Contract Price, on"
+    }
+   },
+   {
+    "value": "Phase 8 Stabilization and Final Acceptance: 20% on Final Acceptance Certificate; 24 months support and 24-month warranty included, not separately payable",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 306,
+     "snippet": "Phase 8 – Stabilization and Final Acceptance: 20% of the Contract Price, on"
+    }
+   },
+   {
+    "value": "Each payment needs a Milestone Deliverable Report, IAC inspection, signed Certificate of Milestone Acceptance and an eTIMS tax receipt",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 305,
+     "snippet": "corresponding eTIMS tax receipt"
+    }
+   },
+   {
+    "value": "Paid within 30 days of invoice (60 days for final payment); late interest CBK base rate + 1; certification deemed given if not refused within one month",
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 306,
+     "snippet": "Payment shall be made within 30 days of receipt of the invoice and the"
+    }
+   }
+  ],
+  "price_basis": {
+   "value": "Fixed; no price adjustment",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 306,
+    "snippet": "Price adjustment is N/A in accordance with Sub-Clause 6.6."
+   }
+  },
+  "taxes": {
+   "value": "All duties, taxes and levies included in the bid price; invoices need eTIMS receipts",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 19,
+    "snippet": "All duties, taxes, and other levies payable by the Service Provider"
+   }
+  },
+  "liquidated_damages": {
+   "value": "0.1% per day, capped at 10% of the final contract price; lack-of-performance penalty 10% of the cost of correcting a defect",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 304,
+    "snippet": "The liquidated damages rate is 0.1% per day"
+   }
+  },
+  "retention": {
+   "value": "ToR labels the final 20% (Phase 8) as retention, released on final acceptance; no separate retention clause in the SCC",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 150,
+    "snippet": "PHASE 8: STABILIZATION AND FINAL ACCEPTANCE (20% retention)"
+   }
+  },
+  "warranty_defects": {
+   "value": "Defects Liability Period 24 months from the Final Acceptance Certificate; SLA >= 99.9% availability, RTO <= 4 h, RPO <= 15 min, all defects fixed at no cost",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 307,
+    "snippet": "The Defects Liability Period is twenty-four (24) months commencing from"
+   }
+  },
+  "support_sla": {
+   "value": "24 months post-go-live support with helpdesk (portal, phone, email); critical 2 h response / 4 h resolution; high 4 h / 24 h; medium 8 h / 3 days; low 24 h / 7 days",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 151,
+    "snippet": "Critical issues (system down): 2-hour response, 4-hour resolution"
+   }
+  },
+  "insurance": {
+   "value": "Third-party motor, third-party liability, employer's liability/workers' compensation, professional liability equal to 100% of contract value, all-risks for staging/dev hardware and migration media; certificates and premium receipts before Phase 1; valid through the DNP",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 303,
+    "snippet": "iv) Professional liability - Equivalent to 100% of"
+   }
+  },
+  "termination": {
+   "value": "GCC 2.6: Employer may terminate on not less than 30 days' notice for listed causes; Service Provider may terminate for listed causes; payment for services performed",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 281,
+    "snippet": "The Employer may terminate this Contract, by not less than thirty"
+   }
+  },
+  "governing_law_disputes": {
+   "value": "Laws of Kenya; Adjudicator agreed before signing or appointed by NCIA (KES 15,000/hour, split 50/50); arbitration in Nairobi",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 301,
+    "snippet": "1.2 The Applicable Law is: Laws of the Republic of Kenya"
+   }
+  },
+  "subcontracting_jv": {
+   "value": "JV up to 3 members (lead >= 40%, others >= 25%, jointly and severally liable); subcontracts > 10% disclosed, subcontractor experience not counted",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 35,
+    "snippet": "ITB 4.1 Maximum number of members in the Joint Venture (JV) shall be: 3"
+   }
+  }
+ },
+ "ip_source_code": {
+  "source_code_delivered": {
+   "value": true,
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 140,
+    "snippet": "The vendor shall provide complete and current source code, database schemas, data models, API"
+   },
+   "note": "Full source, schemas, data models, API specs, build instructions, deployment scripts/IaC, configurations, credentials, keys and repositories in a Government-controlled VCS (Annex A.5); reproducible tagged releases; SBOM; delivered at Phase 8 and verified at exit."
+  },
+  "ownership": {
+   "value": "All plans, designs, source and object code, schemas, API docs, migration scripts, manuals and training materials become the absolute property of the OAG; no resale, licensing or publication; certified purge of copies at sign-off",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 303,
+    "snippet": "Employer's Absolute Ownership of Intellectual Property (GCC Clause"
+   }
+  },
+  "escrow": null,
+  "licensing": {
+   "value": "All proprietary licences, subscriptions, certificates, middleware, database, security and monitoring tools included in the price and paid upfront for 24 months after go-live; proprietary components, recurring licences and migration costs disclosed; open standards, no lock-in",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 151,
+    "snippet": "All proprietary software licences, subscriptions, certificates, middleware, database licences, security tools,"
+   }
+  },
+  "handover_and_knowledge_transfer": {
+   "value": "Hands-on technical knowledge transfer to OAG ICT before go-live with competency assessments; 7 certified administrators; train-the-trainer; exit plan with 6-month notice and 3 months post-handover support; Exit Transition Readiness Test before contract closure",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 152,
+    "snippet": "The vendor shall deliver structured, hands-on technical knowledge transfer to designated OAG ICT"
+   }
+  },
+  "data_ownership_residency": {
+   "value": "Hosted at Konza National Data Centre (Government-provided, not priced); OAG owns the data; Data Protection Act 2019, DPIA before go-live; Government data must not be used to train vendor models or moved to unapproved locations",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 94,
+    "snippet": "The Solution shall be hosted at Konza National"
+   }
+  }
+ },
+ "systems": [
+  {
+   "name": "Automated Registrar of Marriages back office (Centralized Management Portal with Marriage and Divorce Master Databases)",
+   "kind": "STAFF_WEB_APP",
+   "users": [
+    "Registrars (57)",
+    "clerks and records officers (132)",
+    "State Counsel",
+    "marriage officers (~100)",
+    "Registrar of Adoption Services officers",
+    "NGAO officers",
+    "system administrators (7)",
+    "ministers of faith and legal practitioners (institutional access)"
+   ],
+   "build_type": "NEW_BUILD",
+   "existing_system": "eCitizen front end only; applications today arrive as notifications worked manually (no back-end system)",
+   "kit_category": "4-Full-Stack",
+   "suggested_kits": [
+    "K10",
+    "K12",
+    "K11"
+   ],
+   "kit_reason": "Large, role-heavy, workflow and rules-driven government back office that must run highly available (99.9%, RTO 4 h): K10 ASP.NET Core Blazor is the full-stack kit verified for multi-instance safety and browser journeys; K12 Laravel-Inertia and K11 Next.js are alternatives if the team prefers PHP or TypeScript. A BPMN 2.0 workflow engine and decision tables must be added to any kit.",
+   "tiers": [
+    "BACKEND_API",
+    "FRONTEND_WEB",
+    "IDENTITY_SECURITY",
+    "INFRA_DEVOPS",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "eCitizen SSO and inbound/outbound application interface",
+    "IPRS",
+    "Civil Registration births/deaths",
+    "EDRMS",
+    "OAG LCMS",
+    "Judiciary e-Filing",
+    "Registrar of Societies",
+    "NGAO",
+    "Paybill 222222",
+    "PKI / digital signature",
+    "Government SMS/email"
+   ],
+   "modules": [
+    "Automated intake, checking, decision, routing and output (STP)",
+    "Civil marriage",
+    "Customary marriage (CM 1-8, pre-2014 registration, NGAO verification)",
+    "Christian, Hindu and Islamic marriage",
+    "Special licence",
+    "Statutory notice and objection/appeal management",
+    "Certificate of No Impediment",
+    "Certificates, certified copies, search, corrections, re-issue",
+    "Foreign and international marriages",
+    "Offence prevention and compliance tracking (hard block, warn, refer, override log)",
+    "Polygamy management and conversion (Section 8)",
+    "Divorce register and marriage-status update",
+    "Ministers of Faith registration, licensing, renewal, suspension",
+    "Registrar of Adoption Services and Adopted Children Register",
+    "Payments, notifications and appointments",
+    "Configuration catalogue (forms, fees, workflows, rules, templates) with maker-checker and effective dating",
+    "Master Data Synchronization and Integrity Engine",
+    "Records, data governance, retention (Annex H)",
+    "Interim document store if EDRMS not live",
+    "Audit trail and data-breach workflow",
+    "Subject Access Requests"
+   ],
+   "non_functional": [
+    "< 2 s for 95% of transactions",
+    "500 concurrent users",
+    "99.9% monthly uptime",
+    "< 5 s marriage/divorce DB sync",
+    "reports < 30 s",
+    "overnight batch in 4 h",
+    "RTO <= 4 h, RPO <= 15 min, hot standby",
+    "WCAG 2.1 AA",
+    "English and Swahili",
+    "RBAC + contextual ABAC, MFA for staff",
+    "encryption at rest/in transit, approved KMS/HSM",
+    "Konza NDC hosting, portable to cloud/hybrid",
+    "SOC/KE-CIRT log forwarding"
+   ],
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 118,
+    "snippet": "5.7 Centralized Management Portal"
+   }
+  },
+  {
+   "name": "Integration layer (eCitizen two-way contract, IGRP connectors, payment, registries, EDRMS, LCMS)",
+   "kind": "INTEGRATION_LAYER",
+   "users": [
+    "the back office",
+    "eCitizen",
+    "partner Government systems",
+    "OAG ICT operators"
+   ],
+   "build_type": "NEW_BUILD",
+   "kit_category": "3-Web-Backend",
+   "suggested_kits": [
+    "K08",
+    "K09",
+    "K07"
+   ],
+   "kit_reason": "Asynchronous, idempotent API and messaging service with retries, dead-letter queues, reconciliation and OpenAPI 3.x contracts: K08 NestJS fits event/queue-heavy integration work and typed contracts; K09 Django and K07 Laravel are alternatives aligned with the back-office kit choice.",
+   "tiers": [
+    "INTEGRATION",
+    "BACKEND_API",
+    "IDENTITY_SECURITY",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "eCitizen SSO and application interface (inbound/outbound)",
+    "Government Payment Platform Paybill 222222",
+    "IPRS",
+    "Civil Registration - Births",
+    "Civil Registration - Deaths",
+    "Registrar of Societies",
+    "Judiciary e-Filing / court systems",
+    "NGAO Chiefs/Assistant Chiefs",
+    "OAG EDRMS",
+    "OAG LCMS",
+    "Government SMS / email",
+    "IGRP",
+    "Government Printer / Kenya Gazette (conditional)",
+    "Digital signature / PKI / QR",
+    "Immigration / embassy (exception only)",
+    "BI"
+   ],
+   "modules": [
+    "Interface Control Documents per interface",
+    "Integration Dependency Register",
+    "Payment initiation, callbacks, status inquiry, reversal, daily reconciliation",
+    "Identity and age verification",
+    "Society/celebrant validation",
+    "Decree receipt and validation",
+    "Document link/retrieve/metadata exchange",
+    "Notification dispatch with delivery status",
+    "Test stubs and sandboxes for every external system",
+    "Retry, idempotency, dead-letter and exception worklists"
+   ],
+   "non_functional": [
+    "IGRP preferred over point-to-point",
+    "OAuth 2.0 / OIDC / SAML 2.0",
+    "throttling, schema validation, end-to-end tracing",
+    "no card or mobile-money credentials stored",
+    "no silent loss or double processing"
+   ],
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 212,
+    "snippet": "ANNEX G: INTEGRATION CATALOGUE AND GOVERNMENT INTEROPERABILITY"
+   }
+  },
+  {
+   "name": "Field operations mobile app (marriage officers, registrars, NGAO officers, inspectors)",
+   "kind": "MOBILE_ANDROID",
+   "users": [
+    "marriage officers",
+    "registrars",
+    "NGAO officers (Chiefs, Assistant Chiefs)",
+    "inspectors"
+   ],
+   "build_type": "NEW_BUILD",
+   "kit_category": "1-Mobile-App",
+   "suggested_kits": [
+    "K02",
+    "K01"
+   ],
+   "kit_reason": "Android is the minimum platform and the app needs encrypted offline storage, device binding, root detection, MDM compatibility and camera/QR capture: native K02 Kotlin-Android fits these device-security needs best; K01 Flutter if OAG later approves iOS (other platforms must be priced separately).",
+   "tiers": [
+    "MOBILE",
+    "BACKEND_API",
+    "IDENTITY_SECURITY",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "back-office sync API",
+    "IPRS via back office",
+    "licence/certificate QR verification"
+   ],
+   "modules": [
+    "Device enrolment and revocation",
+    "Offline capture of forms, photos, documents, signatures, witnesses",
+    "Encrypted local store and transactional sync with conflict handling",
+    "QR scan and licence/identity verification",
+    "Geo-location (where approved)",
+    "Mobile audit trail"
+   ],
+   "non_functional": [
+    "works online, intermittent and offline",
+    "no personal data left on device after sync/logout/revocation",
+    "strong authentication, session timeout",
+    "accessibility"
+   ],
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 119,
+    "snippet": "5.8 Mobile Application and Field Operations Module"
+   }
+  },
+  {
+   "name": "Public certificate and licence verification service (QR / reference, minimum disclosure; relying-party verification)",
+   "kind": "API_SERVICE",
+   "users": [
+    "citizens",
+    "banks, insurers, employers, pension administrators, advocates (authorised relying parties)",
+    "embassies"
+   ],
+   "build_type": "NEW_BUILD",
+   "kit_category": "3-Web-Backend",
+   "suggested_kits": [
+    "K08",
+    "K09"
+   ],
+   "kit_reason": "Small, internet-facing, read-only API with a thin verification page, separated from the back office for security zoning; same backend kit as the integration layer.",
+   "tiers": [
+    "BACKEND_API",
+    "FRONTEND_WEB",
+    "IDENTITY_SECURITY",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "PKI / digital signature service",
+    "back-office registry (read-only)",
+    "eCitizen (issued documents)"
+   ],
+   "modules": [
+    "QR / verification reference check",
+    "yes/no or minimum-attribute response",
+    "consent- or authority-based relying-party verification",
+    "rate limiting and enumeration alerts"
+   ],
+   "non_functional": [
+    "no bulk access or open search",
+    "tamper-evident signatures",
+    "anti-enumeration monitoring"
+   ],
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 184,
+    "snippet": "All certificates and certified extracts shall support tamper-evident digital signing and public verification"
+   }
+  },
+  {
+   "name": "Reporting, analytics, KPI dashboards and data-quality monitoring (BI)",
+   "kind": "DATA_WAREHOUSE_BI",
+   "users": [
+    "Registrar of Marriages",
+    "OAG management",
+    "data stewards",
+    "ODPC reporting"
+   ],
+   "build_type": "NEW_BUILD",
+   "kit_category": "7-Data-Analytics",
+   "suggested_kits": [
+    "K22",
+    "K23"
+   ],
+   "kit_reason": "Governed datasets with lineage, row-level security and reconciliation to transactions: K22 dbt on PostgreSQL builds the tested marts; K23 Python for scheduled reports, data-quality rules and ODPC compliance reports. A dashboard front end is still needed (no Power-BI kit built yet).",
+   "tiers": [
+    "DATA_ANALYTICS",
+    "FRONTEND_WEB",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "back-office databases",
+    "payment reconciliation data"
+   ],
+   "modules": [
+    "Marriage, divorce, objection, licensing, adoption and revenue reports",
+    "KPI Catalogue and dashboards",
+    "Benefit realisation metrics",
+    "Data-quality dashboards and exception queues",
+    "ODPC compliance reports",
+    "Anonymised statistics"
+   ],
+   "non_functional": [
+    "row-level and role-based security",
+    "source lineage",
+    "standard reports < 30 s",
+    "scheduled distribution and export controls"
+   ],
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 124,
+    "snippet": "5.13 Reporting, Analytics and Dashboards"
+   }
+  },
+  {
+   "name": "eCitizen data migration and reconciliation toolkit (with migration dashboard)",
+   "kind": "OTHER",
+   "users": [
+    "migration team",
+    "OAG data owners",
+    "Registrar of Marriages (sign-off)"
+   ],
+   "build_type": "NEW_BUILD",
+   "kit_category": "7-Data-Analytics",
+   "suggested_kits": [
+    "K23",
+    "K22"
+   ],
+   "kit_reason": "Repeatable ETL with profiling, matching, exception queues, trial and rehearsal runs and signed reconciliation reports at >= 99.95% accuracy: K23 Python pipelines with K22 dbt tests for reconciliation.",
+   "tiers": [
+    "DATA_ANALYTICS",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "eCitizen marriage-service data",
+    "EDRMS identifiers from the digitisation programme"
+   ],
+   "modules": [
+    "Source inventory and profiling",
+    "Mapping and transformation",
+    "Duplicate/conflict matching with maker-checker",
+    "Source traceability (batch, source reference)",
+    "Reconciliation (counts, fields, payments, statuses, relationships)",
+    "Rollback",
+    "Progress dashboard"
+   ],
+   "non_functional": [
+    ">= 99.95% verified accuracy",
+    "no production change without OAG written approval",
+    "masked data outside production"
+   ],
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 104,
+    "snippet": "Electronic Data Migration from eCitizen:"
+   }
+  },
+  {
+   "name": "Helpdesk and support portal (citizens and officials)",
+   "kind": "OTHER",
+   "users": [
+    "citizens",
+    "OAG officials",
+    "support staff"
+   ],
+   "build_type": "IMPLEMENT_COTS",
+   "kit_category": "NONE",
+   "suggested_kits": [],
+   "kit_reason": "The ToR allows the solution to 'include or integrate with' a helpdesk; an existing ticketing product is the likely route, so no kit is proposed.",
+   "tiers": [
+    "INTEGRATION",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "back office (context links)",
+    "email",
+    "telephone"
+   ],
+   "modules": [
+    "ticket logging, categorisation, escalation",
+    "knowledge base",
+    "monthly SLA reports"
+   ],
+   "non_functional": [
+    "24 months",
+    "aligned with warranty priorities"
+   ],
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 141,
+    "snippet": "include or integrate with a helpdesk and support portal for citizens"
+   }
+  }
+ ],
+ "build_verdict": {
+  "is_software_development": true,
+  "buildable_by_us_in_principle": true,
+  "reason": "Custom software build of an automated back end (workflows, rules, registries, certificates), an integration layer, an Android field app, a verification service, BI and a migration toolkit; hosting is provided by Government. All map to existing kits (K10/K08/K02/K22/K23). Firm-level thresholds (KES 292M turnover, 2 contracts of KES 130M) are a separate question.",
+  "systems_to_build": 6,
+  "tender_project_needed": true
+ },
+ "forms": [
+  {
+   "form_id": "S4-LOB",
+   "name": "Letter of Bid",
+   "envelope": "BOTH",
+   "signed_by": "Authorised signatory holding the power of attorney",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "Date",
+    "RFB No.",
+    "Alternative No.",
+    "To (Employer)",
+    "(a) no reservations",
+    "(b) eligibility",
+    "(c) bid-securing declaration",
+    "(d) SEA/SH status option i-iii",
+    "(e) conformity description",
+    "(f) bid price in words and figures and currencies",
+    "(g) discounts and method",
+    "(h) bid validity date",
+    "(i) performance security commitment",
+    "(j) one bid per bidder",
+    "(k) suspension and debarment",
+    "(l) state-owned enterprise status",
+    "(m) commissions, gratuities and fees (recipient, address, reason, amount)",
+    "(n) standstill",
+    "(o) binding contract",
+    "(p) not bound to accept",
+    "(q) fraud and corruption",
+    "name of bidder",
+    "signatory name, title, signature, date"
+   ],
+   "prefillable_by_bot": "Bidder name, date, RFB number, Employer name, validity date (computed), standard declarations; price and SEA/SH option need a person",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 52,
+    "snippet": "The Bidder must prepare this Letter of Bid on stationery with its letterhead clearly showing"
+   }
+  },
+  {
+   "form_id": "S4-BIF",
+   "name": "Bidder Information Form",
+   "envelope": "TECHNICAL",
+   "signed_by": "Bidder",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "Bidder's legal name",
+    "JV member names",
+    "country of registration",
+    "year of registration",
+    "legal address",
+    "authorised representative name, address, phone, email",
+    "attached: articles of incorporation / registration",
+    "JV letter of intent or agreement",
+    "state-owned enterprise documents",
+    "organisational chart, Board of Directors, beneficial ownership"
+   ],
+   "prefillable_by_bot": "All company profile fields from the Compliance Register / company profile",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 55,
+    "snippet": "1. Bidder’s Name [insert Bidder’s legal name]"
+   }
+  },
+  {
+   "form_id": "S4-JVIF",
+   "name": "Bidder's JV Members Information Form",
+   "envelope": "TECHNICAL",
+   "signed_by": "Each JV member",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "Bidder's name",
+    "JV member legal name",
+    "country and year of registration",
+    "legal address",
+    "authorised representative details",
+    "registration documents",
+    "SOE autonomy documents",
+    "organisational chart, Board, beneficial ownership"
+   ],
+   "prefillable_by_bot": "Our own member row; partner rows need partner data",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 56,
+    "snippet": "Bidder’s JV Members Information Form"
+   }
+  },
+  {
+   "form_id": "S4-QI",
+   "name": "Qualification Information",
+   "envelope": "TECHNICAL",
+   "signed_by": "Bidder",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "1.1 legal status, place of registration, principal place of business, power of attorney",
+    "1.2 total annual volume of services for five years",
+    "1.3 similar services table: project name and country, employer and contact, type of services and year of completion, value",
+    "1.4 equipment: item, description/make/age, condition and number, owned/leased/to be purchased",
+    "1.5 key personnel: position, name, years general, years in position",
+    "1.6 subcontracts: section, value, subcontractor, experience",
+    "1.7 financial reports five years",
+    "1.8 access to financial resources",
+    "1.9 bank references",
+    "1.10 litigation: other party, cause, details, amount",
+    "1.11 ITB 4.2 compliance statement",
+    "1.12 ES and SEA/SH declarations",
+    "1.13 proposed programme",
+    "2.x JV information and agreement",
+    "3.1 BDS additional information"
+   ],
+   "prefillable_by_bot": "Turnover figures, portfolio projects, staff list, bank names from the profile and portfolio",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 57,
+    "snippet": "1.2 Total annual volume of Services performed in five years, in the"
+   }
+  },
+  {
+   "form_id": "S4-ESPD",
+   "name": "Environmental and Social Performance Declaration",
+   "envelope": "TECHNICAL",
+   "signed_by": "Bidder and each JV member",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "Bidder name",
+    "date",
+    "JV member name",
+    "RFB no. and title",
+    "no suspension/termination option",
+    "table: year, suspended/terminated portion, contract identification, total contract amount",
+    "employer name/address",
+    "reasons",
+    "performance security called table"
+   ],
+   "prefillable_by_bot": "Header fields; the declaration option needs a person",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 60,
+    "snippet": "Environmental and Social Performance Declaration"
+   }
+  },
+  {
+   "form_id": "S4-SEASH",
+   "name": "SEA and/or SH Performance Declaration",
+   "envelope": "TECHNICAL",
+   "signed_by": "Bidder, each JV member and each proposed subcontractor",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "Bidder name",
+    "date",
+    "JV member or subcontractor name",
+    "RFB no. and title",
+    "option (a)/(b)/(c)",
+    "arbitral award evidence if (c)",
+    "signatory"
+   ],
+   "prefillable_by_bot": "Header fields; option needs a person",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 62,
+    "snippet": "have not been subject to disqualification by the Bank for non-compliance"
+   }
+  },
+  {
+   "form_id": "S4-AS",
+   "name": "Activity Schedule (price schedule)",
+   "envelope": "BOTH",
+   "signed_by": "Bidder",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "Service No.",
+    "Description of Services",
+    "Unit",
+    "Delivery date at place of final destination",
+    "Quantity and physical unit",
+    "Unit price",
+    "Total price per service (col 5 x 6)",
+    "Total Bid Price",
+    "Name of Bidder",
+    "Signature",
+    "Date"
+   ],
+   "prefillable_by_bot": "Line items from Section VII activity milestones and ToR 17 cost heads; prices need a person",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 64,
+    "snippet": "Quantity and Unit price Total Price per Service"
+   }
+  },
+  {
+   "form_id": "S4-MS",
+   "name": "Method Statement (ES Management Strategies and Implementation Plans)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Bidder",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "actions, materials, equipment and management processes for ES risks",
+    "subcontractor measures",
+    "ESS2/ESS3/ESS10 labour management",
+    "OHS for 47-county field work",
+    "e-waste",
+    "Stakeholder Engagement Plan alignment"
+   ],
+   "prefillable_by_bot": "Template ES-MSIP text reusable across World Bank tenders",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 65,
+    "snippet": "The Bidder shall submit comprehensive and concise Environmental and Social Management"
+   }
+  },
+  {
+   "form_id": "S4-COC",
+   "name": "Code of Conduct for Service Provider's Personnel Form (ES)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Bidder (initialled); later each staff member with countersignature",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "Service Provider name",
+    "Employer",
+    "description of services",
+    "locations",
+    "designated contact for concerns (name, address, phone)",
+    "hotline",
+    "personnel name, signature, date",
+    "countersignature"
+   ],
+   "prefillable_by_bot": "Company name, services description, contact person",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 66,
+    "snippet": "The Bidder shall initial and submit the Code of Conduct form as part of its bid."
+   }
+  },
+  {
+   "form_id": "S4-WP",
+   "name": "Work Plan (scanned blank page in the document)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Bidder",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "No prescribed columns (page is a scanned heading only); must preserve Month 1-3 gates and 12-month go-live"
+   ],
+   "prefillable_by_bot": "Standard 12-month plan from ToR 11.1 phases",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 70,
+    "snippet": "Work Plan"
+   }
+  },
+  {
+   "form_id": "S4-TS",
+   "name": "Others - Time Schedule (not used: alternative completion times not permitted)",
+   "envelope": "OTHER",
+   "signed_by": "n/a",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "n/a"
+   ],
+   "prefillable_by_bot": "None",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 71,
+    "snippet": "to be used by Bidder when alternative Time for Completion is invited in ITB 14.2"
+   }
+  },
+  {
+   "form_id": "S4-BS",
+   "name": "Form of Bid Security (Bank Guarantee)",
+   "envelope": "BOTH",
+   "signed_by": "Issuing bank",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "Guarantor letterhead / SWIFT",
+    "Beneficiary",
+    "RFB No.",
+    "Alternative No.",
+    "Date",
+    "Bid Guarantee No.",
+    "Guarantor",
+    "Applicant (bidder or all JV members)",
+    "amount in figures and words",
+    "expiry conditions",
+    "URDG 758",
+    "signatures"
+   ],
+   "prefillable_by_bot": "Beneficiary, RFB no., amount KES 2,500,000, recommended expiry date; bank issues it",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 72,
+    "snippet": "[The bank shall fill in this Bank Guarantee Form in accordance with the instructions indicated.]"
+   }
+  },
+  {
+   "form_id": "S7-19 BRCS",
+   "name": "Bid Response and Compliance Schedule (ToR section 19, 72 requirement rows)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Bidder",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "Requirement",
+    "Compliance (Yes / No / Partial)",
+    "Bidder Response / Remarks: proposed implementation, exact proposal page/section, assumptions, dependencies, deviations"
+   ],
+   "prefillable_by_bot": "Requirement text and default proposal cross-references; answers need a person",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 164,
+    "snippet": "A Yes/No/Partial declaration alone is insufficient."
+   }
+  },
+  {
+   "form_id": "S7-10.4 PR",
+   "name": "Schedule of Professional Rates",
+   "envelope": "BOTH",
+   "signed_by": "Bidder",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "Resource Category (Project Manager, Business/System Analyst, Solution Architect, Software Developer, Integration/API Specialist, Database/Data Migration Specialist, Cybersecurity Specialist, DevOps/Infrastructure Specialist, QA/Test Engineer, Trainer/Change Management Specialist, Other)",
+    "Unit (person-day)",
+    "Bidder's Rate (KES)"
+   ],
+   "prefillable_by_bot": "Rate card from company profile",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 147,
+    "snippet": "Resource Category Unit Bidder's Rate (KES)"
+   }
+  },
+  {
+   "form_id": "BDS 21.3 POA",
+   "name": "Power of Attorney (no template; Commissioner of Oaths / Notary)",
+   "envelope": "BOTH",
+   "signed_by": "Company directors (all JV members for a JV)",
+   "witness_or_commissioner": true,
+   "fields_or_columns": [
+    "grantor",
+    "attorney name and title",
+    "scope: sign and bind the bid",
+    "legal stamp/seal"
+   ],
+   "prefillable_by_bot": "Draft text with company and attorney names",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 38,
+    "snippet": "The Power of Attorney shall be drawn up by Commissioner of Oaths (or"
+   }
+  },
+  {
+   "form_id": "S10-NIA",
+   "name": "Notification of Intention to Award (issued by the Employer)",
+   "envelope": "OTHER",
+   "signed_by": "Employer",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "recipient authorised representative",
+    "date of transmission",
+    "successful bidder name, address, price",
+    "other bidders and prices",
+    "reasons for unsuccessful bid",
+    "standstill expiry",
+    "debriefing/complaint instructions"
+   ],
+   "prefillable_by_bot": "Bot parses it to start the standstill and debrief clocks",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 319,
+    "snippet": "This Notification of Intention to Award (Notification) notifies you of our decision to award the above"
+   }
+  },
+  {
+   "form_id": "S10-BO",
+   "name": "Beneficial Ownership Disclosure Form",
+   "envelope": "POST_AWARD",
+   "signed_by": "Authorised signatory (each JV member separately)",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "RFB No.",
+    "Employer",
+    "LoA date",
+    "option (i) owners table: identity (full name, nationality, country of residence), >= 25% shares (Y/N), >= 25% voting rights (Y/N), right to appoint board majority (Y/N)",
+    "option (ii) no such owner",
+    "option (iii) unable to identify, with explanation",
+    "signatory"
+   ],
+   "prefillable_by_bot": "Owners table from the company profile (shareholding)",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 323,
+    "snippet": "This Beneficial Ownership Disclosure Form (“Form”) is to be completed by the successful"
+   }
+  },
+  {
+   "form_id": "S10-LOA",
+   "name": "Letter of Acceptance (issued by the Employer)",
+   "envelope": "POST_AWARD",
+   "signed_by": "Employer",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "contract name and number",
+    "contract price",
+    "performance security within 28 days",
+    "beneficial ownership within 8 business days",
+    "adjudicator option"
+   ],
+   "prefillable_by_bot": "Bot sets 28-day and 8-day reminders from its date",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 325,
+    "snippet": "You are requested to furnish (i) the Performance Security within 28 days in accordance with the"
+   }
+  },
+  {
+   "form_id": "S10-CA",
+   "name": "Contract Agreement",
+   "envelope": "POST_AWARD",
+   "signed_by": "Employer and Service Provider (all JV members)",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "date",
+    "parties",
+    "recitals",
+    "contract documents list",
+    "contract price",
+    "signatures"
+   ],
+   "prefillable_by_bot": "Party details",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 326,
+    "snippet": "This AGREEMENT is made the [day] day of the month of [month], [year], between, on the one"
+   }
+  },
+  {
+   "form_id": "S10-PS",
+   "name": "Performance Security (bank guarantee)",
+   "envelope": "POST_AWARD",
+   "signed_by": "Issuing bank",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "guarantor",
+    "beneficiary",
+    "contract reference",
+    "amount (10% of contract sum)",
+    "expiry",
+    "URDG 758"
+   ],
+   "prefillable_by_bot": "Beneficiary, contract reference, amount once price known",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 328,
+    "snippet": "Performance Security"
+   }
+  },
+  {
+   "form_id": "S10-APS",
+   "name": "Advance Payment Security (template; no advance payment in SCC)",
+   "envelope": "POST_AWARD",
+   "signed_by": "Issuing bank",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "guarantee no.",
+    "guarantor",
+    "beneficiary",
+    "amount",
+    "reduction by repayments",
+    "expiry"
+   ],
+   "prefillable_by_bot": "None unless an advance is agreed",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 332,
+    "snippet": "ADVANCE PAYMENT GUARANTEE No.: [Insert guarantee reference number]"
+   }
+  },
+  {
+   "form_id": "SCC App. I",
+   "name": "SEA/SH Performance Declaration for Subcontractors (post-award, subcontractors not named in the contract)",
+   "envelope": "POST_AWARD",
+   "signed_by": "Subcontractor, countersigned by the Contractor",
+   "witness_or_commissioner": false,
+   "fields_or_columns": [
+    "subcontractor name",
+    "date",
+    "contract reference",
+    "option (a)/(b)/(c)",
+    "signatory",
+    "countersignature"
+   ],
+   "prefillable_by_bot": "Contract reference and our countersignatory",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 316,
+    "snippet": "Appendix I- Sexual Exploitation and Abuse (SEA) and/or Sexual"
+   }
+  }
+ ],
+ "deliverables": [
+  {
+   "value": "D1 Inception Report (methodology, governance, 12-month work plan, resource plan, risk register, quality plan, communication plan, dependency register) within Month 1",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 149,
+    "snippet": "Deliverable 1: Approved Inception Report, submitted within the first month of contract signing."
+   }
+  },
+  {
+   "value": "D2 BPR Report, SRS and System Requirements Validation Report by end of Month 2",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 149,
+    "snippet": "Deliverable 2: Approved BPR Report, Software Requirements Specification (SRS) and System"
+   }
+  },
+  {
+   "value": "D3 System Architecture and Detailed Design (application, data, integration, security, infrastructure, mobile, BI, deployment, DR, transition; prototypes; interface specs) by end of Month 3",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 150,
+    "snippet": "Deliverable 3: Approved System Architecture and Detailed Design, completed by the end of Month 3,"
+   }
+  },
+  {
+   "value": "D4 Coded, configured, unit-tested build of all modules, Months 4-7",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 150,
+    "snippet": "Deliverable 4: Complete coding, configuration and unit-tested build of the approved modules during"
+   }
+  },
+  {
+   "value": "D5 Integrations and eCitizen data migration, Months 7-9 (sandbox/stub acceptance where an agency API is not ready)",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 150,
+    "snippet": "Deliverable 5: Completed integrations and data-migration execution during Months 7-9, including"
+   }
+  },
+  {
+   "value": "D6 System, integration, performance, security, accessibility and legal-compliance testing, UAT, all training, Months 9-11",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 150,
+    "snippet": "Deliverable 6: Completed system, integration, performance, security, accessibility and legal-"
+   }
+  },
+  {
+   "value": "D7 Pilot, cutover rehearsal and production go-live by end of Month 12, then availability in all 47 counties",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 150,
+    "snippet": "Deliverable 7: Pilot, rollout readiness, cutover rehearsal and production go-live by the end of Month"
+   }
+  },
+  {
+   "value": "D8 Stabilization, technical handover, source code and final documentation, final acceptance",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 150,
+    "snippet": "Deliverable 8: Production stabilization, completion of technical handover, delivery of source code and"
+   }
+  },
+  {
+   "value": "Cybersecurity deliverables: security architecture and threat model, independent VAPT reports with remediation, hardening baseline, security operations manual and incident response plan, SBOM per release, periodic security reviews",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 133,
+    "snippet": "6.2.1 Mandatory Cybersecurity Deliverables"
+   }
+  },
+  {
+   "value": "Requirements Traceability Matrix maintained through final acceptance",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 102,
+    "snippet": "The Contractor shall establish, maintain and continuously update a Requirements Traceability Matrix"
+   }
+  },
+  {
+   "value": "User manuals and technical documentation in English and Swahili; legal compliance matrix",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 107,
+    "snippet": "Provide complete user manuals and technical documentation in both English and Swahili."
+   }
+  },
+  {
+   "value": "Training: minimum 7 OAG system administrators, ~100 marriage officers, ~2,427 Chiefs/Assistant Chiefs, train-the-trainer",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 107,
+    "snippet": "Train minimum 7 OAG staff as system administrators."
+   }
+  },
+  {
+   "value": "24 months post-go-live support with multichannel helpdesk and monthly reports",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 151,
+    "snippet": "The vendor shall provide twenty-four (24) months of post-go-live support, including a multichannel"
+   }
+  },
+  {
+   "value": "Exit and Transition Plan, Exit Transition Readiness Test and Report before contract closure",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 162,
+    "snippet": "The Contractor shall document the results in an Exit Transition Readiness Report, including tests"
+   }
+  },
+  {
+   "value": "Cutover Strategy, Go-Live Plan, Rollback Plan, Production Readiness Checklist, BCP, Hypercare and Stabilization Plans",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 108,
+    "snippet": "The vendor shall prepare and obtain OAG approval for a detailed Cutover Strategy, Go-Live Plan, Rollback"
+   }
+  }
+ ],
+ "key_staff": [
+  {
+   "role": "Project Manager",
+   "min_qualification": "Bachelor's degree in CS, IT or PM",
+   "min_years": 5,
+   "certifications": [
+    "PMP or PRINCE2"
+   ],
+   "points": null,
+   "tier": "QA_TEST (delivery management across tiers)",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 48,
+    "snippet": "CS, IT, or PM; PMP or"
+   }
+  },
+  {
+   "role": "Solution Architect / Lead Developer",
+   "min_qualification": "Bachelor's degree in CS, Software Engineering or IT",
+   "min_years": 5,
+   "certifications": [],
+   "points": null,
+   "tier": "BACKEND_API",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 48,
+    "snippet": "Architect / Lead CS, Software"
+   }
+  },
+  {
+   "role": "Legal / Statutory Compliance Expert",
+   "min_qualification": "Bachelor of Laws (LL.B); Advocate of the High Court of Kenya; 5+ years in family law and civil registration",
+   "min_years": 5,
+   "certifications": [
+    "Advocate of the High Court of Kenya (Advocate Roll)"
+   ],
+   "points": null,
+   "tier": "BACKEND_API (business rules)",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 48,
+    "snippet": "B); Advocate of the"
+   }
+  },
+  {
+   "role": "Database & Data Migration Specialist",
+   "min_qualification": "Bachelor's degree in CS, Data Science or IT",
+   "min_years": 5,
+   "certifications": [],
+   "points": null,
+   "tier": "DATA_ANALYTICS",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 48,
+    "snippet": "Data Migration CS, Data Science, or IT."
+   }
+  },
+  {
+   "role": "Cybersecurity Specialist",
+   "min_qualification": "Bachelor's degree in IT/Cybersecurity",
+   "min_years": 5,
+   "certifications": [
+    "CISSP, CISM or CEH"
+   ],
+   "points": null,
+   "tier": "IDENTITY_SECURITY",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 49,
+    "snippet": "CISSP, CISM, or CEH"
+   }
+  },
+  {
+   "role": "Integration / API Specialist",
+   "min_qualification": "Bachelor's degree in CS, Software Engineering or IT",
+   "min_years": 5,
+   "certifications": [],
+   "points": null,
+   "tier": "INTEGRATION",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 49,
+    "snippet": "API Specialist CS, Software middleware"
+   }
+  },
+  {
+   "role": "QA / Testing Specialist",
+   "min_qualification": "Bachelor's degree in CS or IT",
+   "min_years": 5,
+   "certifications": [
+    "ISTQB (preferred)"
+   ],
+   "points": null,
+   "tier": "QA_TEST",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 49,
+    "snippet": "or IT; ISTQB testing"
+   }
+  },
+  {
+   "role": "Sexual Exploitation, Abuse and Harassment (SEAH) Expert",
+   "min_qualification": "Not stated",
+   "min_years": null,
+   "certifications": [],
+   "points": null,
+   "tier": "none (ES safeguards)",
+   "cite": {
+    "file": "1794907510252-terms-of-reference.pdf.txt",
+    "page": 44,
+    "snippet": "Harassment (SEAH) Expert."
+   }
+  }
+ ],
+ "checklist": {
+  "method_checklist": "OPEN",
+  "items": [
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "certificate_of_incorporation",
+    "question": "Do we hold a certificate of incorporation/registration (copies of originals)?",
+    "stage": "MANDATORY",
+    "threshold": "Copies of original documents",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 42,
+     "snippet": "Copies of original documents - Certificate of Incorporation"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "principal_place_of_business_evidence",
+    "question": "Can we evidence our principal place of business (lease, title deed or rent receipt)?",
+    "stage": "MANDATORY",
+    "threshold": "Lease / title / rent receipt",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 42,
+     "snippet": "Lease Agreement or Title"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "tax_compliance_valid",
+    "question": "Do we hold a valid KRA Tax Compliance Certificate?",
+    "stage": "MANDATORY",
+    "threshold": "Valid at closing",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 158,
+     "snippet": "5. Valid Tax Compliance Certificate."
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "audited_accounts_3y",
+    "question": "Do we have audited financial statements for 2023, 2024 and 2025?",
+    "stage": "FINANCIAL",
+    "threshold": "3 years: 2023-2025",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 42,
+     "snippet": "auditor’s reports for the past 3 years"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "annual_turnover_min",
+    "question": "Did our annual volume of services reach KES 292,365,000 in at least one of the last five years (or can a JV meet it with lead >= 40%)?",
+    "stage": "FINANCIAL",
+    "threshold": "KES 292,365,000 in any one of 5 years",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 43,
+     "snippet": "292,365,000.00 or equivalent in a freely"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "liquid_assets_min",
+    "question": "Can we show liquid assets or credit facilities of at least KES 48,000,000 net of other commitments?",
+    "stage": "FINANCIAL",
+    "threshold": "KES 48,000,000",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 43,
+     "snippet": "Bidder shall be: Kes. 48,000,000.00 or"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "similar_contracts_count_value",
+    "question": "Do we have at least 2 similar information-system service contracts in the last 5 years, each >= KES 129,940,000 and at least 70% complete?",
+    "stage": "TECHNICAL",
+    "threshold": "2 contracts x KES 129.94M, >= 70% complete, last 5 years",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 43,
+     "snippet": "129,940,000.00 or equivalent in freely"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "firm_experience_years",
+    "question": "Do we have at least 5 years of experience developing, integrating, deploying or supporting information systems?",
+    "stage": "TECHNICAL",
+    "threshold": "5 years",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 158,
+     "snippet": "10. At least five (5) years experience in development, implementation, integration,"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "iso_27001_certified",
+    "question": "Do we hold ISO 27001 (or equivalent information security) certification?",
+    "stage": "TECHNICAL",
+    "threshold": "ISO/IEC 27001 or equivalent",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 156,
+     "snippet": "ISO 27001 certification or equivalent information security certification."
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "dev_toolchain_licences",
+    "question": "Do we own or hold enterprise licences for CI/CD, SAST/DAST, API load-testing tools and staging infrastructure?",
+    "stage": "TECHNICAL",
+    "threshold": "Proof of access/licences",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 48,
+     "snippet": "Proof of access/licenses to enterprise CI/CD"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "pm_prince2_or_pmp",
+    "question": "Do we have a Project Manager with a relevant degree, PMP or PRINCE2 and 5+ years managing digital government transformations?",
+    "stage": "TECHNICAL",
+    "threshold": "Degree + PMP/PRINCE2 + 5 years",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 48,
+     "snippet": "CS, IT, or PM; PMP or"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "key_staff_solution_architect",
+    "question": "Do we have a Solution Architect / Lead Developer with a CS/SE/IT degree and 5+ years in enterprise software architecture?",
+    "stage": "TECHNICAL",
+    "threshold": "Degree + 5 years",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 48,
+     "snippet": "Architect / Lead CS, Software"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "key_staff_legal_advocate",
+    "question": "Do we have (or can we engage) an Advocate of the High Court of Kenya with 5+ years in family law and civil registration?",
+    "stage": "TECHNICAL",
+    "threshold": "LL.B + Advocate + 5 years family law",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 48,
+     "snippet": "B); Advocate of the"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "key_staff_data_migration",
+    "question": "Do we have a Database & Data Migration Specialist with a CS/Data Science/IT degree and 5+ years in enterprise DB and ETL migration?",
+    "stage": "TECHNICAL",
+    "threshold": "Degree + 5 years",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 48,
+     "snippet": "Data Migration CS, Data Science, or IT."
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "key_staff_cybersecurity_cissp_cism_ceh",
+    "question": "Do we have a Cybersecurity Specialist with CISSP, CISM or CEH and 5+ years including VAPT?",
+    "stage": "TECHNICAL",
+    "threshold": "Degree + CISSP/CISM/CEH + 5 years",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 49,
+     "snippet": "CISSP, CISM, or CEH"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "key_staff_integration_api",
+    "question": "Do we have an Integration/API Specialist with 5+ years in middleware, microservices and secure APIs?",
+    "stage": "TECHNICAL",
+    "threshold": "Degree + 5 years",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 49,
+     "snippet": "API Specialist CS, Software middleware"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "key_staff_qa_istqb",
+    "question": "Do we have a QA/Testing Specialist with 5+ years (ISTQB preferred)?",
+    "stage": "TECHNICAL",
+    "threshold": "Degree + 5 years; ISTQB preferred",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 49,
+     "snippet": "or IT; ISTQB testing"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "key_staff_seah_expert",
+    "question": "Do we have (or can we engage) a SEAH expert for the team?",
+    "stage": "TECHNICAL",
+    "threshold": "Not stated",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 44,
+     "snippet": "Harassment (SEAH) Expert."
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "self_declaration_not_debarred",
+    "question": "Are we, our subcontractors and suppliers free of World Bank Group suspension or debarment?",
+    "stage": "MANDATORY",
+    "threshold": "Not on the World Bank debarred list",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 53,
+     "snippet": "Suspension and Debarment: We, along with any of our subcontractors"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "sea_sh_not_disqualified",
+    "question": "Have we never been disqualified by the World Bank for SEA/SH non-compliance (or had it reversed by arbitral award)?",
+    "stage": "MANDATORY",
+    "threshold": "Option (a) or (c)",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 62,
+     "snippet": "have not been subject to disqualification by the Bank for non-compliance"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "es_no_contract_terminated_5y",
+    "question": "Has no employer suspended or terminated a contract or called a performance security on us for E&S reasons in the last 5 years?",
+    "stage": "MANDATORY",
+    "threshold": "5 years",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 60,
+     "snippet": "No suspension or termination of contract: An employer has not suspended or terminated a"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "litigation_history_clean",
+    "question": "Are we free of a consistent history of litigation or arbitration awards against us in the last 5 years?",
+    "stage": "MANDATORY",
+    "threshold": "5 years",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 44,
+     "snippet": "Information regarding any litigation,"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "kenya_implementation_capacity",
+    "question": "Do we have implementation and support capacity in Kenya (including nationwide travel to 47 counties at our cost)?",
+    "stage": "TECHNICAL",
+    "threshold": "Kenya presence",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 158,
+     "snippet": "15. Adequate implementation and support capacity in Kenya."
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "can_deliver_in_12_months",
+    "question": "Can we deliver the full scope to go-live within 12 months from contract signing?",
+    "stage": "PROCESS",
+    "threshold": "12 months; LDs 0.1%/day up to 10%",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 164,
+     "snippet": "delivered within twelve (12) months from contract signing."
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "government_reference_letters_3",
+    "question": "Do we have three reference letters from similar government projects?",
+    "stage": "TECHNICAL",
+    "threshold": "3 letters",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 156,
+     "snippet": "Three professional references from similar government projects"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "completion_certificates_available",
+    "question": "Do we have completion or operational acceptance certificates for the qualifying contracts?",
+    "stage": "TECHNICAL",
+    "threshold": "For each qualifying contract",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 158,
+     "snippet": "12. Completion certificates, operational acceptance certificates or equivalent client evidence"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "jv_partner_needed",
+    "question": "Can we meet every financial and experience threshold alone (if not, have we a JV partner, max 3 members, lead >= 40%)?",
+    "stage": "PROCESS",
+    "threshold": "JV <= 3 members",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 35,
+     "snippet": "ITB 4.1 Maximum number of members in the Joint Venture (JV) shall be: 3"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "tender_security_bank_guarantee",
+    "question": "Can our bank issue an unconditional bank guarantee of KES 2,500,000 in the Section IV form, valid to at least 2 June 2027?",
+    "stage": "MANDATORY",
+    "threshold": "KES 2.5M, valid to 27 May 2027 (BDS) / 2 June 2027 (notice)",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 42,
+     "snippet": "The Proposal Security shall - Proposal Security of Kes."
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "power_of_attorney_commissioned",
+    "question": "Have we a power of attorney for the signatory drawn up by a Commissioner of Oaths with legal stamp?",
+    "stage": "MANDATORY",
+    "threshold": "Commissioner of Oaths / Notary",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 38,
+     "snippet": "The Power of Attorney shall be drawn up by Commissioner of Oaths (or"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "bank_reference_authorization",
+    "question": "Have we signed an authority for ICTA to seek references from our bankers?",
+    "stage": "MANDATORY",
+    "threshold": "Signed letter",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 42,
+     "snippet": "Authority to the Employer to - Bidders Authorization"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "es_code_of_conduct_and_msip",
+    "question": "Have we prepared the ES Code of Conduct and the Labour Management Strategy / ES-MSIP (ESS2, ESS3, ESS10)?",
+    "stage": "MANDATORY",
+    "threshold": "World Bank ESS2/3/10",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 36,
+     "snippet": "A signed E&S Code of Conduct and Labor Management Strategy adhering"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "cybersecurity_privacy_plan",
+    "question": "Have we prepared the Cybersecurity & Privacy Management Plan (architecture, DPIA protocol, ISO 27001 proof, RBAC/MFA, VAPT)?",
+    "stage": "TECHNICAL",
+    "threshold": "BDS ITB 12.1(i)",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 36,
+     "snippet": "Cybersecurity & Privacy Management Plan: Proposed Security"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "technical_responses_substantive",
+    "question": "Have we answered all 72 rows of the Bid Response and Compliance Schedule with explanations and page references?",
+    "stage": "TECHNICAL",
+    "threshold": "Every row, no bare 'Comply'",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 159,
+     "snippet": "The Bid Response Table shall be the primary technical compliance schedule."
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "statutory_compliance_plan",
+    "question": "Have we written the Statutory Compliance Plan and legal compliance approach for the Marriage Act 2014 and Customary Marriage Rules 2017?",
+    "stage": "TECHNICAL",
+    "threshold": "Plan in proposal",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 163,
+     "snippet": "9. Statutory Compliance Plan: Detailed approach to implementing The Marriage (Customary"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "architecture_compliance_matrix_gea_gif",
+    "question": "Have we prepared the Government Architecture Compliance Matrix (GEA, GIF, ICTA standards)?",
+    "stage": "TECHNICAL",
+    "threshold": "Annex A.8",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 185,
+     "snippet": "The bidder shall submit a Government Architecture Compliance Matrix mapping each applicable ICT"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "third_party_dependencies_disclosed",
+    "question": "Have we disclosed all subcontractors, proprietary/third-party components, recurring licences and their costs?",
+    "stage": "TECHNICAL",
+    "threshold": "Zero undisclosed dependencies",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 158,
+     "snippet": "13. Disclosure of material subcontractors, implementation partners and proprietary or third-"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "oem_partner_authorisation",
+    "question": "If we propose proprietary components, do we hold the OEM's authorization to supply, implement and support them?",
+    "stage": "TECHNICAL",
+    "threshold": "Where applicable",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 158,
+     "snippet": "14. Evidence of authorization to supply, implement and support proprietary components,"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "professional_rates_schedule",
+    "question": "Have we filled the Schedule of Professional Rates (KES per person-day, 11 categories)?",
+    "stage": "FINANCIAL",
+    "threshold": "All categories",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 147,
+     "snippet": "Bidders shall provide unit professional rates for relevant personnel categories to provide an objective"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "hosting_capacity_statement",
+    "question": "Have we stated the compute, storage, backup and network capacity Government must provision at Konza?",
+    "stage": "TECHNICAL",
+    "threshold": "Sizing from Annex L volumes",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 94,
+     "snippet": "Bidders shall state the compute, storage, backup"
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "form_of_tender_signed",
+    "question": "Is the Letter of Bid on letterhead, complete and signed by the attorney?",
+    "stage": "MANDATORY",
+    "threshold": "Section IV form",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 158,
+     "snippet": "1. Properly completed and signed Letter of Bid."
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "notified_entity_of_participation",
+    "question": "Did we e-mail ICTA our contact details after downloading the document, so we receive addenda?",
+    "stage": "PROCESS",
+    "threshold": "On download",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 5,
+     "snippet": "required to notify the Employer by e-mail with full contact details if they intended to participate"
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "physical_copies_and_flash_drive",
+    "question": "Do we have 1 original, 2 copies and a flash drive with a searchable PDF of the full bid?",
+    "stage": "PROCESS",
+    "threshold": "1 + 2 + USB",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 37,
+     "snippet": "In addition, a Flash Drive shall be enclosed, containing the full copy of the"
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "envelopes_sealed_marked",
+    "question": "Are ORIGINAL and COPIES envelopes sealed inside one outer envelope, all marked as ITB 22.2 requires?",
+    "stage": "PROCESS",
+    "threshold": "ITB 22",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 24,
+     "snippet": "The Bidder shall deliver the Bid in a single, sealed envelope."
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "physical_delivery_before_deadline",
+    "question": "Will the bid be delivered by hand to ICTA 12th Floor Boardroom, Telposta Towers before 10:00 EAT on 14 Jan 2027?",
+    "stage": "PROCESS",
+    "threshold": "2027-01-14 10:00 EAT; late bids rejected",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510277-tender-notiice.pdf.txt",
+     "page": 1,
+     "snippet": "on or before 10.00 a.m. EAT on 14th January 2027"
+    }
+   },
+   {
+    "phase": "OPENING_EVALUATION",
+    "item_key": "attend_bid_opening",
+    "question": "Will a designated representative attend the public opening?",
+    "stage": "PROCESS",
+    "threshold": "Optional",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510277-tender-notiice.pdf.txt",
+     "page": 1,
+     "snippet": "Bids will be publicly opened in the presence of the Bidders"
+    }
+   },
+   {
+    "phase": "OPENING_EVALUATION",
+    "item_key": "demo_ready",
+    "question": "Can we run a live demonstration of all 7 scenarios (1, 1A, 2-6) on an existing or configured platform?",
+    "stage": "POST_QUALIFICATION",
+    "threshold": "Failure rejects the bid",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 49,
+     "snippet": "4. Practical Solution Demonstration: The Employer may require the lowest evaluated"
+    }
+   },
+   {
+    "phase": "OPENING_EVALUATION",
+    "item_key": "key_staff_credentials_verifiable",
+    "question": "Can every key person's degree, Advocate Roll, PMP/CISSP and employment history be verified from originals?",
+    "stage": "POST_QUALIFICATION",
+    "threshold": "Post-qualification audit",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 49,
+     "snippet": "2. Key Personnel Audit: Verification of academic credentials, professional registrations (Advocate"
+    }
+   },
+   {
+    "phase": "AWARD",
+    "item_key": "beneficial_ownership_disclosure",
+    "question": "Can we submit the Beneficial Ownership Disclosure Form within 8 business days of the request?",
+    "stage": "POST_QUALIFICATION",
+    "threshold": "8 business days; 25% test",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 39,
+     "snippet": "ITB 45.1 The successful Proposer shall submit the Beneficial Ownership Disclosure"
+    }
+   },
+   {
+    "phase": "AWARD",
+    "item_key": "performance_security_bank_guarantee",
+    "question": "Can our bank issue a 10% performance bank guarantee within 28 days of the Letter of Acceptance?",
+    "stage": "PROCESS",
+    "threshold": "10% of contract sum, 28 days",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 304,
+     "snippet": "The Performance Security required is 10% of the contract sum."
+    }
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "contract_signed_within_28_days",
+    "question": "Can we sign and return the Contract Agreement within 28 days of receipt?",
+    "stage": "PROCESS",
+    "threshold": "28 days",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 34,
+     "snippet": "Contract Agreement within twenty-eight (28) days of its receipt."
+    }
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "professional_liability_insurance",
+    "question": "Can we obtain professional liability insurance equal to 100% of the contract value plus the other SCC 3.4 policies before Phase 1?",
+    "stage": "PROCESS",
+    "threshold": "100% of contract value",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 303,
+     "snippet": "iv) Professional liability - Equivalent to 100% of"
+    }
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "etims_registered",
+    "question": "Are we registered on KRA eTIMS so milestone invoices can carry eTIMS receipts?",
+    "stage": "PROCESS",
+    "threshold": "Every invoice",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 305,
+     "snippet": "corresponding eTIMS tax receipt"
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "migration_accuracy_99_95",
+    "question": "Can we prove >= 99.95% verified migration accuracy with signed reconciliation?",
+    "stage": "PROCESS",
+    "threshold": "99.95%",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 105,
+     "snippet": "Verified migration accuracy of at least 99.95%, measured as the proportion of migrated records that pass"
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "independent_vapt_before_uat",
+    "question": "Have we an independent VAPT provider lined up to test and re-test before UAT?",
+    "stage": "PROCESS",
+    "threshold": "All critical/high fixed",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 47,
+     "snippet": "Written commitment and protocol schedule to"
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "support_24_months_included",
+    "question": "Have we priced 24 months of support, the 24-month warranty and 24 months of licences inside the lump sum?",
+    "stage": "FINANCIAL",
+    "threshold": "Not separately payable",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 306,
+     "snippet": "twenty-four (24) month warranty are included in the Contract Price and are"
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "source_code_handover_gov_repo",
+    "question": "Will all code, IaC, pipelines and configuration live in a Government-controlled repository from the start?",
+    "stage": "PROCESS",
+    "threshold": "Annex A.5",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794907510252-terms-of-reference.pdf.txt",
+     "page": 184,
+     "snippet": "configuration shall be maintained in a Government-controlled version-control repository."
+    }
+   }
+  ]
+ },
+ "bot_implications": {
+  "where_information_sits": [
+   "Notice: separate 1-page SPN PDF (tender-notiice) and repeated at SPD p4-5: dates, bid security, address, loan numbers.",
+   "Bid Data Sheet: SPD p35-39 (printed pages 29-33) - deadline, validity, security, copies + flash drive, POA rule, BDS 12.1(i) extra documents (ES Code of Conduct, ES-MSIP, Cybersecurity & Privacy Plan), complaints. Its running header wrongly reads 'Section IV - Bidding Forms'.",
+   "Section III Evaluation and Qualification Criteria: SPD p40-50 - mandatory documents, financial thresholds, experience, key staff list, ES/SEA criteria, JV rules, Table 1 pass/fail technical items, Table 2 key personnel, post-qualification and demo scenarios.",
+   "Section IV Bidding Forms: SPD p51-74 (Letter of Bid, information forms, Qualification Information, ES and SEA/SH declarations, Activity Schedule, Method Statement, Code of Conduct, Work Plan, bid security).",
+   "Section VII ToR: SPD p79-271 - Activity Schedule p79-80; scope p91-109; functional p109-131; NFR/security/integration p132-143; governance and change budget p143-148; programme p148-149; deliverables and payment phases p149-151; warranty/support p151-155; eligibility p155-156; demo p156-157; ToR evaluation (pass/fail, duplicate of Section III) p158-160; pricing p160-162; submission p163; Bid Response and Compliance Schedule p163-182 (72 rows); Annexes A-O p182-271.",
+   "GCC p273-300, SCC p301-316 (payment milestones, LDs, performance security, IP ownership, insurance, DNP), Contract forms p317-333."
+  ],
+  "extraction_difficulties": [
+   "PDF pages 7, 8, 70 and 318 are scanned (OCR'd by prepare.py): p7-8 are part dividers, p70 is the 'Work Plan' form heading only (no layout), p318 is in the contract forms. Only the Work Plan form citation depends on an OCR page.",
+   "Requirements are duplicated across Section III, ToR 14 (eligibility), ToR 16 (evaluation) and ToR 18 (submission) with differing wording (e.g. 70% complete vs 'successful completion'; tax compliance and ISO 27001 only in the ToR). The extractor must merge and flag conflicts, and apply 'Section III prevails' (ToR 16.1).",
+   "The ToR table of contents (p88) lists 'Rated Technical Evaluation - 100 Marks' with 8 weighted criteria that do not exist in the body; the body says pass/fail. A TOC-driven extractor would invent a scoring table.",
+   "Multi-column tables (Section III, Table 1/2, Annex F/G/M) are flattened line by line: cells from 3-5 columns interleave, so snippets must be short single-line fragments.",
+   "Running headers/footers are misleading: BDS pages carry 'Section IV - Bidding Forms'; SCC and contract-form pages carry the footer 'Office of the Attorney General | Ministers of Faith Consolidated Workflow'; ToR printed page numbers differ from PDF pages by 6.",
+   "Dates conflict: bid validity expiry (29 Apr 2027 stated vs 14 May 2027 computed) and bid security expiry (27 May 2027 in BDS/Section III vs 2 June 2027 and '148 days' in the notice). The clarification deadline is relative (14 days before the deadline) and must be computed.",
+   "Section III Table 1 item 4.2 references a 'Schedule 3.4' that does not exist.",
+   "The cover page labels the reference 'RFP No' while the notice and BDS say RFB; ITB text is RFB but the BDS uses 'Proposal/Proposer' wording."
+  ],
+  "new_requirement_types": [
+   "ES_SEA_SH_DECLARATION: World Bank Environmental & Social past-performance and SEA/SH performance declarations, ES Code of Conduct and ES-MSIP (donor-specific mandatory items)",
+   "BENEFICIAL_OWNERSHIP: Beneficial Ownership Disclosure Form at award (25% shares / voting / board-appointment test)"
+  ],
+  "data_model_gaps": [
+   "tender.funding_source / loan_credit_no / procurement_rules (World Bank vs PPADA) - needed for the donor checklist (blueprint 9.7.4) but not in the tender table.",
+   "tender.tender_security_valid_until and tender.tender_security_form - validity date and form (unconditional bank guarantee) differ from bid validity.",
+   "tender.copies_required and tender.soft_copy_required (flash drive, searchable PDF).",
+   "tender.client_entity (beneficiary institution OAG) distinct from the procuring entity (ICTA).",
+   "requirement.conflicts_with (cross-reference between duplicated requirements with different thresholds) and requirement.source_priority ('Section III prevails').",
+   "tender.standstill_days and complaint_route (World Bank Annex III vs PPARB).",
+   "contract payment milestone schedule (phase, %, acceptance evidence) and change_budget_pct (10%).",
+   "requirement.per_member_rule for JV aggregation (lead 40%, others 25%).",
+   "tender.demo_scenarios list and demo stage (post-qualification, not scored)."
+  ],
+  "blueprint_corrections": [
+   "Blueprint 13.7 B assumes physical bids use separate technical and financial envelopes; this World Bank RFB uses one sealed envelope with ORIGINAL and COPIES inner envelopes, price and technical together.",
+   "Blueprint 11.9 Step 2 assumes a published scoring table; here the ToR TOC shows a 100-mark table that the body cancels (pass/fail, lowest evaluated cost). The estimate should use Step 3 (share of requirements met) and must not trust TOC marks.",
+   "Blueprint 9.7.1 / tender.method_code has no RFB (World Bank Request for Bids) label; it behaves as an international OPEN tender with donor rules, and the checklist enum has no RFB either.",
+   "Blueprint 9.7.3 'Follow through' cites PPADA review (14 days, s.167); World Bank-financed tenders use a 10-business-day standstill and the Bank's complaint procedure instead.",
+   "Blueprint Appendix G marks AGPO/ICTA accreditation-type items as common; this tender asks for neither ICTA accreditation nor AGPO, but asks for ISO 27001, ES/SEA declarations and beneficial ownership."
+  ],
+  "portal_quirks": [
+   "Not on e-GP: downloaded from the ICTA website (icta.go.ke/tenders) or PPIP (tenders.go.ke); bidders must e-mail ICTA to be registered for addenda, so the bot cannot see addenda unless the organisation registers.",
+   "Electronic bidding not permitted: physical delivery to Telposta Towers, Nairobi."
+  ]
+ },
+ "risks_red_flags": [
+  "Very high firm thresholds: KES 292.4M annual volume, KES 48M liquid assets and two contracts of KES 129.9M each in 5 years: most local SMEs need a JV.",
+  "Lowest evaluated cost with pure pass/fail: one missing document or a bare 'Comply' in the 72-row compliance schedule disqualifies; quality does not earn points.",
+  "Scope is very large for 12 months: 5 marriage types, CM 1-8, objections, CNI, special licence, foreign marriages, offence prevention, divorce, ministers licensing, adoption, 16 integrations, migration, Android app, BI, 47-county rollout and training of ~2,527 people, with LDs of 0.1%/day.",
+  "Integration risk sits with the contractor: external-agency delays do not remove scope; production activation must follow when dependencies resolve, with no extra payment.",
+  "Heavy unpriced obligations inside the lump sum: 24 months of licences paid upfront, 24 months support, 24-month warranty, travel to 47 counties, cultural consultants from 5 communities, minor enhancements during warranty.",
+  "Conflicting dates for bid validity and bid security expiry; a guarantee dated 27 May 2027 may be challenged against the notice's 2 June 2027.",
+  "ToR TOC shows a 100-mark scoring table that the body cancels: risk of bidders mis-planning their proposal.",
+  "Professional liability insurance equal to 100% of contract value and strict IP clauses (absolute OAG ownership, no reuse of developed modules).",
+  "Key personnel include a High Court Advocate with 5 years in family law and a SEAH expert: unusual roles for a software firm.",
+  "Pre-bid conference (2 Dec 2026) is already past on the analysis date."
+ ],
+ "open_questions": [
+  "Bid validity: the BDS says 120 days expiring 29 April 2027, but 120 days after 14 January 2027 is 14 May 2027. Which date applies?",
+  "Bid security validity: the BDS and Section III say up to 27 May 2027, the notice says 148 days up to 2 June 2027. Which expiry date must the guarantee carry?",
+  "Is a Tax Compliance Certificate mandatory (ToR 16.2 item 5) although Section III does not list it? Is ISO 27001 certification mandatory (ToR 14.1) or is 'proof of compliance' (BDS 12.1(i)) enough?",
+  "Similar contracts: is 70% completion (Section III) enough, or must they be successfully completed (ToR 16.2 item 11)?",
+  "Section III Table 1 item 4.2 refers to 'Schedule 3.4': where is it?",
+  "What are the minimum qualifications and experience for the SEAH Expert (listed in Section III but absent from Table 2)?",
+  "The ToR table of contents lists a 100-mark rated technical evaluation (16.4.1-16.4.8). Please confirm that no scoring applies and that technical evaluation is pass/fail only.",
+  "Which recurring costs and what evaluation period are used for 'all mandatory recurring costs' in financial evaluation (ToR 16.6), and are the Year 3-5 maintenance projections evaluated?",
+  "Should the 10% Change Budget be included in the bid price or held by the Employer?",
+  "Is there an advance payment? The Advance Payment Security form is included but the SCC payment schedule has none.",
+  "Is the final 20% (Phase 8) a retention or a milestone payment, and when is it released relative to the 24-month warranty?",
+  "What tie-break rule applies if two bids have the same lowest evaluated cost?",
+  "Is attendance at the pre-bid conference required, and will minutes and addenda be published on the ICTA website?",
+  "Is a source-code escrow required in addition to direct handover to a Government repository?",
+  "What expected award or contract start date should bidders plan the 12-month programme around?",
+  "Will the eCitizen operator's interface agreement and IGRP access be in place before Phase 5 as the ToR assumes?",
+  "Which pricing schedule format is 'prescribed' for the cost breakdown in ToR 17 beyond the generic Activity Schedule?"
+ ],
+ "verified_by": null,
+ "verified_on": null
+}

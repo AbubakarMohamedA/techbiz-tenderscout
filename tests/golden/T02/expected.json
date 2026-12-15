@@ -1,0 +1,5297 @@
+{
+ "tid": "T02",
+ "schema_version": "1.0",
+ "identity": {
+  "title": {
+   "value": "Enhancement of the Smart Academy Portal as Kenya's National Digital Skills Marketplace and Ecosystem Aggregator",
+   "cite": {
+    "file": "1794338005979-tender-notice.pdf.txt",
+    "page": 1,
+    "snippet": "Enhancement of the Smart Academy Portal as Kenya’s National"
+   }
+  },
+  "reference": {
+   "value": "KE-ICTA-571747-NC-RFP",
+   "cite": {
+    "file": "1794338005979-tender-notice.pdf.txt",
+    "page": 1,
+    "snippet": "RFP No: KE-ICTA-571747-NC-RFP"
+   }
+  },
+  "procuring_entity": {
+   "value": "The Information and Communications Technology Authority (ICT Authority), KDEAP Program Implementation Unit",
+   "cite": {
+    "file": "1794338005979-tender-notice.pdf.txt",
+    "page": 1,
+    "snippet": "Purchaser: The Information and Communications Technology"
+   }
+  },
+  "entity_type": "STATE_CORPORATION",
+  "portal": "OTHER",
+  "funding": {
+   "value": {
+    "source": "World Bank (IDA credit / IBRD loan)",
+    "loan_nos": [
+     "7289-KE",
+     "7290-KE"
+    ],
+    "project": "Kenya Digital Economy Acceleration Project (KDEAP), Component 3",
+    "financing_amount_usd": 390000000,
+    "disbursement": "Direct Payment"
+   },
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 2,
+    "snippet": "The Government of Kenya has received financing from the World Bank toward the cost of"
+   },
+   "note": "Loan Nos. 7289-KE and 7290-KE (p2); financing agreement USD 390 million (PDS ITP 2.1, p47); Component 3 (Section VII 5.2, p160)."
+  },
+  "procurement_rules": "WORLD_BANK_PROCUREMENT_REGULATIONS",
+  "method": "RFP",
+  "method_detail": "World Bank SPD Request for Proposals, Information Systems (Design, Supply and Installation), without prequalification, single-stage two-envelope, international competitive procurement, Rated Criteria 80% technical / 20% cost (Most Advantageous Proposal); no BAFO, no negotiation",
+  "portal_category": "NON_CONSULTANCY",
+  "market": "INTERNATIONAL",
+  "reserved_group": "NONE",
+  "lots_count": 1,
+  "documents": [
+   {
+    "file": "1794338005979-tender-notice.pdf.txt",
+    "role": "Specific Procurement Notice (invitation)",
+    "standard_template": "World Bank Specific Procurement Notice, RFP without prequalification"
+   },
+   {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "role": "Request for Proposals document (ITP, PDS, Section III criteria, Section IV forms, Section VII requirements, GCC, SCC, contract forms)",
+    "standard_template": "World Bank Standard Procurement Document: Request for Proposals, Information Systems (Design, Supply and Installation), two-envelope, without prequalification"
+   }
+  ]
+ },
+ "timeline": {
+  "issued": {
+   "value": "2026-11-10",
+   "cite": {
+    "file": "1794338005979-tender-notice.pdf.txt",
+    "page": 1,
+    "snippet": "Issued on: 10th November 2026"
+   }
+  },
+  "clarification_deadline": {
+   "value": "2026-12-08",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 48,
+    "snippet": "Requests for clarification should be received by the Purchaser no later than: 8th December 2026"
+   },
+   "note": "No time of day stated; treat as close of business 8 Dec 2026 EAT. Sent to [contact removed]."
+  },
+  "pre_bid_meeting": {
+   "value": "2026-11-24T10:00:00+03:00",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 48,
+    "snippet": "A pre-proposal meeting shall take place at the following date, time and place: Date: 24th November 2026 Time:10.00 Hrs. EAT"
+   },
+   "note": "ICT Authority, Telposta Towers, 12th Floor Main Boardroom, Kenyatta Avenue, Nairobi. Not stated as mandatory."
+  },
+  "site_visit": {
+   "value": "2026-11-24",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 48,
+    "snippet": "A site visit conducted by the Purchaser shall be organized on the same day for proposers who wish to visit the existing Smart Academy"
+   },
+   "note": "Optional ('who wish to visit'); no time stated."
+  },
+  "submission_deadline": {
+   "value": "2026-12-22T10:00:00+03:00",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 52,
+    "snippet": "The deadline for Proposal submission is: Date: 22nd December 2026 Time: 10.00 Hrs. EAT"
+   }
+  },
+  "opening": {
+   "value": "2026-12-22T10:00:00+03:00",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 53,
+    "snippet": "City: Nairobi Country: Kenya Date: 22nd December 2026 Time: 10:00 am"
+   },
+   "note": "Public opening of outer envelopes and Technical Parts only; Financial Parts stay sealed until a second public opening after technical evaluation (notice para 7)."
+  },
+  "bid_validity_days": {
+   "value": 120,
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 51,
+    "snippet": "The Proposal shall be valid until: 21st April 2027"
+   },
+   "note": "Validity is given as a date (21 Apr 2027) = 120 days after the 22 Dec 2026 deadline. Proposal Security must be valid to 19 May 2027."
+  },
+  "expected_award": null,
+  "contract_duration": {
+   "value": "18 months from the Effective Date",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 156,
+    "snippet": "The Contract period is eighteen months, comprising a twelve-month design, build, test and deployment phase and a six-month Warranty Period"
+   }
+  },
+  "implementation_period": {
+   "value": "12 months build to Operational Acceptance (Month 12), then 6-month Warranty Period; Final Acceptance no later than Month 18; Post-Warranty Services Period 24 months as annual options",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 158,
+    "snippet": "Operational Acceptance of the Information System as a whole shall occur at Month 12, followed by a six (6) month Warranty Period"
+   }
+  },
+  "addenda": []
+ },
+ "submission": {
+  "channel": "PHYSICAL",
+  "how_to_submit": [
+   {
+    "value": "Physical submission only: electronic submission is not allowed (PDS ITP 1.3(a) and ITP 23.1).",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 52,
+     "snippet": "Proposers shall not have the option of submitting their Proposals electronically."
+    }
+   },
+   {
+    "value": "Prepare the Technical Part and the Financial Part separately; the Technical Part must contain no price information or the proposal is non-responsive (ITP 11.4).",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 18,
+     "snippet": "The Technical Part shall not include any information related to the"
+    }
+   },
+   {
+    "value": "Seal the original Technical Part and original Financial Part in two separate envelopes, both inside a sealed outer envelope marked ORIGINAL PROPOSAL (ITP 22.1).",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 28,
+     "snippet": "The Proposer shall deliver the Proposal in two separate, sealed"
+    }
+   },
+   {
+    "value": "Make one copy of each Part; put the copies in envelopes marked COPIES: TECHNICAL PART and COPIES: FINANCIAL PART inside a sealed outer envelope marked PROPOSAL COPIES (PDS ITP 22.1, ITP 22.1).",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 28,
+     "snippet": "Copies of the Technical Part shall be placed in a separate sealed envelope marked “COPIES: TECHNICAL PART”"
+    }
+   },
+   {
+    "value": "Enclose a flash drive with the full Technical Proposal as searchable PDF in the technical envelope; the electronic financial proposal goes only in the Financial Part envelope.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 52,
+     "snippet": "a Flash Drive shall be enclosed, containing the full copy of Technical Proposal in PDF format, with search and copy functions enabled"
+    }
+   },
+   {
+    "value": "Put ORIGINAL PROPOSAL and PROPOSAL COPIES in one sealed outer envelope; every envelope bears the proposer's name and address, the Purchaser's address, RFP No. KE-ICTA-571747-NC-RFP and a do-not-open-before warning (ITP 22.3-22.4).",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 29,
+     "snippet": "bear a warning not to open before the time and date for"
+    }
+   },
+   {
+    "value": "Include the Proposal Security (bank guarantee, KES 3,000,000) and the Power of Attorney in the Technical Part (ITP 11.2(b), (d)).",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 17,
+     "snippet": "(b) Proposal Security or Proposal-Securing Declaration in"
+    }
+   },
+   {
+    "value": "Deliver by hand to the CEO, ICT Authority, 12th Floor Boardroom, Telposta Towers, Kenyatta Avenue, Nairobi, before 10:00 EAT on 22 Dec 2026; late proposals are rejected.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 52,
+     "snippet": "Attention: Chief Executive Officer Street Address: Kenyatta Avenue Floor/Room number: 12th Floor Boardroom"
+    }
+   },
+   {
+    "value": "Attend the public opening of Technical Parts at 10:00 EAT on 22 Dec 2026 at the same venue (optional).",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 3,
+     "snippet": "Electronic procurement will not be permitted. Late Proposals will be rejected."
+    }
+   }
+  ],
+  "envelopes": {
+   "value": "Two-envelope: Technical Part and Financial Part, each sealed, inside an outer ORIGINAL PROPOSAL envelope; copies in a separate PROPOSAL COPIES envelope",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 16,
+    "snippet": "simultaneously in two separate sealed envelopes (two-envelope"
+   }
+  },
+  "copies": {
+   "value": "Original plus one (1) copy of each Part, and a flash drive with the Technical Proposal (searchable PDF) in the technical envelope",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 52,
+    "snippet": "In addition to the original of the Proposal, the number of copies is: One"
+   }
+  },
+  "format_rules": [
+   {
+    "value": "Original and copies typed or in indelible ink, signed by the person authorised by Power of Attorney; every page with entries or amendments initialled.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 27,
+     "snippet": "The original and all copies of the Proposal shall be typed or written in indelible ink and shall be signed by a person duly authorized"
+    }
+   },
+   {
+    "value": "Power of Attorney drawn up by a Commissioner of Oaths (notarised for international bidders) with legal stamp/seal; for a JV, executed by all members appointing a lead partner.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 52,
+     "snippet": "The Power of Attorney shall be drawn up by Commissioner of Oaths"
+    }
+   },
+   {
+    "value": "Letters of Proposal on the proposer's letterhead.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 80,
+     "snippet": "The Proposer must prepare this Letter of Proposal on stationery with its letterhead clearly"
+    }
+   },
+   {
+    "value": "Mark confidential business information as CONFIDENTIAL.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 27,
+     "snippet": "Proposers shall mark as “CONFIDENTIAL” information in their"
+    }
+   },
+   {
+    "value": "Original hard copy prevails over electronic copy and copies.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 52,
+     "snippet": "In case of any discrepancy between electronic copy, hard copies and original hard copy, the original hard copy shall prevail."
+    }
+   },
+   {
+    "value": "Price schedules in indelible ink; alterations initialled; prices fixed and firm.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 122,
+     "snippet": "Prices shall be filled in indelible ink, and any alterations necessary due to errors, etc., shall be initialed by the Proposer."
+    }
+   },
+   {
+    "value": "Technical compliance must be shown item by item with the Technical Responsiveness Checklist format, with cross-references; 'yes'/'will do' answers are weak.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 113,
+     "snippet": "In demonstrating the responsiveness of its proposal, the Proposer must use the Technical Responsiveness Checklist (Format)."
+    }
+   }
+  ],
+  "language": {
+   "value": "English",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 48,
+    "snippet": "The language of the Proposal is: English"
+   }
+  },
+  "currency": {
+   "value": "Local-currency costs in Kenya Shillings; up to three foreign currencies allowed; evaluation converted to KES at the Central Bank of Kenya rate on the submission deadline",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 51,
+    "snippet": "The Proposer is required to quote in the currency of the Purchaser’s Country the portion of the Proposal price that corresponds to expenditures incurred in that currency."
+   }
+  },
+  "address": {
+   "value": "Chief Executive Officer, ICT Authority, 12th Floor Boardroom, Telposta Towers, Kenyatta Avenue, P.O. Box 27150-00100, Nairobi",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 52,
+    "snippet": "Attention: Chief Executive Officer Street Address: Kenyatta Avenue"
+   }
+  },
+  "clarification_channel": {
+   "value": "In writing to the Deputy Director, Supply Chain Management, [contact removed], tel. [contact removed]",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 48,
+    "snippet": "Electronic mail address: [contact removed]"
+   }
+  }
+ },
+ "lots": [
+  {
+   "lot_no": "1",
+   "title": {
+    "value": "Enhancement of the Smart Academy Portal as Kenya's National Digital Skills Marketplace and Ecosystem Aggregator (single contract)",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 47,
+     "snippet": "The name of the RFP is: Enhancement of the Smart Academy Portal"
+    }
+   },
+   "scope": "Single lot: design, build, test and deploy the national digital skills marketplace (nine components plus legacy transition), operate 6-month warranty, price 24-month post-warranty recurrent services as annual options.",
+   "rules": [
+    {
+     "value": "Alternative proposals are not permitted",
+     "cite": {
+      "file": "1794338005949-tender-document.pdf.txt",
+      "page": 49,
+      "snippet": "Alternative Proposals are not permitted"
+     }
+    },
+    {
+     "value": "One proposal per proposer, alone or as JV member",
+     "cite": {
+      "file": "1794338005949-tender-document.pdf.txt",
+      "page": 81,
+      "snippet": "(h) One Proposal Per Proposer: We are not submitting any other Proposal(s) as an"
+     }
+    },
+    {
+     "value": "Joint venture of at most three members",
+     "cite": {
+      "file": "1794338005949-tender-document.pdf.txt",
+      "page": 47,
+      "snippet": "Maximum number of members in the JV shall be: Three (3)"
+     }
+    }
+   ]
+  }
+ ],
+ "requirements": [
+  {
+   "stage": "MANDATORY",
+   "code": "M1",
+   "requirement_type": "REGISTRATION_CERT",
+   "text": "Legal registration and status: Certificate of Incorporation / Business Registration Certificate",
+   "normalised": {
+    "document": "certificate_of_incorporation"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Certificate of Incorporation or Business Registration Certificate"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 53,
+    "snippet": "Certificate of Incorporation / Business"
+   },
+   "confidence": 0.95,
+   "issuer": "BRS/eCitizen (or registry of country of registration)"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "M2",
+   "requirement_type": "TAX_COMPLIANCE",
+   "text": "Valid KRA Tax Compliance Certificate and active PIN / eTIMS registration",
+   "normalised": {
+    "must_be_valid_on": "submission_deadline",
+    "also": [
+     "KRA_PIN_active",
+     "eTIMS_registered"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "KRA Tax Compliance Certificate",
+    "KRA PIN certificate",
+    "eTIMS registration evidence"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 53,
+    "snippet": "Valid Tax Compliance Certificate (TCC) from the Kenya Revenue Authority (KRA)"
+   },
+   "confidence": 0.9,
+   "issuer": "KRA"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "M3",
+   "requirement_type": "SELF_DECLARATION_NOT_DEBARRED",
+   "text": "Declaration of non-debarment by the World Bank Group and by PPRA",
+   "normalised": {
+    "bodies": [
+     "World Bank Group",
+     "PPRA"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Signed non-debarment declaration (no form provided; Letter of Proposal (i) covers World Bank)"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 53,
+    "snippet": "Declaration of Non-Debarment by the World"
+   },
+   "confidence": 0.95,
+   "issuer": "Self (checked against World Bank and PPRA debarment lists)"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "M4",
+   "requirement_type": "TENDER_SECURITY",
+   "text": "Proposal Security: bank guarantee of KES 3,000,000 (or equivalent in a freely convertible currency) from a reputable bank, in the Section IV form, valid at least 28 days beyond proposal validity (to 19 May 2027); no other forms accepted",
+   "normalised": {
+    "amount_kes": 3000000,
+    "form": "bank_guarantee",
+    "valid_until": "2027-05-19",
+    "other_forms_accepted": false,
+    "urdg": "URDG 758"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Proposal Security (Bank Guarantee) form, Section IV"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 51,
+    "snippet": "The Proposal Security shall be in the form of Bank Guarantee from a"
+   },
+   "confidence": 0.95,
+   "issuer": "Bank"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "M5",
+   "requirement_type": "DATA_PROTECTION_REGISTRATION",
+   "text": "Valid registration certificate with the Office of the Data Protection Commissioner (ODPC) under the Data Protection Act 2019",
+   "normalised": {
+    "must_be_valid_on": "submission_deadline"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "ODPC certificate of registration (data controller/processor)"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 53,
+    "snippet": "Data Protection Valid Registration Certificate with the"
+   },
+   "confidence": 0.95,
+   "issuer": "ODPC"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITP 21.3",
+   "requirement_type": "POWER_OF_ATTORNEY",
+   "text": "Written authorisation of the signatory: Power of Attorney drawn up by a Commissioner of Oaths (notarised for international bidders), with legal stamp; JV: executed by all members appointing a lead partner",
+   "normalised": {
+    "form": "power_of_attorney",
+    "attested_by": "Commissioner of Oaths / Notary Public"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Power of Attorney"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 51,
+    "snippet": "The written confirmation of authorization to sign on behalf of the Proposer shall consist of: Power of Attorney"
+   },
+   "confidence": 0.95,
+   "issuer": "Commissioner for Oaths / Notary"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITP 19.1",
+   "requirement_type": "BID_VALIDITY",
+   "text": "Proposal valid until 21 April 2027",
+   "normalised": {
+    "valid_until": "2027-04-21",
+    "days": 120
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Letter of Proposal - Technical Part (f)"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 51,
+    "snippet": "The Proposal shall be valid until: 21st April 2027"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITP 11.2(a)",
+   "requirement_type": "FORM_OF_TENDER_SIGNED",
+   "text": "Letter of Proposal - Technical Part on letterhead, signed, with declarations (no reservations, eligibility, SEA/SH status, one proposal, non-debarment, commissions)",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Letter of Proposal - Technical Part"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 80,
+    "snippet": "Letter of Proposal- Technical Part"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "ITP 11.4",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Technical Part must not contain any price information; otherwise the proposal is non-responsive",
+   "normalised": {
+    "rule": "no_price_in_technical_envelope"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 18,
+    "snippet": "Where material financial information related to the"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "PDS ITP 22.1",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Original plus one copy of each Part and a flash drive with the searchable PDF Technical Proposal; envelopes sealed and marked as ITP 22",
+   "normalised": {
+    "copies": 1,
+    "usb": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 52,
+    "snippet": "a Flash Drive shall be enclosed, containing the full copy of Technical Proposal in PDF format"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.1",
+   "requirement_type": "ELIGIBILITY_NATIONALITY",
+   "text": "Nationality in accordance with ITP 4.4 (eligible country; Section V excludes none)",
+   "normalised": {
+    "jv": "each member"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form ELI-1.1.1",
+    "Form ELI-1.1.2 with attachments"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 70,
+    "snippet": "Nationality Nationality in accordance with"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.2",
+   "requirement_type": "SELF_DECLARATION_ETHICS",
+   "text": "No conflict of interest as described in ITP 4.2",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Letter of Proposal - Technical Part (b)"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 70,
+    "snippet": "No- conflicts of interests as"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.3",
+   "requirement_type": "SELF_DECLARATION_NOT_DEBARRED",
+   "text": "Not declared ineligible by the World Bank (ITP 4.5)",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Letter of Proposal - Technical Part (i)"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 70,
+    "snippet": "1.3 Bank Not having been declared"
+   },
+   "confidence": 0.95,
+   "issuer": "World Bank"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.4",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "State-owned enterprise conditions of ITP 4.6 (legal and financial autonomy, commercial law, not supervised by the Purchaser)",
+   "normalised": {
+    "applies_if": "state_owned"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form ELI-1.1.1 attachments"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 70,
+    "snippet": "Compliance with conditions of"
+   },
+   "confidence": 0.8
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.1.5",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Not excluded by Borrower's country law or a UN Security Council resolution (ITP 4.8)",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Letter of Proposal - Technical Part (i)"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 71,
+    "snippet": "Not having been excluded as"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.2.1",
+   "requirement_type": "CONTRACT_NON_PERFORMANCE_HISTORY",
+   "text": "No contract non-performance due to the proposer's default since 1 January 2021",
+   "normalised": {
+    "since": "2021-01-01"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form CON-2"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 72,
+    "snippet": "Non-performance of a"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.2.2",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "Not under suspension for executing a Proposal/Bid Securing Declaration (ITP 4.7, 20.10)",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Letter of Proposal - Technical Part (c)"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 72,
+    "snippet": "Not under suspension based on"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.2.3",
+   "requirement_type": "LITIGATION_HISTORY",
+   "text": "Financial position remains sound per 1.3.1 assuming all pending litigation is lost",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form CON-2"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 73,
+    "snippet": "Proposer’s financial position"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.2.4",
+   "requirement_type": "LITIGATION_HISTORY",
+   "text": "No consistent history of court/arbitral awards against the proposer since 1 January 2021 (litigation of last five years declared)",
+   "normalised": {
+    "since": "2021-01-01"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form CON-2"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 73,
+    "snippet": "No consistent history of"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.2.5",
+   "requirement_type": "SEA_SH_DECLARATION",
+   "text": "Not disqualified by the World Bank for non-compliance with SEA/SH obligations, at contract award, including each proposed subcontractor",
+   "normalised": {
+    "includes_subcontractors": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Letter of Proposal (d)",
+    "Form CON-3"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 73,
+    "snippet": "Award, not subject to"
+   },
+   "confidence": 0.95,
+   "issuer": "World Bank"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.3.1",
+   "requirement_type": "AUDITED_ACCOUNTS",
+   "text": "Audited balance sheets / financial statements for the last three years (2022, 2023, 2024) showing sound financial position and long-term profitability",
+   "normalised": {
+    "years": [
+     2022,
+     2023,
+     2024
+    ],
+    "count": 3,
+    "audited": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form FIN-1.3.1",
+    "audited financial statements with all notes"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 74,
+    "snippet": "the last three (3) years (2022,"
+   },
+   "confidence": 0.9,
+   "issuer": "Certified accountant (auditor)"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.3.2",
+   "requirement_type": "FINANCIAL_CAPACITY",
+   "text": "Minimum average annual turnover of KES 195 million (total certified payments received for contracts in progress or completed) over the last three years",
+   "normalised": {
+    "min_avg_turnover_kes": 195000000,
+    "years": 3,
+    "jv": "all members combined"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form FIN-1.3.2"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 74,
+    "snippet": "Minimum average annual"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.3.3",
+   "requirement_type": "LINE_OF_CREDIT",
+   "text": "Access to financial resources (liquid assets, unencumbered real assets, lines of credit) of KES 32,500,000 net of other commitments",
+   "normalised": {
+    "min_liquid_resources_kes": 32500000,
+    "jv": "all members combined"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form FIN-1.3.3",
+    "bank letter / line of credit"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 75,
+    "snippet": "requirement of KES"
+   },
+   "confidence": 0.95,
+   "issuer": "Bank"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.4.1",
+   "requirement_type": "OTHER_MANDATORY",
+   "text": "General experience under Information System contracts (prime, management contractor, JV member or subcontractor) for at least the last five years",
+   "normalised": {
+    "min_years": 5,
+    "jv": "each member"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form EXP-1.4.1"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 76,
+    "snippet": "Experience under Information"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.4.2",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "Specific experience: at least one contract of min KES 135,000,000 or two contracts each of min KES 84,000,000 within the last five years, similar = value >= KES 83.5M, multi-institution/tenant web IS with RBAC and partitioned data, >=2 API integrations incl. one identity/authentication service, public-sector/higher-education/multi-institution client, completed or live within seven years; website-only, content or COTS resale excluded",
+   "normalised": {
+    "option_a": {
+     "count": 1,
+     "min_value_kes": 135000000
+    },
+    "option_b": {
+     "count": 2,
+     "min_value_kes_each": 84000000
+    },
+    "within_years": 5,
+    "similarity_min_value_kes": 83500000,
+    "similarity_within_years": 7,
+    "features": [
+     "multi_tenant_web_IS",
+     "RBAC",
+     "partitioned_data",
+     "api_integrations>=2",
+     "identity_or_auth_integration",
+     "public_sector_or_higher_ed_client"
+    ],
+    "jv_share_only": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Form EXP-1.4.2",
+    "Operational Acceptance Certificate or equivalent from each purchaser"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 76,
+    "snippet": "One (1) contract of minimum"
+   },
+   "confidence": 0.85,
+   "issuer": "Past clients"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.4.2-evidence",
+   "requirement_type": "CLIENT_REFERENCES",
+   "text": "Similar contracts documented by a copy of an Operational Acceptance Certificate (or equivalent) issued by the purchaser",
+   "normalised": {
+    "evidence": [
+     "operational_acceptance_certificate"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Operational Acceptance Certificate"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 78,
+    "snippet": "documented by a copy of an"
+   },
+   "confidence": 0.95,
+   "issuer": "Past clients"
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.6",
+   "requirement_type": "LOCAL_REPRESENTATIVE",
+   "text": "Proposers not doing business in Kenya must show a local agent able to carry out maintenance, support, training and warranty obligations",
+   "normalised": {
+    "applies_if": "foreign_proposer"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Evidence of local agent / representation"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 64,
+    "snippet": "In the case of a Proposer not doing business within the Purchaser’s country"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "MANDATORY",
+   "code": "III-1.5(iv)",
+   "requirement_type": "SOFTWARE_LIST_IP",
+   "text": "List all software (system/general-purpose/application; standard/custom; proprietary/open source) and custom materials, with licence texts; open-source items identified with copies of their licences",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PRODUCT",
+   "evidence": [
+    "Software List",
+    "List of Custom Materials",
+    "copies of licences"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 17,
+    "snippet": "(i) Intellectual Property: a list of: Intellectual Property as defined"
+   },
+   "confidence": 0.85
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "T1",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Cloud hosting meeting GoK data-residency, separate dev/test/staging/production, automated backup with tested restore, availability >= 99.5%, accounts in the Purchaser's name",
+   "normalised": {
+    "availability_pct": 99.5,
+    "environments": 4,
+    "tier": "INFRA_DEVOPS",
+    "system": [
+     "Cloud infrastructure, IaC, observability and DR"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Responsiveness Checklist entry with cross-references",
+    "architecture description"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 54,
+    "snippet": "Cloud hosting meeting Government of"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "T2",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Infrastructure as code: all environments from version-controlled definitions",
+   "normalised": {
+    "tier": "INFRA_DEVOPS",
+    "system": [
+     "Cloud infrastructure, IaC, observability and DR"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Responsiveness Checklist entry with cross-references",
+    "architecture description"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 54,
+    "snippet": "All environments provisioned from version-"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "T3",
+   "requirement_type": "TECH_SPEC_COMPLIANCE",
+   "text": "eCitizen single sign-on integration with MFA for administrative, analyst and provider accounts",
+   "normalised": {
+    "integrations": [
+     "eCitizen SSO"
+    ],
+    "mfa": true,
+    "tier": "IDENTITY_SECURITY",
+    "system": [
+     "Identity and access service (eCitizen SSO, local auth fallback, MFA, RBAC)"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Responsiveness Checklist entry with cross-references",
+    "architecture description"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 54,
+    "snippet": "Capability to integrate with eCitizen single"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "T4",
+   "requirement_type": "TECH_SPEC_COMPLIANCE",
+   "text": "Three provider reporting channels (authenticated API, scheduled secure bulk upload with validation, manual portal entry) validating against one published schema",
+   "normalised": {
+    "channels": 3,
+    "tier": "INTEGRATION",
+    "system": [
+     "Provider data exchange and integration layer",
+     "Back-office web app (provider portal, centre facilitator, ICTA admin and analyst)"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Responsiveness Checklist entry with cross-references",
+    "architecture description"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 54,
+    "snippet": "Three provider reporting channels"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "T5",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "WCAG 2.1 Level AA across all public and learner-facing interfaces, verified by manual assistive-technology testing",
+   "normalised": {
+    "wcag": "2.1 AA",
+    "tier": "FRONTEND_WEB",
+    "system": [
+     "Learner marketplace portal (public web, mobile-first)",
+     "Back-office web app (provider portal, centre facilitator, ICTA admin and analyst)"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Responsiveness Checklist entry with cross-references",
+    "architecture description"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 54,
+    "snippet": "Web Content Accessibility Guidelines 2.1"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "T6",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Mobile-first responsive delivery with data-saver mode, tested on a low-spec Android baseline and constrained connectivity",
+   "normalised": {
+    "tier": "FRONTEND_WEB",
+    "system": [
+     "Learner marketplace portal (public web, mobile-first)"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Responsiveness Checklist entry with cross-references",
+    "architecture description"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 54,
+    "snippet": "Mobile-first responsive delivery with a data-"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "T7",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "OWASP ASVS, encryption in transit and at rest, audit logging, independent penetration testing before Operational Acceptance",
+   "normalised": {
+    "standard": "OWASP ASVS",
+    "tier": "IDENTITY_SECURITY",
+    "system": [
+     "Identity and access service (eCitizen SSO, local auth fallback, MFA, RBAC)",
+     "Marketplace application services (core API)",
+     "Provider data exchange and integration layer",
+     "Cloud infrastructure, IaC, observability and DR"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Responsiveness Checklist entry with cross-references",
+    "architecture description"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 54,
+    "snippet": "Development assessed against the OWASP"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "T8",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Consent capture with versioning, pseudonymous learner ID at provider boundary, provider partitioning at query level, DPIA before public deployment",
+   "normalised": {
+    "tier": "IDENTITY_SECURITY",
+    "system": [
+     "Marketplace application services (core API)",
+     "Provider data exchange and integration layer",
+     "National training planning and budget-support analytics"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Responsiveness Checklist entry with cross-references",
+    "architecture description"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 54,
+    "snippet": "Consent capture with version tracking,"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "T9",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "English and Kiswahili across interface, catalogue, self-assessment and learner communications",
+   "normalised": {
+    "languages": [
+     "en",
+     "sw"
+    ],
+    "tier": "FRONTEND_WEB",
+    "system": [
+     "Learner marketplace portal (public web, mobile-first)",
+     "Learner self-assessment and AI recommendation engine",
+     "Marketplace application services (core API)"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Responsiveness Checklist entry with cross-references",
+    "architecture description"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 55,
+    "snippet": "English and Kiswahili across the interface,"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "T10",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Complete source code, build and deployment instructions, no proprietary dependency preventing operation, modification or re-procurement",
+   "normalised": {
+    "tier": "INFRA_DEVOPS",
+    "system": [
+     "Cloud infrastructure, IaC, observability and DR"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Responsiveness Checklist entry with cross-references",
+    "architecture description"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 55,
+    "snippet": "Complete source code, build and deployment instructions, and no proprietary"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PDS 11.2(j)(a)",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Methodology and work plan addressing all nine components and the legacy transition workstream",
+   "normalised": {},
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Methodology and work plan"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 48,
+    "snippet": "a methodology and work plan addressing all nine components and"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PDS 11.2(j)(b)",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Outline approach to minimum data-sharing requirements (ToR Section 4.0): schema governance and the three exchange channels",
+   "normalised": {},
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Data-sharing approach"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 48,
+    "snippet": "an outline approach to the minimum data-sharing requirements"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PDS 11.2(j)(c)",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Provider onboarding and engagement plan",
+   "normalised": {},
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Provider onboarding plan"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 48,
+    "snippet": "c) a provider onboarding and engagement plan;"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PDS 11.2(j)(d)",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Legacy transition and financial closeout approach",
+   "normalised": {},
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Transition approach"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 48,
+    "snippet": "d) a legacy transition and financial closeout approach;"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PDS 11.2(j)(e)",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Accessibility conformance approach including the assistive-technology testing method",
+   "normalised": {},
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Accessibility approach"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 48,
+    "snippet": "e) an accessibility conformance approach, including the proposed"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PDS 11.2(j)(f)",
+   "requirement_type": "DPIA_OUTLINE",
+   "text": "Draft Data Protection Impact Assessment outline",
+   "normalised": {},
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Draft DPIA outline"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 49,
+    "snippet": "f) a draft Data Protection Impact Assessment outline;"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PDS 11.2(j)(g)",
+   "requirement_type": "KEY_STAFF",
+   "text": "CVs for all nine Key Experts in Form PER-2",
+   "normalised": {
+    "count": 9
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "CVs (Form PER-2 / Candidate Summary)"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 49,
+    "snippet": "g) curriculum vitae for all nine Key Experts in Form PER-2; and"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PDS 11.2(j)(h)",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Organisation chart showing Key Experts and the non-key bench",
+   "normalised": {},
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Organisation chart"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 49,
+    "snippet": "an organization chart for the proposed team showing Key Experts"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PDS 11.2(j) ES-1",
+   "requirement_type": "CODE_OF_CONDUCT_ES",
+   "text": "Code of Conduct for Supplier's Personnel (E&S) using the Section IV form, not substantially modified",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Code of Conduct for Supplier's Personnel form, initialled"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 49,
+    "snippet": "The Proposer shall submit its Code of Conduct that will apply to the"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PDS 11.2(j) ES-2",
+   "requirement_type": "ES_MANAGEMENT_PLAN",
+   "text": "Management Strategies and Implementation Plans (MSIP) for E&S risks: cyber security method statement, strategies, implementation plans and innovations",
+   "normalised": {
+    "topic": "cyber_security"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "MSIP cyber security method statement"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 49,
+    "snippet": "The Proposer shall submit method statement, management strategies and"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "PDS 16.2(a)",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Preliminary Project Plan with: organisation and management sub-plan (GANTT), implementation, training, testing and QA, warranty defect repair and technical support sub-plans",
+   "normalised": {
+    "gantt": true
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Preliminary Project Plan"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 50,
+    "snippet": "the Preliminary Project Plan must address the following topics:"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "Sec IV Conformance (b)",
+   "requirement_type": "OTHER_TECHNICAL",
+   "text": "Written confirmation accepting responsibility for integration and interoperability of all proposed technologies",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Signed confirmation letter"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 113,
+    "snippet": "A written confirmation by the Proposer that, if awarded the Contract, it shall accept"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "Sec IV Conformance (c)",
+   "requirement_type": "TECH_SPEC_COMPLIANCE",
+   "text": "Item-by-item commentary on all Section VII Technical Requirements using the Technical Responsiveness Checklist; any material deviation prevents award",
+   "normalised": {
+    "tier": "QA_TEST",
+    "system": [
+     "Marketplace application services (core API)"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Responsiveness Checklist for every requirement"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 114,
+    "snippet": "the contract cannot be awarded to a Proposer whose Technical"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "Sec VII 1.3",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Mandatory functional boundary: offering LMS-type functionality (content hosting, SCORM/xAPI runtime, authoring, grading, virtual classroom, credential issuance, payment collection for provider courses) makes the proposal non-responsive",
+   "normalised": {
+    "excluded": [
+     "LMS",
+     "SCORM/xAPI runtime",
+     "course authoring",
+     "grading",
+     "virtual classroom",
+     "credential issuance",
+     "provider payment collection"
+    ],
+    "tier": "BACKEND_API",
+    "system": [
+     "Marketplace application services (core API)",
+     "Learner marketplace portal (public web, mobile-first)"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 147,
+    "snippet": "A Proposal that offers to deliver, within the"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "Sec VII 1.1",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Legal/regulatory: Data Protection Act 2019, GoK data residency, eCitizen-only public revenue collection (no standalone payment), WCAG 2.1 AA, KICA electronic messaging consent/opt-out",
+   "normalised": {
+    "tier": "IDENTITY_SECURITY",
+    "system": [
+     "Marketplace application services (core API)",
+     "Identity and access service (eCitizen SSO, local auth fallback, MFA, RBAC)",
+     "Provider data exchange and integration layer",
+     "Learner marketplace portal (public web, mobile-first)"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 136,
+    "snippet": "The Information System shall comply with the following. Each is a mandatory requirement."
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "Sec VII 1.2",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Nine business-function components (inception baseline, marketplace, provider registry, catalogue, self-assessment and recommendation, assisted-access centres, entry rules and QA, provider engagement, operations/handover with planning analytics) plus legacy transition; mandatory unless stated optional",
+   "normalised": {
+    "components": 9,
+    "tier": "BACKEND_API",
+    "system": [
+     "Marketplace application services (core API)"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Responsiveness Checklist"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 137,
+    "snippet": "The business function requirements are organised in nine components and one transition workstream"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "Sec VII 1.5",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Performance: usable on 2G/constrained 3G, low-spec Android, response and concurrency targets agreed at inception, 99.5% monthly availability, CDN caching, degraded operation",
+   "normalised": {
+    "availability_pct": 99.5,
+    "tier": "INFRA_DEVOPS",
+    "system": [
+     "Cloud infrastructure, IaC, observability and DR",
+     "Learner marketplace portal (public web, mobile-first)"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 149,
+    "snippet": "assessment paths shall remain usable on a 2G or constrained 3G"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "Sec VII 1.6",
+   "requirement_type": "NON_FUNCTIONAL_REQUIREMENT",
+   "text": "Cyber security: OWASP ASVS, dependency scanning, encryption with key rotation, MFA, per-provider revocable credentials, immutable audit logs, independent pen test before acceptance and again in warranty, threat profile 1.6.2",
+   "normalised": {
+    "tier": "IDENTITY_SECURITY",
+    "system": [
+     "Identity and access service (eCitizen SSO, local auth fallback, MFA, RBAC)",
+     "Provider data exchange and integration layer",
+     "Cloud infrastructure, IaC, observability and DR"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 149,
+    "snippet": "Secure development practices, with the platform assessed against the OWASP Application"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "Sec VII 2.3",
+   "requirement_type": "FUNCTIONAL_REQUIREMENT",
+   "text": "Integrations: eCitizen SSO, eCitizen payment (public-sector carve-out only), SMS gateways/email/WhatsApp Business API, QR certificate verification, per-provider configurable adapters; four provider participation patterns mandatory",
+   "normalised": {
+    "patterns": 4,
+    "tier": "INTEGRATION",
+    "system": [
+     "Provider data exchange and integration layer",
+     "Identity and access service (eCitizen SSO, local auth fallback, MFA, RBAC)",
+     "Legacy migration and financial closeout tooling"
+    ]
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 151,
+    "snippet": "The four provider participation patterns at paragraph"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "1.1",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "Platform track record: national or multi-institution digital platforms incl. multi-tenant architecture and complex integrations",
+   "normalised": {
+    "max_points": 7,
+    "scale": "0-4 per feature (Section III 2.2)"
+   },
+   "is_pass_fail": false,
+   "max_score": 7,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Technical Proposal section",
+    "Form EXP for 1.x"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 55,
+    "snippet": "including multi-tenant architecture and complex integrations"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "1.2",
+   "requirement_type": "SIMILAR_PROJECTS",
+   "text": "Ecosystem familiarity: Kenyan TVET, higher education or digital skills ecosystem",
+   "normalised": {
+    "max_points": 3,
+    "scale": "0-4 per feature (Section III 2.2)"
+   },
+   "is_pass_fail": false,
+   "max_score": 3,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Technical Proposal section",
+    "Form EXP for 1.x"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 55,
+    "snippet": "1.2 Ecosystem Demonstrated familiarity with"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "2.1",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Core architecture and functional design: modularity, API robustness, eCitizen SSO, RBAC, low-bandwidth, provider-platform delivery principles",
+   "normalised": {
+    "max_points": 10,
+    "scale": "0-4 per feature (Section III 2.2)"
+   },
+   "is_pass_fail": false,
+   "max_score": 10,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Proposal section",
+    "Form EXP for 1.x"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 55,
+    "snippet": "2.1 Core Modularity, API robustness"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "2.2",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Learner self-assessment and AI engine: diagnostic logic, mixed assessment, AI recommendation, natural-language search, English/Kiswahili",
+   "normalised": {
+    "max_points": 8,
+    "scale": "0-4 per feature (Section III 2.2)"
+   },
+   "is_pass_fail": false,
+   "max_score": 8,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Proposal section",
+    "Form EXP for 1.x"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 56,
+    "snippet": "2.2 Learner Sophistication of diagnostic"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "2.3",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Data protection, WCAG and security: WCAG 2.1 AA method, DPIA, OWASP ASVS, end-to-end encryption",
+   "normalised": {
+    "max_points": 7,
+    "scale": "0-4 per feature (Section III 2.2)"
+   },
+   "is_pass_fail": false,
+   "max_score": 7,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Proposal section",
+    "Form EXP for 1.x"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 56,
+    "snippet": "2.3 Data Methodological approach to"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.1",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Work plan and delivery: realism of 18-month iterative timeline (12 build / 6 stabilisation), milestone sequencing, risk management",
+   "normalised": {
+    "max_points": 8,
+    "scale": "0-4 per feature (Section III 2.2)"
+   },
+   "is_pass_fail": false,
+   "max_score": 8,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Proposal section",
+    "Form EXP for 1.x"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 56,
+    "snippet": "3.1 Work Plan Realism of the 18-month"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.2",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Provider onboarding and data sharing: onboarding strategy, API endpoints, bulk upload, manual portal, schema validation, exception handling",
+   "normalised": {
+    "max_points": 9,
+    "scale": "0-4 per feature (Section III 2.2)"
+   },
+   "is_pass_fail": false,
+   "max_score": 9,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Proposal section",
+    "Form EXP for 1.x"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 56,
+    "snippet": "3.2 Provider Quality of the provider"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "3.3",
+   "requirement_type": "METHODOLOGY_WORKPLAN",
+   "text": "Legacy transition and closeout: retiring the Pesaflow revenue split, financial reconciliation, learner continuity, audit-ready reporting",
+   "normalised": {
+    "max_points": 8,
+    "scale": "0-4 per feature (Section III 2.2)"
+   },
+   "is_pass_fail": false,
+   "max_score": 8,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Technical Proposal section",
+    "Form EXP for 1.x"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 56,
+    "snippet": "3.3 Legacy Robustness of the transition"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.1",
+   "requirement_type": "KEY_STAFF",
+   "text": "Team Leader / Solution Architect: 10+ years; Advanced degree",
+   "normalised": {
+    "role": "Team Leader / Solution Architect",
+    "min_years": 10,
+    "certifications": [],
+    "max_points": 8,
+    "split": {
+     "general_qualifications": 0.2,
+     "adequacy_for_assignment": 0.8
+    }
+   },
+   "is_pass_fail": false,
+   "max_score": 8,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "Signed CV (Form PER-2 / Candidate Summary)",
+    "degree and certificate copies"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 57,
+    "snippet": "4.1 Team Advanced degree; 10+ yrs"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.2",
+   "requirement_type": "KEY_STAFF",
+   "text": "Project Manager: 8+ years; Not stated (degree not specified); PMP or PRINCE2",
+   "normalised": {
+    "role": "Project Manager",
+    "min_years": 8,
+    "certifications": [
+     "PMP or PRINCE2"
+    ],
+    "max_points": 5,
+    "split": {
+     "general_qualifications": 0.2,
+     "adequacy_for_assignment": 0.8
+    }
+   },
+   "is_pass_fail": false,
+   "max_score": 5,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "Signed CV (Form PER-2 / Candidate Summary)",
+    "degree and certificate copies"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 57,
+    "snippet": "4.2 Project 8+ yrs experience in software"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.3",
+   "requirement_type": "KEY_STAFF",
+   "text": "Database / Data Architect (AI/ML): 6+ years; Not stated",
+   "normalised": {
+    "role": "Database / Data Architect (AI/ML)",
+    "min_years": 6,
+    "certifications": [],
+    "max_points": 5,
+    "split": {
+     "general_qualifications": 0.2,
+     "adequacy_for_assignment": 0.8
+    }
+   },
+   "is_pass_fail": false,
+   "max_score": 5,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "Signed CV (Form PER-2 / Candidate Summary)",
+    "degree and certificate copies"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 57,
+    "snippet": "4.3 Database / 6+ yrs in data modelling"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.4",
+   "requirement_type": "KEY_STAFF",
+   "text": "Lead Backend Developer: 8+ years; Not stated",
+   "normalised": {
+    "role": "Lead Backend Developer",
+    "min_years": 8,
+    "certifications": [],
+    "max_points": 4,
+    "split": {
+     "general_qualifications": 0.2,
+     "adequacy_for_assignment": 0.8
+    }
+   },
+   "is_pass_fail": false,
+   "max_score": 4,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "Signed CV (Form PER-2 / Candidate Summary)",
+    "degree and certificate copies"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 57,
+    "snippet": "4.4 Lead 8+ yrs experience in production"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.5",
+   "requirement_type": "KEY_STAFF",
+   "text": "Lead Frontend Developer: 6+ years; Not stated",
+   "normalised": {
+    "role": "Lead Frontend Developer",
+    "min_years": 6,
+    "certifications": [],
+    "max_points": 4,
+    "split": {
+     "general_qualifications": 0.2,
+     "adequacy_for_assignment": 0.8
+    }
+   },
+   "is_pass_fail": false,
+   "max_score": 4,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "Signed CV (Form PER-2 / Candidate Summary)",
+    "degree and certificate copies"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 57,
+    "snippet": "4.5 Lead 6+ yrs experience delivering"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.6",
+   "requirement_type": "KEY_STAFF",
+   "text": "UI/UX & Accessibility Designer: 6+ years; Not stated",
+   "normalised": {
+    "role": "UI/UX & Accessibility Designer",
+    "min_years": 6,
+    "certifications": [],
+    "max_points": 4,
+    "split": {
+     "general_qualifications": 0.2,
+     "adequacy_for_assignment": 0.8
+    }
+   },
+   "is_pass_fail": false,
+   "max_score": 4,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "Signed CV (Form PER-2 / Candidate Summary)",
+    "degree and certificate copies"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 57,
+    "snippet": "4.6 UI/UX & 6+ yrs experience in user-"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.7",
+   "requirement_type": "KEY_STAFF",
+   "text": "DevOps & Security Engineer: 6+ years; Not stated; security certifications (unnamed)",
+   "normalised": {
+    "role": "DevOps & Security Engineer",
+    "min_years": 6,
+    "certifications": [
+     "security certifications (unnamed)"
+    ],
+    "max_points": 4,
+    "split": {
+     "general_qualifications": 0.2,
+     "adequacy_for_assignment": 0.8
+    }
+   },
+   "is_pass_fail": false,
+   "max_score": 4,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "Signed CV (Form PER-2 / Candidate Summary)",
+    "degree and certificate copies"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 57,
+    "snippet": "4.7 DevOps & 6+ yrs experience in deployment"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.8",
+   "requirement_type": "KEY_STAFF",
+   "text": "Business Analyst / Product Lead: 6+ years; Not stated",
+   "normalised": {
+    "role": "Business Analyst / Product Lead",
+    "min_years": 6,
+    "certifications": [],
+    "max_points": 3,
+    "split": {
+     "general_qualifications": 0.2,
+     "adequacy_for_assignment": 0.8
+    }
+   },
+   "is_pass_fail": false,
+   "max_score": 3,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "Signed CV (Form PER-2 / Candidate Summary)",
+    "degree and certificate copies"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 58,
+    "snippet": "4.8 Business 6+ yrs experience in"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "TECHNICAL",
+   "code": "4.9",
+   "requirement_type": "KEY_STAFF",
+   "text": "QA / Test Lead: 6+ years; Not stated",
+   "normalised": {
+    "role": "QA / Test Lead",
+    "min_years": 6,
+    "certifications": [],
+    "max_points": 3,
+    "split": {
+     "general_qualifications": 0.2,
+     "adequacy_for_assignment": 0.8
+    }
+   },
+   "is_pass_fail": false,
+   "max_score": 3,
+   "lot_no": "ALL",
+   "level": "KEY_STAFF",
+   "evidence": [
+    "Signed CV (Form PER-2 / Candidate Summary)",
+    "degree and certificate copies"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 58,
+    "snippet": "4.9 QA / Test 6+ yrs experience in functional,"
+   },
+   "confidence": 0.9
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "ITP 11.3(a)",
+   "requirement_type": "FORM_OF_TENDER_SIGNED",
+   "text": "Letter of Proposal - Financial Part on letterhead, signed, with total price, discounts and commissions",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Letter of Proposal - Financial Part"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 119,
+    "snippet": "Letter of Proposal - Financial Part"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "ITP 11.3(b)",
+   "requirement_type": "PRICE_SCHEDULE",
+   "text": "Price Schedules 3.1-3.6 (Grand Summary, Supply & Installation summary and sub-tables per System Inventory lines 1.1-1.19, Recurrent Cost summary and sub-tables for lines 2.1-2.6, Country of Origin codes)",
+   "normalised": {
+    "inventory_lines": 19,
+    "recurrent_lines": 6
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Price Schedules 3.1-3.6"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 122,
+    "snippet": "The Price Schedules are divided into separate Schedules as follows:"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "PDS 11.3(d)",
+   "requirement_type": "PRICE_SCHEDULE",
+   "text": "Additional financial documents: remuneration breakdown by Key Expert and non-key position (number, person-months, monthly rate); reimbursables by line item; Recurrent Cost Items for the Post-Warranty period; statement of taxes and duties",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Remuneration breakdown",
+    "Reimbursables breakdown",
+    "Recurrent cost prices",
+    "Tax statement"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 49,
+    "snippet": "a breakdown of remuneration by Key Expert and by non-key"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "PDS 17.2",
+   "requirement_type": "RECURRENT_COST_PRICING",
+   "text": "Quote Recurrent Cost Items for the 24-month Post-Warranty Services Period (support and defect correction, patching, annual pen test, annual accessibility re-test, third-party licence renewals, annual pool of enhancement person-days), discounted at 10% and added to the price for comparison; cloud hosting and messaging excluded",
+   "normalised": {
+    "discount_rate": 0.1,
+    "post_warranty_months": 24,
+    "exercisable": "annually_at_purchaser_option"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [
+    "Recurrent Cost Summary and Sub-Tables"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 50,
+    "snippet": "Proposers shall quote prices for Recurrent Cost Items covering the Post-"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "PDS 17.9",
+   "requirement_type": "CURRENCY_TAX",
+   "text": "Prices fixed, not subject to adjustment; services prices include all taxes except VAT/indirect taxes and stamp duty",
+   "normalised": {
+    "price_adjustment": false
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 51,
+    "snippet": "The prices quoted by the Proposer shall not be subject to adjustment"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "PDS 36.2",
+   "requirement_type": "CURRENCY_TAX",
+   "text": "Evaluation currency Kenya Shillings at Central Bank of Kenya rate on the submission deadline",
+   "normalised": {
+    "currency": "KES",
+    "fx_source": "CBK",
+    "fx_date": "submission_deadline"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 59,
+    "snippet": "The source of exchange rate shall be: Central Bank of Kenya"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "PDS 39.1",
+   "requirement_type": "AWARD_METHOD",
+   "text": "Most Advantageous Proposal: rated criteria 80%, cost 20%; NPV of recurrent costs at 10%; no BAFO, no negotiation",
+   "normalised": {
+    "weights": {
+     "technical": 0.8,
+     "financial": 0.2
+    },
+    "npv_rate": 0.1
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 59,
+    "snippet": "The weight to be given for cost is: 20% or 0.2"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "FINANCIAL",
+   "code": "ITP 37",
+   "requirement_type": "OTHER_FINANCIAL",
+   "text": "Abnormally low proposals: price analysis requested; rejection if capability at the offered price is not shown; unbalanced/front-loaded bids may need performance security up to 20%",
+   "normalised": {
+    "max_perf_security_pct_if_unbalanced": 20
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "PROPOSAL",
+   "evidence": [],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 39,
+    "snippet": "the Purchaser shall reject the Proposal."
+   },
+   "confidence": 0.8
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "ITP 31.3",
+   "requirement_type": "DUE_DILIGENCE",
+   "text": "Before award, the Purchaser verifies the proposer, each JV member and each proposed subcontractor is not disqualified by the World Bank for SEA/SH",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 34,
+    "snippet": "Prior to Contract award, the Purchaser will verify that the"
+   },
+   "confidence": 0.95,
+   "issuer": "World Bank"
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "ITP 39.11",
+   "requirement_type": "DUE_DILIGENCE",
+   "text": "Purchaser may visit or interview clients referenced in the proposal and inspect sites before award",
+   "normalised": {},
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Client contacts in Form EXP-1.4.2"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 41,
+    "snippet": "Prior to Contract award, the Purchaser may carry out visits or"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "ITP 47.1",
+   "requirement_type": "BENEFICIAL_OWNERSHIP",
+   "text": "Successful proposer submits the Beneficial Ownership Disclosure Form within 8 Business Days of the request (each JV member separately); published with the Contract Award Notice",
+   "normalised": {
+    "deadline_business_days": 8,
+    "threshold_pct": 25
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Beneficial Ownership Disclosure Form"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 44,
+    "snippet": "Beneficial Ownership Disclosure Form shall be submitted"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "ITP 48 / SCC 13.3",
+   "requirement_type": "PERFORMANCE_SECURITY",
+   "text": "Performance Security of 8% of the Contract Price (excluding recurrent costs), unconditional bank guarantee from a bank licensed in Kenya (or counter-guaranteed), within 28 days of the Letter of Acceptance; reduced to 2.5% during warranty",
+   "normalised": {
+    "pct": 8,
+    "warranty_pct": 2.5,
+    "deadline_days": 28,
+    "form": "unconditional_bank_guarantee"
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Performance Security Form (Bank Guarantee)"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 254,
+    "snippet": "an amount equal to 8% (percent) of the Total Contract Price, excluding"
+   },
+   "confidence": 0.95,
+   "issuer": "Bank licensed in Kenya"
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "ITP 47.2",
+   "requirement_type": "OTHER_POST_QUALIFICATION",
+   "text": "Sign and return the Contract Agreement within 28 days of receipt",
+   "normalised": {
+    "deadline_days": 28
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Contract Agreement"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 44,
+    "snippet": "The successful Proposer shall sign, date and return to the Purchaser, the Contract Agreement within twenty-eight (28) days of its receipt"
+   },
+   "confidence": 0.95
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "SCC 37.1",
+   "requirement_type": "PROFESSIONAL_INDEMNITY_INSURANCE",
+   "text": "Professional Indemnity insurance (KES 100M any one claim in SCC 37.1(c); KES 160M in SCC 37.1(e) - conflicting), deductible max KES 1.3M, joint insured with ICTA, plus WIBA workers' compensation and employer liability",
+   "normalised": {
+    "pi_min_kes_candidates": [
+     100000000,
+     160000000
+    ],
+    "max_deductible_kes": 1300000,
+    "wiba": true
+   },
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Insurance certificates"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 260,
+    "snippet": "Professional Indemnity (PI) Insurance in the minimum amount of Kes. 160 million"
+   },
+   "confidence": 0.7,
+   "issuer": "Insurer"
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "SCC 12.1 P1",
+   "requirement_type": "PAYMENT_TERMS",
+   "text": "Optional 10% mobilisation advance against an unconditional bank guarantee for 100% of the advance",
+   "normalised": {
+    "advance_pct": 10,
+    "guarantee_pct_of_advance": 100
+   },
+   "is_pass_fail": false,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Advance Payment Security Bank Guarantee"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 252,
+    "snippet": "Bank Guarantee for Advance Payment equal to 100% of the advance amount"
+   },
+   "confidence": 0.95,
+   "issuer": "Bank"
+  },
+  {
+   "stage": "POST_QUALIFICATION",
+   "code": "SCC 9.1",
+   "requirement_type": "OTHER_POST_QUALIFICATION",
+   "text": "Health and safety manual required; Supplier to make security arrangements for project sites",
+   "normalised": {},
+   "is_pass_fail": true,
+   "max_score": null,
+   "lot_no": "ALL",
+   "level": "FIRM",
+   "evidence": [
+    "Health and safety manual"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 251,
+    "snippet": "“Health and safety manual is required”"
+   },
+   "confidence": 0.8
+  }
+ ],
+ "evaluation": {
+  "method": "MOST_ADVANTAGEOUS",
+  "stages": [
+   {
+    "value": "Stage 1: preliminary eligibility M1-M5, pass/fail; qualification (Section III) also pass/fail before scoring",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 58,
+     "snippet": "Stage 1: Preliminary Eligibility Examination (Section 1):"
+    }
+   },
+   {
+    "value": "Stage 2: technical minimum specifications T1-T10, pass/fail",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 58,
+     "snippet": "Stage 2: Technical Minimum Specifications (Section 2):"
+    }
+   },
+   {
+    "value": "Stage 3: technical rated scoring out of 100; 75 to pass",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 58,
+     "snippet": "Stage 3: Technical Rated Scoring (Section 3): Proposals are"
+    }
+   },
+   {
+    "value": "Notification of technical results and second public opening of Financial Parts of qualifying proposals",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 34,
+     "snippet": "Following the completion of the evaluation of the Technical Parts"
+    }
+   },
+   {
+    "value": "Combined evaluation: Evaluated Proposal Score B (technical 80%, cost 20%)",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 68,
+     "snippet": "An Evaluated Proposal Score (B) will be calculated for each responsive Proposal using"
+    }
+   },
+   {
+    "value": "Post-qualification checks (SEA/SH), notification of intention to award, 10-business-day standstill, award",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 34,
+     "snippet": "Prior to Contract award, the Purchaser will verify that the"
+    }
+   }
+  ],
+  "technical_pass_mark": {
+   "value": 75,
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 55,
+    "snippet": "The minimum qualifying technical score required to advance to financial opening is 75 points."
+   }
+  },
+  "weights": {
+   "value": {
+    "technical": 0.8,
+    "financial": 0.2
+   },
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 59,
+    "snippet": "The weight to be given for cost is: 20% or 0.2"
+   }
+  },
+  "criteria": [
+   {
+    "code": "1.1",
+    "criterion": "Platform track record: national or multi-institution digital platforms incl. multi-tenant architecture and complex integrations",
+    "max_points": 7,
+    "how_scored": "Each feature scored 0-4 (0 absent, 1 present with deficiencies, 2 meets, 3 marginally exceeds, 4 significantly exceeds), weighted to the criterion points.",
+    "how_to_max": "Show several completed national or multi-institution platforms with multi-tenant architecture and complex integrations (completion/OA certificates, references); exceed the 1.4.2 minimum.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 55,
+     "snippet": "including multi-tenant architecture and complex integrations"
+    }
+   },
+   {
+    "code": "1.2",
+    "criterion": "Ecosystem familiarity: Kenyan TVET, higher education or digital skills ecosystem",
+    "max_points": 3,
+    "how_scored": "Each feature scored 0-4 (0 absent, 1 present with deficiencies, 2 meets, 3 marginally exceeds, 4 significantly exceeds), weighted to the criterion points.",
+    "how_to_max": "Show delivered work for Kenyan TVET, universities, KNQA/TVETA/CUE/KICD or digital-skills programmes.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 55,
+     "snippet": "1.2 Ecosystem Demonstrated familiarity with"
+    }
+   },
+   {
+    "code": "2.1",
+    "criterion": "Core architecture and functional design: modularity, API robustness, eCitizen SSO, RBAC, low-bandwidth, provider-platform delivery principles",
+    "max_points": 10,
+    "how_scored": "Each feature scored 0-4 (0 absent, 1 present with deficiencies, 2 meets, 3 marginally exceeds, 4 significantly exceeds), weighted to the criterion points.",
+    "how_to_max": "Modular, independently deployable services; documented OpenAPI; eCitizen SSO behind a migration-safe auth interface; configurable RBAC incl. public verifier; server-rendered low-bandwidth front end; explicit provider-platform boundary (ToR 1.3).",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 55,
+     "snippet": "2.1 Core Modularity, API robustness"
+    }
+   },
+   {
+    "code": "2.2",
+    "criterion": "Learner self-assessment and AI engine: diagnostic logic, mixed assessment, AI recommendation, natural-language search, English/Kiswahili",
+    "max_points": 8,
+    "how_scored": "Each feature scored 0-4 (0 absent, 1 present with deficiencies, 2 meets, 3 marginally exceeds, 4 significantly exceeds), weighted to the criterion points.",
+    "how_to_max": "Taxonomy-mapped diagnostic with task-based scenarios plus knowledge checks; explainable AI recommendations; NL search; EN/SW with human review of AI translations; TTS/speech input.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 56,
+     "snippet": "2.2 Learner Sophistication of diagnostic"
+    }
+   },
+   {
+    "code": "2.3",
+    "criterion": "Data protection, WCAG and security: WCAG 2.1 AA method, DPIA, OWASP ASVS, end-to-end encryption",
+    "max_points": 7,
+    "how_scored": "Each feature scored 0-4 (0 absent, 1 present with deficiencies, 2 meets, 3 marginally exceeds, 4 significantly exceeds), weighted to the criterion points.",
+    "how_to_max": "Concrete WCAG 2.1 AA test method (NVDA, VoiceOver, TalkBack, independent assessor), DPIA outline, OWASP ASVS level mapping, encryption at rest/in transit with key rotation.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 56,
+     "snippet": "2.3 Data Methodological approach to"
+    }
+   },
+   {
+    "code": "3.1",
+    "criterion": "Work plan and delivery: realism of 18-month iterative timeline (12 build / 6 stabilisation), milestone sequencing, risk management",
+    "max_points": 8,
+    "how_scored": "Each feature scored 0-4 (0 absent, 1 present with deficiencies, 2 meets, 3 marginally exceeds, 4 significantly exceeds), weighted to the criterion points.",
+    "how_to_max": "Gantt across 18 months with S1-S11 acceptance points (Months 2-18), parallel subsystem delivery, risk register, release plan.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 56,
+     "snippet": "3.1 Work Plan Realism of the 18-month"
+    }
+   },
+   {
+    "code": "3.2",
+    "criterion": "Provider onboarding and data sharing: onboarding strategy, API endpoints, bulk upload, manual portal, schema validation, exception handling",
+    "max_points": 9,
+    "how_scored": "Each feature scored 0-4 (0 absent, 1 present with deficiencies, 2 meets, 3 marginally exceeds, 4 significantly exceeds), weighted to the criterion points.",
+    "how_to_max": "Provider onboarding playbook; REST push/pull + webhook referral ack; SFTP bulk with validation service; manual portal; single versioned schema; idempotency, reconciliation, DLQ, exception register.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 56,
+     "snippet": "3.2 Provider Quality of the provider"
+    }
+   },
+   {
+    "code": "3.3",
+    "criterion": "Legacy transition and closeout: retiring the Pesaflow revenue split, financial reconciliation, learner continuity, audit-ready reporting",
+    "max_points": 8,
+    "how_scored": "Each feature scored 0-4 (0 absent, 1 present with deficiencies, 2 meets, 3 marginally exceeds, 4 significantly exceeds), weighted to the criterion points.",
+    "how_to_max": "Parallel-run plan, readiness criteria, rollback; Pesaflow revenue-split decommissioning with operator confirmation; partner closing statements; learner continuity register; audit evidence pack.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 56,
+     "snippet": "3.3 Legacy Robustness of the transition"
+    }
+   },
+   {
+    "code": "4.1",
+    "criterion": "Team Leader / Solution Architect: 10+ years; Advanced degree",
+    "max_points": 8,
+    "how_scored": "Key Personnel (40% of technical): general qualifications 20%, adequacy for the assignment 80%; each CV scored against the stated minimum.",
+    "how_to_max": "CV clearly exceeding the minimum: Team Leader / Solution Architect: 10+ years; Advanced degree; sector-relevant projects (education/skills, donor-funded, multi-tenant), signed CV, certificates attached.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 57,
+     "snippet": "4.1 Team Advanced degree; 10+ yrs"
+    }
+   },
+   {
+    "code": "4.2",
+    "criterion": "Project Manager: 8+ years; Not stated (degree not specified); PMP or PRINCE2",
+    "max_points": 5,
+    "how_scored": "Key Personnel (40% of technical): general qualifications 20%, adequacy for the assignment 80%; each CV scored against the stated minimum.",
+    "how_to_max": "CV clearly exceeding the minimum: Project Manager: 8+ years; Not stated (degree not specified); PMP or PRINCE2; sector-relevant projects (education/skills, donor-funded, multi-tenant), signed CV, certificates attached.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 57,
+     "snippet": "4.2 Project 8+ yrs experience in software"
+    }
+   },
+   {
+    "code": "4.3",
+    "criterion": "Database / Data Architect (AI/ML): 6+ years; Not stated",
+    "max_points": 5,
+    "how_scored": "Key Personnel (40% of technical): general qualifications 20%, adequacy for the assignment 80%; each CV scored against the stated minimum.",
+    "how_to_max": "CV clearly exceeding the minimum: Database / Data Architect (AI/ML): 6+ years; Not stated; sector-relevant projects (education/skills, donor-funded, multi-tenant), signed CV, certificates attached.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 57,
+     "snippet": "4.3 Database / 6+ yrs in data modelling"
+    }
+   },
+   {
+    "code": "4.4",
+    "criterion": "Lead Backend Developer: 8+ years; Not stated",
+    "max_points": 4,
+    "how_scored": "Key Personnel (40% of technical): general qualifications 20%, adequacy for the assignment 80%; each CV scored against the stated minimum.",
+    "how_to_max": "CV clearly exceeding the minimum: Lead Backend Developer: 8+ years; Not stated; sector-relevant projects (education/skills, donor-funded, multi-tenant), signed CV, certificates attached.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 57,
+     "snippet": "4.4 Lead 8+ yrs experience in production"
+    }
+   },
+   {
+    "code": "4.5",
+    "criterion": "Lead Frontend Developer: 6+ years; Not stated",
+    "max_points": 4,
+    "how_scored": "Key Personnel (40% of technical): general qualifications 20%, adequacy for the assignment 80%; each CV scored against the stated minimum.",
+    "how_to_max": "CV clearly exceeding the minimum: Lead Frontend Developer: 6+ years; Not stated; sector-relevant projects (education/skills, donor-funded, multi-tenant), signed CV, certificates attached.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 57,
+     "snippet": "4.5 Lead 6+ yrs experience delivering"
+    }
+   },
+   {
+    "code": "4.6",
+    "criterion": "UI/UX & Accessibility Designer: 6+ years; Not stated",
+    "max_points": 4,
+    "how_scored": "Key Personnel (40% of technical): general qualifications 20%, adequacy for the assignment 80%; each CV scored against the stated minimum.",
+    "how_to_max": "CV clearly exceeding the minimum: UI/UX & Accessibility Designer: 6+ years; Not stated; sector-relevant projects (education/skills, donor-funded, multi-tenant), signed CV, certificates attached.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 57,
+     "snippet": "4.6 UI/UX & 6+ yrs experience in user-"
+    }
+   },
+   {
+    "code": "4.7",
+    "criterion": "DevOps & Security Engineer: 6+ years; Not stated; security certifications (unnamed)",
+    "max_points": 4,
+    "how_scored": "Key Personnel (40% of technical): general qualifications 20%, adequacy for the assignment 80%; each CV scored against the stated minimum.",
+    "how_to_max": "CV clearly exceeding the minimum: DevOps & Security Engineer: 6+ years; Not stated; security certifications (unnamed); sector-relevant projects (education/skills, donor-funded, multi-tenant), signed CV, certificates attached.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 57,
+     "snippet": "4.7 DevOps & 6+ yrs experience in deployment"
+    }
+   },
+   {
+    "code": "4.8",
+    "criterion": "Business Analyst / Product Lead: 6+ years; Not stated",
+    "max_points": 3,
+    "how_scored": "Key Personnel (40% of technical): general qualifications 20%, adequacy for the assignment 80%; each CV scored against the stated minimum.",
+    "how_to_max": "CV clearly exceeding the minimum: Business Analyst / Product Lead: 6+ years; Not stated; sector-relevant projects (education/skills, donor-funded, multi-tenant), signed CV, certificates attached.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 58,
+     "snippet": "4.8 Business 6+ yrs experience in"
+    }
+   },
+   {
+    "code": "4.9",
+    "criterion": "QA / Test Lead: 6+ years; Not stated",
+    "max_points": 3,
+    "how_scored": "Key Personnel (40% of technical): general qualifications 20%, adequacy for the assignment 80%; each CV scored against the stated minimum.",
+    "how_to_max": "CV clearly exceeding the minimum: QA / Test Lead: 6+ years; Not stated; sector-relevant projects (education/skills, donor-funded, multi-tenant), signed CV, certificates attached.",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 58,
+     "snippet": "4.9 QA / Test 6+ yrs experience in functional,"
+    }
+   }
+  ],
+  "demo_or_presentation": {
+   "value": false,
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 59,
+    "snippet": "may be subjected to the following tests and performance benchmarks prior to Contract award: none."
+   },
+   "note": "No demo or pre-award benchmark; site visit (pre-bid) is optional."
+  },
+  "tie_break": null,
+  "preferences": [
+   {
+    "value": "No margin of domestic preference",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 38,
+     "snippet": "No margin of domestic preference shall apply."
+    }
+   }
+  ],
+  "abnormally_low_bid_rule": {
+   "value": "Purchaser requests price analysis; rejects if the proposer cannot show capability at the offered price (ITP 37); seriously unbalanced/front-loaded bids may need performance security up to 20% (ITP 38)",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 39,
+    "snippet": "the Purchaser determines that the Proposer has failed to demonstrate"
+   }
+  }
+ },
+ "award": {
+  "award_basis": {
+   "value": "Most Advantageous Proposal: qualified, substantially responsive, highest combined score B",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 42,
+    "snippet": "successful Proposer. This is the Proposer whose Proposal has been determined to be the Most Advantageous Proposal"
+   }
+  },
+  "post_qualification": [
+   {
+    "value": "SEA/SH disqualification check of proposer, JV members and subcontractors",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 34,
+     "snippet": "Prior to Contract award, the Purchaser will verify that the"
+    }
+   },
+   {
+    "value": "Possible client visits/interviews and site inspections",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 41,
+     "snippet": "Prior to Contract award, the Purchaser may carry out visits or"
+    }
+   },
+   {
+    "value": "Subcontractors/manufacturers for major items evaluated; unacceptable ones replaced without price change",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 41,
+     "snippet": "The capabilities of the manufacturers and subcontractors proposed"
+    }
+   }
+  ],
+  "negotiation": {
+   "value": "Not applicable: no BAFO and no negotiation",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 59,
+    "snippet": "Negotiation does not apply"
+   }
+  },
+  "notification": {
+   "value": "Notification of Intention to Award to all proposers (name, price, combined score, all prices and technical scores, reasons, standstill expiry, debriefing/complaint instructions)",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 42,
+    "snippet": "The Purchaser shall send to each Proposer the Notification of"
+   }
+  },
+  "standstill_days": {
+   "value": 10,
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 42,
+    "snippet": "Standstill Period. The Standstill Period shall be ten (10) Business"
+   },
+   "note": "10 Business Days, not calendar days; extended if debriefing is delayed (ITP 46.2)."
+  },
+  "performance_security": {
+   "value": {
+    "pct_of_contract_price": 8,
+    "excl_recurrent": true,
+    "form": "unconditional bank guarantee, bank licensed in Kenya or counter-guaranteed",
+    "deadline": "28 days after Letter of Acceptance",
+    "warranty_pct": 2.5
+   },
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 254,
+    "snippet": "an amount equal to 8% (percent) of the Total Contract Price, excluding"
+   }
+  },
+  "advance_payment_security": {
+   "value": {
+    "advance_pct": 10,
+    "optional": true,
+    "guarantee": "unconditional bank guarantee for 100% of the advance"
+   },
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 252,
+    "snippet": "Bank Guarantee for Advance Payment equal to 100% of the advance amount"
+   }
+  },
+  "contract_signing": {
+   "value": "Letter of Acceptance with Contract Agreement; Beneficial Ownership Disclosure Form within 8 Business Days; sign and return the Contract Agreement within 28 days",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 44,
+    "snippet": "The successful Proposer shall sign, date and return to the Purchaser, the Contract Agreement within twenty-eight (28) days of its receipt"
+   }
+  },
+  "debriefing_and_complaints": {
+   "value": "World Bank Procurement Regulations Annex III: complaint in writing (email) to the ICTA CEO; copy to the Bank; debriefing request within 3 Business Days of the Notification of Intention to Award (not PPARB)",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 60,
+    "snippet": "The procedures for making a Procurement-related Complaint are detailed in the “Procurement Regulations for IPF Borrowers (Annex III).”"
+   }
+  },
+  "award_publication": {
+   "value": "Contract Award Notice within 10 Business Days of the Letter of Acceptance on the Purchaser's website (or national newspaper / gazette), incl. beneficial ownership form",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 43,
+    "snippet": "The Contract Award Notice shall be published on the Purchaser’s website with free access if available"
+   }
+  }
+ },
+ "contract": {
+  "contract_type": {
+   "value": "Fixed-price contract for Design, Supply and Installation of an Information System: lump-sum lines 1.1-1.17, 18 months of cloud provisioning (1.18), 6 months warranty support (1.19); Recurrent Cost Items as annual options",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 158,
+    "snippet": "System Inventory Table 1: Supply and Installation Cost Items"
+   }
+  },
+  "payment_terms": [
+   {
+    "value": "Overall: 85% supply & installation milestones, 15% warranty/stabilisation",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 252,
+     "snippet": "The payment terms are divided across Supply & Installation Costs (85%) tied to capital milestones and Warranty/Stabilization Costs"
+    }
+   },
+   {
+    "value": "P1 10%: optional mobilisation advance against advance payment bank guarantee",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 252,
+     "snippet": "P1 Mobilization 10% • Submission and approval"
+    }
+   },
+   {
+    "value": "P2 10%: approved Inception Report, signed-off SRS and architecture, approved DPIA framework",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 252,
+     "snippet": "P2 Inception, System 10%"
+    }
+   },
+   {
+    "value": "P3 25%: core marketplace, 'LMS connector' and catalogue deployed; Section 4.0 API and bulk-upload verified",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 252,
+     "snippet": "P3 Core Platform 25%"
+    }
+   },
+   {
+    "value": "P4 20%: eCitizen SSO / 'NPRS' identity, 'M-Pesa/card checkout and revenue split engine', AI/ML recommendation sign-off (conflicts with Section VII)",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 253,
+     "snippet": "P4 Subsystem 20%"
+    }
+   },
+   {
+    "value": "P5 20%: UAT, VAPT report, deployment on Tier-3 cloud, Operational Acceptance Certificate",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 253,
+     "snippet": "P5 UAT, VAPT 20%"
+    }
+   },
+   {
+    "value": "P6 15%: paid quarterly over the 6-month warranty: 99.9% uptime SLA, source code/CI-CD/manual handover, knowledge transfer, Final Acceptance Certificate",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 253,
+     "snippet": "P6 Defect Liability & 15% (Paid"
+    }
+   },
+   {
+    "value": "Late payment interest at the prevailing CBK base rate",
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 253,
+     "snippet": "at a rate of: prevailing Central Bank of Kenya (CBK) base rate."
+    }
+   }
+  ],
+  "price_basis": {
+   "value": "Fixed; no price adjustment",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 51,
+    "snippet": "The prices quoted by the Proposer shall not be subject to adjustment"
+   }
+  },
+  "taxes": {
+   "value": "Service prices include all taxes, duties and levies except VAT/indirect taxes and stamp duty, which are excluded from the quoted price; a statement of taxes is required in the Financial Part",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 23,
+    "snippet": "Prices must include all taxes, duties, levies and fees whatsoever, except only VAT or other indirect taxes"
+   }
+  },
+  "liquidated_damages": {
+   "value": {
+    "rate": "0.5% of Contract Price (excl. recurrent) per week, or of the affected Subsystem",
+    "cap_pct": 10
+   },
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 259,
+    "snippet": "the Supplier shall pay liquidated damages at the rate of 0.5% per week of the Contract Price"
+   }
+  },
+  "retention": null,
+  "warranty_defects": {
+   "value": "6-month Warranty Period after Operational Acceptance (Section VII); Final Acceptance on warranty expiry with all notified defects closed. Note GCC 29.4 default is 36 months and SCC 29.4 makes no change - conflict.",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 156,
+    "snippet": "The Contract period is eighteen months, comprising a twelve-month design, build, test and deployment phase and a six-month Warranty Period"
+   }
+  },
+  "support_sla": {
+   "value": "Warranty: availability >= 99.5% monthly (Section VII 1.5) but 99.9% uptime for P6 payment; Post-Warranty Services Period 24 months as Recurrent Cost Items exercisable annually",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 250,
+    "snippet": "The Post-Warranty Services Period is twenty-four (24) months"
+   }
+  },
+  "insurance": {
+   "value": {
+    "professional_indemnity_kes": "100M (SCC 37.1(c)) or 160M (SCC 37.1(e)) any one claim - conflict",
+    "max_deductible_kes": 1300000,
+    "run_off": "18 months (37.1(c)) or 2 years (37.1(e)) after Final Acceptance - conflict",
+    "wiba": true,
+    "joint_insured": "ICTA and Supplier"
+   },
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 260,
+    "snippet": "The Contractor shall maintain Professional Indemnity (PI) Insurance"
+   }
+  },
+  "termination": {
+   "value": "GCC 41: for Purchaser's convenience, for Supplier's default, by Supplier (SCC makes no change)",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 232,
+    "snippet": "The Purchaser may at any time terminate the Contract"
+   }
+  },
+  "governing_law_disputes": {
+   "value": "Adjudicator appointed by the Registrar, Nairobi Centre for International Arbitration; arbitration under UNCITRAL rules for foreign suppliers, under Kenyan law for Kenyan suppliers. Governing law (GCC 5.1) is not filled in the SCC.",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 261,
+    "snippet": "If the Supplier is a national of the Purchaser’s Country, any dispute"
+   }
+  },
+  "subcontracting_jv": {
+   "value": "JV allowed, maximum three members; subcontractor list and agreements; JV agreement or letter of intent in the Technical Part",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 47,
+    "snippet": "Maximum number of members in the JV shall be: Three (3)"
+   }
+  }
+ },
+ "ip_source_code": {
+  "source_code_delivered": {
+   "value": "Yes: complete source code with build and deployment instructions, environment configuration, database schemas and an open-source bill of materials; handover at S9 (Month 13) and payment P6",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 153,
+    "snippet": "Complete source code with build and deployment instructions, environment configuration and database schemas"
+   }
+  },
+  "ownership": {
+   "value": "IP in Custom Software and Custom Materials vests in the Purchaser (GCC 15.4, unchanged by SCC); all repositories, cloud accounts, domains and certificates held in the Purchaser's name from inception",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 190,
+    "snippet": "Property Rights in all Custom Software and Custom"
+   }
+  },
+  "escrow": {
+   "value": false,
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 191,
+    "snippet": "Unless otherwise specified in the SCC, escrow arrangements shall NOT be required"
+   }
+  },
+  "licensing": {
+   "value": "Open-source BoM with licence compatibility for Government ownership; no proprietary dependency without written approval; standard software licences non-exclusive, fully paid up and irrevocable, valid throughout Kenya (GCC 16)",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 153,
+    "snippet": "bill of materials for open-source components confirming licence compatibility with Government ownership and future modification"
+   }
+  },
+  "handover_and_knowledge_transfer": {
+   "value": "Purchaser operates the system itself after handover; re-hosting/rebuild exercise in warranty; training of admins, analysts, technical staff, provider coordinators and centre facilitators; runbooks; Operating Model and Sustainability Plan",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 154,
+    "snippet": "All cloud accounts, subscriptions, tenancies, domain names, certificates, source-code repositories and third-party service accounts shall be established and held in the name of the Purchaser."
+   }
+  },
+  "data_ownership_residency": {
+   "value": "Data Protection Act 2019 compliance, ODPC registration, DPIA before public deployment, GoK data residency for personal data on cloud contracted by the Purchaser; incidents reported within 24 hours",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 136,
+    "snippet": "Government of Kenya data-residency requirements applicable to personal data held by a public body."
+   }
+  }
+ },
+ "systems": [
+  {
+   "name": "Learner marketplace portal (public web, mobile-first)",
+   "kind": "CITIZEN_WEB_PORTAL",
+   "users": [
+    "learners/citizens",
+    "public verifiers"
+   ],
+   "build_type": "UPGRADE_EXISTING",
+   "kit_category": "2-Web-Frontend",
+   "suggested_kits": [
+    "K04",
+    "K05"
+   ],
+   "kit_reason": "Server-rendered critical paths and strict asset budgets for 2G/3G favour Next.js SSR (K04); Nuxt (K05) is the equivalent alternative.",
+   "tiers": [
+    "FRONTEND_WEB",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "eCitizen SSO (via identity service)",
+    "provider platforms (deep links)"
+   ],
+   "modules": [
+    "learner profile with progressive enrichment",
+    "course catalogue and course detail",
+    "provider profiles",
+    "natural-language search",
+    "self-assessment UI",
+    "recommendations with explanations",
+    "learner dashboard",
+    "guided handoff/referral",
+    "support-centre finder",
+    "knowledge base and complaints",
+    "public certificate verification view (QR)",
+    "data-saver mode",
+    "EN/SW i18n"
+   ],
+   "non_functional": [
+    "WCAG 2.1 AA (NVDA/VoiceOver/TalkBack)",
+    "usable on 2G/constrained 3G",
+    "low-spec Android baseline",
+    "99.5% availability",
+    "CDN caching",
+    "English and Kiswahili"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 147,
+    "snippet": "Mobile-first, low-bandwidth, WCAG 2.1 AA interfaces for learners, providers,"
+   },
+   "existing_system": "Existing Smart Academy Portal (registration/login, certificate verification, centre directory, training listings, partner revenue split via Pesaflow/eCitizen); stack not disclosed (to be provided at inception)"
+  },
+  {
+   "name": "Back-office web app (provider portal, centre facilitator, ICTA admin and analyst)",
+   "kind": "STAFF_WEB_APP",
+   "users": [
+    "provider administrators",
+    "centre facilitators",
+    "ICTA administrators",
+    "ICTA analysts",
+    "system administrators"
+   ],
+   "build_type": "NEW_BUILD",
+   "kit_category": "2-Web-Frontend",
+   "suggested_kits": [
+    "K04",
+    "K06"
+   ],
+   "kit_reason": "Shares the design system and component library with the learner portal (K04); Angular (K06) suits a forms-heavy admin console if a separate stack is preferred.",
+   "tiers": [
+    "FRONTEND_WEB",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "bulk upload service",
+    "identity service"
+   ],
+   "modules": [
+    "provider registry and onboarding workflow",
+    "manual data entry against the schema",
+    "bulk-upload template download/upload with validation feedback",
+    "course status lifecycle",
+    "entry checks, approval, suspension, revalidation",
+    "exception register",
+    "provider/centre/ICTA dashboards",
+    "assisted onboarding and assisted assessment",
+    "campaign and template management",
+    "taxonomy administration and versioning",
+    "configuration of business rules/thresholds",
+    "complaints case management"
+   ],
+   "non_functional": [
+    "MFA for all admin/analyst/provider accounts",
+    "configurable RBAC",
+    "provider partitioning enforced server-side",
+    "WCAG 2.1 AA"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 137,
+    "snippet": "Provider dashboard covering the provider’s own courses, submission and approval status,"
+   }
+  },
+  {
+   "name": "Marketplace application services (core API)",
+   "kind": "API_SERVICE",
+   "users": [
+    "all front ends",
+    "Purchaser technical staff"
+   ],
+   "build_type": "UPGRADE_EXISTING",
+   "kit_category": "3-Web-Backend",
+   "suggested_kits": [
+    "K08",
+    "K09",
+    "K07"
+   ],
+   "kit_reason": "Independently deployable services with typed contracts shared with the Next.js front ends point to NestJS (K08); Django (K09) if the team prefers one Python stack with the AI engine.",
+   "tiers": [
+    "BACKEND_API",
+    "IDENTITY_SECURITY",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "eCitizen payment (public-sector carve-out)",
+    "messaging adapters",
+    "AI recommendation engine"
+   ],
+   "modules": [
+    "learner profile and consent (versioned)",
+    "catalogue and interim skills taxonomy",
+    "provider registry and onboarding",
+    "quality assurance workflow",
+    "referral issuance, tracking and guided handoff",
+    "communications, campaigns and lifecycle messaging (caps, opt-out)",
+    "complaints, feedback and knowledge base",
+    "assisted-access centre",
+    "limited government content delivery/completion/certificate",
+    "certificate verification for ICTA certificates",
+    "immutable audit logging"
+   ],
+   "non_functional": [
+    "query-level provider partitioning",
+    "OWASP ASVS",
+    "encryption at rest/in transit",
+    "configuration without deployment",
+    "graceful degradation"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 147,
+    "snippet": "Independently deployable services implementing marketplace logic: identity and"
+   }
+  },
+  {
+   "name": "Identity and access service (eCitizen SSO, local auth fallback, MFA, RBAC)",
+   "kind": "IDENTITY_IAM",
+   "users": [
+    "learners",
+    "providers",
+    "centre facilitators",
+    "ICTA staff"
+   ],
+   "build_type": "NEW_BUILD",
+   "kit_category": "3-Web-Backend",
+   "suggested_kits": [
+    "K08",
+    "K09"
+   ],
+   "kit_reason": "Auth module in the backend kit behind one interface so eCitizen OIDC/SAML can replace local auth without rework.",
+   "tiers": [
+    "IDENTITY_SECURITY",
+    "BACKEND_API",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "eCitizen single sign-on (OIDC/SAML)"
+   ],
+   "modules": [
+    "eCitizen federation",
+    "local authentication fallback",
+    "MFA",
+    "roles: learner, provider admin, centre facilitator, Purchaser admin, Purchaser analyst, system admin, public verifier",
+    "migration of existing Smart Academy accounts with renewed consent"
+   ],
+   "non_functional": [
+    "MFA mandatory for privileged roles",
+    "token replay/session fixation defences",
+    "credential stuffing protection"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 151,
+    "snippet": "Federated authentication for learner and, where applicable, officer accounts."
+   }
+  },
+  {
+   "name": "Provider data exchange and integration layer",
+   "kind": "INTEGRATION_LAYER",
+   "users": [
+    "provider platforms",
+    "ICTA administrators"
+   ],
+   "build_type": "NEW_BUILD",
+   "kit_category": "3-Web-Backend",
+   "suggested_kits": [
+    "K08",
+    "K09"
+   ],
+   "kit_reason": "Adapters, queues, webhook callbacks and a shared validation service are backend work; NestJS microservices (K08) fit the adapter-per-dependency rule.",
+   "tiers": [
+    "INTEGRATION",
+    "BACKEND_API",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "provider LMS/platform APIs (push/pull, webhook)",
+    "SFTP/secure bulk upload",
+    "licensed Kenyan SMS gateways",
+    "transactional email",
+    "WhatsApp Business API",
+    "eCitizen payment",
+    "QR certificate verification engine"
+   ],
+   "modules": [
+    "published schema, data dictionary and validation rules (versioned)",
+    "single validation service for API/bulk/manual",
+    "provider test environment",
+    "idempotent records (provider, course, learner key, period)",
+    "reconciliation against issued referrals",
+    "retry with exponential backoff and dead-letter queue",
+    "per-provider endpoint/auth/schedule/field-mapping configuration",
+    "aggregate-exception pattern D",
+    "data quality monitoring (completeness/timeliness)",
+    "rate-limited, per-provider revocable credentials"
+   ],
+   "non_functional": [
+    "degraded mode per adapter",
+    "messages queue rather than lost",
+    "fully logged access"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 151,
+    "snippet": "Per-provider configuration of endpoint, authentication, schedule and field"
+   }
+  },
+  {
+   "name": "Learner self-assessment and AI recommendation engine",
+   "kind": "API_SERVICE",
+   "users": [
+    "learners",
+    "centre facilitators",
+    "ICTA content reviewers"
+   ],
+   "build_type": "NEW_BUILD",
+   "kit_category": "7-Data-Analytics",
+   "suggested_kits": [
+    "K23"
+   ],
+   "kit_reason": "Diagnostic scoring, explainable recommendations, NL search ranking and translation/TTS pipelines are Python data/ML work (K23).",
+   "tiers": [
+    "DATA_ANALYTICS",
+    "BACKEND_API",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "AI translation / text-to-speech / speech-input services (provider to be chosen)"
+   ],
+   "modules": [
+    "diagnostic instrument mapped to interim taxonomy",
+    "task-based scenarios and knowledge checks",
+    "recommendation combining assessment, goals, modality, cost, location, accessibility, labour-market tags",
+    "transparent explanations",
+    "routing to courses and nearby centres",
+    "natural-language course search",
+    "human review queue for AI-generated language",
+    "re-calibration on taxonomy versions"
+   ],
+   "non_functional": [
+    "not a high-stakes certification instrument",
+    "EN/SW at launch",
+    "low-bandwidth"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 140,
+    "snippet": "The Learner Self-Assessment and Recommendation Tool is the central value-add of the Information"
+   }
+  },
+  {
+   "name": "National training planning and budget-support analytics",
+   "kind": "DATA_WAREHOUSE_BI",
+   "users": [
+    "ICTA analysts",
+    "ICTA management",
+    "World Bank reporting"
+   ],
+   "build_type": "NEW_BUILD",
+   "kit_category": "7-Data-Analytics",
+   "suggested_kits": [
+    "K22",
+    "K23",
+    "K24"
+   ],
+   "kit_reason": "Separated analytics store with modelled views (dbt on PostgreSQL, K22); forecasting in Python (K23); Power BI (K24) only if ICTA asks for it.",
+   "tiers": [
+    "DATA_ANALYTICS",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "marketplace operational stores (read replicas/events)"
+   ],
+   "modules": [
+    "demand forecasting",
+    "participation trends and funnel",
+    "utilisation indicators",
+    "budget-support unit-cost analytics (planned vs actual)",
+    "coverage and equity (county, gender, disability, rural)",
+    "scheduled/on-demand open-format exports and World Bank reporting pack",
+    "data-quality and exception dashboards"
+   ],
+   "non_functional": [
+    "no commitment accounting or IFMIS replication",
+    "consented disability data only"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 143,
+    "snippet": "The Supplier shall deliver an analytical capability for the Purchaser, drawing on marketplace data,"
+   }
+  },
+  {
+   "name": "Legacy migration and financial closeout tooling",
+   "kind": "OTHER",
+   "users": [
+    "ICTA finance/audit",
+    "migration team"
+   ],
+   "build_type": "UPGRADE_EXISTING",
+   "kit_category": "7-Data-Analytics",
+   "suggested_kits": [
+    "K23",
+    "K22"
+   ],
+   "kit_reason": "Extract-map-load scripts and reconciliation reports against eCitizen/payment-operator records are Python ETL work (K23) with SQL checks (K22).",
+   "tiers": [
+    "DATA_ANALYTICS",
+    "INTEGRATION",
+    "QA_TEST"
+   ],
+   "integrations": [
+    "legacy Smart Academy database",
+    "eCitizen and payment-operator (Pesaflow) records"
+   ],
+   "modules": [
+    "consortium-to-provider mapping",
+    "migration of profiles, courses, cohorts, trainers, enrolments, completions",
+    "trial migration and reconciliation with exception list",
+    "in-flight settlement reconciliation and partner closing statements",
+    "learner continuity register",
+    "revenue-split decommissioning evidence",
+    "audit evidence pack and transition file"
+   ],
+   "non_functional": [
+    "no loss of certificates or verification links",
+    "parallel running with rollback"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 144,
+    "snippet": "Migrate provider profile data, course and cohort records, trainer associations, and historic"
+   },
+   "existing_system": "Existing Smart Academy Portal (registration/login, certificate verification, centre directory, training listings, partner revenue split via Pesaflow/eCitizen); stack not disclosed (to be provided at inception)"
+  },
+  {
+   "name": "Cloud infrastructure, IaC, observability and DR",
+   "kind": "INFRASTRUCTURE_HOSTING",
+   "users": [
+    "Purchaser technical staff"
+   ],
+   "build_type": "NEW_BUILD",
+   "kit_category": "NONE",
+   "suggested_kits": [],
+   "kit_reason": "No Project-Kit covers infrastructure as code; every kit's CI/Docker conventions apply, IaC (e.g. Terraform) is added per project.",
+   "tiers": [
+    "INFRA_DEVOPS",
+    "IDENTITY_SECURITY"
+   ],
+   "integrations": [
+    "cloud provider in the Purchaser's name (data residency to be confirmed)"
+   ],
+   "modules": [
+    "dev/test/staging/production from IaC",
+    "CDN and caching",
+    "structured logging, metrics, alerting dashboards",
+    "automated backup and tested restore (RPO/RTO)",
+    "key management and rotation",
+    "CI/CD with dependency scanning",
+    "re-hosting/rebuild exercise in warranty",
+    "operational runbooks"
+   ],
+   "non_functional": [
+    "99.5% availability, no single point of failure",
+    "elastic capacity",
+    "data residency"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 155,
+    "snippet": "Separate development, test, staging and production environments, each"
+   }
+  }
+ ],
+ "build_verdict": {
+  "is_software_development": true,
+  "buildable_by_us_in_principle": true,
+  "reason": "Bespoke web marketplace extending the existing Smart Academy: mobile-first web front ends, service backend, integration/data-exchange layer, Python recommendation engine and analytics on Purchaser-owned cloud. No hardware, no native app. All tiers map to existing kits (K04, K08/K09, K22, K23); only IaC has no kit. Firm-level hurdles (KES 195M turnover, KES 135M similar contract, nine senior key experts) are separate from buildability.",
+  "systems_to_build": 9,
+  "tender_project_needed": true
+ },
+ "forms": [
+  {
+   "form_id": "LoP-T",
+   "name": "Letter of Proposal - Technical Part",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "date",
+    "RFP No.",
+    "alternative No.",
+    "(a) no reservations",
+    "(b) eligibility",
+    "(c) PSD suspension",
+    "(d) SEA/SH option (i)-(iii) per JV member/subcontractor",
+    "(e) conformity description",
+    "(f) validity date",
+    "(g) performance security commitment",
+    "(h) one proposal",
+    "(i) suspension/debarment",
+    "(j) state-owned status",
+    "(k) commissions table: recipient, address, reason, amount",
+    "(l)-(n) binding contract, not bound to accept, fraud and corruption",
+    "proposer name, signatory name, title, signature, date"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 80,
+    "snippet": "Letter of Proposal- Technical Part"
+   },
+   "prefillable_by_bot": "RFP No., dates, proposer identity, validity date (21 Apr 2027), standard declarations",
+   "witness_or_commissioner": false
+  },
+  {
+   "form_id": "ELI 1.1.1",
+   "name": "Proposer Information Form",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "legal name",
+    "JV members",
+    "country of registration",
+    "year of registration",
+    "legal address",
+    "authorised representative name/address/phone/email",
+    "attached: incorporation documents, JV letter/agreement, SOE documents",
+    "organisational chart, board of directors, beneficial ownership"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 83,
+    "snippet": "FORM ELI 1.1.1- PROPOSER INFORMATION FORM"
+   },
+   "prefillable_by_bot": "All company profile fields"
+  },
+  {
+   "form_id": "ELI 1.1.2",
+   "name": "Proposer's JV Members Information Form",
+   "envelope": "TECHNICAL",
+   "signed_by": "Each JV member",
+   "fields_or_columns": [
+    "proposer name",
+    "member legal name",
+    "country and year of registration",
+    "legal address",
+    "authorised representative",
+    "attachments",
+    "org chart, board, beneficial ownership"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 85,
+    "snippet": "FORM ELI 1.1.2- PROPOSER’S JV MEMBERS"
+   },
+   "prefillable_by_bot": "JV partner profile if stored"
+  },
+  {
+   "form_id": "CON-2",
+   "name": "Historical Contract Non-Performance, Pending Litigation and Litigation History",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "non-performance since 1 Jan 2021: year, portion, contract identification, employer, reasons, total amount",
+    "pending litigation: year, amount, contract, employer, matter, initiator, status",
+    "litigation history: year of award, outcome as % of net worth, contract, total amount"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 87,
+    "snippet": "FORM CON – 2- HISTORICAL CONTRACT NON-"
+   },
+   "prefillable_by_bot": "'No non-performance / no pending litigation' ticks if the register says so"
+  },
+  {
+   "form_id": "CON-3",
+   "name": "SEA and/or SH Performance Declaration",
+   "envelope": "TECHNICAL",
+   "signed_by": "Proposer, each JV member and each subcontractor",
+   "fields_or_columns": [
+    "proposer name",
+    "JV member/subcontractor name",
+    "RFP No. and title",
+    "declaration option (a)/(b)/(c)",
+    "arbitral award evidence if (c)"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 89,
+    "snippet": "SEXUAL HARASSMENT PERFORMANCE DECLARATION"
+   },
+   "prefillable_by_bot": "Option (a) if the register confirms no disqualification"
+  },
+  {
+   "form_id": "EXP 1.4.1",
+   "name": "General Experience",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "starting month/year",
+    "ending month/year",
+    "years",
+    "contract name",
+    "brief IS description",
+    "purchaser name and address",
+    "role of proposer"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 90,
+    "snippet": "FORM EXP 1.4.1- GENERAL EXPERIENCE"
+   },
+   "prefillable_by_bot": "Portfolio projects (dates, client, description, role)"
+  },
+  {
+   "form_id": "EXP 1.4.2",
+   "name": "Specific Experience (and continuation)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "similar contract No. x of y",
+    "contract ID",
+    "award date",
+    "completion date",
+    "role (prime/management/subcontractor)",
+    "total amount",
+    "JV/subcontract share",
+    "purchaser name, address, phone, email",
+    "similarity: amount (KES and USD, rate), geographic scope, functional scope, methods/technology, key activities"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 91,
+    "snippet": "FORM EXP 1.4.2- SPECIFIC EXPERIENCE"
+   },
+   "prefillable_by_bot": "Portfolio projects with value, dates, modules, tech stack; contact details entered by a person"
+  },
+  {
+   "form_id": "CCC",
+   "name": "Current Contract Commitments / Work in Progress",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "contract name",
+    "purchaser contact",
+    "value outstanding (USD eq.)",
+    "estimated completion date",
+    "average monthly invoicing last six months"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 93,
+    "snippet": "FORM CCC- SUMMARY SHEET: CURRENT CONTRACT"
+   },
+   "prefillable_by_bot": "Ongoing portfolio projects"
+  },
+  {
+   "form_id": "FIN 1.3.1",
+   "name": "Financial Situation: Historical Financial Performance",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "years 1..n (2022-2024)",
+    "total assets",
+    "total liabilities",
+    "net worth",
+    "current assets",
+    "current liabilities",
+    "total revenue",
+    "profit before tax",
+    "averages and ratios",
+    "attached audited statements with notes"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 94,
+    "snippet": "FORM FIN 1.3.1- FINANCIAL SITUATION: HISTORICAL"
+   },
+   "prefillable_by_bot": "Figures from the register if recorded"
+  },
+  {
+   "form_id": "FIN 1.3.2",
+   "name": "Average Annual Turnover",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "year",
+    "amount and currency",
+    "USD equivalent and rate",
+    "average annual turnover"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 96,
+    "snippet": "FORM FIN 1.3.2- AVERAGE ANNUAL TURNOVER"
+   },
+   "prefillable_by_bot": "TURNOVER_AVG_3Y"
+  },
+  {
+   "form_id": "FIN 1.3.3",
+   "name": "Financial Resources",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "source of financing (liquid assets, real assets, lines of credit)",
+    "amount (USD eq. and rate)"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 97,
+    "snippet": "FORM FIN 1.3.3- FINANCIAL RESOURCES"
+   }
+  },
+  {
+   "form_id": "PER-1",
+   "name": "Personnel Capabilities - Key Personnel",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "title of position",
+    "name of candidate",
+    "duration of appointment",
+    "time commitment",
+    "expected time schedule (Gantt)",
+    "includes 'Cyber security Expert/s' row"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 98,
+    "snippet": "PERSONNEL CAPABILITIES- KEY PERSONNEL"
+   },
+   "prefillable_by_bot": "Role codes from staff profiles (names added by a person)"
+  },
+  {
+   "form_id": "PER-2",
+   "name": "Candidate Summary (CV) for each Key Expert",
+   "envelope": "TECHNICAL",
+   "signed_by": "Candidate and proposer",
+   "fields_or_columns": [
+    "position",
+    "prime/alternate",
+    "name",
+    "date of birth",
+    "professional qualifications",
+    "present employer, address, contact",
+    "job title, years with employer",
+    "experience last 20 years: from, to, company/project/position/relevant experience"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 100,
+    "snippet": "Summarize professional experience over the last twenty years"
+   },
+   "prefillable_by_bot": "Degree, years and certifications from staff profiles; personal details by a person"
+  },
+  {
+   "form_id": "CoC-ES",
+   "name": "Code of Conduct for Supplier's Personnel (with Attachment 1)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "supplier name",
+    "purchaser",
+    "IS description",
+    "project sites",
+    "social expert contact (address, phone)",
+    "hotline",
+    "personnel acknowledgement and countersignature"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 101,
+    "snippet": "CODE OF CONDUCT FOR SUPPLIER’S PERSONNEL FORM"
+   },
+   "prefillable_by_bot": "Supplier and project fields"
+  },
+  {
+   "form_id": "TECH-CAP",
+   "name": "Technical Capabilities",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "certifications, proprietary methodologies, specialised technologies (narrative)"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 105,
+    "snippet": "The Proposer shall provide adequate information to demonstrate clearly that it has the"
+   },
+   "prefillable_by_bot": "Capability inventory text"
+  },
+  {
+   "form_id": "SUB-AGR",
+   "name": "Subcontractor's Agreement and List of Proposed Subcontractors",
+   "envelope": "TECHNICAL",
+   "signed_by": "Subcontractor's authorised officer",
+   "fields_or_columns": [
+    "subcontractor name and head office",
+    "items/services",
+    "officer, title, date, seal",
+    "list: item, proposed subcontractor, place of registration and qualifications"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 107,
+    "snippet": "SUBCONTRACTOR’S AGREEMENT"
+   }
+  },
+  {
+   "form_id": "IP-SW",
+   "name": "Software List and List of Custom Materials",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "title",
+    "system / general-purpose / application",
+    "standard / custom",
+    "proprietary / open source",
+    "attached licences",
+    "custom materials: title and description"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 110,
+    "snippet": "Attachments: Proposed Software Licenses"
+   },
+   "prefillable_by_bot": "Tech stack from the chosen kits (framework, DB, libraries with licences)"
+  },
+  {
+   "form_id": "TRC",
+   "name": "Technical Responsiveness Checklist (Format)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "tech requirement No.",
+    "abbreviated requirement",
+    "technical reasons supporting compliance",
+    "cross references to supporting information"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 115,
+    "snippet": "Technical Responsiveness Checklist (Format)"
+   },
+   "prefillable_by_bot": "One row per Section VII requirement, generated from the extraction"
+  },
+  {
+   "form_id": "PS-BG",
+   "name": "Form of Proposal Security (Bank Guarantee)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Issuing bank",
+   "fields_or_columns": [
+    "guarantor letterhead/SWIFT",
+    "beneficiary",
+    "RFP No.",
+    "date",
+    "guarantee No.",
+    "applicant",
+    "contract name",
+    "amount in figures and words",
+    "expiry 28 days after validity",
+    "URDG 758"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 116,
+    "snippet": "FORM OF PROPOSAL SECURITY (BANK GUARANTEE)"
+   },
+   "prefillable_by_bot": "Beneficiary, RFP No., amount KES 3,000,000, expiry 19 May 2027 for the bank's instruction letter"
+  },
+  {
+   "form_id": "LoP-F",
+   "name": "Letter of Proposal - Financial Part",
+   "envelope": "FINANCIAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "date",
+    "RFP No.",
+    "validity date",
+    "total price (words and figures, per currency)",
+    "discounts and method",
+    "commissions table",
+    "signatory"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 119,
+    "snippet": "Letter of Proposal - Financial Part"
+   },
+   "prefillable_by_bot": "Identity and validity fields; price by a person"
+  },
+  {
+   "form_id": "3.1",
+   "name": "Grand Summary Cost Table",
+   "envelope": "FINANCIAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "supply and installation costs",
+    "recurrent costs",
+    "grand totals",
+    "local currency and foreign currencies A-C"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 123,
+    "snippet": "Grand Summary Cost Table"
+   }
+  },
+  {
+   "form_id": "3.2",
+   "name": "Supply and Installation Cost Summary Table",
+   "envelope": "FINANCIAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "line item No.",
+    "subsystem/item",
+    "sub-table No.",
+    "locally supplied price",
+    "foreign-supplied prices (local, A, B, C)",
+    "subtotals",
+    "total"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 124,
+    "snippet": "Supply and Installation Cost Summary Table"
+   },
+   "prefillable_by_bot": "Lines 1.1-1.19 from System Inventory Table 1"
+  },
+  {
+   "form_id": "3.3",
+   "name": "Recurrent Cost Summary Table",
+   "envelope": "FINANCIAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "line item No.",
+    "subsystem/item",
+    "sub-table No.",
+    "local and foreign currency prices",
+    "subtotals"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 125,
+    "snippet": "Recurrent Cost Summary Table"
+   },
+   "prefillable_by_bot": "Lines 2.1-2.6 from System Inventory Table 2"
+  },
+  {
+   "form_id": "3.4",
+   "name": "Supply and Installation Cost Sub-Table(s)",
+   "envelope": "FINANCIAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "component No.",
+    "description",
+    "country of origin code",
+    "quantity",
+    "unit prices local/foreign",
+    "total prices local/foreign",
+    "subtotal"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 126,
+    "snippet": "Supply and Installation Cost Sub-Table"
+   }
+  },
+  {
+   "form_id": "3.5",
+   "name": "Recurrent Cost Sub-Table(s)",
+   "envelope": "FINANCIAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "component (hardware maintenance, licences, technical services by role, telecoms, other)",
+    "Y1..Yn",
+    "sub-total",
+    "annual subtotals",
+    "cumulative subtotal"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 127,
+    "snippet": "Recurrent Cost Sub-Table [insert: identifying number] -- Warranty Period"
+   }
+  },
+  {
+   "form_id": "3.6",
+   "name": "Country of Origin Code Table",
+   "envelope": "FINANCIAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "country of origin",
+    "country code"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 129,
+    "snippet": "Country of Origin Code Table"
+   },
+   "prefillable_by_bot": "Kenya / KE"
+  },
+  {
+   "form_id": "FIN-ADD",
+   "name": "Remuneration, reimbursables and tax statement (PDS ITP 11.3(d), no template)",
+   "envelope": "FINANCIAL",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "key expert and non-key position",
+    "number of experts",
+    "person-months",
+    "monthly rate",
+    "reimbursables: line item, unit, quantity, unit rate",
+    "recurrent cost items",
+    "taxes and duties included"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 49,
+    "snippet": "a breakdown of remuneration by Key Expert and by non-key"
+   }
+  },
+  {
+   "form_id": "POA",
+   "name": "Power of Attorney (no template)",
+   "envelope": "TECHNICAL",
+   "signed_by": "Company directors; attested by Commissioner of Oaths/Notary",
+   "fields_or_columns": [
+    "authorised signatory name and title",
+    "scope of authority",
+    "commissioner's stamp/seal",
+    "for JV: all members appoint lead partner"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 52,
+    "snippet": "The Power of Attorney shall be drawn up by Commissioner of Oaths"
+   },
+   "prefillable_by_bot": "Company identity",
+   "witness_or_commissioner": true
+  },
+  {
+   "form_id": "BO",
+   "name": "Beneficial Ownership Disclosure Form",
+   "envelope": "POST_AWARD",
+   "signed_by": "Authorised signatory (Power of Attorney holder)",
+   "fields_or_columns": [
+    "RFP No.",
+    "Letter of Acceptance date",
+    "option (i)/(ii)/(iii)",
+    "beneficial owner full name, nationality, country of residence",
+    ">=25% shares (Y/N)",
+    ">=25% voting rights (Y/N)",
+    "right to appoint board majority (Y/N)",
+    "explanation if unable to identify"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 269,
+    "snippet": "BENEFICIAL OWNERSHIP DISCLOSURE FORM"
+   },
+   "prefillable_by_bot": "Owner list only if the organisation chooses to store it (private data)"
+  },
+  {
+   "form_id": "CA",
+   "name": "Contract Agreement with Appendices 1-7",
+   "envelope": "POST_AWARD",
+   "signed_by": "Purchaser and Supplier",
+   "fields_or_columns": [
+    "date",
+    "parties",
+    "contract price",
+    "Appendix 1 Supplier's Representative",
+    "Appendix 2 Adjudicator",
+    "Appendix 3 approved subcontractors",
+    "Appendix 4 categories of software",
+    "Appendix 5 custom materials",
+    "Appendix 6 revised price schedules",
+    "Appendix 7 minutes and amendments"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 272,
+    "snippet": "THIS CONTRACT AGREEMENT is made"
+   }
+  },
+  {
+   "form_id": "PERF-BG",
+   "name": "Performance Security Form (Bank Guarantee)",
+   "envelope": "POST_AWARD",
+   "signed_by": "Issuing bank",
+   "fields_or_columns": [
+    "bank name and branch",
+    "beneficiary",
+    "date",
+    "guarantee No.",
+    "date of award",
+    "contract No.",
+    "description",
+    "applicant",
+    "amount (8% of contract price)",
+    "reduction to 2.5% at Operational Acceptance",
+    "expiry"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 284,
+    "snippet": "Performance Security Form (Bank Guarantee)"
+   }
+  },
+  {
+   "form_id": "APS-BG",
+   "name": "Advance Payment Security Bank Guarantee",
+   "envelope": "POST_AWARD",
+   "signed_by": "Issuing bank",
+   "fields_or_columns": [
+    "beneficiary",
+    "date",
+    "guarantee No.",
+    "guarantor",
+    "contract",
+    "advance amount (10%)",
+    "reduction and expiry terms"
+   ],
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 286,
+    "snippet": "ADVANCE PAYMENT GUARANTEE No.:"
+   }
+  }
+ ],
+ "deliverables": [
+  {
+   "value": "S1 (Month 2): Inception Report and Rapid Ecosystem Baseline, hosting and post-project operating model, implementation plan, release sequence, cutover strategy, risk register, decision log",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 157,
+    "snippet": "Inception Report and Rapid Ecosystem Baseline,"
+   }
+  },
+  {
+   "value": "S2 (Month 4): Marketplace Design Pack, interim skills taxonomy, minimum data-sharing schema and data dictionary, integration design, DPIA",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 157,
+    "snippet": "Marketplace Design Pack, interim skills taxonomy,"
+   }
+  },
+  {
+   "value": "S3 (Month 6): Provider Registry and Onboarding release, provider portal, bulk-upload template, catalogue feed, entry QA workflow, all three data-exchange channels",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 157,
+    "snippet": "Provider Registry and Onboarding release, including the"
+   }
+  },
+  {
+   "value": "S4 (Month 8): Initial Operational Course Catalogue with agreed priority providers, labour-market tagging, credential metadata",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 157,
+    "snippet": "Initial Operational Course Catalogue, published with the"
+   }
+  },
+  {
+   "value": "S5 (Month 10): Learner Self-Assessment and Recommendation Tool, routing logic, learner dashboard, accessibility conformance",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 157,
+    "snippet": "Learner Self-Assessment and Recommendation Tool,"
+   }
+  },
+  {
+   "value": "S6 (Month 11): Assisted-Access Centre Integration, facilitators trained, protocols, centre dashboard, centre operating cost model",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 157,
+    "snippet": "Assisted-Access Centre Integration, with selected"
+   }
+  },
+  {
+   "value": "S7 (Month 11): Engagement, QA and Dashboards release: communications/campaigns, complaints and feedback, four dashboards with data-quality monitoring",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 157,
+    "snippet": "Engagement, Quality Assurance and Dashboards"
+   }
+  },
+  {
+   "value": "S8 (Month 12): Security, Accessibility and Readiness Clearance: independent pen test with remediation, independent WCAG 2.1 AA audit, load-test results",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 157,
+    "snippet": "Security, Accessibility and Readiness Clearance,"
+   }
+  },
+  {
+   "value": "S9 (Month 13): Go-Live, legacy transition close-out, operations handover, transition file, documentation, guides, training, source-code handover",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 157,
+    "snippet": "Go-Live, Legacy Transition Close-Out and Operations"
+   }
+  },
+  {
+   "value": "S10 (Month 15): Evidence base, Operating Model and Sustainability Plan, communications cost model, integration feasibility, future-enhancement roadmap",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 157,
+    "snippet": "Evidence Base, Operating Model and Sustainability"
+   }
+  },
+  {
+   "value": "S11 (Month 18): Stabilisation Close-Out Report: defect record, live national load performance, second security and accessibility engagements, handover completion",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 157,
+    "snippet": "Stabilisation Close-Out Report, comprising the defect"
+   }
+  },
+  {
+   "value": "Test Plan within 30 days of the Effective Date",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 150,
+    "snippet": "A Test Plan submitted for Purchaser approval within thirty days of the Effective Date."
+   }
+  },
+  {
+   "value": "Documentation set: functional spec, design system, architecture, data model/dictionary, schema, DPIA, accessibility statement, runbooks, user guides, licence and subscription register, source code with OSS BoM, transition file, operating model",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 152,
+    "snippet": "Functional specification, information architecture and design system."
+   }
+  },
+  {
+   "value": "Monthly reports: inspection/QA, trainee test results, service calls log, cyber security compliance; incidents within 24 hours",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 256,
+    "snippet": "Monthly report on status of compliance to cyber security risks"
+   }
+  },
+  {
+   "value": "Re-hosting / environment-rebuild exercise evidenced during the Warranty Period",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 154,
+    "snippet": "A re-hosting or environment-rebuild exercise shall be performed and evidenced during the"
+   }
+  },
+  {
+   "value": "Training for Purchaser administrators, analysts, technical staff, provider coordinators and centre facilitators; editable materials in English, learner help also in Kiswahili",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 152,
+    "snippet": "Training materials shall comprise administrator guides, provider onboarding materials, centre-support"
+   }
+  }
+ ],
+ "key_staff": [
+  {
+   "role": "4.1 Team Leader / Solution Architect",
+   "min_qualification": "Advanced degree",
+   "min_years": 10,
+   "certifications": [],
+   "points": 8,
+   "tier": "INFRA_DEVOPS/architecture (all tiers)",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 57,
+    "snippet": "4.1 Team Advanced degree; 10+ yrs"
+   }
+  },
+  {
+   "role": "4.2 Project Manager",
+   "min_qualification": "Not stated (degree not specified)",
+   "min_years": 8,
+   "certifications": [
+    "PMP or PRINCE2"
+   ],
+   "points": 5,
+   "tier": "project management (all tiers)",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 57,
+    "snippet": "4.2 Project 8+ yrs experience in software"
+   }
+  },
+  {
+   "role": "4.3 Database / Data Architect (AI/ML)",
+   "min_qualification": "Not stated",
+   "min_years": 6,
+   "certifications": [],
+   "points": 5,
+   "tier": "DATA_ANALYTICS",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 57,
+    "snippet": "4.3 Database / 6+ yrs in data modelling"
+   }
+  },
+  {
+   "role": "4.4 Lead Backend Developer",
+   "min_qualification": "Not stated",
+   "min_years": 8,
+   "certifications": [],
+   "points": 4,
+   "tier": "BACKEND_API / INTEGRATION",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 57,
+    "snippet": "4.4 Lead 8+ yrs experience in production"
+   }
+  },
+  {
+   "role": "4.5 Lead Frontend Developer",
+   "min_qualification": "Not stated",
+   "min_years": 6,
+   "certifications": [],
+   "points": 4,
+   "tier": "FRONTEND_WEB",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 57,
+    "snippet": "4.5 Lead 6+ yrs experience delivering"
+   }
+  },
+  {
+   "role": "4.6 UI/UX & Accessibility Designer",
+   "min_qualification": "Not stated",
+   "min_years": 6,
+   "certifications": [],
+   "points": 4,
+   "tier": "FRONTEND_WEB (UX/accessibility)",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 57,
+    "snippet": "4.6 UI/UX & 6+ yrs experience in user-"
+   }
+  },
+  {
+   "role": "4.7 DevOps & Security Engineer",
+   "min_qualification": "Not stated",
+   "min_years": 6,
+   "certifications": [
+    "security certifications (unnamed)"
+   ],
+   "points": 4,
+   "tier": "INFRA_DEVOPS / IDENTITY_SECURITY",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 57,
+    "snippet": "4.7 DevOps & 6+ yrs experience in deployment"
+   }
+  },
+  {
+   "role": "4.8 Business Analyst / Product Lead",
+   "min_qualification": "Not stated",
+   "min_years": 6,
+   "certifications": [],
+   "points": 3,
+   "tier": "requirements (all tiers)",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 58,
+    "snippet": "4.8 Business 6+ yrs experience in"
+   }
+  },
+  {
+   "role": "4.9 QA / Test Lead",
+   "min_qualification": "Not stated",
+   "min_years": 6,
+   "certifications": [],
+   "points": 3,
+   "tier": "QA_TEST",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 58,
+    "snippet": "4.9 QA / Test 6+ yrs experience in functional,"
+   }
+  },
+  {
+   "role": "Cyber security Expert/s (Form PER-1 row, 'include as required')",
+   "min_qualification": "Not stated",
+   "min_years": null,
+   "certifications": [],
+   "points": null,
+   "tier": "IDENTITY_SECURITY",
+   "cite": {
+    "file": "1794338005949-tender-document.pdf.txt",
+    "page": 99,
+    "snippet": "Title of position: Cyber security Expert/s"
+   }
+  }
+ ],
+ "checklist": {
+  "method_checklist": "RFP",
+  "items": [
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "donor_rules_world_bank_accepted",
+    "question": "Are we ready to bid under World Bank Procurement Regulations (SPD forms, Annex III complaints, standstill) rather than PPADA?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 2,
+     "snippet": "Regulations for IPF Borrowers” First Published in July 2016, Revised Fifth Edition"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "annual_turnover_min",
+    "question": "Is our average annual turnover over the last 3 years at least KES 195 million (JV members combined)?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 74,
+     "snippet": "Minimum average annual"
+    },
+    "threshold": "KES 195,000,000"
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "similar_contracts_count_value",
+    "question": "Do we have 1 similar IS contract >= KES 135M, or 2 >= KES 84M each, completed in the last 5 years with an Operational Acceptance Certificate?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 76,
+     "snippet": "One (1) contract of minimum"
+    },
+    "threshold": "1 x KES 135M or 2 x KES 84M"
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "similar_contract_multitenant_identity_integration",
+    "question": "Did that contract cover a multi-institution web system with RBAC, partitioned data and at least two API integrations including an identity service, for a public-sector/higher-education client?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 77,
+     "snippet": "integration with at least two"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "liquid_assets_min",
+    "question": "Can we show KES 32.5 million in liquid assets or credit lines net of other commitments?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 75,
+     "snippet": "requirement of KES"
+    },
+    "threshold": "KES 32,500,000"
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "firm_experience_years",
+    "question": "Have we performed Information System contracts for at least the last 5 years?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 76,
+     "snippet": "Experience under Information"
+    },
+    "threshold": "5 years"
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "jv_partner_needed",
+    "question": "If any firm threshold is missed, do we have a JV partner (max 3 members) that closes the gap?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 47,
+     "snippet": "Maximum number of members in the JV shall be: Three (3)"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "key_staff_team_available",
+    "question": "Do we have all nine named Key Experts (Team Leader 10+ yrs with advanced degree, PM 8+ yrs, Data/AI Architect 6+, Backend 8+, Frontend 6+, UX 6+, DevOps/Sec 6+, BA 6+, QA 6+) available for 18 months?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 49,
+     "snippet": "g) curriculum vitae for all nine Key Experts in Form PER-2; and"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "self_declaration_not_debarred",
+    "question": "Are we (and our subcontractors) free of World Bank and PPRA debarment or suspension?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 53,
+     "snippet": "Declaration of Non-Debarment by the World"
+    }
+   },
+   {
+    "phase": "DECIDE_TO_BID",
+    "item_key": "litigation_history_clean",
+    "question": "Have we had no contract terminated for our default since 1 January 2021 and no consistent history of awards against us?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 72,
+     "snippet": "Non-performance of a"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "certificate_of_incorporation",
+    "question": "Do we hold our Certificate of Incorporation / Business Registration?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 53,
+     "snippet": "Certificate of Incorporation / Business"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "tax_compliance_valid",
+    "question": "Is our KRA Tax Compliance Certificate valid on 22 Dec 2026?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 53,
+     "snippet": "Valid Tax Compliance Certificate (TCC) from the Kenya Revenue Authority (KRA)"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "etims_registered",
+    "question": "Is our KRA PIN active and are we registered on eTIMS?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 53,
+     "snippet": "Active PIN/eTIMS registration."
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "odpc_registration_valid",
+    "question": "Do we hold valid ODPC registration under the Data Protection Act 2019?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 53,
+     "snippet": "Data Protection Valid Registration Certificate with the"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "audited_accounts_3y",
+    "question": "Do we have audited financial statements (with notes) for 2022, 2023 and 2024?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 74,
+     "snippet": "the last three (3) years (2022,"
+    },
+    "threshold": "2022-2024"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "tender_security_bank_guarantee",
+    "question": "Can our bank issue a KES 3,000,000 proposal bank guarantee in the RFP form, valid to 19 May 2027?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 51,
+     "snippet": "The Proposal Security shall be in the form of Bank Guarantee from a"
+    },
+    "threshold": "KES 3,000,000; bank guarantee only"
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "power_of_attorney_commissioned",
+    "question": "Do we have a Power of Attorney for the signatory drawn up by a Commissioner of Oaths (notarised if foreign)?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 52,
+     "snippet": "The Power of Attorney shall be drawn up by Commissioner of Oaths"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "sea_sh_not_disqualified",
+    "question": "Are we and every proposed subcontractor free of World Bank SEA/SH disqualification (Form CON-3)?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 73,
+     "snippet": "Award, not subject to"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "es_code_of_conduct_and_msip",
+    "question": "Have we prepared the E&S Code of Conduct for Supplier's Personnel on the RFP form?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 49,
+     "snippet": "The Proposer shall submit its Code of Conduct that will apply to the"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "cyber_security_msip",
+    "question": "Have we written the cyber security method statement / MSIP required by the PDS?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 49,
+     "snippet": "The Proposer shall submit method statement, management strategies and"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "workplan_gantt",
+    "question": "Have we a methodology and Gantt work plan covering all nine components, legacy transition and the 18-month S1-S11 schedule?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 48,
+     "snippet": "a methodology and work plan addressing all nine components and"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "dpia_outline",
+    "question": "Have we drafted the DPIA outline?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 49,
+     "snippet": "f) a draft Data Protection Impact Assessment outline;"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "technical_responses_substantive",
+    "question": "Have we answered every Section VII requirement in the Technical Responsiveness Checklist with cross-references?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 114,
+     "snippet": "the contract cannot be awarded to a Proposer whose Technical"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "tech_min_specs_t1_t10",
+    "question": "Does our solution meet all ten minimum specifications T1-T10 (cloud in ICTA's name, IaC, eCitizen SSO+MFA, three channels, WCAG 2.1 AA, low-bandwidth Android, OWASP ASVS+pen test, consent/pseudonymous ID/partitioning/DPIA, EN+SW, full source code)?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 54,
+     "snippet": "Each requirement in this table will be evaluated on a binary Pass / Fail basis."
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "no_lms_functionality_offered",
+    "question": "Have we kept LMS functions (content hosting, SCORM/xAPI, grading, credential issuance, provider payments) out of our offer?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 147,
+     "snippet": "A Proposal that offers to deliver, within the"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "pm_prince2_or_pmp",
+    "question": "Does our Project Manager hold PMP or PRINCE2?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 57,
+     "snippet": "4.2 Project 8+ yrs experience in software"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "ai_ml_data_architect",
+    "question": "Do we have a Data Architect with 6+ years and demonstrated applied AI/ML (recommendation, NLP or search ranking)?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 153,
+     "snippet": "Demonstrated experience with data science or applied"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "wcag_assistive_testing_capability",
+    "question": "Can we test WCAG 2.1 AA with NVDA, VoiceOver and TalkBack and contract an independent accessibility assessor?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 156,
+     "snippet": "Testing to WCAG 2.1 Level AA, including manual testing with NVDA,"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "independent_vapt_before_uat",
+    "question": "Have we an independent security auditor / penetration tester to engage before Operational Acceptance and in warranty?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 149,
+     "snippet": "Independent security audit and penetration testing prior to Operational Acceptance, with all"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "ecitizen_integration_experience",
+    "question": "Have we integrated with eCitizen SSO or eCitizen payments before?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 151,
+     "snippet": "Federated authentication for learner and, where applicable, officer accounts."
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "kenyan_tvet_ecosystem_experience",
+    "question": "Can we show work in the Kenyan TVET, higher-education or digital-skills ecosystem?",
+    "stage": "TECHNICAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 55,
+     "snippet": "1.2 Ecosystem Demonstrated familiarity with"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "local_representative_kenya",
+    "question": "If foreign, do we have a Kenyan agent able to deliver support, training and warranty?",
+    "stage": "MANDATORY",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 64,
+     "snippet": "In the case of a Proposer not doing business within the Purchaser’s country"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "recurrent_costs_priced",
+    "question": "Have we priced all six recurrent cost lines for the 24-month post-warranty period (excluding hosting and messaging)?",
+    "stage": "FINANCIAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 50,
+     "snippet": "Proposers shall quote prices for Recurrent Cost Items covering the Post-"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "financial_breakdowns_prepared",
+    "question": "Have we prepared the remuneration, reimbursables and tax statements for the Financial Part?",
+    "stage": "FINANCIAL",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 49,
+     "snippet": "a breakdown of remuneration by Key Expert and by non-key"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "clarifications_sent_by_deadline",
+    "question": "Have we sent clarification questions (e.g. on the conflicts listed) to [contact removed] by 8 Dec 2026?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 48,
+     "snippet": "Requests for clarification should be received by the Purchaser no later than: 8th December 2026"
+    }
+   },
+   {
+    "phase": "PREPARE",
+    "item_key": "pre_bid_meeting_attended",
+    "question": "Did we attend the pre-proposal meeting and site visit on 24 Nov 2026?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 48,
+     "snippet": "A pre-proposal meeting shall take place at the following date, time and place: Date: 24th November 2026 Time:10.00 Hrs. EAT"
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "envelopes_sealed_marked",
+    "question": "Is the proposal packed as sealed Technical and Financial envelopes in ORIGINAL PROPOSAL plus PROPOSAL COPIES, labelled per ITP 22, with no price in the technical part?",
+    "stage": "MANDATORY",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 28,
+     "snippet": "The Proposer shall deliver the Proposal in two separate, sealed"
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "physical_copies_and_flash_drive",
+    "question": "Is the flash drive with the searchable technical PDF in the technical envelope (financial soft copy only in the financial envelope)?",
+    "stage": "MANDATORY",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 52,
+     "snippet": "a Flash Drive shall be enclosed, containing the full copy of Technical Proposal in PDF format"
+    }
+   },
+   {
+    "phase": "SUBMIT",
+    "item_key": "physical_delivery_before_deadline",
+    "question": "Will we deliver to ICTA, 12th Floor Telposta Towers, before 10:00 EAT on 22 Dec 2026?",
+    "stage": "PROCESS",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 52,
+     "snippet": "The deadline for Proposal submission is: Date: 22nd December 2026 Time: 10.00 Hrs. EAT"
+    }
+   },
+   {
+    "phase": "OPENING_EVALUATION",
+    "item_key": "can_reach_technical_pass_mark",
+    "question": "Do we expect at least 75/100 on the rated criteria?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 55,
+     "snippet": "The minimum qualifying technical score required to advance to financial opening is 75 points."
+    },
+    "threshold": "75 points"
+   },
+   {
+    "phase": "OPENING_EVALUATION",
+    "item_key": "clarification_response_ready",
+    "question": "Can we answer Purchaser clarification requests by their deadline (no price changes)?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 32,
+     "snippet": "If a Proposer does not provide clarifications of its Proposal by the"
+    }
+   },
+   {
+    "phase": "AWARD",
+    "item_key": "beneficial_ownership_disclosure",
+    "question": "Can we submit the Beneficial Ownership Disclosure Form within 8 Business Days of the request?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 44,
+     "snippet": "Beneficial Ownership Disclosure Form shall be submitted"
+    }
+   },
+   {
+    "phase": "AWARD",
+    "item_key": "debrief_complaint_window_tracked",
+    "question": "Will we track the 3-business-day debriefing request and the 10-business-day standstill to complain if needed?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 43,
+     "snippet": "three (3) Business Days to make a written request to the"
+    }
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "performance_security_bank_guarantee",
+    "question": "Can our bank issue an unconditional performance guarantee of 8% of the contract price within 28 days of the Letter of Acceptance?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 254,
+     "snippet": "an amount equal to 8% (percent) of the Total Contract Price, excluding"
+    },
+    "threshold": "8% of contract price"
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "contract_signed_within_28_days",
+    "question": "Can we sign and return the Contract Agreement within 28 days?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 44,
+     "snippet": "The successful Proposer shall sign, date and return to the Purchaser, the Contract Agreement within twenty-eight (28) days of its receipt"
+    }
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "professional_liability_insurance",
+    "question": "Can we obtain PI insurance of KES 100-160 million per claim (deductible <= KES 1.3M) with ICTA jointly insured?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 260,
+     "snippet": "Professional Indemnity (PI) Insurance in the minimum amount of Kes. 160 million"
+    }
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "wiba_employer_liability_insurance",
+    "question": "Do we hold WIBA workers' compensation and employer liability cover for all personnel?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 260,
+     "snippet": "maintain, workers compensation and employer liability insurance in"
+    }
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "advance_payment_guarantee",
+    "question": "If we take the 10% advance, can our bank issue an unconditional advance payment guarantee for 100% of it?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 252,
+     "snippet": "Bank Guarantee for Advance Payment equal to 100% of the advance amount"
+    }
+   },
+   {
+    "phase": "CONTRACT_SIGNING",
+    "item_key": "health_safety_manual",
+    "question": "Do we have a health and safety manual?",
+    "stage": "POST_QUALIFICATION",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 251,
+     "snippet": "“Health and safety manual is required”"
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "mobilise_within_21_days",
+    "question": "Can we start work within 21 days of the Effective Date and deliver the Test Plan within 30 days?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 251,
+     "snippet": "The Supplier shall commence work on the System within: 21 days from"
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "cloud_accounts_in_purchaser_name",
+    "question": "Will we set up all cloud accounts, repositories, domains and third-party services in ICTA's name from inception?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 154,
+     "snippet": "They shall not be held in the name of the Supplier and subsequently transferred."
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "incident_report_24h",
+    "question": "Can we report any security incident to ICTA within 24 hours and preserve evidence?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 256,
+     "snippet": "The Supplier shall immediately, and in any event within twenty-four"
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "liquidated_damages_risk_accepted",
+    "question": "Do we accept LDs of 0.5% per week (cap 10%) per missed subsystem acceptance date?",
+    "stage": "PROCESS",
+    "deal_breaker": false,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 259,
+     "snippet": "the Supplier shall pay liquidated damages at the rate of 0.5% per week of the Contract Price"
+    }
+   },
+   {
+    "phase": "DELIVERY",
+    "item_key": "source_code_handover_gov_repo",
+    "question": "Will we hand over complete source code, IaC, CI/CD, schemas and an OSS bill of materials, with no proprietary lock-in?",
+    "stage": "TECHNICAL",
+    "deal_breaker": true,
+    "cite": {
+     "file": "1794338005949-tender-document.pdf.txt",
+     "page": 153,
+     "snippet": "Complete source code with build and deployment instructions, environment configuration and database schemas"
+    }
+   }
+  ]
+ },
+ "bot_implications": {
+  "where_information_sits": [
+   "Notice (separate 1-page PDF and PDF p2-3 of the RFP): title, loan Nos., method, weights 80/20, deadline/opening, proposal security amount, address.",
+   "Section II PDS (PDF p47-61): all dates, copies, validity, security, PoA, AND the whole evaluation: M1-M5 mandatory table (p53), T1-T10 technical minimum table (p54-55), 100-point rated matrix with key staff (p55-58), evaluation flow (p58), cost weight, NPV rate, BAFO/negotiation (p59), complaints (p60). In this World Bank RFP the PDS, not Section III, holds the scoring table.",
+   "Section III (PDF p62-78): qualification tables (eligibility, non-performance/litigation, financial: turnover KES 195M, resources KES 32.5M; experience: 5 years general, KES 135M/84M specific), key personnel minimums, scoring method 0-4 and combined formula.",
+   "Section IV (PDF p79-129): all proposal forms and price schedules 3.1-3.6.",
+   "Section VII (PDF p135-160): functional/architectural/performance/security requirements, integrations, key experts 2.7, hosting/operating model 2.8, tests 4.2-4.3, implementation schedule S1-S11 (p157-158), System Inventory Tables (p158-160).",
+   "Section IX SCC (PDF p248-261): payment milestones P1-P6, performance security 8%/2.5%, LDs, insurance, incident reporting, acceptance; Section X (p262-300) post-award forms incl. Beneficial Ownership.",
+   "ITP (PDF p6-46): standard World Bank rules: envelopes and marking (p28-29), standstill 10 business days, notification, debriefing 3 business days, signing 28 days, performance security 28 days (p42-45)."
+  ],
+  "extraction_difficulties": [
+   "PDS tables are laid out in columns; pdftotext interleaves the left column (ITP clause, sub-criterion, TOR ref, points) with the description, so multi-line snippets break; single-line snippets were needed.",
+   "Rated criteria give the TOR section/page of a Terms of Reference Revision 4.0 and a Future-State Technical Architecture v2.0 that are not in the downloaded files (Section VII 5.4 says they accompany the RFP).",
+   "Printed page numbers are one less than PDF pages (TOC 'PDS 46' = PDF 47); the bot must cite PDF pages and keep printed pages separately.",
+   "Several internal conflicts (payment milestones vs scope, availability 99.5 vs 99.9, warranty 6 vs 36 months, PI insurance 100M vs 160M, PM certification required vs advantage, similar-contract period 5 vs 7 years); the extractor must surface conflicts, not pick one silently.",
+   "Proposal validity is stated as a date, not a number of days; security validity also as a date (19 May 2027).",
+   "Two OCR-flagged pages (131, 247) are blank separator pages; no scanned facts were used.",
+   "Template placeholders left unfilled ('[insert the number weeks...]', '[insert: cross references]', 'Résumé of the proposed Adjudicator (TBC)') must not be extracted as requirements."
+  ],
+  "new_requirement_types": [
+   "CONTRACT_NON_PERFORMANCE_HISTORY",
+   "LITIGATION_HISTORY",
+   "SEA_SH_DECLARATION",
+   "ELIGIBILITY_NATIONALITY",
+   "LOCAL_REPRESENTATIVE",
+   "SOFTWARE_LIST_IP",
+   "CODE_OF_CONDUCT_ES",
+   "ES_MANAGEMENT_PLAN",
+   "DPIA_OUTLINE",
+   "RECURRENT_COST_PRICING",
+   "BENEFICIAL_OWNERSHIP",
+   "PERFORMANCE_SECURITY",
+   "PROFESSIONAL_INDEMNITY_INSURANCE",
+   "OTHER_FINANCIAL",
+   "OTHER_POST_QUALIFICATION"
+  ],
+  "data_model_gaps": [
+   "tender: funding_source / donor / loan numbers / procurement_rules (WB vs PPADA) - only free text today.",
+   "tender: bid_validity_until (date) and tender_security_valid_until; tender_security_form (bank guarantee only vs insurer).",
+   "tender: second (financial) opening event and two-envelope evaluation stages; technical/financial weights (qcbs weights only in extraction JSON, not in table).",
+   "tender: copies count, USB/soft copy rule, delivery address distinct from opening venue.",
+   "requirement: jv_rule (single entity / all members combined / each member / at least one member) from World Bank qualification tables.",
+   "requirement: conflict flag linking two contradictory requirements (e.g. PI 100M vs 160M).",
+   "contract terms: performance security %, advance %, LD rate/cap, warranty months, post-warranty months, insurance amounts, payment milestones - none have fields.",
+   "compliance_item keys missing: ODPC exists, but no PI_INSURANCE_LIMIT, WIBA_INSURANCE, HEALTH_SAFETY_MANUAL, SEA_SH_STATUS, WB_DEBARMENT_STATUS, LITIGATION_HISTORY_CLEAN, LIQUID_RESOURCES_KES, LARGEST_SIMILAR_CONTRACT_KES.",
+   "staff_profile: needs 'has_advanced_degree', AI/ML experience, accessibility (WCAG/assistive tech) experience, donor-funded project experience flags.",
+   "tender_source.portal only allows EGP/PPIP; this tender is from the ICTA website / PPIP link and is submitted physically."
+  ],
+  "blueprint_corrections": [
+   "Appendix G M6 says ICTA's KES 3M security may come from a CBK-licensed bank or PPRA-approved insurer; the PDS allows a bank guarantee only ('Other types of acceptable securities: None', p51).",
+   "Appendix G M8/M9 list SD1/SD2 self-declarations, Confidential Business Questionnaire and Certificate of Independent Proposal Determination as seen in ICTA; this World Bank RFP has none of these PPRA forms (it uses Letter of Proposal declarations, CON-2, CON-3).",
+   "Appendix G G.4 A3 implies negotiations for ICTA; PDS ITP 39.2/39.5 say BAFO and negotiation do not apply (p59).",
+   "§9.7.3 'review window (14 days, s.167)' does not apply to World Bank-financed tenders: complaints follow Procurement Regulations Annex III with a 10-business-day standstill and 3-business-day debriefing request (p42-43, p60).",
+   "§10.1 says scoring tables live in Section III; in this World Bank SPD the scoring table and mandatory lists are in the PDS (Section II) and Section III holds only qualification and method.",
+   "§13.7 assumes physical bids are mostly county/PPIP; this national ICTA tender is physical-only with a mandatory USB soft copy.",
+   "§4: the tender is not on e-GP although published after 1 Jul 2025 (PDS ITP 1.3(a): electronic procurement not applicable)."
+  ],
+  "portal_quirks": [
+   "Published on the ICTA website (icta.go.ke/tenders) and PPIP (tenders.go.ke); bidders are asked to email the Purchaser to register interest so they receive addenda (notice para 6).",
+   "Notice exists twice: a standalone 1-page PDF and inside the RFP (p2-3), with identical content.",
+   "No addenda were in the downloaded set; addenda are only sent to bidders who notified ICTA by email."
+  ]
+ },
+ "risks_red_flags": [
+  "SCC payment milestones P3/P4 require an 'LMS connector', 'NPRS' identity and an 'M-Pesa / Card payment checkout & revenue split engine', which Section VII 1.1/1.3/2.3 forbid (no standalone payment, no LMS, revenue split to be decommissioned) - payment risk if not clarified.",
+  "Availability: 99.5% (T1, Section VII 1.5) vs 99.9% uptime to earn P6 (15% of contract).",
+  "Warranty: Section VII says 6 months; GCC 29.4 default 36 months and SCC 29.4 does not change it.",
+  "PI insurance stated twice with different amounts (KES 100M vs KES 160M) and run-off (18 months vs 2 years).",
+  "Specific experience: 'within the last five (5) years' vs similar-contract definition 'within the last seven years'; minimum KES 135M/84M vs similarity value KES 83.5M.",
+  "PDS asks CVs in 'Form PER-2' but Section IV has 'Candidate Summary'; Project Manager PMP/PRINCE2 'formal certification' (PDS) vs 'an advantage' (Section VII 2.7).",
+  "Section III 4(a) time schedule and SCC 19.1 cross references left as template placeholders; Adjudicator résumé 'TBC'.",
+  "Very high firm thresholds for a Kenyan SME (turnover KES 195M, liquid KES 32.5M, KES 135M similar contract) - JV likely needed.",
+  "Heavy delivery risk: 12-month build of nine components with AI, three exchange channels, legacy financial closeout and independent security/accessibility audits; LD 0.5%/week up to 10%.",
+  "Referenced ToR Revision 4.0 and Future-State Technical Architecture v2.0 not in the downloaded documents, though rated criteria cite their pages.",
+  "Governing law (GCC 5.1) not specified in the SCC.",
+  "Recurrent costs: PDS ITP 17.2 adds their 10% NPV to the price for comparison (p51) but PDS 36.1(f) lists 'Present value of Recurrent Costs: No' (p59)."
+ ],
+ "open_questions": [
+  "Please provide the Terms of Reference Revision 4.0 and the Future-State Technical Architecture v2.0 referenced in Section VII 5.4 and in the rated criteria TOR page references.",
+  "SCC GCC 12.1 milestones P3/P4 mention an LMS connector, NPRS identity and an M-Pesa/card checkout with revenue split engine; Section VII excludes LMS and standalone payments. Which governs, and how will P3/P4 be certified?",
+  "Is the warranty period 6 months (Section VII F) or 36 months (GCC 29.4, not modified by SCC)?",
+  "Is the availability target 99.5% (T1, Section VII 1.5) or 99.9% (SCC P6)?",
+  "Which Professional Indemnity requirement applies: KES 100M with 18-month run-off (SCC 37.1(c)) or KES 160M with 2-year run-off (SCC 37.1(e))?",
+  "Specific experience (Section III 1.4.2): must similar contracts be within the last five years or seven years? Does the KES 83.5M similarity floor apply or the KES 135M/84M minimum?",
+  "What is 'Form PER-2'? Is the Section IV Candidate Summary the required CV format? Is PMP/PRINCE2 mandatory for the Project Manager or an advantage?",
+  "What is the clarification deadline time of day on 8 Dec 2026?",
+  "What tie-break rule applies if two proposals have equal combined scores?",
+  "Which country's law governs the contract (GCC 5.1 left blank in the SCC)?",
+  "Is a retention applied on payments (none stated), and what are warranty response/repair times (GCC 29.10 refers to Technical Requirements, which do not state them)?",
+  "How is the 'Declaration of Non-Debarment by the World Bank Group and PPRA' (M3) to be given - free-form letter or Letter of Proposal item (i)? No form is provided.",
+  "Is the time-schedule limit for Operational Acceptance in Section III 4(a) ('[insert the number weeks]') intended to be 52 weeks?",
+  "What target numbers of priority providers and assisted-access centres apply for Operational Acceptance (left to inception)?",
+  "Are post-warranty recurrent costs added at NPV (10%) to the evaluated price (PDS ITP 17.2) or not (PDS 36.1(f) 'Present value of Recurrent Costs: No')?",
+  "PDS ITP 11.3(d) asks for remuneration by Key Expert (person-months, monthly rates) although the price schedules are lump-sum; which form should carry these breakdowns?"
+ ],
+ "verified_by": null,
+ "verified_on": null
+}
