@@ -218,7 +218,7 @@ Both portals were read on 15 December 2026. The copies, with SHA-256 sums, are i
 | Portal | What was found | Decision |
 |---|---|---|
 | **e-GP** (`egpkenya.go.ke`) | *General Terms of Use* (PDF dated 22 Nov 2024), privacy statement (Nov 2024), cookies policy, disclaimer. No `robots.txt`. **Clause 2.4:** no "deep-link, page scrappers, robotics, web spiders or other automatic device, program, algorithm or methodology, or any similar or equivalent manual process" to access, copy or monitor the system. Clause 2.2 allows viewing, printing and downloading, with the Treasury named as source. Clause 4.2: terms may change without notice. | **No automated access to e-GP.** The bot does not open e-GP at all until the National Treasury gives written permission or an official data feed. Escalated to management (R6). |
-| **PPIP** (`tenders.go.ke`) | `robots.txt` allows all paths. Yearly OCDS datasets offered for download. The footer's *Privacy Policy* and *Disclaimer* links lead nowhere; no terms of use or data licence found. | **Automated reading allowed** under R1–R8. PPRA is asked to confirm in writing. |
+| **PPIP** (`tenders.go.ke`) | `robots.txt` allows all paths. Yearly OCDS datasets offered for download. The footer's *Privacy Policy* and *Disclaimer* links lead nowhere; no terms of use or data licence found. | **Automated reading allowed** under R1–R8. **PPRA confirmed on 15 December 2026 that it has no objection to the bot** ([name, role]); written confirmation requested. |
 
 **Running the bot in Chromium does not change this.** The bot drives Chromium through Playwright on the organisation's behalf. That is still an "automatic program" under clause 2.4, however human its pace, and R4 forbids making it look like a person. The request to the Treasury therefore describes the bot exactly as it is (§3.1 R1–R5) and asks for permission.
 
@@ -233,6 +233,7 @@ Both portals were read on 15 December 2026. The copies, with SHA-256 sums, are i
 
 - it **behaves like a person** browsing the site: it opens the pages a person would open, clicks the links, scrolls, and works at a person's pace (R1);
 - it runs **Chromium in a visible window, never headless**;
+- it uses e-GP **like a normal guest user**: the stock Chromium browser, with no extra identification in the user agent (e-GP said none is needed, so R5's contact suffix is not used on e-GP);
 - the exception is **given to our organisation only, because we asked**. It is not general permission, cannot be passed on (clause 9.2), and is not to be relied on by anyone else.
 
 Who gave it: [name, role, e-GP office]; date and time: 15 December 2026, [time]. **Written confirmation requested; file it here when it arrives.**
@@ -3558,6 +3559,7 @@ water supply system, irrigation system, sewerage system, drainage system, solar 
 | 3.1 | 15 Dec 2026 | Built on Django 6.1 and Python 3.14, starting from the K09 kit; Django models and migrations instead of SQLAlchemy and Alembic; new repository layout (App. A); go-live checks tracked in `docs/ACCEPTANCE.md`; `TENDER_CATEGORIES` now includes Goods, as approved in 3.0 |
 | 3.2 | 15 Dec 2026 | Portal terms filed (§3.1.1): e-GP forbids automated access, so e-GP tenders come in by manual intake until the National Treasury agrees; PPIP stays automated. FR register and J.6 follow after build stage 1 |
 | 3.3 | 15 Dec 2026 | e-GP's exception by phone recorded (§3.1.1): visible Chromium, human-like browsing, our organisation only; adapter switched on after written confirmation; manual intake kept as fallback |
+| 3.4 | 15 Dec 2026 | e-GP: use the site like a normal guest user, no identification needed (R5 suffix not used on e-GP); PPRA confirmed it has no objection to the bot reading PPIP |
 
 ### Appendix J — Functional Requirements Register (TDD)
 

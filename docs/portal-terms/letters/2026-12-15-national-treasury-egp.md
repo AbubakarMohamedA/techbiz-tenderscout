@@ -28,7 +28,8 @@ to read the e-GP system's public pages, on these conditions:
    scrolls, at a person's pace (no more than one page every 3 to 8 seconds).
 2. It runs in a normal Chromium browser window that is visible, never in headless mode. As our server has no
    physical screen, the window is shown on a virtual display; please confirm that this is acceptable.
-3. The permission is given to our organisation only, at our request.
+3. It uses the site like a normal guest user, with the standard Chromium browser and no additional identification.
+4. The permission is given to our organisation only, at our request.
 
 In addition, the tool will use one browser only, read public pages only, never log in or use a supplier
 account, download each document once only, and stop at once on any error, block or security check. We will
