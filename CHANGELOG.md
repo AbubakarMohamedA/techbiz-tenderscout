@@ -7,6 +7,14 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-019: document processor, `tenderscout.documents`. The type comes from the file's bytes; `.doc`,
+  `.rtf` and `.docx` become PDF and `.xls` becomes `.xlsx` with headless LibreOffice; text per page
+  (workbooks: per sheet); OCR of pages with fewer than 50 characters, recorded in `document.ocr_used`;
+  sections of Kenyan standard tender documents; chunks of about 1,000 tokens with 15% overlap and
+  page numbers, embedded into `doc_chunk`; ZIP files unpacked within 200 MB and 500 files, with path
+  traversal, links and passwords refused. Celery task `process.document` on the new queue `process`.
+  New dependencies `pymupdf`, `ocrmypdf`, `openpyxl`, `defusedxml`, `olefile`; the worker and CI need
+  LibreOffice, Tesseract and Ghostscript. ADR 0014.
 - FR-007: scheduler, run locks and run records. Celery with Redis; the Beat schedule comes from
   `config/settings.yaml` and `MAIN_RUN_CRON`, in Africa/Nairobi time. `portal_run()` allows one run per
   portal at a time (Redis lock, 30-minute TTL, renewed while the run works) and records start, finish,

@@ -642,7 +642,7 @@ Counts every software tender since 1 July 2025 (all methods + registration calls
 ##### FR-019: Document processor: types, conversion, OCR, sections, chunks
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §6.3 · **Depends on:** FR-003, FR-006 · **Go-live check:** —
+**Status:** DONE · **Release:** R1 · **Blueprint:** §6.3 · **Depends on:** FR-003, FR-006 · **Go-live check:** —
 
 
 Magic-byte type detection, LibreOffice conversion, per-page text, OCR for low-text pages, section detection, chunking with page numbers, safe unzip.
@@ -650,20 +650,22 @@ Magic-byte type detection, LibreOffice conversion, per-page text, OCR for low-te
 
 *Tests to write first (TDD):*
 
-- [ ] Test: `.doc`/`.xls` fixtures convert and extract text
-- [ ] Test: A scanned page triggers OCR and records `ocr_used`
-- [ ] Test: Section headings of a PPRA standard tender document are detected
-- [ ] Test: Zip bomb / >500 files / path traversal are refused; nothing inside archives is executed
+- [x] Test: `.doc`/`.xls` fixtures convert and extract text
+- [x] Test: A scanned page triggers OCR and records `ocr_used`
+- [x] Test: Section headings of a PPRA standard tender document are detected
+- [x] Test: Zip bomb / >500 files / path traversal are refused; nothing inside archives is executed
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-019: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-019: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance (16 Dec 2026): n/a, no go-live check. 96 FR-019 tests with the real LibreOffice and Tesseract; 97% coverage of `tenderscout.documents`. Also read by hand, outside the suite: 13 analysed tenders that are not held back, among them a terms of reference of 15 scanned pages, all 15 read by OCR. Decisions: ADR 0014.*
 
 ##### FR-071: e-GP pack reader and known templates
 

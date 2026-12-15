@@ -1,0 +1,19 @@
+"""What can be wrong with a document. Messages name the problem, never the document's text."""
+
+from __future__ import annotations
+
+
+class DocumentError(Exception):
+    """The file cannot be read; reading it again will not help."""
+
+
+class UnsupportedDocument(DocumentError):
+    """The file is of a type the bot does not read, or needs a password."""
+
+
+class ConversionFailed(DocumentError):
+    """LibreOffice or the OCR program gave no result."""
+
+
+class ArchiveRefused(DocumentError):
+    """The archive is damaged, too large, or tries to write outside its folder."""

@@ -124,7 +124,11 @@ CELERY_BEAT_SCHEDULE = beat_schedule(
 )
 # A job missed by more than an hour, because Beat was down, is not started late.
 CELERY_BEAT_CRON_STARTING_DEADLINE = 60 * 60
-CELERY_TASK_ROUTES = {"crawl.*": {"queue": "crawl"}, "llm.*": {"queue": "llm"}}
+CELERY_TASK_ROUTES = {
+    "crawl.*": {"queue": "crawl"},
+    "llm.*": {"queue": "llm"},
+    "process.document": {"queue": "process"},  # parsing and OCR (§18.1, FR-019)
+}
 CELERY_TASK_IGNORE_RESULT = True
 CELERY_RESULT_EXPIRES = None  # no results are stored, so Beat adds no clean-up job
 CELERY_WORKER_PREFETCH_MULTIPLIER = 1

@@ -128,6 +128,13 @@ Never use production credentials on your machine.
    is never downloaded by the bot: before processing documents, run once
    `.venv/bin/hf download BAAI/bge-m3` (about 2.3 GB, into `HF_HOME`). Every test gets the
    deterministic `fake_embedder` fixture; the real-model test runs with `make live`.
+   State after FR-019: `tenderscout.documents` turns a stored file into `doc_chunk` rows (ADR 0014).
+   After saving a `document` row, send `tenderscout.tasks.process.document.delay(document.id)`; the
+   worker is `.venv/bin/celery --workdir src -A config worker -Q process -c 2`. It needs LibreOffice
+   (Writer and Calc), Tesseract 5 with English, and Ghostscript in `/usr/bin`; on Ubuntu: `apt-get
+   install --no-install-recommends libreoffice-writer libreoffice-calc tesseract-ocr ghostscript`.
+   The tests use them too and fail without them. ZIP files are only unpacked
+   (`documents.archive.unpack`); giving their files `document` rows is FR-071.
    Later FRs add their own setup steps here: `playwright install chromium` (crawler FRs).
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).
