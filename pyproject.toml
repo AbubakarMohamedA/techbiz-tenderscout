@@ -20,7 +20,19 @@ dependencies = [
   "boto3==1.45.0",                 # S3-compatible object storage client (blueprint §7, FR-003)
   "jsonschema==4.26.0",            # checks the golden fixtures against their schema (FR-075)
   "anthropic==2.21.0",             # Claude API client, api_key mode (blueprint §5.4, FR-005)
+  "sentence-transformers==6.3.0",  # local embedding model, BAAI/bge-m3 (blueprint §5.3, FR-006)
+  "torch==2.15.0",                 # CPU-only build from the PyTorch index below (ADR 0013)
 ]
+
+# torch comes from PyTorch's CPU-only index: the PyPI build adds gigabytes of CUDA libraries the
+# VM has no use for. "explicit" keeps every other package on PyPI (ADR 0013).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
 
 [dependency-groups]
 dev = [

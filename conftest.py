@@ -85,6 +85,23 @@ def fake_llm(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) ->
 
 
 @pytest.fixture(autouse=True)
+def fake_embedder(
+    request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch
+) -> Any:
+    """The embedding model the bot uses is this small deterministic fake (FR-006): no network,
+    no model download, no torch. Only tests marked `live` get the real model."""
+    from django.conf import settings
+
+    from tenderscout.embeddings import model
+    from tests.embeddings.fake_embedder import FakeEmbedder
+
+    fake = FakeEmbedder(dim=settings.TENDERSCOUT_ENV.embeddings.dim)
+    if request.node.get_closest_marker("live") is None:
+        monkeypatch.setattr(model, "make_embedder", lambda: fake)
+    return fake
+
+
+@pytest.fixture(autouse=True)
 def _clean_cache() -> Iterator[None]:
     cache.clear()
     yield

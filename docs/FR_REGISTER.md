@@ -264,7 +264,7 @@ A41 and A42 are shown on fakes (147 FR-005 tests green) and wait for a real nigh
 ##### FR-006: Local embeddings and vector search
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §5.3 · **Depends on:** FR-002 · **Go-live check:** —
+**Status:** DONE · **Release:** R1 · **Blueprint:** §5.3 · **Depends on:** FR-002 · **Go-live check:** —
 
 
 Local embedding model (e.g. `BAAI/bge-m3`) via `sentence-transformers`, batch embedding, pgvector similarity search.
@@ -272,19 +272,21 @@ Local embedding model (e.g. `BAAI/bge-m3`) via `sentence-transformers`, batch em
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Embedding dimension matches `EMBEDDING_DIM`
-- [ ] Test: Search returns the closest chunk for a known query on a fixture corpus
-- [ ] Test: Embedding runs offline (no network) in tests
+- [x] Test: Embedding dimension matches `EMBEDDING_DIM`
+- [x] Test: Search returns the closest chunk for a known query on a fixture corpus
+- [x] Test: Embedding runs offline (no network) in tests
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-006: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-006: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance (15 Dec 2026): n/a, no go-live check. 26 FR-006 tests on the fake embedder; the real bge-m3 test `tests/embeddings/test_live_model.py` (`make live`) was not run: the model is not downloaded in build sessions. Decisions: ADR 0013.*
 
 ##### FR-007: Scheduler, run locks and run records
 

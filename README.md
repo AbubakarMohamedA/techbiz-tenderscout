@@ -121,6 +121,13 @@ Never use production credentials on your machine.
    model in `config/settings.yaml` (`llm.prices_usd_per_million`). Pause and resume messages for the
    owner wait in the `notification` table until FR-043 sends them. Check A22 by hand (costs money):
    export both `*_FILE` settings, then `make live`.
+   State after FR-006: embeddings and vector search are in `tenderscout.embeddings` (ADR 0013):
+   `embed_texts()`, `embed_pending_chunks()`, `search_chunks()` and `nearest()` for any table with
+   an `embedding` column. torch is the CPU-only build from PyTorch's index; `tools/lock.sh` writes
+   that index into both lockfiles, so `pip install -r` reaches `download.pytorch.org`. The model
+   is never downloaded by the bot: before processing documents, run once
+   `.venv/bin/hf download BAAI/bge-m3` (about 2.3 GB, into `HF_HOME`). Every test gets the
+   deterministic `fake_embedder` fixture; the real-model test runs with `make live`.
    Later FRs add their own setup steps here: `playwright install chromium` (crawler FRs).
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

@@ -41,8 +41,7 @@ else
 fi
 
 step "5 Dependency audit (pip-audit on both lockfiles)"
-"$V/pip-audit" --strict --progress-spinner off --disable-pip --require-hashes -r requirements.txt
-"$V/pip-audit" --strict --progress-spinner off --disable-pip --require-hashes -r requirements-dev.txt
+tools/audit-deps.sh
 
 if [ "$release" -eq 1 ]; then
   step "6 Release build and probe"

@@ -1,5 +1,5 @@
 """Column types of blueprint §7 that Django has no field for: `char(64)` hashes and pgvector's
-`vector(n)` (ADR 0007). Search operators on vectors come with FR-006."""
+`vector(n)` (ADR 0007), and pgvector's cosine distance for search (ADR 0013)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,8 @@ from typing import TYPE_CHECKING, Any
 
 from django.db import models
 from django.db.backends.base.base import BaseDatabaseWrapper
-from django.db.models.expressions import Expression
+from django.db.models.expressions import Expression, Func, Value
+from django.db.models.functions import Cast
 
 if TYPE_CHECKING:  # Django's Field is generic for type checkers only
     _TextBase = models.Field[str, str]
@@ -54,3 +55,17 @@ class VectorField(_VectorBase):
         if value is None:
             return None
         return [float(v) for v in value.strip("[]").split(",")]
+
+
+class CosineDistance(Func):
+    """pgvector's `column <=> query::vector(n)`: 0 for the same direction, 2 for the opposite.
+    The query vector is a bound parameter, cast to the column's type."""
+
+    arg_joiner = " <=> "
+    template = "(%(expressions)s)"
+    output_field = models.FloatField()
+
+    def __init__(self, column: str, vector: Sequence[float]) -> None:
+        field = VectorField(dimensions=len(vector))
+        query = Cast(Value(field.get_prep_value(vector)), output_field=field)
+        super().__init__(models.F(column), query)
