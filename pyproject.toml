@@ -19,6 +19,7 @@ dependencies = [
   "pyyaml==6.0.5",                 # reads config/*.yaml (safe_load only)
   "boto3==1.45.0",                 # S3-compatible object storage client (blueprint §7, FR-003)
   "jsonschema==4.26.0",            # checks the golden fixtures against their schema (FR-075)
+  "playwright==1.66.0",            # Chromium for the portals (blueprint §6.2.1, FR-008)
 ]
 
 [dependency-groups]

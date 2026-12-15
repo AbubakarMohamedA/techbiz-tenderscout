@@ -7,6 +7,13 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-008: browser engine for the portals (`tenderscout.portals`). `crawl()` gives an adapter one paced
+  Chromium context per portal and run: random 3–8 s waits, `/api/` JSON captured per page with the DOM
+  as fallback, downloads by click or address that are hashed, uploaded and never fetched twice, a HAR
+  file and screenshots per run under `runs/{run_id}/`. A 403, 429, 401, CAPTCHA or login page halts
+  the run and queues the owner's and System Admin's alerts; back-off 30 s → 2 min → 10 min and a
+  circuit breaker after 10 errors in a row. e-GP always gets a visible stock Chromium (Xvfb on the
+  server). New dependency `playwright` 1.66.0. ADR 0030.
 - FR-007: scheduler, run locks and run records. Celery with Redis; the Beat schedule comes from
   `config/settings.yaml` and `MAIN_RUN_CRON`, in Africa/Nairobi time. `portal_run()` allows one run per
   portal at a time (Redis lock, 30-minute TTL, renewed while the run works) and records start, finish,

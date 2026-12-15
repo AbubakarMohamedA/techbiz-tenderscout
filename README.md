@@ -110,7 +110,13 @@ Never use production credentials on your machine.
    Crawling code runs inside `scheduling.runs.portal_run()` and calls `run.progress()` after every
    page: that saves the counters and keeps the portal's lock. Until the crawlers exist (FR-009,
    FR-011) the scheduled crawls only record `SKIPPED` runs.
-   Later FRs add their own setup steps here: `playwright install chromium` (crawler FRs).
+   State after FR-008: the browser engine `tenderscout.portals` drives Chromium through Playwright
+   (ADR 0030). Install the browser once with `.venv/bin/playwright install chromium`. The tests start it
+   against small pages on 127.0.0.1 and never open a portal. e-GP always runs in a visible window, so
+   its tests start their own Xvfb, and the crawl worker on a server runs under `xvfb-run`. A run's HAR
+   file and screenshots go to object storage under `runs/{run_id}/` only: they hold cookies, so never
+   save them in the repository.
+   Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).
 

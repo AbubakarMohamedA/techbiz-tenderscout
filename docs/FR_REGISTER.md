@@ -312,7 +312,7 @@ Celery Beat schedules in Africa/Nairobi (00:00 main run, 02:00/04:00 catch-up, 0
 ##### FR-008: Browser engine: pacing, stop conditions, network capture
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §3.1 (R1–R8), §6.2.1 · **Depends on:** FR-007, FR-003 · **Go-live check:** —
+**Status:** DONE · **Release:** R1 · **Blueprint:** §3.1 (R1–R8), §6.2.1 · **Depends on:** FR-007, FR-003 · **Go-live check:** —
 
 
 Playwright Chromium context per portal with human pacing, `/api/` response capture, download handling, HAR and screenshot per run, stop on 403/429/CAPTCHA/login wall, back-off and circuit breaker.
@@ -320,21 +320,23 @@ Playwright Chromium context per portal with human pacing, `/api/` response captu
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Pacing waits are between the configured minimum and maximum (time is mocked)
-- [ ] Test: 403, 429, CAPTCHA marker or login redirect → run marked HALTED and owner alerted; no retry loop
-- [ ] Test: Captured JSON responses are stored for parsers; DOM fallback used when none captured
-- [ ] Test: Back-off sequence 30 s → 2 min → 10 min; circuit breaker after 10 consecutive errors
-- [ ] Test: Downloads are saved, hashed and uploaded; same file never downloaded twice
+- [x] Test: Pacing waits are between the configured minimum and maximum (time is mocked)
+- [x] Test: 403, 429, CAPTCHA marker or login redirect → run marked HALTED and owner alerted; no retry loop
+- [x] Test: Captured JSON responses are stored for parsers; DOM fallback used when none captured
+- [x] Test: Back-off sequence 30 s → 2 min → 10 min; circuit breaker after 10 consecutive errors
+- [x] Test: Downloads are saved, hashed and uploaded; same file never downloaded twice
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-008: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-008: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance: n/a (no go-live check listed for FR-008). Decisions: ADR 0030. Tests: `tests/portals/` (62), real Chromium 160 (Playwright 1.66.0) against pages on 127.0.0.1; e-GP's visible window on Xvfb.*
 
 ##### FR-009: PPIP adapter: active tenders, details and documents
 

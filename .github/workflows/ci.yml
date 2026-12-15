@@ -40,6 +40,8 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: '${{ env.PYTHON_VERSION }}' }
+      - name: Chromium for the browser engine tests (FR-008, ADR 0030)
+        run: make venv && .venv/bin/playwright install --with-deps chromium
       - name: make check (hashed install, Ruff, format, mypy strict, pytest with coverage >= 85%)
         env:
           # The tender documents behind tests/golden are not in Git (ADR 0009). CI skips the citation
