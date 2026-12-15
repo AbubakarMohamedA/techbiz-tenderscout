@@ -1,3 +1,5 @@
+> **Not needed (15 Dec 2026):** e-GP said no letter is required; its call recording is the evidence. Kept for reference only.
+
 # Draft: letter to the National Treasury (e-GP) confirming the telephone call
 
 > Fill in everything in [square brackets], print on letterhead, sign, and send by email to the person you spoke

@@ -236,14 +236,14 @@ Both portals were read on 15 December 2026. The copies, with SHA-256 sums, are i
 - it uses e-GP **like a normal guest user**: the stock Chromium browser, with no extra identification in the user agent (e-GP said none is needed, so R5's contact suffix is not used on e-GP);
 - the exception is **given to our organisation only, because we asked**. It is not general permission, cannot be passed on (clause 9.2), and is not to be relied on by anyone else.
 
-Who gave it: [name, role, e-GP office]; date and time: 15 December 2026, [time]. **Written confirmation requested; file it here when it arrives.**
+Who gave it: [name, role, e-GP office]; date and time: 15 December 2026, [time]. **Evidence: e-GP recorded the call and treats the recording as its record of acceptance for our organisation; e-GP said no letter is needed.** Call reference (if e-GP gave one): [reference]. Our own note of the call is filed as `docs/portal-terms/2026-12-15/egp-call-note.md`.
 
 What this changes:
 
 - **The e-GP adapter (FR-011, FR-012) is built as designed**, with `HEADLESS=false` for e-GP and the conditions above as tests.
-- **It is switched on only after the written confirmation is filed** (R6). Until then the manual intake below stays in use, and it stays as the fallback if the adapter is stopped.
+- **It is switched on once the call note is filed** (R6). Manual intake stays as the fallback if the adapter is ever stopped.
 - "Behaves like a person" is about **how** the bot uses the site. It does not mean hiding who it is: R3, R4 and R5 still apply (no login, no CAPTCHA solving, no stealth plugins or proxies; it stops on any block).
-- The server has no screen, so a virtual display (Xvfb) shows the window. Ask e-GP to confirm in writing that this counts as "not headless".
+- The server has no screen, so a virtual display (Xvfb) shows the window: a real, visible Chromium window, not headless mode.
 - If e-GP withdraws or changes the exception, the adapter stops the same day.
 
 **Effect on the build (before the phone call; kept as the fallback).** Manual intake is built as a small FR of its own so that it stays available. The FR register and Appendix J.6 change after build stage 1 finishes, so that the stage 1 work is not disturbed. If permission is given, the adapter is built as first designed (§4.2, §6.2), still following R1–R8.
@@ -3560,6 +3560,7 @@ water supply system, irrigation system, sewerage system, drainage system, solar 
 | 3.2 | 15 Dec 2026 | Portal terms filed (§3.1.1): e-GP forbids automated access, so e-GP tenders come in by manual intake until the National Treasury agrees; PPIP stays automated. FR register and J.6 follow after build stage 1 |
 | 3.3 | 15 Dec 2026 | e-GP's exception by phone recorded (§3.1.1): visible Chromium, human-like browsing, our organisation only; adapter switched on after written confirmation; manual intake kept as fallback |
 | 3.4 | 15 Dec 2026 | e-GP: use the site like a normal guest user, no identification needed (R5 suffix not used on e-GP); PPRA confirmed it has no objection to the bot reading PPIP |
+| 3.5 | 15 Dec 2026 | e-GP: no letter needed; e-GP's recording of the call is the evidence of acceptance for our organisation; adapter switched on once our call note is filed |
 
 ### Appendix J — Functional Requirements Register (TDD)
 
