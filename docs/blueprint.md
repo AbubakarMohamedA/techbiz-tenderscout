@@ -37,6 +37,8 @@
 
 **Every tender type is handled differently.** The bot labels each software tender with its procurement method (open tender, EOI → RFP, RFQ, framework, single-source notice…) and tells the team what that method means and **when to act** (§9.7). For example: an EOI is the only way into the later RFP, and a single-source notice can be opened to competition if we respond in time.
 
+**e-GP is read by people until the National Treasury agrees.** e-GP's General Terms of Use (clause 2.4) forbid robots, spiders and any other automatic program on the system. Until the Treasury gives written permission, a person checks e-GP each day and hands the downloaded tender files to the bot, which then reads, scores and emails them as usual. PPIP is read automatically (§3.1.1).
+
 **What it does not do.** It never submits a bid, never logs into e-GP, and never sends anything to a procuring entity. People review every draft and decide.
 
 **Gaps it reports, in three kinds.** *Compliance* (a certificate to obtain or renew), *Buildable* (a feature we can build in time), and *Hard* (e.g. a turnover or experience minimum we can't meet; consider a joint venture).
@@ -209,6 +211,28 @@ The organisation wants the bot to "behave like a real user", so it uses a **real
 | R7 Back-off | Exponential back-off on errors (30 s → 2 min → 10 min), maximum 3 retries per page, and a circuit breaker after 10 consecutive errors. |
 | R8 Caching | Never download the same file twice. Use document IDs and content hashes (§7). |
 
+#### 3.1.1 Portal terms as filed (15 December 2026)
+
+Both portals were read on 15 December 2026. The copies, with SHA-256 sums, are in `docs/portal-terms/2026-12-15/`.
+
+| Portal | What was found | Decision |
+|---|---|---|
+| **e-GP** (`egpkenya.go.ke`) | *General Terms of Use* (PDF dated 22 Nov 2024), privacy statement (Nov 2024), cookies policy, disclaimer. No `robots.txt`. **Clause 2.4:** no "deep-link, page scrappers, robotics, web spiders or other automatic device, program, algorithm or methodology, or any similar or equivalent manual process" to access, copy or monitor the system. Clause 2.2 allows viewing, printing and downloading, with the Treasury named as source. Clause 4.2: terms may change without notice. | **No automated access to e-GP.** The bot does not open e-GP at all until the National Treasury gives written permission or an official data feed. Escalated to management (R6). |
+| **PPIP** (`tenders.go.ke`) | `robots.txt` allows all paths. Yearly OCDS datasets offered for download. The footer's *Privacy Policy* and *Disclaimer* links lead nowhere; no terms of use or data licence found. | **Automated reading allowed** under R1–R8. PPRA is asked to confirm in writing. |
+
+**Running the bot in Chromium does not change this.** The bot drives Chromium through Playwright on the organisation's behalf. That is still an "automatic program" under clause 2.4, however human its pace, and R4 forbids making it look like a person. The request to the Treasury therefore describes the bot exactly as it is (§3.1 R1–R5) and asks for permission.
+
+**How e-GP tenders reach the bot meanwhile (e-GP manual intake):**
+
+1. Each working day a named person opens e-GP in their own browser, searches with the Appendix C keywords, and downloads the notice and documents of every possible software tender (clause 2.2 allows this).
+2. They give the files and the tender reference to the bot (Telegram command or an upload folder). The bot records the portal as `egp`, the source as `manual`, and who supplied it.
+3. From there everything is the same as for PPIP: reading, requirements, score, email, Deadline Board.
+4. Management and legal also confirm that this daily search by a person is acceptable, because clause 2.4 also mentions an "equivalent manual process".
+
+**Effect on the build.** FR-011 (e-GP adapter) becomes **e-GP manual intake** for Release 1. FR-012 (e-GP results and contracts) and the e-GP part of the light history wait for the Treasury's answer. The FR register and Appendix J.6 change after build stage 1 finishes, so that the stage 1 work is not disturbed. If permission is given, the adapter is built as first designed (§4.2, §6.2), still following R1–R8.
+
+**Recheck.** e-GP's terms may change without notice: the System Admin rereads both portals' terms on the first working day of each month and files any new version.
+
 ### 3.2 Data protection (Kenya Data Protection Act, 2019)
 
 - Opening reports and contract lists include **supplier names and partly masked emails/addresses** (verified §4.2.5). The bot stores **business-level data only** (company name, bid price, outcome). It MUST NOT collect or try to unmask personal emails, phone numbers or ID numbers.
@@ -266,6 +290,8 @@ The organisation wants the bot to "behave like a real user", so it uses a **real
 **Observation:** most active PPIP tenders on the day came from **county governments, NG-CDF offices and hospitals**. National-level entities have largely moved to e-GP, so **both portals are needed** for full coverage.
 
 ### 4.2 e-GP Kenya — `https://egpkenya.go.ke`
+
+> **Access:** no automated access until the National Treasury agrees (§3.1.1). This section describes the site as observed on 8 December 2026, for the adapter that would be built if permission is given.
 
 **Technology:** Angular single-page application (lazy-loaded JS chunks). Data is loaded from `/api/...`. Action links such as *View Tender Notice* and *Download Document* are `javascript:void(0)` handlers, so **a real browser is required**.
 
@@ -1318,7 +1344,7 @@ v1 on **18 Dec** uses the tenders learned by then (newest first) and states the 
 #### 8.3.6 Crawling for training
 
 - Part A: list pages back to 1 July 2025, plus every document of every training tender. At about 5 documents per tender and R1 pacing, roughly 100 tenders take about one night of downloading; larger counts take more nights (00:00–06:00 only).
-- Part B: OCDS files for FY 2025/26 and 2026/27 (2 downloads) + e-GP Closed/Opened/Contracts list pages back to 1 July 2025 (lists are newest first, so the crawl stops at the first page older than the start date).
+- Part B: OCDS files for FY 2025/26 and 2026/27 (2 downloads) + e-GP Closed/Opened/Contracts list pages back to 1 July 2025 (lists are newest first, so the crawl stops at the first page older than the start date). **The e-GP part waits for the Treasury's permission (§3.1.1);** until then training uses PPIP and the 21 analysed tenders.
 
 ### 8.4 Read-once rule (incremental processing)
 
@@ -3085,7 +3111,7 @@ The **training outputs** (Census, Compliance Catalogue, Method Checklists, Submi
 
 | # | Risk | Impact | Likelihood | Mitigation |
 |---|---|---|---|---|
-| 1 | Portal terms restrict automated access | High | Unknown | R6 legal check before go-live; polite crawling; stop on block; option to ask PPRA / National Treasury for official data access (PPIP already publishes OCDS) |
+| 1 | Portal terms restrict automated access | High | **Happened for e-GP** (clause 2.4, §3.1.1) | e-GP: manual intake by a person, letter to the National Treasury asking for permission or a data feed; PPIP: letter to PPRA asking for confirmation; R6 legal check before go-live; polite crawling; stop on block; option to ask PPRA / National Treasury for official data access (PPIP already publishes OCDS) |
 | 2 | Portal UI or API changes | High | Medium | Network-capture approach, contract tests, drift alerts, DOM fallback, runbook |
 | 3 | WhatsApp approval delayed | Low | Medium | Go live on Telegram + email; WhatsApp switched on by config later if chosen (D6) |
 | 4 | Scanned/low-quality tender PDFs | Medium | High | OCR, confidence scores, NEEDS_REVIEW queue |
@@ -3514,6 +3540,7 @@ water supply system, irrigation system, sewerage system, drainage system, solar 
 | 2.9 | 9 Dec 2026 | Claude-light production: knowledge-first rules, pattern library, local classifier, no-Claude partial analysis (§5.4.2); Buyer Map and Registration Plan with December website checks and fees (§15.11); website checks moved to R1; A43–A45; register now 70 FRs / 746 items |
 | 3.0 | 15 Dec 2026 | Four decisions approved after studying 21 real tenders: Goods tenders checked for software instead of dropped (§9.0); FR-071 to FR-075 added to R1 with their tables (§7.1) and work type (§9.3.1); catalogue and checklists start from the 21 tenders (§15.5), Telegram topics (FR-079) and dashboard (FR-046) moved to R2; a person checks the 21 analyses before they are used as tests (§8.3.3). Register now 76 FRs / 840 items. Other proposals in `tender/synthesis/BOT-REQUIREMENTS-DELTA.md` are not yet approved |
 | 3.1 | 15 Dec 2026 | Built on Django 6.1 and Python 3.14, starting from the K09 kit; Django models and migrations instead of SQLAlchemy and Alembic; new repository layout (App. A); go-live checks tracked in `docs/ACCEPTANCE.md`; `TENDER_CATEGORIES` now includes Goods, as approved in 3.0 |
+| 3.2 | 15 Dec 2026 | Portal terms filed (§3.1.1): e-GP forbids automated access, so e-GP tenders come in by manual intake until the National Treasury agrees; PPIP stays automated. FR register and J.6 follow after build stage 1 |
 
 ### Appendix J — Functional Requirements Register (TDD)
 

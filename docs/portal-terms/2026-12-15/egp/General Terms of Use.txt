@@ -1,0 +1,201 @@
+General Terms of Use
+The following Terms and Conditions ( General Terms of Use) apply to the use of
+the       electronic    Government          Procurement      (e-GP)       system
+https://www.egpkenya.go.ke ( The system) and any other correspondence
+that you may post to this system or send via email in response to any tendering
+or procurement processes on the Website. Use of the System constitutes
+agreement to the General Terms of Use. Your agreement with The National
+Treasury (TNT) will also include the terms of any Legal Notices applicable to the
+System, in addition to the General Terms of Use, such terms are referred to as
+the Additional Terms. The Terms of Use for Supplier Users and The Terms of Use
+for Procuring Entity Users are also applicable according to your role within the
+System.
+Where Additional Terms apply to a System, these will be accessible for you to
+read either within, or through your use of the System. The General Terms of Use,
+together with the Additional Terms, the Terms of Use for Supplier Users and the
+Terms of Use for Procuring Entity Users form legally binding agreements
+between you and TNT in relation to your use of the System. It is important that
+you take the time to read them carefully. Collectively, these legal agreements
+are referred to as The Terms.
+If there is any contradiction between what the Additional Terms say and what
+the General Terms of Use say, then the Additional Terms shall take precedence
+in relation to the System. Your use of the e-GP system constitutes acceptance
+of the following Terms. If you do not agree to these Terms do not use the
+Website.
+
+
+1 Your relation with the TNT
+1.    Using the e-GP system implies that:
+1.1. You are permitted to use the portal in accordance with these terms and
+conditions and for a lawful and proper purpose.
+1.2. You may not:
+   1.2.1. use the e-GP system which may infringe the rights of the TNT or any
+third party;
+   1.2.2. post, transmit or disseminate any information on or via the portal
+which is obscene, defamatory or in any other way unlawful;
+   1.2.3. obtain or attempt to obtain unauthorized access to the e-GP system
+or do anything to interfere with the functionality of the e-GP system;
+   1.2.4. alter, deface or interfere with the e-GP system in any way;
+   1.2.5. attempt to copy, sell, lease, rent, sub-license or grant any rights in any
+part of the e-GP system;
+   1.2.6. post any information for which you do not hold the necessary licenses;
+   1.2.7. post any material which could be technically harmful to the e-GP
+   system.
+1.3. You may not use the e-GP System and may not accept the Terms of Use if
+   1.3.1. you are not of legal age to form a binding contract with the TNT , or
+   1.3.2. you are a person barred from using the e-GP System under the laws
+   of Kenya or other countries including the country in which you are resident
+   or from which you use the System.
+1.4. TNT will fully co-operate with the law enforcement authorities and may
+disclose personal data relating to you where there has been a breach of
+paragraph 1.2.
+
+
+2 Your use of the System
+2.1. TNT provides the information and guidance on the e-GP system for the
+purposes detailed on the relevant page of the e-GP system. The material on
+this e-GP system is covered by the provisions of the Copyright Act, the laws of
+Kenya, policies and regulations.
+2.2. You are permitted to view, print and download information from the e-GP
+system, provided that you comply with these terms and conditions. For this
+purpose, it may be reproduced without charge or further permission from TNT
+provided that the reproduced materials are true copies of the originals and
+that the TNT is identified as the source. The reproduced materials shall not in
+any way be represented as an official version, nor as having been produced
+in affiliation with or with the endorsement of the TNT.
+2.3. You are NOT permitted to:
+   2.3.1. alter or modify the documents or graphics, except as permitted in any
+accompanying guidance to the documents;
+   2.3.2. delete text from graphics, except where permitted;
+   2.3.3. use any logos or trademarks belonging to the TNT except in
+accordance with the relevant trade mark licensing scheme.
+2.4. You will not use any deep-link, page scrappers, robotics, web spiders or
+other automatic device, program, algorithm or methodology, or any similar or
+equivalent manual process, to access, acquire, copy or monitor any portion
+of the e-GP system or any Content, or in any way reproduce or circumvent the
+navigational structure or presentation of the e-GP system or any Content, to
+obtain or attempt to obtain any materials, documents or information through
+any means not purposely made available through the e-GP system. The TNT
+reserves the right to bar any such activity.
+2.5. You may not attempt to gain unauthorized access to any portion or
+feature of the e-GP system, or any other systems or networks connected to the
+e-GP System or to any TNT server, or to any of the services offered on or through
+the e-GP System, by hacking, password mining, or any other illegitimate
+means.
+2.6. You may not probe, scan or test the vulnerability of the e-GP System or any
+network connected to the e-GP System, nor breach the security or
+authentication measures on the e-GP System or any network connected to the
+e-GP System. You may not reverse look-up, trace or seek to trace any
+information on any other user of or visitor to the e-GP System, or any other
+customer of the TNT , including any e-GP System account not owned by you,
+to its source, or exploit the e-GP System or any service or information made
+available or offered by or through the e-GP System, in any way where the
+purpose is to reveal any information, including but not limited to personal
+identification or information, other than your own information, as provided for
+by the e-GP System.
+2.7. You agree that you will not take any action that imposes an unreasonable
+or disproportionately large load on the infrastructure of the e-GP System or TNT
+systems or networks, or any systems or networks connected to the e-GP System
+or to the TNT.
+2.8. You agree not to use any device, software or routine to interfere or attempt
+to interfere with the proper working of the e-GP System or any transaction
+being conducted on the system or with any other person’s use of the e-GP
+System.
+2.9. You may not forge headers or otherwise manipulate identifiers in order to
+disguise the origin of any message or transmittal you send to the TNT or through
+the e-GP System or any service offered on or through the e-GP System. You
+may not pretend that you are, or that you represent, someone else, or
+impersonate any other individual or entity unless authorized.
+2.10. You may not use the e-GP System or any Content for any purpose that is
+unlawful or prohibited by the Terms of Use, or to solicit the performance of any
+illegal activity or other activity which infringes the rights of the TNT or others.
+
+
+3 Access and availability of the e-GP system
+3.1. The TNT will use all reasonable endeavors to ensure that the e-GP system is
+available to users 24 hours a day, 7 days a week. However, the TNT shall not be
+liable if for any reason the e-GP system is unavailable for a period of time.
+3.2. The TNT reserves the right to temporarily suspend the e-GP system in the
+event of maintenance, repair or for any other reason, where it is considered
+necessary by the TNT.
+
+
+4 Changes to the e-GP system
+4.1. The TNT may make improvements and changes to the e-GP system, the
+information contained in the e-GP system or any services provided by the TNT.
+The TNT reserves the right to make such changes without notice and without
+liability to you. Your continued use of the e-GP system constitutes acceptance
+of the changes.
+4.2. The TNT may amend the Terms at any time without notice and you should
+therefore check the Terms regularly. Your continued use of the e-GP system
+constitutes acceptance of the changes.
+
+
+5 Links to other e-GP system
+5.1. The e-GP system may contain links to other websites of other authorities,
+institutions or (public or private) organizations, over which e-GP system has no
+control, neither from the point of view of the content, nor from their technical
+functioning. Such links are provided for convenience only. The TNT does not
+imply responsibility for, or approval of the information contained in those sites.
+All warranties, whether express or implied, relating to the accuracy, availability,
+reliability or content of such information, text, graphics and hyperlinks, are
+excluded.
+5.2. If you access any third-party website you do so entirely at your own risk. It
+is important for you to note that upon linking to another site, you are no longer
+in our site and you become subject to the privacy policy of the new site.
+5.3. The inclusion of any company's or trader's name within the pages should
+not be construed as a recommendation of that company's or trader's products
+and/or services.
+
+
+6 Links to this e-GP system
+6.1. You may create a link to the e-GP system, provided that the e-GP system
+pages are loaded into the user’s entire window and not loaded into frames on
+your site.
+
+
+7 Limitation of Liability
+7.1. The TNT and any other party involved in creating, producing, maintaining
+or delivering the e-GP system, exclude all liability and responsibility for any loss
+or damage that may result to you or a third party (including, without limitation,
+any direct, indirect, punitive or consequential loss or damages, or any loss of
+income, profits, goodwill, data, contracts, use of money, or loss or damages
+arising from or connected in any way to business interruption, and whether in
+tort, contract or otherwise). The TNT also excludes liability for the use or inability
+to use the e-GP system or any materials on it, or any websites linked to the e-
+GP system.
+7.2. The TNT shall not exclude or limit any liability which cannot be excluded or
+limited under applicable law.
+8.0 Privacy Policy
+8.1. The TNT will not collect any personal information about you as a visitor
+unless you provide it voluntarily. Any personal information you communicate
+to us is kept within the TNT Network itself.
+8.2. Through your participation in any tendering process or when you send us
+a mail through the Contact Us page, TNT will record your e-mail address and
+other information submitted by you only to respond to your message. Any
+personal information you communicate to us shall be treated as confidential
+to the TNT Network and shall not be shared, rented, or sold to any other
+organization without your consent. Upon request, TNT will provide you with
+access to the personal information that is being kept about you and will
+correct personal information that you state is erroneous.
+8.3. This privacy policy only covers the e-GP system. Any links within this site to
+other web-sites are not covered by this policy.
+
+
+9.0 General
+9.1. The Terms may be varied by the TNT only.
+9.2. You may not assign or transfer any rights or obligations under the Terms.
+The TNT may assign or transfer any rights or obligations to any third party.
+9.3. Headings are inserted for your convenience and shall not affect the
+interpretation of the Terms
+9.4. If any part of the Terms is found to be invalid, unenforceable or illegal, the
+other provisions shall remain in force.
+9.5. Reference to any statute or statutory provisions includes a reference to the
+statute or statutory provision as from time to time amended, extended or re-
+enacted.
+9.6. These terms and conditions shall be governed by and construed in
+accordance with the laws of Kenya and any dispute arising under these terms
+and conditions shall be subject to the exclusive. Omission by the TNT to exercise
+any right under these terms and conditions will not constitute a waiver of such
+right unless expressly stated by the TNT in writing.
+

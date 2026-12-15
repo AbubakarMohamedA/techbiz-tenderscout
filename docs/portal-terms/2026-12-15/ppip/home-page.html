@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+    <title>PPIP Home</title>
+
+    <link rel="icon" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@5.x/css/materialdesignicons.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet">
+
+    <link rel="modulepreload" href="https://tenders.go.ke/build/assets/app-4ed993c7.js"><script type="module" src="https://tenders.go.ke/build/assets/app-4ed993c7.js"></script><link rel="modulepreload" as="script" crossorigin="" href="/build/assets/Public-76f9dae7.js"><link rel="modulepreload" as="script" crossorigin="" href="/build/assets/PublicNavbar-f9cd1db6.js"><link rel="stylesheet" href="/build/assets/PublicNavbar-6b57e162.css"><link rel="modulepreload" as="script" crossorigin="" href="/build/assets/Home-099f0c8d.js"><link rel="modulepreload" as="script" crossorigin="" href="/build/assets/VRow-abadc17e.js"><link rel="stylesheet" href="/build/assets/VGrid-58f30f37.css"><link rel="modulepreload" as="script" crossorigin="" href="/build/assets/VContainer-4bf14592.js"><link rel="modulepreload" as="script" crossorigin="" href="/build/assets/VParallax-c49c5255.js"><link rel="stylesheet" href="/build/assets/VParallax-076c2515.css"><link rel="modulepreload" as="script" crossorigin="" href="/build/assets/FigureCard-4cb88a60.js"><link rel="stylesheet" href="/build/assets/FigureCard-e890b344.css"><link rel="modulepreload" as="script" crossorigin="" href="/build/assets/VSelect-453b975a.js"><link rel="modulepreload" as="script" crossorigin="" href="/build/assets/VTextField-35b7ef13.js"><link rel="stylesheet" href="/build/assets/VTextField-cd04e9bc.css"><link rel="stylesheet" href="/build/assets/VSelect-28ad99ab.css"><link rel="modulepreload" as="script" crossorigin="" href="/build/assets/HomeFooter-efccb885.js"><link rel="modulepreload" as="script" crossorigin="" href="/build/assets/VSpacer-eab6e48f.js"><link rel="stylesheet" href="/build/assets/HomeFooter-f55bdb25.css"><link rel="stylesheet" href="/build/assets/Home-231aac4c.css"><style id="vuetify-theme-stylesheet">:root {
+      --v-theme-background: 227,228,229;
+      --v-theme-background-overlay-multiplier: 1;
+      --v-theme-surface: 255,255,255;
+      --v-theme-surface-overlay-multiplier: 1;
+      --v-theme-surface-bright: 255,255,255;
+      --v-theme-surface-bright-overlay-multiplier: 1;
+      --v-theme-surface-light: 238,238,238;
+      --v-theme-surface-light-overlay-multiplier: 1;
+      --v-theme-surface-variant: 66,66,66;
+      --v-theme-surface-variant-overlay-multiplier: 2;
+      --v-theme-on-surface-variant: 238,238,238;
+      --v-theme-primary: 32,20,68;
+      --v-theme-primary-overlay-multiplier: 2;
+      --v-theme-primary-darken-1: 55,0,179;
+      --v-theme-primary-darken-1-overlay-multiplier: 2;
+      --v-theme-secondary: 3,218,198;
+      --v-theme-secondary-overlay-multiplier: 1;
+      --v-theme-secondary-darken-1: 1,135,134;
+      --v-theme-secondary-darken-1-overlay-multiplier: 1;
+      --v-theme-error: 176,0,32;
+      --v-theme-error-overlay-multiplier: 2;
+      --v-theme-info: 33,150,243;
+      --v-theme-info-overlay-multiplier: 1;
+      --v-theme-success: 76,175,80;
+      --v-theme-success-overlay-multiplier: 1;
+      --v-theme-warning: 251,140,0;
+      --v-theme-warning-overlay-multiplier: 1;
+      --v-theme-on-background: 0,0,0;
+      --v-theme-on-surface: 0,0,0;
+      --v-theme-on-surface-bright: 0,0,0;
+      --v-theme-on-surface-light: 0,0,0;
+      --v-theme-on-primary: 255,255,255;
+      --v-theme-on-primary-darken-1: 255,255,255;
+      --v-theme-on-secondary: 0,0,0;
+      --v-theme-on-secondary-darken-1: 255,255,255;
+      --v-theme-on-error: 255,255,255;
+      --v-theme-on-info: 255,255,255;
+      --v-theme-on-success: 255,255,255;
+      --v-theme-on-warning: 255,255,255;
+      --v-border-color: 0, 0, 0;
+      --v-border-opacity: 0.12;
+      --v-high-emphasis-opacity: 0.87;
+      --v-medium-emphasis-opacity: 0.6;
+      --v-disabled-opacity: 0.38;
+      --v-idle-opacity: 0.04;
+      --v-hover-opacity: 0.04;
+      --v-focus-opacity: 0.12;
+      --v-selected-opacity: 0.08;
+      --v-activated-opacity: 0.12;
+      --v-pressed-opacity: 0.12;
+      --v-dragged-opacity: 0.08;
+      --v-theme-kbd: 33, 37, 41;
+      --v-theme-on-kbd: 255, 255, 255;
+      --v-theme-code: 245, 245, 245;
+      --v-theme-on-code: 0, 0, 0;
+    }
+    .v-theme--light {
+      color-scheme: normal;
+      --v-theme-background: 255,255,255;
+      --v-theme-background-overlay-multiplier: 1;
+      --v-theme-surface: 255,255,255;
+      --v-theme-surface-overlay-multiplier: 1;
+      --v-theme-surface-bright: 255,255,255;
+      --v-theme-surface-bright-overlay-multiplier: 1;
+      --v-theme-surface-light: 238,238,238;
+      --v-theme-surface-light-overlay-multiplier: 1;
+      --v-theme-surface-variant: 66,66,66;
+      --v-theme-surface-variant-overlay-multiplier: 2;
+      --v-theme-on-surface-variant: 238,238,238;
+      --v-theme-primary: 24,103,192;
+      --v-theme-primary-overlay-multiplier: 2;
+      --v-theme-primary-darken-1: 31,85,146;
+      --v-theme-primary-darken-1-overlay-multiplier: 2;
+      --v-theme-secondary: 72,169,166;
+      --v-theme-secondary-overlay-multiplier: 1;
+      --v-theme-secondary-darken-1: 1,135,134;
+      --v-theme-secondary-darken-1-overlay-multiplier: 1;
+      --v-theme-error: 176,0,32;
+      --v-theme-error-overlay-multiplier: 2;
+      --v-theme-info: 33,150,243;
+      --v-theme-info-overlay-multiplier: 1;
+      --v-theme-success: 76,175,80;
+      --v-theme-success-overlay-multiplier: 1;
+      --v-theme-warning: 251,140,0;
+      --v-theme-warning-overlay-multiplier: 1;
+      --v-theme-on-background: 0,0,0;
+      --v-theme-on-surface: 0,0,0;
+      --v-theme-on-surface-bright: 0,0,0;
+      --v-theme-on-surface-light: 0,0,0;
+      --v-theme-on-primary: 255,255,255;
+      --v-theme-on-primary-darken-1: 255,255,255;
+      --v-theme-on-secondary: 255,255,255;
+      --v-theme-on-secondary-darken-1: 255,255,255;
+      --v-theme-on-error: 255,255,255;
+      --v-theme-on-info: 255,255,255;
+      --v-theme-on-success: 255,255,255;
+      --v-theme-on-warning: 255,255,255;
+      --v-border-color: 0, 0, 0;
+      --v-border-opacity: 0.12;
+      --v-high-emphasis-opacity: 0.87;
+      --v-medium-emphasis-opacity: 0.6;
+      --v-disabled-opacity: 0.38;
+      --v-idle-opacity: 0.04;
+      --v-hover-opacity: 0.04;
+      --v-focus-opacity: 0.12;
+      --v-selected-opacity: 0.08;
+      --v-activated-opacity: 0.12;
+      --v-pressed-opacity: 0.12;
+      --v-dragged-opacity: 0.08;
+      --v-theme-kbd: 33, 37, 41;
+      --v-theme-on-kbd: 255, 255, 255;
+      --v-theme-code: 245, 245, 245;
+      --v-theme-on-code: 0, 0, 0;
+    }
+    .v-theme--dark {
+      color-scheme: dark;
+      --v-theme-background: 18,18,18;
+      --v-theme-background-overlay-multiplier: 1;
+      --v-theme-surface: 33,33,33;
+      --v-theme-surface-overlay-multiplier: 1;
+      --v-theme-surface-bright: 204,191,214;
+      --v-theme-surface-bright-overlay-multiplier: 2;
+      --v-theme-surface-light: 66,66,66;
+      --v-theme-surface-light-overlay-multiplier: 1;
+      --v-theme-surface-variant: 163,163,163;
+      --v-theme-surface-variant-overlay-multiplier: 2;
+      --v-theme-on-surface-variant: 66,66,66;
+      --v-theme-primary: 33,150,243;
+      --v-theme-primary-overlay-multiplier: 2;
+      --v-theme-primary-darken-1: 39,124,193;
+      --v-theme-primary-darken-1-overlay-multiplier: 2;
+      --v-theme-secondary: 84,182,178;
+      --v-theme-secondary-overlay-multiplier: 2;
+      --v-theme-secondary-darken-1: 72,169,166;
+      --v-theme-secondary-darken-1-overlay-multiplier: 2;
+      --v-theme-error: 207,102,121;
+      --v-theme-error-overlay-multiplier: 2;
+      --v-theme-info: 33,150,243;
+      --v-theme-info-overlay-multiplier: 2;
+      --v-theme-success: 76,175,80;
+      --v-theme-success-overlay-multiplier: 2;
+      --v-theme-warning: 251,140,0;
+      --v-theme-warning-overlay-multiplier: 2;
+      --v-theme-on-background: 255,255,255;
+      --v-theme-on-surface: 255,255,255;
+      --v-theme-on-surface-bright: 0,0,0;
+      --v-theme-on-surface-light: 255,255,255;
+      --v-theme-on-primary: 255,255,255;
+      --v-theme-on-primary-darken-1: 255,255,255;
+      --v-theme-on-secondary: 255,255,255;
+      --v-theme-on-secondary-darken-1: 255,255,255;
+      --v-theme-on-error: 255,255,255;
+      --v-theme-on-info: 255,255,255;
+      --v-theme-on-success: 255,255,255;
+      --v-theme-on-warning: 255,255,255;
+      --v-border-color: 255, 255, 255;
+      --v-border-opacity: 0.12;
+      --v-high-emphasis-opacity: 1;
+      --v-medium-emphasis-opacity: 0.7;
+      --v-disabled-opacity: 0.5;
+      --v-idle-opacity: 0.1;
+      --v-hover-opacity: 0.04;
+      --v-focus-opacity: 0.12;
+      --v-selected-opacity: 0.08;
+      --v-activated-opacity: 0.12;
+      --v-pressed-opacity: 0.16;
+      --v-dragged-opacity: 0.08;
+      --v-theme-kbd: 33, 37, 41;
+      --v-theme-on-kbd: 255, 255, 255;
+      --v-theme-code: 52, 52, 52;
+      --v-theme-on-code: 204, 204, 204;
+    }
+    .v-theme--lightTheme {
+      color-scheme: normal;
+      --v-theme-background: 227,228,229;
+      --v-theme-background-overlay-multiplier: 1;
+      --v-theme-surface: 255,255,255;
+      --v-theme-surface-overlay-multiplier: 1;
+      --v-theme-surface-bright: 255,255,255;
+      --v-theme-surface-bright-overlay-multiplier: 1;
+      --v-theme-surface-light: 238,238,238;
+      --v-theme-surface-light-overlay-multiplier: 1;
+      --v-theme-surface-variant: 66,66,66;
+      --v-theme-surface-variant-overlay-multiplier: 2;
+      --v-theme-on-surface-variant: 238,238,238;
+      --v-theme-primary: 32,20,68;
+      --v-theme-primary-overlay-multiplier: 2;
+      --v-theme-primary-darken-1: 55,0,179;
+      --v-theme-primary-darken-1-overlay-multiplier: 2;
+      --v-theme-secondary: 3,218,198;
+      --v-theme-secondary-overlay-multiplier: 1;
+      --v-theme-secondary-darken-1: 1,135,134;
+      --v-theme-secondary-darken-1-overlay-multiplier: 1;
+      --v-theme-error: 176,0,32;
+      --v-theme-error-overlay-multiplier: 2;
+      --v-theme-info: 33,150,243;
+      --v-theme-info-overlay-multiplier: 1;
+      --v-theme-success: 76,175,80;
+      --v-theme-success-overlay-multiplier: 1;
+      --v-theme-warning: 251,140,0;
+      --v-theme-warning-overlay-multiplier: 1;
+      --v-theme-on-background: 0,0,0;
+      --v-theme-on-surface: 0,0,0;
+      --v-theme-on-surface-bright: 0,0,0;
+      --v-theme-on-surface-light: 0,0,0;
+      --v-theme-on-primary: 255,255,255;
+      --v-theme-on-primary-darken-1: 255,255,255;
+      --v-theme-on-secondary: 0,0,0;
+      --v-theme-on-secondary-darken-1: 255,255,255;
+      --v-theme-on-error: 255,255,255;
+      --v-theme-on-info: 255,255,255;
+      --v-theme-on-success: 255,255,255;
+      --v-theme-on-warning: 255,255,255;
+      --v-border-color: 0, 0, 0;
+      --v-border-opacity: 0.12;
+      --v-high-emphasis-opacity: 0.87;
+      --v-medium-emphasis-opacity: 0.6;
+      --v-disabled-opacity: 0.38;
+      --v-idle-opacity: 0.04;
+      --v-hover-opacity: 0.04;
+      --v-focus-opacity: 0.12;
+      --v-selected-opacity: 0.08;
+      --v-activated-opacity: 0.12;
+      --v-pressed-opacity: 0.12;
+      --v-dragged-opacity: 0.08;
+      --v-theme-kbd: 33, 37, 41;
+      --v-theme-on-kbd: 255, 255, 255;
+      --v-theme-code: 245, 245, 245;
+      --v-theme-on-code: 0, 0, 0;
+    }
+    .bg-background {
+      --v-theme-overlay-multiplier: var(--v-theme-background-overlay-multiplier);
+      background-color: rgb(var(--v-theme-background)) !important;
+      color: rgb(var(--v-theme-on-background)) !important;
+    }
+    .bg-surface {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface)) !important;
+      color: rgb(var(--v-theme-on-surface)) !important;
+    }
+    .bg-surface-bright {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-bright-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-bright)) !important;
+      color: rgb(var(--v-theme-on-surface-bright)) !important;
+    }
+    .bg-surface-light {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-light-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-light)) !important;
+      color: rgb(var(--v-theme-on-surface-light)) !important;
+    }
+    .bg-surface-variant {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-variant-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-variant)) !important;
+      color: rgb(var(--v-theme-on-surface-variant)) !important;
+    }
+    .bg-primary {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary)) !important;
+      color: rgb(var(--v-theme-on-primary)) !important;
+    }
+    .bg-primary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary-darken-1)) !important;
+      color: rgb(var(--v-theme-on-primary-darken-1)) !important;
+    }
+    .bg-secondary {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary)) !important;
+      color: rgb(var(--v-theme-on-secondary)) !important;
+    }
+    .bg-secondary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary-darken-1)) !important;
+      color: rgb(var(--v-theme-on-secondary-darken-1)) !important;
+    }
+    .bg-error {
+      --v-theme-overlay-multiplier: var(--v-theme-error-overlay-multiplier);
+      background-color: rgb(var(--v-theme-error)) !important;
+      color: rgb(var(--v-theme-on-error)) !important;
+    }
+    .bg-info {
+      --v-theme-overlay-multiplier: var(--v-theme-info-overlay-multiplier);
+      background-color: rgb(var(--v-theme-info)) !important;
+      color: rgb(var(--v-theme-on-info)) !important;
+    }
+    .bg-success {
+      --v-theme-overlay-multiplier: var(--v-theme-success-overlay-multiplier);
+      background-color: rgb(var(--v-theme-success)) !important;
+      color: rgb(var(--v-theme-on-success)) !important;
+    }
+    .bg-warning {
+      --v-theme-overlay-multiplier: var(--v-theme-warning-overlay-multiplier);
+      background-color: rgb(var(--v-theme-warning)) !important;
+      color: rgb(var(--v-theme-on-warning)) !important;
+    }
+    .text-background {
+      color: rgb(var(--v-theme-background)) !important;
+    }
+    .border-background {
+      --v-border-color: var(--v-theme-background);
+    }
+    .text-surface {
+      color: rgb(var(--v-theme-surface)) !important;
+    }
+    .border-surface {
+      --v-border-color: var(--v-theme-surface);
+    }
+    .text-surface-bright {
+      color: rgb(var(--v-theme-surface-bright)) !important;
+    }
+    .border-surface-bright {
+      --v-border-color: var(--v-theme-surface-bright);
+    }
+    .text-surface-light {
+      color: rgb(var(--v-theme-surface-light)) !important;
+    }
+    .border-surface-light {
+      --v-border-color: var(--v-theme-surface-light);
+    }
+    .text-surface-variant {
+      color: rgb(var(--v-theme-surface-variant)) !important;
+    }
+    .border-surface-variant {
+      --v-border-color: var(--v-theme-surface-variant);
+    }
+    .on-surface-variant {
+      color: rgb(var(--v-theme-on-surface-variant)) !important;
+    }
+    .text-primary {
+      color: rgb(var(--v-theme-primary)) !important;
+    }
+    .border-primary {
+      --v-border-color: var(--v-theme-primary);
+    }
+    .text-primary-darken-1 {
+      color: rgb(var(--v-theme-primary-darken-1)) !important;
+    }
+    .border-primary-darken-1 {
+      --v-border-color: var(--v-theme-primary-darken-1);
+    }
+    .text-secondary {
+      color: rgb(var(--v-theme-secondary)) !important;
+    }
+    .border-secondary {
+      --v-border-color: var(--v-theme-secondary);
+    }
+    .text-secondary-darken-1 {
+      color: rgb(var(--v-theme-secondary-darken-1)) !important;
+    }
+    .border-secondary-darken-1 {
+      --v-border-color: var(--v-theme-secondary-darken-1);
+    }
+    .text-error {
+      color: rgb(var(--v-theme-error)) !important;
+    }
+    .border-error {
+      --v-border-color: var(--v-theme-error);
+    }
+    .text-info {
+      color: rgb(var(--v-theme-info)) !important;
+    }
+    .border-info {
+      --v-border-color: var(--v-theme-info);
+    }
+    .text-success {
+      color: rgb(var(--v-theme-success)) !important;
+    }
+    .border-success {
+      --v-border-color: var(--v-theme-success);
+    }
+    .text-warning {
+      color: rgb(var(--v-theme-warning)) !important;
+    }
+    .border-warning {
+      --v-border-color: var(--v-theme-warning);
+    }
+    .on-background {
+      color: rgb(var(--v-theme-on-background)) !important;
+    }
+    .on-surface {
+      color: rgb(var(--v-theme-on-surface)) !important;
+    }
+    .on-surface-bright {
+      color: rgb(var(--v-theme-on-surface-bright)) !important;
+    }
+    .on-surface-light {
+      color: rgb(var(--v-theme-on-surface-light)) !important;
+    }
+    .on-primary {
+      color: rgb(var(--v-theme-on-primary)) !important;
+    }
+    .on-primary-darken-1 {
+      color: rgb(var(--v-theme-on-primary-darken-1)) !important;
+    }
+    .on-secondary {
+      color: rgb(var(--v-theme-on-secondary)) !important;
+    }
+    .on-secondary-darken-1 {
+      color: rgb(var(--v-theme-on-secondary-darken-1)) !important;
+    }
+    .on-error {
+      color: rgb(var(--v-theme-on-error)) !important;
+    }
+    .on-info {
+      color: rgb(var(--v-theme-on-info)) !important;
+    }
+    .on-success {
+      color: rgb(var(--v-theme-on-success)) !important;
+    }
+    .on-warning {
+      color: rgb(var(--v-theme-on-warning)) !important;
+    }
+</style><style type="text/css">x-vue-echarts{display:block;width:100%;height:100%;min-width:0}x-vue-echarts>div{width:100%;height:100%}
+</style><meta name="description" content="View all your procurement statistics and tools"></head>
+<body class="mb-0 h-100">
+    <div id="app" data-v-app=""><div class="v-application v-theme--lightTheme v-layout v-layout--full-height v-locale--is-ltr"><div class="v-application__wrap"><main class="v-main h-100 d-flex flex-column" style="--v-layout-left: 0px; --v-layout-right: 0px; --v-layout-top: 48px; --v-layout-bottom: 0px;"><!----><!----><!----><!----><!----><!----><!----><div class="flex-grow-1"><header data-v-20b570e9="" class="v-toolbar v-toolbar--density-compact bg-primary v-theme--lightTheme v-locale--is-ltr v-app-bar pa-2" style="top: 0px; z-index: 1006; transform: translateY(0%); position: fixed; left: 0px; width: calc(100% - 0px);"><!----><div class="v-toolbar__content" style="height: 48px;"><!----><!----><button data-v-20b570e9="" type="button" class="v-btn v-btn--icon v-theme--lightTheme v-btn--density-default v-btn--size-default v-btn--variant-text d-md-none v-app-bar-nav-icon"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator=""><i class="mdi-menu mdi v-icon notranslate v-theme--lightTheme v-icon--size-default" aria-hidden="true"></i></span><!----><!----></button><div data-v-20b570e9="" class="v-avatar v-theme--lightTheme v-avatar--density-default v-avatar--variant-flat mx-2" style="width: 36px; height: 36px;"><div data-v-20b570e9="" class="v-responsive v-img"><div class="v-responsive__sizer" style="padding-bottom: 100%;"></div><img class="v-img__img v-img__img--contain" src="/favicon.png" style=""><!----><!----><!----><!----><!----></div><!----><span class="v-avatar__underlay"></span></div><div data-v-20b570e9="" class="v-toolbar-title text-truncate"><div class="v-toolbar-title__placeholder"><!----><span data-v-20b570e9="" class="text-body-2 font-weight-bold d-md-none">PPIP</span><span data-v-20b570e9="" class="d-none d-md-flex flex-column"><span data-v-20b570e9="" class="text-body-1 font-weight-bold">Public Procurement</span><span data-v-20b570e9="" class="text-caption">Information Portal</span></span></div></div><div data-v-20b570e9="" class="d-none d-md-flex align-center"><a data-v-20b570e9="" class="v-btn v-btn--active v-theme--lightTheme v-btn--density-default v-btn--size-default v-btn--variant-text text-none me-2" href="/"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator="">Home</span><!----><!----></a><a data-v-20b570e9="" class="v-btn v-theme--lightTheme v-btn--density-default v-btn--size-default v-btn--variant-text text-none me-2" href="/tenders"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator="">Tenders</span><!----><!----></a><button data-v-20b570e9="" type="button" class="v-btn v-theme--lightTheme v-btn--density-default v-btn--size-default v-btn--variant-text text-none me-2" targetref="[object Object]" aria-haspopup="menu" aria-expanded="false" aria-owns="v-menu-6"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator="">Contracts</span><!----><!----></button><!----><a data-v-20b570e9="" class="v-btn v-theme--lightTheme v-btn--density-default v-btn--size-default v-btn--variant-text text-none me-2" href="/notices"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator="">Notices</span><!----><!----></a><a data-v-20b570e9="" class="v-btn v-theme--lightTheme v-btn--density-default v-btn--size-default v-btn--variant-text text-none me-2" href="/ocds"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator="">OCDS</span><!----><!----></a><a data-v-20b570e9="" class="v-btn v-theme--lightTheme v-btn--density-default v-btn--size-default v-btn--variant-text text-none me-2" href="/procuringentities"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator="">Procuring Entities</span><!----><!----></a><a data-v-20b570e9="" class="v-btn v-theme--lightTheme v-btn--density-default v-btn--size-default v-btn--variant-text text-none me-2" href="/suppliersdisplay"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator="">Suppliers</span><!----><!----></a><a data-v-20b570e9="" class="v-btn v-theme--lightTheme v-btn--density-default v-btn--size-default v-btn--variant-text text-none me-2" href="/register"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator="">PE Registration</span><!----><!----></a><a data-v-20b570e9="" class="v-btn v-theme--lightTheme v-btn--density-default v-btn--size-default v-btn--variant-text text-none" href="/login"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator="">PE Login</span><!----><!----></a></div><!----></div><!----></header><div data-v-20b570e9="" class="mobile-menu" style="display: none;"><div data-v-20b570e9="" class="v-list v-theme--lightTheme v-list--density-default v-list--one-line" tabindex="0" role="listbox"><a data-v-20b570e9="" class="v-list-item v-list-item--active v-list-item--link v-theme--lightTheme v-list-item--density-default v-list-item--one-line v-list-item--variant-text" href="/" tabindex="-2"><span class="v-list-item__overlay"></span><span class="v-list-item__underlay"></span><!----><div class="v-list-item__content" data-no-activator=""><!----><!---->Home</div><!----></a><a data-v-20b570e9="" class="v-list-item v-list-item--link v-theme--lightTheme v-list-item--density-default v-list-item--one-line v-list-item--variant-text" href="/tenders" tabindex="-2"><span class="v-list-item__overlay"></span><span class="v-list-item__underlay"></span><!----><div class="v-list-item__content" data-no-activator=""><!----><!---->Tenders</div><!----></a><div data-v-20b570e9="" class="v-list-group"><div data-v-20b570e9="" class="v-list-item v-list-item--link v-theme--lightTheme v-list-item--density-default v-list-item--one-line v-list-item--variant-text v-list-group__header" tabindex="-2" id="v-list-group--id-Symbol(16)"><span class="v-list-item__overlay"></span><span class="v-list-item__underlay"></span><!----><div class="v-list-item__content" data-no-activator=""><!----><!---->Contracts</div><div class="v-list-item__append"><i class="mdi-chevron-down mdi v-icon notranslate v-theme--lightTheme v-icon--size-default" aria-hidden="true" density="default"></i><!----><div class="v-list-item__spacer"></div></div></div><div class="v-list-group__items" role="group" aria-labelledby="v-list-group--id-Symbol(16)" style="display: none;"><a data-v-20b570e9="" class="v-list-item v-list-item--link v-theme--lightTheme v-list-item--density-default v-list-item--one-line v-list-item--variant-text" href="/contracts" tabindex="-2"><span class="v-list-item__overlay"></span><span class="v-list-item__underlay"></span><!----><div class="v-list-item__content" data-no-activator=""><!----><!---->Contracts</div><!----></a><a data-v-20b570e9="" class="v-list-item v-list-item--link v-theme--lightTheme v-list-item--density-default v-list-item--one-line v-list-item--variant-text" href="/petopecontracts" tabindex="-2"><span class="v-list-item__overlay"></span><span class="v-list-item__underlay"></span><!----><div class="v-list-item__content" data-no-activator=""><!----><!---->PE to PE Contracts</div><!----></a></div></div><a data-v-20b570e9="" class="v-list-item v-list-item--link v-theme--lightTheme v-list-item--density-default v-list-item--one-line v-list-item--variant-text" href="/notices" tabindex="-2"><span class="v-list-item__overlay"></span><span class="v-list-item__underlay"></span><!----><div class="v-list-item__content" data-no-activator=""><!----><!---->Notices</div><!----></a><a data-v-20b570e9="" class="v-list-item v-list-item--link v-theme--lightTheme v-list-item--density-default v-list-item--one-line v-list-item--variant-text" href="/ocds" tabindex="-2"><span class="v-list-item__overlay"></span><span class="v-list-item__underlay"></span><!----><div class="v-list-item__content" data-no-activator=""><!----><!---->OCDS</div><!----></a><a data-v-20b570e9="" class="v-list-item v-list-item--link v-theme--lightTheme v-list-item--density-default v-list-item--one-line v-list-item--variant-text" href="/procuringentities" tabindex="-2"><span class="v-list-item__overlay"></span><span class="v-list-item__underlay"></span><!----><div class="v-list-item__content" data-no-activator=""><!----><!---->Procuring Entities</div><!----></a><a data-v-20b570e9="" class="v-list-item v-list-item--link v-theme--lightTheme v-list-item--density-default v-list-item--one-line v-list-item--variant-text" href="/suppliersdisplay" tabindex="-2"><span class="v-list-item__overlay"></span><span class="v-list-item__underlay"></span><!----><div class="v-list-item__content" data-no-activator=""><!----><!---->Suppliers</div><!----></a><a data-v-20b570e9="" class="v-list-item v-list-item--link v-theme--lightTheme v-list-item--density-default v-list-item--one-line v-list-item--variant-text" href="/register" tabindex="-2"><span class="v-list-item__overlay"></span><span class="v-list-item__underlay"></span><!----><div class="v-list-item__content" data-no-activator=""><!----><!---->PE Registration</div><!----></a><a data-v-20b570e9="" class="v-list-item v-list-item--link v-theme--lightTheme v-list-item--density-default v-list-item--one-line v-list-item--variant-text" href="/login" tabindex="-2"><span class="v-list-item__overlay"></span><span class="v-list-item__underlay"></span><!----><div class="v-list-item__content" data-no-activator=""><!----><!---->PE Login</div><!----></a></div></div><div class="d-flex flex-column position-relative mt-0 mt-md-4 h-100"><div class="v-responsive v-img v-parallax v-parallax--active h-screen pa-0"><div class="v-responsive__sizer" style="padding-bottom: 100%;"></div><img class="v-img__img v-img__img--cover" src="/img/flag2.png" style="transform: translateY(-40px) scale(1);"><!----><!----><!----><!----><div class="v-responsive__content"><div class="d-flex flex-column w-100 h-100 pa-0 darken"><div class="v-container v-locale--is-ltr fill-height d-flex align-center"><div class="v-row justify-start"><div class="v-col-md-8 v-col-lg-6 v-col-12 text-left"><p class="text-h6 text-sm-h5 text-md-h3 text-lg-h2 font-weight-bold text-white mb-6" style="white-space: normal; overflow-wrap: break-word;"> Public Procurement <br> Information Portal </p><p class="text-body-2 text-md-subtitle-1 text-white font-weight-medium mb-6"> Transparency in public procurement and asset disposal for a prosperous nation. </p><a class="v-btn v-btn--elevated v-theme--lightTheme bg-primary v-btn--density-default v-btn--size-large v-btn--variant-elevated text-white" href="/#atAGlance"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator=""> Learn More! </span><!----><!----></a></div></div></div></div></div></div><div class="announcement-overlay-bottom-right"><div class="announcement-scroll-container"><div class="border-b pa-4 d-flex flex-column"><div class="v-card v-theme--lightTheme v-card--density-default v-card--variant-elevated d-flex flex-column pa-2 ma-2 elevation-2"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div class="v-card-text"><div class="d-flex flex-row align-start"><i class="mdi-bullhorn mdi v-icon notranslate v-theme--lightTheme v-icon--size-x-large text-primary me-4" aria-hidden="true"></i><div class="flex-grow-1"><div class="d-flex flex-row justify-space-between align-center mb-2"><div class="text-caption font-weight-medium">Sep 7th 2026 12:32</div><div class="d-flex gap-2"><button type="button" class="v-btn v-theme--lightTheme text-warning v-btn--density-default v-btn--size-small v-btn--variant-text"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator=""> Read More </span><!----><!----></button><button type="button" class="v-btn v-theme--lightTheme text-error v-btn--density-default v-btn--size-small v-btn--variant-text"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator=""> Dismiss </span><!----><!----></button></div></div><div data-v-10258751="" class="font-weight-medium text-subtitle-1 text-uppercase undefined"><div data-v-10258751="" class="d-flex flex-row justify-space-between"><div data-v-10258751="" class="title-wrap">CAPACITY BUILDING LEVY PAYMENT AND CALCULATION</div></div><hr data-v-10258751="" class="v-divider v-theme--lightTheme" aria-orientation="horizontal" role="separator"></div><div class="mt-2 d-flex flex-row justify-space-between"><div class="w-100 overflow-hidden line-clamp">Below is the link to the Capacity Building Levy payment
+<a href="https://ppra.ecitizen.go.ke" target="_blank" class="link">https://ppra.ecitizen.go.ke</a> and Capacity Building Levy Calculator <a href="https://ppra.go.ke/capacitybuildinglevy/" target="_blank" class="link">https://ppra.go.ke/capacitybuildinglevy/</a></div></div></div></div></div><!----><!----><!----><!----><span class="v-card__underlay"></span></div><div class="v-card v-theme--lightTheme v-card--density-default v-card--variant-elevated d-flex flex-column pa-2 ma-2 elevation-2"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div class="v-card-text"><div class="d-flex flex-row align-start"><i class="mdi-bullhorn mdi v-icon notranslate v-theme--lightTheme v-icon--size-x-large text-primary me-4" aria-hidden="true"></i><div class="flex-grow-1"><div class="d-flex flex-row justify-space-between align-center mb-2"><div class="text-caption font-weight-medium">Sep 8th 2026 11:38</div><div class="d-flex gap-2"><button type="button" class="v-btn v-theme--lightTheme text-warning v-btn--density-default v-btn--size-small v-btn--variant-text"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator=""> Read More </span><!----><!----></button><button type="button" class="v-btn v-theme--lightTheme text-error v-btn--density-default v-btn--size-small v-btn--variant-text"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator=""> Dismiss </span><!----><!----></button></div></div><div data-v-10258751="" class="font-weight-medium text-subtitle-1 text-uppercase undefined"><div data-v-10258751="" class="d-flex flex-row justify-space-between"><div data-v-10258751="" class="title-wrap">📢 ANNUAL CAPACITY BUILDING CALENDAR FY 2026/2027</div></div><hr data-v-10258751="" class="v-divider v-theme--lightTheme" aria-orientation="horizontal" role="separator"></div><div class="mt-2 d-flex flex-row justify-space-between"><div class="w-100 overflow-hidden line-clamp">The Public Procurement Regulatory Authority (PPRA) invites all stakeholders to participate in the Annual Capacity Building Programme for FY 2026/2027. Stakeholders are encouraged to review the Annual Capacity Building Calendar FY 2026/2027 and register for the training programmes relevant to their roles and areas of interest.🔗 Please see the link to the Calendar: <a href="https://ppra.go.ke/download/capacity-building-training/" target="_blank" class="link">https://ppra.go.ke/download/capacity-building-training/</a></div></div></div></div></div><!----><!----><!----><!----><span class="v-card__underlay"></span></div><div class="v-card v-theme--lightTheme v-card--density-default v-card--variant-elevated d-flex flex-column pa-2 ma-2 elevation-2"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div class="v-card-text"><div class="d-flex flex-row align-start"><i class="mdi-bullhorn mdi v-icon notranslate v-theme--lightTheme v-icon--size-x-large text-primary me-4" aria-hidden="true"></i><div class="flex-grow-1"><div class="d-flex flex-row justify-space-between align-center mb-2"><div class="text-caption font-weight-medium">Nov 23rd 2026 16:34</div><div class="d-flex gap-2"><button type="button" class="v-btn v-theme--lightTheme text-warning v-btn--density-default v-btn--size-small v-btn--variant-text"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator=""> Read More </span><!----><!----></button><button type="button" class="v-btn v-theme--lightTheme text-error v-btn--density-default v-btn--size-small v-btn--variant-text"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator=""> Dismiss </span><!----><!----></button></div></div><div data-v-10258751="" class="font-weight-medium text-subtitle-1 text-uppercase undefined"><div data-v-10258751="" class="d-flex flex-row justify-space-between"><div data-v-10258751="" class="title-wrap">Training on Public Procurement Information Portal (PPIP) Reporting</div></div><hr data-v-10258751="" class="v-divider v-theme--lightTheme" aria-orientation="horizontal" role="separator"></div><div class="mt-2 d-flex flex-row justify-space-between"><div class="w-100 overflow-hidden line-clamp">The Authority has scheduled a training on Public Procurement Information Portal (PPIP) Reporting, to be held on 3rd–4th December 2026 at KISM Towers, 4th Floor.
+Please register for the training by submitting your details through the form below, then you shall receive an invoice: 
+<a href="https://forms.cloud.microsoft/r/dYrZen9d2i" target="_blank" class="link">https://forms.cloud.microsoft/r/dYrZen9d2i</a></div></div></div></div></div><!----><!----><!----><!----><span class="v-card__underlay"></span></div></div></div></div><div class="bg-grey-lighten-4"><div class="v-container v-locale--is-ltr d-flex flex-column py-10"><div class="d-flex flex-row justify-space-between align-center mb-10"><p class="text-h5 text-grey-darken-4" id="atAGlance">At a Glance</p><div class="v-input v-input--horizontal v-input--center-affix v-input--density-default v-locale--is-ltr v-text-field v-select v-select--single flex-grow-0 w-25 text-subtitle-2"><!----><div class="v-input__control"><div class="v-field v-field--appended v-field--center-affix v-field--variant-solo v-theme--lightTheme v-locale--is-ltr" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-owns="v-menu-29"><div class="v-field__overlay"></div><div class="v-field__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><div class="v-field__field" data-no-activator=""><label class="v-label v-field-label v-field-label--floating" aria-hidden="true" for="input-27"><!---->Filter By Financial Year</label><label class="v-label v-field-label" for="input-27"><!---->Filter By Financial Year</label><!----><div class="v-field__input" data-no-activator=""><!----><!----><input size="1" type="text" id="input-27" aria-describedby="input-27-messages" inputmode="none" aria-label="Open" title="Open"></div><!----></div><!----><div class="v-field__append-inner"><!----><i class="mdi-menu-down mdi v-icon notranslate v-theme--lightTheme v-icon--size-default v-select__menu-icon" aria-hidden="true"></i><!----></div><div class="v-field__outline"><!----><!----></div></div></div><!----><!----></div></div><div class="d-flex flex-sm-row flex-column bg-red mb-8 rounded elevation-3"><div data-v-4d104170="" class="v-card v-theme--lightTheme bg-red v-card--density-default v-card--variant-elevated pa-5 flex-grow-1" style-classes="elevation-0 rounded-0"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div data-v-4d104170="" class="v-card-text text-h3 py-7 px-0 mx-auto mt-5 text-truncate text-center"><!----> 293,043</div><div data-v-4d104170="" class="v-card-title text-overline font-weight-regular text-wrap px-6 mt-1 mb-2 text-center">TENDERS PUBLISHED</div><div data-v-4d104170="" class="v-card-actions"><button data-v-4d104170="" type="button" class="v-btn v-btn--slim v-theme--lightTheme text-white v-btn--density-default v-btn--size-default v-btn--variant-text text-caption font-weight-light"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator=""> View details </span><!----><!----></button></div><!----><!----><span class="v-card__underlay"></span></div><div data-v-4d104170="" class="v-card v-theme--lightTheme bg-pink v-card--density-default v-card--variant-elevated pa-5 flex-grow-1" style-classes="elevation-0 rounded-0"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div data-v-4d104170="" class="v-card-text text-h3 py-7 px-0 mx-auto mt-5 text-truncate text-center"><!----> 150,087</div><div data-v-4d104170="" class="v-card-title text-overline font-weight-regular text-wrap px-6 mt-1 mb-2 text-center">CONTRACTS SIGNED</div><div data-v-4d104170="" class="v-card-actions"><button data-v-4d104170="" type="button" class="v-btn v-btn--slim v-theme--lightTheme text-white v-btn--density-default v-btn--size-default v-btn--variant-text text-caption font-weight-light"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator=""> View details </span><!----><!----></button></div><!----><!----><span class="v-card__underlay"></span></div><div data-v-4d104170="" class="v-card v-theme--lightTheme bg-purple v-card--density-default v-card--variant-elevated pa-5 flex-grow-1" style-classes="elevation-0 rounded-0"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div data-v-4d104170="" class="v-card-text text-h3 py-7 px-0 mx-auto mt-5 text-truncate text-center"><!----> 2,378,433,293,802.836</div><div data-v-4d104170="" class="v-card-title text-overline font-weight-regular text-wrap px-6 mt-1 mb-2 text-center">TOTAL AMOUNT TRANSACTED (KES)</div><div data-v-4d104170="" class="v-card-actions"><button data-v-4d104170="" type="button" class="v-btn v-btn--slim v-theme--lightTheme text-white v-btn--density-default v-btn--size-default v-btn--variant-text text-caption font-weight-light"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator=""> View details </span><!----><!----></button></div><!----><!----><span class="v-card__underlay"></span></div></div><div class="v-card v-theme--lightTheme v-card--density-default v-card--variant-elevated pa-6 mb-8"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div class="v-card-text"><p class="text-subtitle-1 font-weight-medium"> Tenders published over the years</p><!----><x-vue-echarts data-v-d3468afa="" class="echarts echarts"><div _echarts_instance_="ec_1797344558548" style="user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 1088px; height: 400px; padding: 0px; margin: 0px; border-width: 0px;"><canvas data-zr-dom-id="zr_0" width="1088" height="400" style="position: absolute; left: 0px; top: 0px; width: 1088px; height: 400px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class=""></div></div></x-vue-echarts></div><!----><!----><span class="v-card__underlay"></span></div><div class="v-card v-theme--lightTheme v-card--density-default v-card--variant-elevated pa-6 mb-8"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div class="v-card-text"><p class="text-subtitle-1 font-weight-medium"> Contracts signed over the years</p><!----><x-vue-echarts data-v-d3468afa="" class="echarts echarts"><div _echarts_instance_="ec_1797344558551" style="user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 1088px; height: 400px; padding: 0px; margin: 0px; border-width: 0px;"><canvas data-zr-dom-id="zr_0" width="1088" height="400" style="position: absolute; left: 0px; top: 0px; width: 1088px; height: 400px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class=""></div></div></x-vue-echarts></div><!----><!----><span class="v-card__underlay"></span></div><div class="v-card v-theme--lightTheme v-card--density-default v-card--variant-elevated px-6 pt-6 mb-8"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div class="v-card-text"><p class="text-subtitle-1 font-weight-medium mb-4"> Tenders by Procurement Method </p><x-vue-echarts class="echarts h-screen"><div _echarts_instance_="ec_1797344558552" style="user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 1088px; height: 900px; padding: 0px; margin: 0px; border-width: 0px;"><canvas data-zr-dom-id="zr_0" width="1088" height="900" style="position: absolute; left: 0px; top: 0px; width: 1088px; height: 900px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class=""></div></div></x-vue-echarts></div><!----><!----><span class="v-card__underlay"></span></div><div class="v-card v-theme--lightTheme v-card--density-default v-card--variant-elevated px-6 pt-6 mb-8"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div class="v-card-text"><p class="text-subtitle-1 font-weight-medium mb-4"> Contracts by Procurement Method </p><x-vue-echarts class="echarts h-screen"><div _echarts_instance_="ec_1797344558554" style="user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 1088px; height: 900px; padding: 0px; margin: 0px; border-width: 0px;"><canvas data-zr-dom-id="zr_0" width="1088" height="900" style="position: absolute; left: 0px; top: 0px; width: 1088px; height: 900px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class=""></div></div></x-vue-echarts></div><!----><!----><span class="v-card__underlay"></span></div><div class="v-card v-theme--lightTheme v-card--density-default v-card--variant-elevated px-6 pt-6 mb-8"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div class="v-card-text"><p class="text-subtitle-1 font-weight-medium mb-4"> Tenders Published per County </p><div class="v-row"><div class="v-col-sm-6 v-col-12"><x-vue-echarts class="echarts h-700"><div _echarts_instance_="ec_1797344558549" style="user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 532px; height: 650px; padding: 0px; margin: 0px; border-width: 0px;"><canvas data-zr-dom-id="zr_0" width="532" height="650" style="position: absolute; left: 0px; top: 0px; width: 532px; height: 650px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class=""></div></div></x-vue-echarts></div><div class="v-col-sm-6 v-col-12"><x-vue-echarts class="echarts h-700"><div _echarts_instance_="ec_1797344558550" style="user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 532px; height: 650px; padding: 0px; margin: 0px; border-width: 0px;"><canvas data-zr-dom-id="zr_0" width="532" height="650" style="position: absolute; left: 0px; top: 0px; width: 532px; height: 650px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class=""></div></div></x-vue-echarts></div></div></div><!----><!----><span class="v-card__underlay"></span></div><div class="v-row"><div class="v-col-sm-6 v-col-12"><div class="v-card v-theme--lightTheme v-card--density-default v-card--variant-elevated px-6 pt-6"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div class="v-card-text"><p class="text-subtitle-1 font-weight-medium mb-4"> Procuring Entities with the Most Tender Notices </p><x-vue-echarts class="echarts h-screen"><div _echarts_instance_="ec_1797344558555" style="user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 492px; height: 900px; padding: 0px; margin: 0px; border-width: 0px;"><canvas data-zr-dom-id="zr_0" width="492" height="900" style="position: absolute; left: 0px; top: 0px; width: 492px; height: 900px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class=""></div></div></x-vue-echarts></div><!----><!----><span class="v-card__underlay"></span></div></div><div class="v-col-sm-6 v-col-12"><div class="v-card v-theme--lightTheme v-card--density-default v-card--variant-elevated px-6 pt-6"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div class="v-card-text"><p class="text-subtitle-1 font-weight-medium mb-4"> Procuring Entities with the Most Contracts </p><x-vue-echarts class="echarts h-screen"><div _echarts_instance_="ec_1797344558553" style="user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 492px; height: 900px; padding: 0px; margin: 0px; border-width: 0px;"><canvas data-zr-dom-id="zr_0" width="492" height="900" style="position: absolute; left: 0px; top: 0px; width: 492px; height: 900px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class=""></div></div></x-vue-echarts></div><!----><!----><span class="v-card__underlay"></span></div></div></div></div></div><div class="v-responsive v-img v-img--booting v-parallax d-flex h-screen pa-0"><div class="v-responsive__sizer"></div><!----><!----><!----><!----><!----><div class="v-responsive__content"><div class="darken w-100 h-100 pa-0 d-flex flex-column"><div class="pa-4 pa-sm-8 text-white d-flex flex-row"><div class="d-flex flex-column w-100 pt-4 pt-sm-6"><p class="text-h5 text-sm-h3 font-weight-bold text-white mb-2"> AGPO - Access to Government </p><p class="text-h5 text-sm-h3 font-weight-bold text-white mb-6 mb-sm-10"> Procurement Opportunities </p><p class="font-16 font-sm-20 font-weight-medium mb-6 mb-sm-8"> The aim of the AGPO Program is to facilitate the youth, women and persons with<br class="d-none d-sm-block"> disability-owned enterprises to be able to participate in government procurement.<br class="d-none d-sm-block"></p><p class="text-body-2 w-100 w-sm-50 mb-6 mb-sm-8 text-justify"> This will be made possible through the implementation of the Presidential Directive that 30% of government procurement opportunities be set aside specifically for these enterprises. It is affirmative action aimed at empowering youth, women and persons with disability-owned enterprises by giving them more opportunities to do business with Government. </p><div class="d-flex flex-column flex-sm-row w-100 w-sm-50"><a class="v-btn v-theme--lightTheme v-btn--density-default v-btn--size-default v-btn--variant-tonal me-0 me-sm-6 mb-2 mb-sm-0 text-none" href="https://agpo.go.ke/"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator="">Learn more about AGPO</span><!----><!----></a><a class="v-btn v-theme--lightTheme v-btn--density-default v-btn--size-default v-btn--variant-tonal text-none" href="https://agpo.go.ke/pages/tenders"><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator="">View AGPO Tenders</span><!----><!----></a></div></div></div><div class="v-responsive v-img v-img--booting align-self-end mt-8 mt-sm-16" style="width: 200px;"><div class="v-responsive__sizer"></div><!----><!----><!----><!----><!----><!----></div><p class="text-caption mx-4 mb-3 text-white">Designed by Freepik</p></div></div></div><div data-v-58565d6f="" class="bg-grey-lighten-4"><div data-v-58565d6f="" class="v-container v-locale--is-ltr d-flex flex-column py-10"><div data-v-58565d6f="" class="v-row"><div data-v-58565d6f="" class="v-col-sm-6 v-col-12"><div data-v-58565d6f="" class="v-card v-theme--lightTheme v-card--density-default v-card--variant-elevated px-6 pt-6"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div data-v-58565d6f="" class="v-card-text"><p data-v-58565d6f="" class="text-subtitle-1 font-weight-medium"> Distribution of AGPO Tenders By Procuring Entity (%) </p><p data-v-58565d6f="" class="text-caption font-weight-medium mb-3"> As at Dec 15, 2026</p><x-vue-echarts data-v-58565d6f="" class="echarts h-screen"><div _echarts_instance_="ec_1797344558547" style="user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 492px; height: 900px; padding: 0px; margin: 0px; border-width: 0px;"><canvas data-zr-dom-id="zr_0" width="492" height="900" style="position: absolute; left: 0px; top: 0px; width: 492px; height: 900px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class=""></div></div></x-vue-echarts></div><!----><!----><span class="v-card__underlay"></span></div></div><div data-v-58565d6f="" class="v-col-sm-6 v-col-12"><div data-v-58565d6f="" class="v-card v-theme--lightTheme v-card--density-default v-card--variant-elevated px-6 pt-6 mb-4"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div data-v-58565d6f="" class="v-card-text"><p data-v-58565d6f="" class="text-subtitle-1 font-weight-medium"> Total Contracts' Value Vs AGPO (%) </p><p data-v-58565d6f="" class="text-caption font-weight-medium"> As at Dec 15, 2026</p><x-vue-echarts data-v-58565d6f="" class="echarts h-300"><div _echarts_instance_="ec_1797344558546" style="user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 492px; height: 300px; padding: 0px; margin: 0px; border-width: 0px;"><canvas data-zr-dom-id="zr_0" width="492" height="300" style="position: absolute; left: 0px; top: 0px; width: 492px; height: 300px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class=""></div></div></x-vue-echarts></div><!----><!----><span class="v-card__underlay"></span></div><div data-v-58565d6f="" class="v-card v-theme--lightTheme v-card--density-default v-card--variant-elevated px-6 pt-6"><!----><div class="v-card__loader"><div class="v-progress-linear v-theme--lightTheme v-locale--is-ltr" role="progressbar" aria-hidden="true" aria-valuemin="0" aria-valuemax="100" style="top: 0px; height: 0px; --v-progress-linear-height: 2px; left: 50%; transform: translateX(-50%);"><!----><div class="v-progress-linear__background" style="width: 100%;"></div><div class="v-progress-linear__indeterminate"><div class="v-progress-linear__indeterminate long"></div><div class="v-progress-linear__indeterminate short"></div></div><!----></div></div><!----><!----><div data-v-58565d6f="" class="v-card-text"><p data-v-58565d6f="" class="text-subtitle-1 font-weight-medium"> Distribution within AGPO Groups (%) </p><p data-v-58565d6f="" class="text-caption font-weight-medium"> As at Dec 15, 2026</p><x-vue-echarts data-v-58565d6f="" class="echarts h-300"><div _echarts_instance_="ec_1797344558545" style="user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); position: relative;"><div style="position: relative; width: 492px; height: 300px; padding: 0px; margin: 0px; border-width: 0px;"><canvas data-zr-dom-id="zr_0" width="492" height="300" style="position: absolute; left: 0px; top: 0px; width: 492px; height: 300px; user-select: none; -webkit-tap-highlight-color: rgba(0, 0, 0, 0); padding: 0px; margin: 0px; border-width: 0px;"></canvas></div><div class=""></div></div></x-vue-echarts></div><!----><!----><span class="v-card__underlay"></span></div></div></div></div></div><div data-v-86749899="" class="bg-grey-lighten-5"><div data-v-86749899="" class="w-100 bg-indigo-lighten-2" style="height: 12dvh;"></div><div data-v-86749899="" class="v-container v-locale--is-ltr px-10 py-16 text-subtitle-2 g-indigo-lighten-2"><div data-v-86749899="" class="v-row justify-center"><div data-v-86749899="" class="v-col-sm-3 v-col-12 d-flex flex-column align-center"><div data-v-86749899="" class="v-responsive v-img v-img--booting" style="height: 100px; width: 180px;"><div class="v-responsive__sizer"></div><!----><!----><!----><!----><!----><!----></div><div data-v-86749899="" class="v-responsive v-img v-img--booting" style="height: 100px; width: 180px;"><div class="v-responsive__sizer"></div><!----><!----><!----><!----><!----><!----></div></div><div data-v-86749899="" class="v-col-sm-3 v-col-12"><p data-v-86749899="" class="text-h6 mb-2">Related Websites</p><hr data-v-86749899="" class="v-divider v-theme--lightTheme border-opacity-25 mb-4" aria-orientation="horizontal" role="separator"><div data-v-86749899="" class="d-flex flex-column"><a data-v-86749899="" href="https://www.treasury.go.ke" class="mb-3">Treasury</a><a data-v-86749899="" href="https://ppra.go.ke/" class="mb-3">Public Procurement Regulatory Authority</a><a data-v-86749899="" href="https://brs.go.ke/" class="mb-3">Business Registration Service</a><a data-v-86749899="" href="https://www.ifmis.go.ke/" class="mb-3">IFMIS</a><a data-v-86749899="" href="https://agpo.go.ke/" class="mb-3">AGPO</a><a data-v-86749899="" href="https://www.kra.go.ke/" class="mb-3">Kenya Revenue Authority</a></div></div><div data-v-86749899="" class="v-col-sm-3 v-col-12"><p data-v-86749899="" class="text-h6 mb-2">Quick Links</p><hr data-v-86749899="" class="v-divider v-theme--lightTheme border-opacity-25 mb-4" aria-orientation="horizontal" role="separator"><div data-v-86749899="" class="d-flex flex-column"><a data-v-86749899="" href="" class="mb-3">Works Tenders</a><a data-v-86749899="" href="" class="mb-3">Goods Tenders</a><a data-v-86749899="" href="" class="mb-3">AGPO Tenders</a><a data-v-86749899="" href="" class="mb-3">Consultancy Service Tenders</a><a data-v-86749899="" href="" class="mb-3">Non-Consultancy Service Tenders</a></div></div><div data-v-86749899="" class="v-col-sm-3 v-col-12"><p data-v-86749899="" class="text-h6 mb-2">Contact Us</p><hr data-v-86749899="" class="v-divider v-theme--lightTheme border-opacity-25 mb-4" aria-orientation="horizontal" role="separator"><div data-v-86749899="" class="d-flex flex-column text-body-2"><p data-v-86749899="" class="text-primary text-caption text-uppercase font-weight-bold mb-1 col-primary"> Email </p><p data-v-86749899="" class="mb-4">admin@tenders.go.ke</p><p data-v-86749899="" class="text-primary text-caption text-uppercase font-weight-bold mb-1"> Address </p><p data-v-86749899="" class="mb-4">P.O BOX 58535-00200, Nairobi, Kenya</p><p data-v-86749899="" class="text-primary text-caption text-uppercase font-weight-bold mb-1"> Call </p><p data-v-86749899="" class="mb-1">Telephone: +254-020-3244000</p><p data-v-86749899="" class="mb-4">Alt: +254-020-2213106</p></div></div></div><div data-v-86749899="" class="v-row"><div data-v-86749899="" class="v-col-sm-12 v-col-12"><hr data-v-86749899="" class="v-divider v-theme--lightTheme border-opacity-25" aria-orientation="horizontal" role="separator"></div></div><div data-v-86749899="" class="v-row d-flex flex-row align-center"><div data-v-86749899="" class="v-col-sm-12 v-col-12 d-flex flex-row justify-center ml-auto"><a data-v-86749899="" href="" class="me-6">Privacy Policy</a><a data-v-86749899="" href="">Disclaimer</a></div><div data-v-86749899="" class="v-spacer"></div></div></div></div></div></div><a class="v-btn v-btn--elevated v-theme--lightTheme v-btn--density-default v-btn--size-default v-btn--variant-elevated help-widget" href="https://tenders.go.ke/helpdesk/" fab=""><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!----><span class="v-btn__content" data-no-activator=""><div class="help-content"><i class="mdi-help-circle-outline mdi v-icon notranslate v-theme--lightTheme v-icon--size-default" aria-hidden="true"></i><span class="help-text">Help</span></div></span><!----><!----></a></main><div class="d-flex justify-center items-center"><footer class="v-footer v-theme--lightTheme bg-primary w-100 pa-4" style="height: auto;"><div class="text-subtitle-2 text-white text-center mx-auto"> Public Procurement Information Portal © 2026 All Rights Reserved <span class="mx-2">|</span> Powered by <a href="https://ilabafrica.strathmore.edu/" target="_blank" rel="noopener" class="text-white font-weight-medium"> @iLabAfrica, Strathmore </a></div></footer></div></div></div></div>
+    
+    <link rel="preload" as="style" href="https://tenders.go.ke/build/assets/app-89178be1.css"><link rel="modulepreload" href="https://tenders.go.ke/build/assets/app-3450bb5c.js"><link rel="stylesheet" href="https://tenders.go.ke/build/assets/app-89178be1.css"><script type="module" src="https://tenders.go.ke/build/assets/app-3450bb5c.js"></script>
+</body></html>

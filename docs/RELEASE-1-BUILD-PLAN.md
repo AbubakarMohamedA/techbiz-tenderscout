@@ -18,7 +18,7 @@ These dates are targets worked back from that limit, not estimates. Nobody has m
 | Stage | Done by | FRs, in order | Result |
 |---|---|---|---|
 | 1. Base | 17 Dec | FR-001, FR-002, FR-003, FR-075, FR-004, FR-007 | Skeleton, database, storage, test fixtures, audit log, scheduler |
-| 2. Two tracks | 20 Dec | **Documents:** FR-005, FR-006, FR-019, FR-071, FR-072, FR-073. **Portals:** FR-008, FR-009, FR-011, FR-013, FR-014, FR-015, FR-017 | Reads real packs; finds tenders on both portals |
+| 2. Two tracks | 20 Dec | **Documents:** FR-005, FR-006, FR-019, FR-071, FR-072, FR-073. **Portals:** FR-008, FR-009, FR-011 (now e-GP manual intake, blueprint §3.1.1), FR-013, FR-014, FR-015, FR-017 | Reads real packs; finds tenders on both portals |
 | 3. Understanding | 23 Dec | FR-020, FR-021, FR-074, FR-022, FR-024, FR-025, FR-026, FR-028, FR-029 | Requirements, method, work type, how to submit, verdict |
 | 4. Output | 26 Dec | FR-027, FR-030, FR-031, FR-032, FR-043, FR-044, FR-047, FR-048, FR-049 | Email, board, Telegram alerts, staging server |
 | 5. Pilot | 27–31 Dec | Five staging nights; then, in order: FR-016, FR-045, FR-034, FR-035, FR-033 | Fixes, catch-up runs, reminders, first-night mode |
@@ -34,7 +34,7 @@ Code cannot replace these, and several block a stage.
 | # | Needed | Blocks | By |
 |---|---|---|---|
 | 1 | Read and file both portals' terms of use (blueprint rule R6) | Any live portal access | 16 Dec |
-| 2 | Save five live e-GP notice pages, and look up the real category of the nine goods-type sample tenders (T06, T07, T09, T10, T11, T15, T16, T19, T21) | FR-011, FR-013 | 17 Dec |
+| 2 | By hand in your own browser (blueprint §3.1.1), save five live e-GP notice pages, and look up the real category of the nine goods-type sample tenders (T06, T07, T09, T10, T11, T15, T16, T19, T21) | FR-011, FR-013 | 17 Dec |
 | 3 | Check the 21 analyses, starting with T21, T12, T08, T04 (blueprint §8.3.3) | Passing A2, A5, A13, A31 | First four by 20 Dec |
 | 4 | Create the staging Telegram bot, the test mailbox and the staging server | FR-032, FR-043, FR-049 | 22 Dec |
 | 5 | Fill in the Compliance Register (yes/no, dates, figures) and staff role profiles | Correct verdicts and scores | 26 Dec |
@@ -53,3 +53,8 @@ Start ICT Authority accreditation and ODPC registration now if we do not hold th
 - One FR at a time per person or session, tests first (README §4). Finish with `tools/fr_commit.sh`.
 - In stage 2 the two tracks can run side by side. Only one track may change the database schema at a time.
 - Run `python3 tools/progress.py` each evening and compare it with the table above.
+
+
+## Change on 15 December 2026: e-GP
+
+e-GP's terms forbid automated access (blueprint §3.1.1). Release 1 reads PPIP automatically and takes e-GP tenders by **manual intake**: a person downloads them each working day and gives them to the bot. FR-012 and the e-GP light history wait for the National Treasury's answer.
