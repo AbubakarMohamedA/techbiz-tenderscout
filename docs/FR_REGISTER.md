@@ -1,6 +1,6 @@
 # TenderScout — Functional Requirements Register
 
-Source of truth for build progress. Rules: blueprint §19.4 and Appendix J. Run `python tools/progress.py` for the percentage done. FRs are listed in build order; FR-071 to FR-075 and FR-079 were added on 15 December 2026 and sit where they must be built.
+Source of truth for build progress. Rules: blueprint §19.4 and Appendix J. Run `python tools/progress.py` for the percentage done. FRs are listed in build order; FR-071 to FR-075, FR-079 and FR-080 were added on 15 December 2026 and sit where they must be built.
 
 | FR | Title | Release | Depends on | Go-live check | Checklist items |
 |---|---|---|---|---|---|
@@ -15,8 +15,9 @@ Source of truth for build progress. Rules: blueprint §19.4 and Appendix J. Run 
 | FR-008 | Browser engine: pacing, stop conditions, network capture | R1 | FR-007, FR-003 | — | 12 |
 | FR-009 | PPIP adapter: active tenders, details and documents | R1 | FR-008 | A1, A3, A4 | 11 |
 | FR-010 | PPIP contracts and OCDS loader (from 1 July 2025) | R1 | FR-009 | — | 10 |
-| FR-011 | e-GP adapter: active list, notice and downloads | R1 | FR-008 | A1, A3, A4 | 12 |
-| FR-012 | e-GP closed, terminated, opening reports and contracts | R1 | FR-011 | — | 10 |
+| FR-011 | e-GP adapter: active list, notice and downloads | R1 | FR-008 | A1, A3, A4 | 15 |
+| FR-012 | e-GP closed, terminated, opening reports and contracts | R1 | FR-011 | — | 11 |
+| FR-080 | e-GP manual intake (fallback) | R1 | FR-002, FR-003 | — | 11 |
 | FR-013 | Category gate with registration-call exception | R1 | FR-009, FR-011 | — | 12 |
 | FR-014 | Cross-portal de-duplication | R1 | FR-013 | — | 10 |
 | FR-015 | Read-once ledger and change detection | R1 | FR-014 | — | 11 |
@@ -388,6 +389,7 @@ Pages through the Active tab by clicking, captures `get-ten-tab-tender-details` 
 
 
 *Scope change approved 15 December 2026 (blueprint v3.0): the notice page is the main source of the closing date; 7 of 15 sample packs never state it.*
+*Scope change approved 15 December 2026 (blueprint 3.3–3.5, §3.1.1): e-GP's conditions for our organisation: visible Chromium (never headless), browsing like a normal guest user, switched on once the call note is filed.*
 
 *Tests to write first (TDD):*
 
@@ -396,6 +398,9 @@ Pages through the Active tab by clicking, captures `get-ten-tab-tender-details` 
 - [ ] Test: Hash-token URLs are never built by hand (only reached by clicking)
 - [ ] Test: Notice saved as PDF; download handler stores each file once
 - [ ] Test: Closing, opening and clarification dates, category and method are stored with the notice page as their source; a notice with no closing date is flagged, never dropped
+- [ ] Test: The e-GP browser context is never headless (a headless setting is refused at start-up)
+- [ ] Test: Pages are reached only by clicking from the list, at 3–8 s pacing, with the stock Chromium user agent and no login
+- [ ] Test: The adapter refuses to run while the e-GP permission setting is off, and stops the portal for the run on a block, CAPTCHA or login wall
 
 *Definition of done:*
 
@@ -416,11 +421,15 @@ Pages through the Active tab by clicking, captures `get-ten-tab-tender-details` 
 Reads Closed, Terminated and Opened Bid(s) tabs and the Contracts list back to 1 July 2025; parses opening reports.
 
 
+*Scope change approved 15 December 2026 (blueprint 3.3, §3.1.1): same browser conditions as FR-011.*
+
+
 *Tests to write first (TDD):*
 
 - [ ] Test: Opening report fixture parses bids received, supplier names and prices; masked emails are not stored
 - [ ] Test: Terminated tenders we track are marked CANCELLED
 - [ ] Test: List crawl stops at the first page older than `TRAINING_START_DATE`
+- [ ] Test: Uses FR-011's visible browser session and pacing; never a second browser for e-GP
 
 *Definition of done:*
 
@@ -431,6 +440,34 @@ Reads Closed, Terminated and Opened Bid(s) tabs and the Contracts list back to 1
 - [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
 - [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
 - [ ] **Commit:** local commit `FR-012: <title>` with this FR's checklist ticked and status set to DONE
+
+##### FR-080: e-GP manual intake (fallback)
+
+
+**Status:** TODO · **Release:** R1 · **Blueprint:** §3.1.1 · **Depends on:** FR-002, FR-003 · **Go-live check:** —
+
+
+A person's downloaded e-GP files and the tender reference come in by Telegram command or an upload folder and join the normal pipeline. Used whenever the e-GP adapter is switched off.
+
+
+*Scope change approved 15 December 2026 (blueprint 3.2 and 3.3, §3.1.1).*
+
+*Tests to write first (TDD):*
+
+- [ ] Test: Files with a tender reference are stored once by hash and create or update the tender with portal `egp` and source `manual`
+- [ ] Test: Intake without a tender reference is refused with a clear message
+- [ ] Test: The tender email and Deadline Board show the tender as added by hand
+- [ ] Test: Intake never opens egpkenya.go.ke
+
+*Definition of done:*
+
+- [ ] **Red:** all tests above written first and failing for the right reason
+- [ ] **Green:** minimum implementation makes every test above pass
+- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [ ] **Commit:** local commit `FR-080: <title>` with this FR's checklist ticked and status set to DONE
 
 ##### FR-013: Category gate with registration-call exception
 
