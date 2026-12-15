@@ -20,7 +20,7 @@ The result of each check in blueprint §19.2. Every check starts as **NOT RUN**.
 | A8 | Telegram commands working; bot answers only the owner | FR-043 | R1 | NOT RUN | | |
 | A9 | Historical readiness (§15.6) | FR-023 | R1 | NOT RUN | | |
 | A10 | Tenders published by 23:59 are notified by the end of the following night's run | FR-032 | R1 | NOT RUN | | |
-| A11 | Audit log complete for a sample of 10 tenders | FR-004 | R1 | NOT RUN | | |
+| A11 | Audit log complete for a sample of 10 tenders | FR-004 | R1 | PENDING | 2026-12-15 | Audit log built (FR-004): writer, register changes, history by tender. Waits for ten processed tenders, so for the FRs that crawl, download, extract, decide and send to record their actions (from FR-009 on) |
 | A12 | Backup restore tested | FR-049 | R1 | NOT RUN | | |
 | A13 | Citation coverage: every requirement and every number in the draft has a source | FR-075, FR-072, FR-020, FR-054 | R1/R2 | PENDING | 2026-12-15 | Harness built (FR-075) for extracted requirements. Waits for FR-020, FR-072, the draft (FR-054) and a person's check of the 21 fixtures (0 of 21 done) |
 | A14 | Citation accuracy on a manual spot-check of 50 citations (right document, page and clause) | FR-054 | R2 | NOT RUN | | |

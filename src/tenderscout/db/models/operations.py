@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from django.db import models
 
+from tenderscout.db.append_only import AppendOnly
 from tenderscout.db.choices import LLM_TASK_STATUSES, check_in, unique
 from tenderscout.db.models._columns import (
     Row,
@@ -79,7 +80,9 @@ class CrawlRun(Row):
         db_table = "crawl_run"
 
 
-class AuditLog(Row):
+class AuditLog(AppendOnly, Row):
+    """Who did what, to what and when (§16). Written by tenderscout.audit; append-only."""
+
     at = timestamptz(now=True)
     actor = text()
     action = text()

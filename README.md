@@ -92,7 +92,12 @@ Never use production credentials on your machine.
    `echo 'GOLDEN_SOURCE_DIR ?= /path/to/tender/work' > local.mk` (git-ignored; the folder holds
    `<TID>/text/*.txt`; the default is `data/golden-sources`). Without it `make check` fails, because
    the citations cannot be checked. `GOLDEN_SOURCE_DIR=none` skips that one test on purpose (CI has
-   no copy). To run `pytest` directly, export the variable. Later FRs add
+   no copy). To run `pytest` directly, export the variable.
+   State after FR-004: code that crawls, downloads, extracts, decides or sends calls
+   `tenderscout.audit.record()` once per action, with `tender_id` when a tender is concerned.
+   Register rows (compliance, staff, registrations) are saved with `save_register_row()`, which
+   records old → new. `audit_log` rows cannot be changed or deleted through the models (ADR 0010);
+   keep secrets and contact details out of `details`. Later FRs add
    their own setup steps here: Redis in a container, `playwright install chromium`
    (crawler FRs). `PYTHON=/path/to/python3.14 make check` picks another
    interpreter for the first `.venv`.

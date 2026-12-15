@@ -7,6 +7,10 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-004: audit log. `tenderscout.audit.record()` writes one `audit_log` row per action (crawl,
+  download, extraction, decision, register change, message); `save_register_row()` saves a register
+  row and records old → new; `tender_history()` returns a tender's rows in time order. The rows are
+  append-only through the models. ADR 0010.
 - FR-075: golden fixtures and evaluation harness. `tests/golden/` holds the expected results of the 21
   analysed tenders, without contact details, with a schema, the hashes of the source texts, the
   numbers a person must check and the seven held-back tenders. `tenderscout.evaluation` checks the
