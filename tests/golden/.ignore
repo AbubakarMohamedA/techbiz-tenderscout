@@ -1,0 +1,10 @@
+# ripgrep skips what this file lists, so a code search does not show held-back tenders by accident
+# (blueprint 8.3.3, ADR 0009). tests/evaluation checks that it matches split.json.
+/T03/
+/T05/
+/T10/
+/T12/
+/T14/
+/T18/
+/T21/
+/numbers_to_check.json
