@@ -3,7 +3,7 @@
 #   docker compose -f docker/compose.dev.yml up -d      start
 #   docker compose -f docker/compose.dev.yml down       stop (add -v to delete the data)
 # Bound to 127.0.0.1 only; trust authentication, so no password exists to leak. Never use these
-# settings on a server. Redis and MinIO join this file with the FRs that need them.
+# settings on a server. Redis: tools/dev-redis.sh starts the same one with podman (ADR 0011).
 name: tenderscout-dev
 services:
   postgres:
@@ -22,5 +22,11 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+  redis:
+    image: public.ecr.aws/docker/library/redis:8.12.2-alpine
+    container_name: tenderscout-redis
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:6390:6379"
 volumes:
   tenderscout-pg-data:

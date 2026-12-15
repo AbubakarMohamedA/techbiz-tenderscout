@@ -97,10 +97,21 @@ Never use production credentials on your machine.
    `tenderscout.audit.record()` once per action, with `tender_id` when a tender is concerned.
    Register rows (compliance, staff, registrations) are saved with `save_register_row()`, which
    records old → new. `audit_log` rows cannot be changed or deleted through the models (ADR 0010);
-   keep secrets and contact details out of `details`. Later FRs add
-   their own setup steps here: Redis in a container, `playwright install chromium`
-   (crawler FRs). `PYTHON=/path/to/python3.14 make check` picks another
-   interpreter for the first `.venv`.
+   keep secrets and contact details out of `details`.
+   State after FR-007: Celery runs the daily schedule of `config/settings.yaml` (ADR 0011). Queue and
+   run locks use Redis in the podman container `tenderscout-redis` on `127.0.0.1:6390`
+   (`tools/dev-redis.sh start|stop|rm|status`, `make redis`, started by `make check`). The tests use
+   its database 15 and empty it; `TEST_REDIS_URL` points them elsewhere. To run the jobs locally:
+   ```bash
+   export DJANGO_SETTINGS_MODULE=config.settings.dev; mkdir -p build
+   .venv/bin/celery --workdir src -A config worker -Q crawl,celery -c 1
+   .venv/bin/celery --workdir src -A config beat -s "$PWD/build/celerybeat-schedule"   # one only
+   ```
+   Crawling code runs inside `scheduling.runs.portal_run()` and calls `run.progress()` after every
+   page: that saves the counters and keeps the portal's lock. Until the crawlers exist (FR-009,
+   FR-011) the scheduled crawls only record `SKIPPED` runs.
+   Later FRs add their own setup steps here: `playwright install chromium` (crawler FRs).
+   `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).
 
 ### 3.1 `make check` (created in FR-001)

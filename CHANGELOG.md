@@ -7,6 +7,12 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-007: scheduler, run locks and run records. Celery with Redis; the Beat schedule comes from
+  `config/settings.yaml` and `MAIN_RUN_CRON`, in Africa/Nairobi time. `portal_run()` allows one run per
+  portal at a time (Redis lock, 30-minute TTL, renewed while the run works) and records start, finish,
+  status and counters in `crawl_run`. The scheduled tasks are placeholders: crawls record `SKIPPED`.
+  Broker certificates are checked over TLS. Local Redis: `tools/dev-redis.sh`, `make redis`, started by
+  `make check`; CI service. New dependencies `celery` and, for mypy, `celery-types`. ADR 0011.
 - FR-004: audit log. `tenderscout.audit.record()` writes one `audit_log` row per action (crawl,
   download, extraction, decision, register change, message); `save_register_row()` saves a register
   row and records old → new; `tender_history()` returns a tender's rows in time order. The rows are

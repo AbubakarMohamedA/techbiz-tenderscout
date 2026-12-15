@@ -10,6 +10,7 @@ are on the reviewed public list. Logging is JSON to stdout with redaction.
 from __future__ import annotations
 
 import os
+import ssl
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +20,7 @@ from common.app_config import AppConfig, load_app_config
 from common.config_types import EnvSettings
 from common.database_url import parse_database_url
 from common.env import load_env_settings
+from tenderscout.scheduling.schedules import beat_schedule
 
 SRC_DIR = Path(__file__).resolve().parents[2]
 REPO_DIR = SRC_DIR.parent
@@ -103,6 +105,29 @@ LANGUAGE_CODE = "en"
 USE_I18N = True
 USE_TZ = True
 TIME_ZONE = _env.tz
+
+# Job queue, scheduler and run locks (FR-007, ADR 0011). REDIS_URL is required on the servers;
+# without it (dev) they use the local Redis of tools/dev-redis.sh.
+QUEUE_REDIS_URL = _env.redis_url or "redis://127.0.0.1:6390/0"
+CELERY_BROKER_URL = QUEUE_REDIS_URL
+if QUEUE_REDIS_URL.startswith("rediss://"):
+    # Celery's Redis transport does not check the certificate unless told to.
+    CELERY_BROKER_USE_SSL = {
+        "ssl_cert_reqs": ssl.CERT_REQUIRED,
+        "ssl_check_hostname": True,
+    }
+CELERY_TIMEZONE = TIME_ZONE
+CELERY_BEAT_SCHEDULE = beat_schedule(
+    _env.pipeline.main_run_cron, TENDERSCOUT_CONFIG.settings.schedule
+)
+# A job missed by more than an hour, because Beat was down, is not started late.
+CELERY_BEAT_CRON_STARTING_DEADLINE = 60 * 60
+CELERY_TASK_ROUTES = {"crawl.*": {"queue": "crawl"}}
+CELERY_TASK_IGNORE_RESULT = True
+CELERY_RESULT_EXPIRES = None  # no results are stored, so Beat adds no clean-up job
+CELERY_WORKER_PREFETCH_MULTIPLIER = 1
+# A job may wait for a long crawl; Redis must not hand it to a second worker meanwhile.
+CELERY_BROKER_TRANSPORT_OPTIONS = {"visibility_timeout": 12 * 60 * 60}
 
 STATIC_URL = "/static/"
 STATIC_ROOT = REPO_DIR / "build" / "static"

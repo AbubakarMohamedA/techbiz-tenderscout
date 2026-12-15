@@ -31,6 +31,10 @@ jobs:
         options: >-
           --health-cmd "pg_isready -h 127.0.0.1 -U tenderscout -d tenderscout"
           --health-interval 2s --health-timeout 3s --health-retries 30
+      # The job queue and run locks (ADR 0011), the same image and port as tools/dev-redis.sh.
+      redis:
+        image: public.ecr.aws/docker/library/redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+        ports: ['127.0.0.1:6390:6379']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }

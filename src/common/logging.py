@@ -52,6 +52,8 @@ ALLOWED_FIELDS = frozenset(
         "driver",
         "version",
         "problems",
+        "portal",
+        "mode",
     }
 )
 

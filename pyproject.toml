@@ -12,7 +12,8 @@ dependencies = [
   "django==6.1.4",                 # web framework, admin, login, migrations (blueprint §5.3)
   "djangorestframework==3.18.3",   # admin API (blueprint §5.3, §6.9)
   "psycopg[binary]==3.3.10",       # PostgreSQL driver
-  "redis==8.2.0",                  # shared rate-limit cache; later the Celery broker
+  "redis==8.2.0",                  # shared rate-limit cache, Celery broker, run locks (FR-007)
+  "celery==5.7.0",                 # job queue and scheduler (blueprint §5.3, FR-007)
   "gunicorn==27.0.1",              # WSGI server
   "pydantic==2.14.4",              # typed config/*.yaml models (blueprint §5.3)
   "pyyaml==6.0.5",                 # reads config/*.yaml (safe_load only)
@@ -33,6 +34,7 @@ dev = [
   "pip-audit==2.10.1",
   "moto[s3]==5.2.7",               # in-process S3 fake for unit tests (FR-003)
   "types-boto3[s3]==1.44.23",      # boto3 type stubs for mypy
+  "celery-types==0.26.0",          # Celery type stubs for mypy (FR-007)
   "types-jsonschema==4.26.0.20261006",  # jsonschema type stubs for mypy
 ]
 

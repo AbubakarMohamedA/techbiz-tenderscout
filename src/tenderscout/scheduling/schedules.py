@@ -1,0 +1,73 @@
+"""The daily schedule (§8.1) as Celery Beat entries.
+
+Times are cron expressions from config/settings.yaml and MAIN_RUN_CRON, already checked at
+start-up (common.cron), in the time zone of the settings: Africa/Nairobi.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from celery.schedules import crontab
+
+from common.app_config_models import Schedule
+
+# A job still waiting in the queue after this long is dropped: after an outage the worker must
+# not run every missed night at once. Long enough for a catch-up to wait for a slow main run.
+EXPIRES_S = 4 * 60 * 60
+
+
+def _values(field: str, low: int, high: int) -> str | list[int]:
+    """The numbers a cron field stands for; `*` stays as it is."""
+    if field == "*":
+        return field
+    values: set[int] = set()
+    for part in field.split(","):
+        span, _, step = part.partition("/")
+        first, _, last = span.partition("-")
+        if first == "*":
+            first, last = str(low), str(high)
+        elif not last:
+            last = str(high) if step else first  # "5/20" is from 5 on, every 20
+        values.update(range(int(first), int(last) + 1, int(step or 1)))
+    return sorted(values)
+
+
+def crontab_of(expression: str) -> crontab:
+    """Every form common.cron accepts, also those Celery would refuse: 7 for Sunday, `5/20`."""
+    minute, hour, day, month, weekday = expression.split()
+    weekdays = _values(weekday, 0, 6)
+    if isinstance(weekdays, list):
+        weekdays = sorted({number % 7 for number in weekdays})
+    return crontab(
+        minute=_values(minute, 0, 59),
+        hour=_values(hour, 0, 23),
+        day_of_month=_values(day, 1, 31),
+        month_of_year=_values(month, 1, 12),
+        day_of_week=weekdays,
+    )
+
+
+def beat_schedule(main_run_cron: str, schedule: Schedule) -> dict[str, dict[str, Any]]:
+    """The CELERY_BEAT_SCHEDULE setting: one entry per job and time of §8.1."""
+    jobs = [
+        ("portfolio-reindex", "process.portfolio_reindex", schedule.portfolio_reindex),
+        ("main-run", "crawl.main_run", main_run_cron),
+        ("history", "crawl.history", schedule.history),
+        ("reminders", "notify.reminders", schedule.reminders),
+        ("weekly-digest", "notify.weekly_digest", schedule.weekly_digest),
+    ]
+    jobs += [
+        (f"catch-up-{number}", "crawl.catch_up", cron)
+        for number, cron in enumerate(schedule.catch_up, start=1)
+    ]
+    if schedule.midday_check.enabled:
+        jobs.append(("midday-check", "crawl.midday_check", schedule.midday_check.cron))
+    return {
+        name: {
+            "task": task,
+            "schedule": crontab_of(cron),
+            "options": {"expires": EXPIRES_S},
+        }
+        for name, task, cron in jobs
+    }

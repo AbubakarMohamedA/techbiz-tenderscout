@@ -5,6 +5,7 @@
 #   make live      live checks against real services; run deliberately, never in CI
 #   make verify    every local gate: check plus the deploy check, config guards and pip-audit
 #   make db        start the local PostgreSQL 16 with pgvector for dev and tests (tools/dev-db.sh)
+#   make redis     start the local Redis for the job queue and run locks (tools/dev-redis.sh)
 # The first target run creates .venv with Python 3.14 (PYTHON overrides the interpreter) and installs
 # the hashed dev lockfile; it reinstalls whenever requirements-dev.txt changes.
 
@@ -22,13 +23,14 @@ BIN := $(VENV)/bin
 STAMP := $(VENV)/.installed
 PYTEST_COV := --cov=src --cov-report=term-missing --cov-fail-under=85
 
-.PHONY: check quality evaluate golden-import live verify venv db
+.PHONY: check quality evaluate golden-import live verify venv db redis
 
 check: $(STAMP)
 	$(BIN)/ruff check .
 	$(BIN)/ruff format --check .
 	$(BIN)/mypy
 	tools/dev-db.sh start
+	tools/dev-redis.sh start
 	$(BIN)/pytest $(PYTEST_COV) -m "not live and not quality"
 
 # Exit code 5 means "no tests collected": until the evaluation set and live checks exist, that is a pass.
@@ -53,6 +55,9 @@ venv: $(STAMP)
 
 db:
 	tools/dev-db.sh start
+
+redis:
+	tools/dev-redis.sh start
 
 $(STAMP): requirements-dev.txt
 	test -x $(BIN)/python || $(PYTHON) -m venv $(VENV)

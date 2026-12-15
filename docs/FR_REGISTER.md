@@ -285,7 +285,7 @@ Local embedding model (e.g. `BAAI/bge-m3`) via `sentence-transformers`, batch em
 ##### FR-007: Scheduler, run locks and run records
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §6.1, §8.1 · **Depends on:** FR-002 · **Go-live check:** —
+**Status:** DONE · **Release:** R1 · **Blueprint:** §6.1, §8.1 · **Depends on:** FR-002 · **Go-live check:** —
 
 
 Celery Beat schedules in Africa/Nairobi (00:00 main run, 02:00/04:00 catch-up, 07:00 reminders…), Redis lock per portal, `crawl_run` records.
@@ -293,19 +293,21 @@ Celery Beat schedules in Africa/Nairobi (00:00 main run, 02:00/04:00 catch-up, 0
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Schedules resolve to the right UTC times for Africa/Nairobi
-- [ ] Test: A second run for the same portal is refused while one holds the lock; lock expires after TTL
-- [ ] Test: `crawl_run` records start, finish, status and counters
+- [x] Test: Schedules resolve to the right UTC times for Africa/Nairobi
+- [x] Test: A second run for the same portal is refused while one holds the lock; lock expires after TTL
+- [x] Test: `crawl_run` records start, finish, status and counters
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-007: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-007: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance: n/a (no go-live check listed for FR-007). Decisions: ADR 0011.*
 
 ##### FR-008: Browser engine: pacing, stop conditions, network capture
 
