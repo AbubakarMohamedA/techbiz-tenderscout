@@ -1,5 +1,6 @@
-"""The scheduled tasks. Crawling belongs to later FRs: until then a crawl task records one run
-per portal as SKIPPED, never as a success, and the other jobs only write a log line."""
+"""The scheduled tasks. A crawl with no crawler yet records its run as SKIPPED, never as a
+success, and the jobs of later FRs only write a log line. PPIP's main run reads the portal
+(FR-009): here it is replaced, as no test opens a portal."""
 
 from __future__ import annotations
 
@@ -11,6 +12,7 @@ from django.conf import settings
 from django.test import override_settings
 
 from tenderscout.db.models import CrawlRun
+from tenderscout.portals.ppip import adapter as ppip
 from tenderscout.scheduling.locks import PortalLock
 from tenderscout.scheduling.runs import PortalRun
 from tenderscout.tasks import crawl, notify, process
@@ -22,6 +24,14 @@ pytestmark = [
 ]
 
 
+@pytest.fixture(autouse=True)
+def ppip_is_not_opened(monkeypatch: pytest.MonkeyPatch) -> None:
+    def read_nothing(run: PortalRun) -> bool:
+        return True
+
+    monkeypatch.setattr(ppip, "read_active", read_nothing)
+
+
 def _runs() -> list[tuple[str | None, str | None, str | None]]:
     rows = CrawlRun.objects.order_by("id")
     return [(r.portal, r.mode, r.status) for r in rows]
@@ -29,8 +39,8 @@ def _runs() -> list[tuple[str | None, str | None, str | None]]:
 
 def test_the_main_run_takes_ppip_first_then_egp() -> None:
     crawl.main_run.apply(throw=True)
-    assert _runs() == [("PPIP", "MAIN", "SKIPPED"), ("EGP", "MAIN", "SKIPPED")]
-    for row in CrawlRun.objects.all():
+    assert _runs() == [("PPIP", "MAIN", "SUCCEEDED"), ("EGP", "MAIN", "SKIPPED")]
+    for row in CrawlRun.objects.filter(portal="EGP"):
         assert row.finished_at is not None
         assert "not built" in (row.notes or "")
 
@@ -46,7 +56,7 @@ def test_the_switched_off_egp_adapter_is_not_run() -> None:
     off = dataclasses.replace(env.crawl, egp_enabled=False)
     with override_settings(TENDERSCOUT_ENV=dataclasses.replace(env, crawl=off)):
         crawl.main_run.apply(throw=True)
-    assert _runs() == [("PPIP", "MAIN", "SKIPPED")]
+    assert _runs() == [("PPIP", "MAIN", "SUCCEEDED")]
 
 
 def test_a_busy_portal_is_left_alone_and_the_other_still_runs() -> None:

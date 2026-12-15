@@ -30,3 +30,6 @@ PASSWORD_HASHERS = [
 # The local Redis (tools/dev-redis.sh), in a database of its own: the tests empty it.
 QUEUE_REDIS_URL = os.environ.get("TEST_REDIS_URL", "redis://127.0.0.1:6390/15")
 CELERY_BROKER_URL = QUEUE_REDIS_URL
+
+# No test opens a portal: the browser engine refuses any address but this machine's.
+PORTALS_LOOPBACK_ONLY = True

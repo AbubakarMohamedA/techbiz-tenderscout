@@ -43,6 +43,7 @@ class Site:
         self.port = port
         self.url = f"http://127.0.0.1:{port}"
         self.hits: list[str] = []
+        self.requests: list[str] = []  # with the query string
         self.user_agents: set[str] = set()
         self._answers: dict[str, list[Answer]] = {}
 
@@ -70,6 +71,7 @@ def running_site() -> Iterator[Site]:
                 self.send_error(404)
                 return
             site.user_agents.add(self.headers.get("User-Agent", ""))
+            site.requests.append(self.path)
             answer = site.answer(path)
             self.send_response(answer.status)
             self.send_header("Content-Type", answer.content_type)

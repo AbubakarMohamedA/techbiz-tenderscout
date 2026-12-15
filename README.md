@@ -116,6 +116,12 @@ Never use production credentials on your machine.
    its tests start their own Xvfb, and the crawl worker on a server runs under `xvfb-run`. A run's HAR
    file and screenshots go to object storage under `runs/{run_id}/` only: they hold cookies, so never
    save them in the repository.
+   State after FR-009: the scheduled main run reads PPIP's active tenders with
+   `tenderscout.portals.ppip` (ADR 0031). It reads back to the last successful run minus 2 days.
+   Until the category gate (FR-013) and the classifier (FR-017) exist, it only counts the tenders:
+   it records none and downloads nothing. Tests use the recorded answers in `tests/fixtures/ppip/`
+   (made by `tools/ppip_fixtures.py`, without personal data). The test settings set
+   `PORTALS_LOOPBACK_ONLY`, so no test can open a real portal.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

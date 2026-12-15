@@ -63,10 +63,13 @@ def test_beat_sends_the_main_run_and_a_worker_records_it(redis_client: Redis) ->
         output, _ = worker.communicate(timeout=30)
 
     runs = CrawlRun.objects.order_by("id").values_list("portal", "mode", "status")
+    # PPIP's main run starts its crawler (FR-009), which the test settings keep off the real
+    # portal (ADR 0031), so that run is recorded as FAILED. e-GP has no crawler yet.
     assert list(runs) == [
-        ("PPIP", "MAIN", "SKIPPED"),
+        ("PPIP", "MAIN", "FAILED"),
         ("EGP", "MAIN", "SKIPPED"),
     ], output
+    assert "BrowserRefused" in output
     assert worker.returncode == 0, output
     # The worker's log lines are our JSON lines.
     events = [json.loads(x)["event"] for x in output.splitlines() if x.startswith("{")]

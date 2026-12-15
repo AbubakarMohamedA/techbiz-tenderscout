@@ -1,0 +1,198 @@
+"""The PPIP adapter (§6.2.2): active tenders, their record and their documents.
+
+    with portal_run("PPIP", RunMode.MAIN) as run:
+        read_active(run)
+
+The app's page is opened first; then `/api/active-tenders` is fetched from inside it, 50 a page,
+newest first, until a page holds only tenders published before the last successful run minus two
+days. The list JSON already has every field of §4.1.2, documents included, so there is no detail
+page to open (ADR 0031). Which tenders are recorded and get their documents is decided by
+`wanted`: the category gate (FR-013) and the classifier (FR-017) plug in there.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+from collections.abc import AsyncIterator, Callable
+from datetime import datetime, timedelta
+from urllib.parse import parse_qs, urlencode, urlsplit
+
+from asgiref.sync import sync_to_async
+
+from common.logging import log_event
+from common.storage import ObjectStore
+from tenderscout.db.models import CrawlRun, Document
+from tenderscout.portals import alerts
+from tenderscout.portals.base import PageFailed, PortalStop, Sleep, StopReason
+from tenderscout.portals.browser import PortalBrowser
+from tenderscout.portals.downloads import PortalFile
+from tenderscout.portals.engine import Work, crawl
+from tenderscout.portals.ppip.parse import (
+    ACTIVE_TENDERS,
+    PORTAL,
+    ActivePage,
+    parse_active_page,
+)
+from tenderscout.portals.records import store_tender
+from tenderscout.portals.types import TenderDetail, TenderStub
+from tenderscout.scheduling.runs import PortalRun, RunMode, RunStatus
+
+PPIP_URL = "https://tenders.go.ke"
+LIST_PAGE = "/tenders"
+PER_PAGE = 50
+OVERLAP = timedelta(days=2)  # §6.2.2 step 2, §8.5
+LISTING_MODES = (RunMode.MAIN, RunMode.CATCH_UP)
+
+# The page asks, as its own app does; the answer is read from the captured traffic.
+FETCH_JSON_JS = """async (url) => {
+  const answer = await fetch(url, {headers: {Accept: 'application/json'}});
+  await answer.text();
+  return answer.status;
+}"""
+
+Wanted = Callable[[TenderStub], bool]
+
+logger = logging.getLogger("tenderscout.portals")
+
+__all__ = [
+    "ACTIVE_TENDERS",
+    "PPIP_URL",
+    "PpipAdapter",
+    "active_work",
+    "last_success",
+    "nothing_yet",
+    "read_active",
+]
+
+
+class PpipAdapter:
+    portal = PORTAL
+
+    def __init__(self, browser: PortalBrowser) -> None:
+        self._browser = browser
+
+    async def open(self) -> None:
+        """The app's page: it sets the cookies, and the API calls are its own."""
+        await self._browser.goto(LIST_PAGE)
+        await self._browser.screenshot("ppip-active")
+
+    async def list_tenders(
+        self, tab: str, since: datetime | None
+    ) -> AsyncIterator[TenderStub]:
+        """Active tenders, newest first. `since` is the start of the last successful run."""
+        if tab != "active":
+            raise ValueError(f"PPIP lists active tenders only, not {tab!r}")
+        cutoff = since - OVERLAP if since is not None else None
+        drift: list[str] = []
+        number = 1
+        while True:
+            page = await self._page(number)
+            drift += [f"page {number}: {place}" for place in page.drift]
+            if cutoff is not None and all(s.published_at < cutoff for s in page.stubs):
+                break
+            await sync_to_async(self._browser.run.progress)(
+                tenders_seen=len(page.stubs)
+            )
+            for stub in page.stubs:
+                yield stub
+            if number >= page.last:
+                break
+            number += 1
+        if drift:
+            await sync_to_async(alerts.schema_drift)(self._browser.run, drift)
+
+    async def fetch_detail(self, stub: TenderStub) -> TenderDetail:
+        """Record the tender. PPIP's list already holds its details: no page is opened."""
+        tender_id, created = await sync_to_async(store_tender)(stub)
+        if created:
+            await sync_to_async(self._browser.run.progress)(tenders_new=1)
+        return TenderDetail(stub, tender_id, created)
+
+    async def fetch_documents(self, detail: TenderDetail) -> list[Document]:
+        """Every listed document, each fetched once ever (R8). One that cannot be had is
+        logged and counted, and the others still come."""
+        documents = []
+        for link in detail.stub.documents:
+            file = PortalFile(
+                detail.tender_id, link.portal_doc_id, link.title, link.doc_type
+            )
+            try:
+                documents.append(await self._browser.download(link.url, file))
+            except (PageFailed, ValueError) as exc:
+                log_event(
+                    logger,
+                    "document.not_downloaded",
+                    level=logging.WARNING,
+                    portal=PORTAL,
+                    portal_doc_id=link.portal_doc_id,
+                    reason=str(exc),
+                )
+        return documents
+
+    async def _page(self, number: int) -> ActivePage:
+        query = {
+            "perpage": PER_PAGE,
+            "page": number,
+            "sortby": "published_at",
+            "order": "desc",
+        }
+        url = f"{ACTIVE_TENDERS}?{urlencode(query)}"
+        page = self._browser.page
+        await self._browser.visit(
+            lambda: page.evaluate(FETCH_JSON_JS, url), expects=ACTIVE_TENDERS
+        )
+        data = await self._browser.read(ACTIVE_TENDERS)
+        bodies = [r.body for r in data.responses if _page_number(r.url) == number]
+        if not bodies:
+            raise PortalStop(
+                StopReason.RESPONSE_SHAPE, f"{ACTIVE_TENDERS}: no JSON answer"
+            )
+        return parse_active_page(bodies[-1])
+
+
+def _page_number(url: str) -> int | None:
+    value = parse_qs(urlsplit(url).query).get("page", [""])[0]
+    return int(value) if value.isdigit() else None
+
+
+def nothing_yet(_stub: TenderStub) -> bool:
+    """Until the category gate (FR-013) and the classifier (FR-017) exist, no tender is
+    recorded and no document fetched: the night run reads the list only (ADR 0031)."""
+    return False
+
+
+def active_work(since: datetime | None, wanted: Wanted) -> Work:
+    async def work(browser: PortalBrowser) -> None:
+        adapter = PpipAdapter(browser)
+        await adapter.open()
+        async for stub in adapter.list_tenders("active", since):
+            if wanted(stub):
+                await adapter.fetch_documents(await adapter.fetch_detail(stub))
+
+    return work
+
+
+def last_success(portal: str) -> datetime | None:
+    """When the newest successful listing run of the portal started (§8.5 high-water mark)."""
+    return (
+        CrawlRun.objects.filter(
+            portal=portal, status=RunStatus.SUCCEEDED, mode__in=LISTING_MODES
+        )
+        .order_by("-started_at")
+        .values_list("started_at", flat=True)
+        .first()
+    )
+
+
+def read_active(
+    run: PortalRun,
+    *,
+    wanted: Wanted = nothing_yet,
+    base_url: str = PPIP_URL,
+    store: ObjectStore | None = None,
+    sleep: Sleep = asyncio.sleep,
+) -> bool:
+    """The daily PPIP discovery (§8.1). False when a stop condition halted the run."""
+    work = active_work(last_success(PORTAL), wanted)
+    return crawl(run, base_url, work, store=store, sleep=sleep)

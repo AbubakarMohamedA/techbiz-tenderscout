@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Iterator
 from dataclasses import replace
 from typing import Any
@@ -23,13 +24,18 @@ __all__ = ["redis_client", "s3"]
 
 
 class Clock:
-    """Stands in for asyncio.sleep between pages."""
+    """Stands in for asyncio.sleep between pages. `real_s` makes each wait take that long:
+    Chromium refuses more than about ten downloads a second, which the real 3-8 s pace never
+    comes near (ADR 0031)."""
 
     def __init__(self) -> None:
         self.waits: list[float] = []
+        self.real_s = 0.0
 
     async def sleep(self, seconds: float) -> None:
         self.waits.append(seconds)
+        if self.real_s:
+            await asyncio.sleep(self.real_s)
 
     @property
     def pacing(self) -> list[float]:
@@ -59,9 +65,12 @@ class Crawler:
         self._clock = clock
         self.store = ObjectStore(storage_config())
 
-    def __call__(self, work: Work, portal: str = "PPIP") -> CrawlRun:
+    def __call__(
+        self, work: Work, portal: str = "PPIP", base_url: str | None = None
+    ) -> CrawlRun:
+        url = base_url or self._site.url
         with portal_run(portal, RunMode.MAIN) as run:
-            crawl(run, self._site.url, work, store=self.store, sleep=self._clock.sleep)
+            crawl(run, url, work, store=self.store, sleep=self._clock.sleep)
         return CrawlRun.objects.get(pk=run.row.pk)
 
 

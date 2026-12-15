@@ -1,0 +1,85 @@
+"""A listed tender becomes a `tender` row with its `tender_source` (§6.2.2 step 3, §7).
+
+The portal's own key finds it again: PPIP's ocid, e-GP's Tender ID. Merging the same tender seen
+on both portals (FR-014) and deciding what changed (FR-015) come later.
+"""
+
+from __future__ import annotations
+
+from django.db import transaction
+from django.utils import timezone
+
+from tenderscout import audit
+from tenderscout.db.models import ProcuringEntity, Tender, TenderSource
+from tenderscout.portals.types import TenderStub
+
+
+def store_tender(stub: TenderStub) -> tuple[int, bool]:
+    """The tender's row id, and whether the row is new."""
+    fields = {
+        "title": stub.title,
+        "tender_ref": stub.tender_ref,
+        "pe": _entity(stub),
+        "category": stub.category,
+        "method": stub.method,
+        "published_at": stub.published_at,
+        "closing_at": stub.close_at,
+    }
+    if stub.terminated:
+        fields["status"] = "CANCELLED"
+    with transaction.atomic():
+        source = (
+            TenderSource.objects.select_for_update()
+            .filter(portal=stub.portal, portal_key=stub.portal_key)
+            .first()
+        )
+        created = source is None
+        if source is None:
+            tender = Tender.objects.create(**fields)
+            source = TenderSource(
+                tender=tender, portal=stub.portal, portal_key=stub.portal_key
+            )
+        else:
+            tender = _tender_of(source)
+            for name, value in fields.items():
+                setattr(tender, name, value)
+            tender.save(update_fields=list(fields))
+        source.raw_json = dict(stub.raw)
+        source.last_seen_at = timezone.now()
+        source.save()
+        audit.record(
+            audit.Action.CRAWL,
+            actor=audit.SYSTEM,
+            entity="tender",
+            entity_id=tender.pk,
+            tender_id=tender.pk,
+            details={
+                "portal": stub.portal,
+                "portal_key": stub.portal_key,
+                "new": created,
+            },
+        )
+    return tender.pk, created
+
+
+def _tender_of(source: TenderSource) -> Tender:
+    tender: Tender | None = source.tender
+    if tender is None:  # the column allows it; the bot never writes it
+        raise ValueError(f"tender_source {source.pk} has no tender")
+    return tender
+
+
+def _entity(stub: TenderStub) -> ProcuringEntity:
+    """By the portal's id for it, else by name."""
+    if stub.pe_portal_id is not None and stub.portal == "PPIP":
+        found = ProcuringEntity.objects.filter(ppip_pe_id=stub.pe_portal_id).first()
+        if found is not None:
+            return found
+    entity, _ = ProcuringEntity.objects.get_or_create(
+        name_normalised=" ".join(stub.pe_name.split()).upper(),
+        defaults={"name": stub.pe_name.strip()},
+    )
+    if stub.portal == "PPIP" and entity.ppip_pe_id is None:
+        entity.ppip_pe_id = stub.pe_portal_id
+        entity.save(update_fields=["ppip_pe_id"])
+    return entity

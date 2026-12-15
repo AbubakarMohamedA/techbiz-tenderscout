@@ -27,13 +27,20 @@ from common import storage_keys
 from common.logging import log_event
 from common.storage import ObjectStore, StorageError, object_store_from_settings
 from tenderscout.portals.alerts import halt
-from tenderscout.portals.base import BrowserRules, Pacer, PortalStop, Sleep
+from tenderscout.portals.base import (
+    BrowserRefused,
+    BrowserRules,
+    Pacer,
+    PortalStop,
+    Sleep,
+)
 from tenderscout.portals.browser import PortalBrowser, Tools
 from tenderscout.portals.launch import browser_context
 from tenderscout.portals.network import Traffic
 from tenderscout.scheduling.runs import PortalRun
 
 Work = Callable[[PortalBrowser], Awaitable[None]]
+LOOPBACK = ("127.0.0.1", "localhost", "::1")
 
 logger = logging.getLogger("tenderscout.portals")
 
@@ -48,6 +55,9 @@ def crawl(
 ) -> bool:
     """Do the work in the portal's browser, inside a `portal_run` block. False means a stop
     condition ended the run as HALTED; other errors are raised and make it FAILED."""
+    host = urlsplit(base_url).hostname or ""
+    if settings.PORTALS_LOOPBACK_ONLY and host not in LOOPBACK:
+        raise BrowserRefused(f"these settings open no portal, only {LOOPBACK[0]}")
     try:
         # async_to_sync keeps database calls on this thread and its connection.
         async_to_sync(_crawl)(

@@ -23,20 +23,46 @@ def halt(run: PortalRun, stop: PortalStop) -> None:
     payload = {"portal": run.row.portal, "run_id": run.row.pk, "reason": str(stop)}
     with transaction.atomic():
         run.finish(RunStatus.HALTED, str(stop))
-        Notification.objects.bulk_create(
-            Notification(
-                channel=channel,
-                recipient=recipient,
-                template="portal_halted",
-                payload=payload,
-                status="PENDING",
-            )
-            for channel, recipient in RECIPIENTS
-        )
+        _queue("portal_halted", payload)
     log_event(
         logger,
         "portal.halted",
         level=logging.ERROR,
         portal=run.row.portal,
         reason=str(stop),
+    )
+
+
+MAX_PLACES = 20
+
+
+def schema_drift(run: PortalRun, places: list[str]) -> None:
+    """Some records could not be read and were left out; the run went on (§4). One alert per
+    run, naming where: field names only, never text of the page."""
+    payload = {
+        "portal": run.row.portal,
+        "run_id": run.row.pk,
+        "count": len(places),
+        "places": places[:MAX_PLACES],
+    }
+    _queue("portal_schema_drift", payload)
+    log_event(
+        logger,
+        "portal.schema_drift",
+        level=logging.ERROR,
+        portal=run.row.portal,
+        count=len(places),
+    )
+
+
+def _queue(template: str, payload: dict[str, object]) -> None:
+    Notification.objects.bulk_create(
+        Notification(
+            channel=channel,
+            recipient=recipient,
+            template=template,
+            payload=payload,
+            status="PENDING",
+        )
+        for channel, recipient in RECIPIENTS
     )

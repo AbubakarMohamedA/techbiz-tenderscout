@@ -80,6 +80,11 @@ class PortalBrowser:
         self._errors_in_a_row = 0
         self._photographed: set[str] = set()
 
+    @property
+    def run(self) -> PortalRun:
+        """The run this browser works for: adapters add their counters to it."""
+        return self._run
+
     # --- pages -------------------------------------------------------------------------------
     async def goto(self, address: str, *, expects: str | None = None) -> None:
         """Open an address of the portal. e-GP's inner pages are reached with click only."""

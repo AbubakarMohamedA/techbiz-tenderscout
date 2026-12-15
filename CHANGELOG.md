@@ -7,6 +7,14 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-009: PPIP adapter (`tenderscout.portals.ppip`). The main run opens `/tenders` and fetches
+  `/api/active-tenders` from inside the page, 50 a page, newest first. It stops at the first page
+  that is older than the last successful run minus 2 days. Tenders become `TenderStub`s, with
+  `close_at` in Africa/Nairobi time. Wanted tenders get `tender` and `tender_source` rows (by ocid,
+  with no personal data), and their `documents[]` are downloaded, each once. Until FR-013 and FR-017
+  choose which tenders are wanted, none is. A changed page shape halts the run and alerts the owner;
+  an unreadable tender is skipped with a `portal_schema_drift` alert. In the test settings the
+  engine opens only 127.0.0.1. ADR 0031.
 - FR-008: browser engine for the portals (`tenderscout.portals`). `crawl()` gives an adapter one paced
   Chromium context per portal and run: random 3–8 s waits, `/api/` JSON captured per page with the DOM
   as fallback, downloads by click or address that are hashed, uploaded and never fetched twice, a HAR
