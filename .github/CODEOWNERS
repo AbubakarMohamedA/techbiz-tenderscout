@@ -1,32 +1,15 @@
-# CODEOWNERS (3D §4.1; Std Annex 9, p.141; P3 §5, §10). Replace the placeholder teams with the MCDA's.
-# Later lines win. Every change also needs one reviewer other than the author (S3-SSC-06).
+# CODEOWNERS. Later lines win. Replace the placeholder handle with the tech lead's GitHub account
+# when the repository is created on GitHub. Every change also needs one reviewer other than the author.
 
-*                                   @mcda/backend-team-leads
+*                                   @tenderscout-tech-lead
 
-# DBA: functions, triggers, migrations, procedures, roles and database tests
-/db/                                @mcda/dba
-/tools/db-migrate.sh                @mcda/dba
-/tools/test-db.sh                   @mcda/dba
-/tools/test-int.sh                  @mcda/dba
-/src/common/db.py                   @mcda/dba @mcda/backend-team-leads
-
-# Security lead: authentication, authorisation, limits, configuration, logging, pipeline
-/src/common/auth.py                 @mcda/security-lead
-/src/common/permissions.py          @mcda/security-lead
-/src/common/throttling.py           @mcda/security-lead
-/src/common/env.py                  @mcda/security-lead
-/src/common/config_types.py         @mcda/security-lead
-/src/common/logging.py              @mcda/security-lead
-/src/common/middleware.py           @mcda/security-lead @mcda/backend-team-leads
-/src/common/problems.py             @mcda/security-lead @mcda/backend-team-leads
-/src/config/                        @mcda/security-lead @mcda/backend-team-leads
-/gunicorn.conf.py                   @mcda/security-lead @mcda/backend-team-leads
-/config/                            @mcda/security-lead
-/.github/                           @mcda/security-lead
-/.semgrep/                          @mcda/security-lead
-/pyproject.toml                     @mcda/security-lead @mcda/backend-team-leads
-/requirements.txt                   @mcda/security-lead @mcda/backend-team-leads
-/requirements-dev.txt               @mcda/security-lead @mcda/backend-team-leads
-
-# Contract: API owner and Team Leads
-/api/                               @mcda/api-owners @mcda/backend-team-leads
+# Security-sensitive areas: settings, login, limits, logging, CI and dependencies
+/src/common/                        @tenderscout-tech-lead
+/src/config/                        @tenderscout-tech-lead
+/config/                            @tenderscout-tech-lead
+/gunicorn.conf.py                   @tenderscout-tech-lead
+/.github/                           @tenderscout-tech-lead
+/.semgrep/                          @tenderscout-tech-lead
+/pyproject.toml                     @tenderscout-tech-lead
+/requirements.txt                   @tenderscout-tech-lead
+/requirements-dev.txt               @tenderscout-tech-lead

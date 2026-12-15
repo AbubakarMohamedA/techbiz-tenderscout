@@ -1,0 +1,129 @@
+# Starter keyword lists (blueprint Appendix C, §9.1, §9.5). Matching is case-insensitive, on word
+# boundaries. These lists are starting points: the owner reviews the "possible software tenders"
+# section of the Deadline Board weekly for the first month and updates them here.
+# Loaded and checked at start-up by common/app_config.py (no empty or duplicate entries).
+
+# A tender is a software candidate if its title or description matches one of these ...
+include:
+  - software
+  - system
+  - systems
+  - application
+  - app
+  - mobile app
+  - web portal
+  - portal
+  - website
+  - e-service
+  - e-services
+  - digital
+  - digitisation
+  - digitization
+  - automation
+  - automate
+  - ERP
+  - enterprise resource planning
+  - CRM
+  - HMIS
+  - EMR
+  - health information
+  - LMS
+  - learning management
+  - management information system
+  - MIS
+  - database
+  - data centre
+  - cloud
+  - hosting
+  - SaaS
+  - licence
+  - license
+  - subscription
+  - integration
+  - API
+  - interface
+  - platform
+  - dashboard
+  - analytics
+  - business intelligence
+  - BI
+  - data warehouse
+  - AI
+  - artificial intelligence
+  - machine learning
+  - chatbot
+  - GIS
+  - geographic information
+  - revenue collection
+  - revenue management
+  - cashless
+  - payment gateway
+  - e-payment
+  - billing system
+  - queue management
+  - document management
+  - records management
+  - EDMS
+  - e-procurement
+  - e-recruitment
+  - HRMIS
+  - payroll system
+  - attendance system
+  - biometric system
+  - ICT
+  - information technology
+  - cyber security
+  - cybersecurity
+  - penetration testing
+  - vulnerability assessment
+  - system audit
+  - ICT audit
+  - support and maintenance of system
+  - upgrade of system
+  - enhancement of system
+  - customisation
+  - customization
+  - development of
+  - design and development
+  - implementation of
+
+# Supplier-registration and prequalification calls: checked in every category (§9.5).
+registration_call:
+  - registration of suppliers
+  - registration of contractors
+  - registration of consultants
+  - registration of service providers
+  - supplier registration
+  - prequalification
+  - pre-qualification
+  - list of registered suppliers
+  - registration for the financial year
+  - registration of firms
+
+# ... and matches none of these, unless an include term also names software implementation as a
+# main deliverable.
+exclude:
+  - water supply system
+  - irrigation system
+  - sewerage system
+  - drainage system
+  - solar system
+  - PV system
+  - borehole
+  - public address system  # hardware-only
+  - fire suppression system
+  - ventilation system
+  - plumbing
+  - roofing
+  - road
+  - construction of
+  - furniture
+  - stationery
+  - catering
+  - conference facilities
+  - motor vehicle
+  - fuel
+  - uniform
+  - printing
+  - cleaning services
+  - security guards

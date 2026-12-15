@@ -1,26 +1,10 @@
-"""
-Module name   : common.throttling
-Purpose       : Rate limits at the ICTA defaults: per IP before sign-in, per client and per user.
-Description   : A fixed one-minute window counter in the Django cache (a shared Redis cache in
-                every shared environment, so limits hold across processes, 3D §5.3.5).
-                ClientRateThrottle (1,000/min per OAuth client) and UserRateThrottle
-                (100/min per user) are DRF throttles; ip_limit() is used by the pre-auth
-                middleware (1,000/min per address) so token guessing is limited too. The
-                framework's example rates are not used [ERP Annex 3 §3.2.4, p.39]; the 20%
-                burst is left to the gateway (ADR 0003). The tightest decision is kept on the
-                request so the response carries X-RateLimit-* headers (S3-API-12). The client
-                address comes from DRF's get_ident(), which honours NUM_PROXIES (3D §5.3.5).
-Original author : <name or account>
-Original implementation date : yyyy-mm-dd
-Design ref    : D-05 SEC-03      Requirements : REQ-TBD
-Unit tests    : src/common/tests/test_units.py (UT-130..UT-132); tests/api/test_http_rules.py (IT-060..IT-071)
-Hard-coding approval : HC-001 (one-minute window; limits from configuration)
-Security notes: S3-SEC-16, S3-SEC-17, S3-API-12
-Sample execute: FixedWindow().hit("user:citizen-demo-001", limit=100)
+"""Rate limits: per client address before sign-in, and per signed-in user.
 
-CHANGE CONTROL LIST
-Date       | Author | Change ID | Reason   | Description
-yyyy-mm-dd | <name> | CR-0001   | Template | Created from the Project-Kits Django kit
+A fixed one-minute window counter in the Django cache (the shared Redis cache in staging and
+production, so limits hold across processes). UserRateThrottle is a DRF throttle; ip_limit()
+is used by the pre-auth middleware so password guessing on the admin login is limited too.
+The tightest decision is kept on the request so the response carries X-RateLimit-* headers.
+If the cache cannot be reached the request is refused (503), never let through.
 """
 
 from __future__ import annotations
@@ -36,13 +20,12 @@ from django.http import HttpRequest
 from rest_framework.request import Request
 from rest_framework.throttling import BaseThrottle
 
-from common.auth import Principal
 from common.errors import ProblemError
 
 if TYPE_CHECKING:  # DRF imports this module while loading rest_framework.views
     from rest_framework.views import APIView
 
-WINDOW_S = 60  # D-14: HC-001
+WINDOW_S = 60
 DECISION_ATTR = "_rate_limit_decision"
 
 
@@ -90,45 +73,26 @@ def remember(request: HttpRequest, decision: Decision) -> None:
 
 
 def ip_limit(request: HttpRequest, address: str) -> Decision:
-    decision = _counter.hit(f"ip:{address}", settings.SERVICE_CONFIG.limits.ip_per_min)
+    limit = settings.TENDERSCOUT_ENV.web.ip_per_min
+    decision = _counter.hit(f"ip:{address}", limit)
     remember(request, decision)
     return decision
 
 
-class _PrincipalThrottle(BaseThrottle):
-    """Base for the per-client and per-user throttles."""
+class UserRateThrottle(BaseThrottle):
+    """Per signed-in user; anonymous requests are covered by the pre-auth address limit."""
 
     def __init__(self) -> None:
         self._decision: Decision | None = None
 
-    def key_and_limit(self, principal: Principal) -> tuple[str, int] | None:
-        raise NotImplementedError
-
     def allow_request(self, request: Request, view: APIView) -> bool:
-        principal = request.user
-        if not isinstance(principal, Principal):
-            return True  # not signed in: the pre-auth IP limit applies
-        key_limit = self.key_and_limit(principal)
-        if key_limit is None:
+        user = request.user
+        if not getattr(user, "is_authenticated", False):
             return True
-        self._decision = _counter.hit(*key_limit)
+        limit = settings.TENDERSCOUT_ENV.web.user_per_min
+        self._decision = _counter.hit(f"user:{user.pk}", limit)
         remember(request._request, self._decision)
         return self._decision.allowed
 
     def wait(self) -> float | None:
         return float(self._decision.reset_s) if self._decision else None
-
-
-class ClientRateThrottle(_PrincipalThrottle):
-    def key_and_limit(self, principal: Principal) -> tuple[str, int] | None:
-        if principal.client_id is None:
-            return None
-        return (
-            f"client:{principal.client_id}",
-            settings.SERVICE_CONFIG.limits.client_per_min,
-        )
-
-
-class UserRateThrottle(_PrincipalThrottle):
-    def key_and_limit(self, principal: Principal) -> tuple[str, int] | None:
-        return f"user:{principal.subject}", settings.SERVICE_CONFIG.limits.user_per_min

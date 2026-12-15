@@ -1,0 +1,119 @@
+# Bot settings that can change without code changes (blueprint §18.3): schedules, thresholds,
+# weights, value sweet-spot, recipients and roles. Keyword lists are in keywords.yaml and
+# procurement methods in methods.yaml. Values come from the blueprint sections named below.
+# Loaded and checked at start-up by common/app_config.py: unknown keys, wrong types and
+# out-of-range values stop the process. Settings that are per server (secrets, addresses of
+# services, MAIN_RUN_CRON, FIRST_NIGHT_MODE, EMAIL_MAX_MB, ...) are environment variables
+# (Appendix B), not here. Times are Africa/Nairobi.
+
+# §8.1 daily schedule (the 00:00 main run is MAIN_RUN_CRON in the environment).
+schedule:
+  portfolio_reindex: "30 23 * * *"     # and Compliance Register expiry check
+  catch_up:                            # only for a portal whose main run failed (§8.5)
+    - "0 2 * * *"
+    - "0 4 * * *"
+  history: "30 3 * * *"                # opening reports and contracts of closed tenders
+  reminders: "0 7 * * *"               # §14.8
+  weekly_digest: "0 8 * * 1"           # Monday 08:00
+  midday_check:                        # addenda and date changes on tracked tenders
+    enabled: false
+    cron: "0 13 * * *"
+
+# §9.1 two-stage classifier.
+classifier:
+  accept_confidence: 0.6           # is_software=true at or above this
+  possible_min_confidence: 0.4     # 0.4-0.6: "Possible software tenders, please check"
+
+# §6.2.4 cross-portal de-duplication.
+dedupe:
+  title_similarity: 0.92
+
+# §11.2 verdict rules.
+verdict:
+  needs_review_below_confidence: 0.75   # average extraction confidence over MANDATORY items
+
+# §11.3 fit score: the weights must add up to 1.
+fit_score:
+  weights:
+    technical_estimate: 0.40
+    domain_similarity: 0.25
+    entity_history: 0.15
+    time_feasibility: 0.10
+    value_fit: 0.10
+  time_feasibility_full_days: 10        # >= 10 days to closing scores 1.0
+  value_sweet_spot_kes:                 # open decision D8 (§22): to confirm
+    min: 1000000
+    max: 50000000
+
+# §11.9 Estimated Score.
+estimated_score:
+  score_subjective_assumed_pct: 70
+  focus_min_score: 80                   # a star on tenders at or above this
+
+# §11.4 and §11.7: when a draft bid pack is made.
+drafts:
+  draft_for_not_eligible: false
+  draft_rfq_if_not_registered: false
+
+# §11.8 automatic Watch for undecided tenders.
+auto_watch:
+  enabled: true
+  verdicts: [ELIGIBLE]            # add ELIGIBLE_WITH_GAPS to watch those too
+  include_rfq_if_registered: true # RFQs from bodies we are registered with (§11.7)
+  delay_hours: 0                  # 0 = applies as soon as the tender is notified
+
+# §11.6 team capacity and clashes.
+capacity:
+  max_concurrent_bids: 3          # default per key-staff profile
+  clash_window_days: 3            # PURSUE tenders closing this close together
+
+# §15.10 Method Checklists: share of a method's tenders that ask for an item.
+checklists:
+  checklist_core_pct: 50
+  checklist_common_pct: 20
+  min_examples_for_own_checklist: 5   # TWO-STAGE and RESTRICTED (§15.10.1)
+
+# §14.7 Deadline Board and §8.7 first night.
+deadline_board:
+  bands_days: [3, 7, 14]          # red, amber, 8-14 days, later
+  first_night_closing_within_days: 7
+  # Holidays gazetted at short notice, added to the Kenyan list of the `holidays` package:
+  # - {date: 2026-12-31, name: "Example gazetted holiday"}
+  extra_holidays: []
+
+# §14.8 event reminders.
+reminders:
+  closing_hours_before: [168, 72, 24]
+  event_days_before: [3, 1]       # clarification deadline, pre-bid meeting, site visit
+  bid_validity_days_before: 14
+  security_days_before: 14
+
+# §15.9 RFQ Target List and §15.11 Buyer Map ranking weights.
+rfq_targets:
+  recent_months: 6
+  recent_weight: 2
+  earlier_weight: 1
+  value_band_weight: 1
+buyer_map:
+  open_tender_weight: 0.3
+  register_now_top: 20
+  website_check_top_entities: 50
+
+# §2.3 roles and open decision D1 (§22): which verdicts each role's e-mail list receives.
+# Addresses are organisation mailboxes set on the server, never personal addresses in Git.
+recipients:
+  roles:
+    BID_MANAGER:
+      verdicts:
+        - ELIGIBLE
+        - ELIGIBLE_WITH_GAPS
+        - NEEDS_REVIEW
+        - NOT_ELIGIBLE
+      deadline_board: true
+      emails: []
+    BID_CONTRIBUTOR:
+      verdicts:
+        - ELIGIBLE
+        - ELIGIBLE_WITH_GAPS
+      deadline_board: true
+      emails: []

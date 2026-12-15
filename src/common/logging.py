@@ -1,27 +1,12 @@
-"""
-Module name   : common.logging
-Purpose       : The one logging wrapper: JSON lines to standard output with an allow-list.
-Description   : JsonFormatter writes one JSON object per record with the time (UTC), level,
-                logger, event and the request context (requestId, traceId, userId, clientId).
-                The event is the record's message *template*: arguments are never merged
-                into it, so a value cannot reach the log through a message string (3D §4.5).
-                Extra fields go through sanitise_fields(): only keys in ALLOWED_FIELDS are
-                written; any other key becomes "[REDACTED]" (InfoSec 11.14.10.1; S3-OPS-04).
-                Strings are cut to 200 characters and control characters escaped (S3-OPS-05).
-                Exceptions are logged as class names and code locations only, never their
-                messages, which may carry data (for example database error text).
-                log_event() is the call the application uses (S3-OPS-02, S3-OPS-03).
-Original author : <name or account>
-Original implementation date : yyyy-mm-dd
-Design ref    : D-05 LOG-01      Requirements : REQ-TBD
-Unit tests    : src/common/tests/test_logging.py (UT-001..UT-009)
-Hard-coding approval : HC-001 (longest logged string 200 characters)
-Security notes: S3-OPS-02, S3-OPS-03, S3-OPS-04, S3-OPS-05
-Sample execute: log_event(logger, "security.access_denied", code="ACCESS_DENIED")
+"""The one logging wrapper: JSON lines to standard output with an allow-list.
 
-CHANGE CONTROL LIST
-Date       | Author | Change ID | Reason   | Description
-yyyy-mm-dd | <name> | CR-0001   | Template | Created from the Project-Kits Django kit
+JsonFormatter writes one JSON object per record with the time (UTC), level, logger, event and
+the request context (requestId, traceId, userId). The event is the record's message
+*template*: arguments are never merged into it, so a value cannot reach the log through a
+message string. Extra fields go through sanitise_fields(): only keys in ALLOWED_FIELDS are
+written; any other key becomes "[REDACTED]". Strings are cut to 200 characters and control
+characters escaped. Exceptions are logged as class names and code locations only, never their
+messages, which may carry data (for example database error text).
 """
 
 from __future__ import annotations
@@ -37,12 +22,12 @@ from typing import Any
 from common.context import current_context
 
 REDACTED = "[REDACTED]"
-MAX_STRING = 200  # D-14: HC-001
+MAX_STRING = 200
 MAX_ITEMS = 20
 _CONTROL = re.compile("[\u0000-\u001f\u007f-\u009f  ]")
 
-#: Field names that may be logged as they are. IDs are pseudonymous (IdP subject,
-#: OAuth client ID); the client address is logged masked (S3-OPS-02 "client IP or key").
+#: Field names that may be logged as they are. User IDs are primary keys, never usernames;
+#: the client address is logged masked.
 ALLOWED_FIELDS = frozenset(
     {
         "requestId",
@@ -55,7 +40,6 @@ ALLOWED_FIELDS = frozenset(
         "requestBytes",
         "responseBytes",
         "clientAddress",
-        "clientId",
         "userId",
         "code",
         "reason",
@@ -64,7 +48,6 @@ ALLOWED_FIELDS = frozenset(
         "scope",
         "errorName",
         "stack",
-        "sqlState",
         "env",
         "driver",
         "version",
@@ -156,7 +139,6 @@ class JsonFormatter(logging.Formatter):
                         "requestId": context.request_id,
                         "traceId": context.trace_id,
                         "userId": context.user_id,
-                        "clientId": context.client_id,
                     }
                 )
             )
@@ -181,6 +163,6 @@ def log_event(
     exc: BaseException | None = None,
     **fields: object,
 ) -> None:
-    """Log a fixed-vocabulary event with allow-listed fields (S3-OPS-03)."""
+    """Log a fixed-vocabulary event with allow-listed fields."""
     exc_info = (type(exc), exc, exc.__traceback__) if exc is not None else None
     logger.log(level, event, extra={"fields": fields}, exc_info=exc_info)

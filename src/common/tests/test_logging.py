@@ -1,21 +1,6 @@
-"""
-Module name   : common.tests.test_logging
-Purpose       : Unit tests for the logging wrapper (UT-001..UT-009).
-Description   : Proves that personal data and secrets never reach the sink: unknown keys are
-                redacted, message arguments are dropped, control characters are escaped,
-                long strings cut, exceptions logged without their message, addresses masked
-                (3D §4.5, §4.11 "Logging"; S3-OPS-04, S3-OPS-05).
-Original author : <name or account>
-Original implementation date : yyyy-mm-dd
-Design ref    : D-05 LOG-01      Requirements : REQ-TBD
-Unit tests    : (this file)
-Hard-coding approval : none
-Sample execute: .venv/bin/pytest src/common/tests/test_logging.py
-
-CHANGE CONTROL LIST
-Date       | Author | Change ID | Reason   | Description
-yyyy-mm-dd | <name> | CR-0001   | Template | Created from the Project-Kits Django kit
-"""
+"""Unit tests for the logging wrapper (kept from the kit): personal data and secrets never
+reach the sink; unknown keys are redacted, message arguments dropped, control characters
+escaped, long strings cut, exceptions logged without their message, addresses masked."""
 
 from __future__ import annotations
 
@@ -24,7 +9,7 @@ import logging
 
 import pytest
 
-from common.context import RequestContext, bind_principal, reset_context, set_context
+from common.context import RequestContext, reset_context, set_context
 from common.logging import (
     DENIED_FIELDS,
     REDACTED,
@@ -34,6 +19,8 @@ from common.logging import (
     sanitise_fields,
     sanitise_string,
 )
+
+pytestmark = pytest.mark.fr("FR-001")
 
 
 def _format(record: logging.LogRecord) -> dict[str, object]:
@@ -88,15 +75,14 @@ def test_ut006_exceptions_are_logged_without_their_message() -> None:
 
 
 def test_ut007_request_context_is_added() -> None:
-    token = set_context(RequestContext("rid-1", trace_id="t" * 32))
+    token = set_context(RequestContext("rid-1", trace_id="t" * 32, user_id="42"))
     try:
-        bind_principal("citizen-demo-001", "portal")
         line = _format(_record("x", fields={"name": "Jane"}))
     finally:
         reset_context(token)
     assert line["requestId"] == "rid-1"
-    assert line["userId"] == "citizen-demo-001"
-    assert line["clientId"] == "portal"
+    assert line["traceId"] == "t" * 32
+    assert line["userId"] == "42"
     assert line["name"] == REDACTED
 
 
@@ -108,8 +94,8 @@ def test_ut008_addresses_are_masked() -> None:
 
 
 def test_ut009_log_event_passes_fields(caplog: pytest.LogCaptureFixture) -> None:
-    logger = logging.getLogger("citizen_api.test")
-    with caplog.at_level(logging.INFO, logger="citizen_api.test"):
+    logger = logging.getLogger("tenderscout.test")
+    with caplog.at_level(logging.INFO, logger="tenderscout.test"):
         log_event(
             logger,
             "security.access_denied",

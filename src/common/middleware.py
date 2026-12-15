@@ -1,27 +1,12 @@
-"""
-Module name   : common.middleware
-Purpose       : Request ID, trace context, response headers, access log and the pre-auth limit.
-Description   : RequestContextMiddleware takes the caller's X-Request-ID when it is a UUID
-                (otherwise a new UUID4), reads the W3C traceparent, puts both in the request
-                context (3D §5.3.4 "Correlation"; S3-API-15, S3-OPS-08), echoes X-Request-ID,
-                sets Cache-Control: no-store on every response (personal data, 3D §4.12 B-8;
-                S3-API-17), adds X-RateLimit-* headers and writes one access-log line with the
-                ICTA fields (method, route, status, sizes, duration, masked client address,
-                user and client IDs; [ERP Annex 3 §3.4.1, p.41]; S3-OPS-02). It never logs the
-                query string, headers or body (S3-OPS-04).
-                PreAuthRateLimitMiddleware limits /api/ requests per client address before
-                authentication, so token guessing is limited too (S3-SEC-16).
-Original author : <name or account>
-Original implementation date : yyyy-mm-dd
-Design ref    : D-05 LOG-02      Requirements : REQ-TBD
-Unit tests    : src/common/tests/test_units.py (UT-020, UT-021, UT-132); tests/api/test_http_rules.py (IT-060..IT-071)
-Hard-coding approval : none
-Security notes: S3-API-15, S3-API-17, S3-OPS-02, S3-OPS-04, S3-OPS-08, S3-SEC-16
-Sample execute: MIDDLEWARE = ["common.middleware.RequestContextMiddleware", ...]
+"""Request ID, trace context, response headers, access log and the pre-auth limit.
 
-CHANGE CONTROL LIST
-Date       | Author | Change ID | Reason   | Description
-yyyy-mm-dd | <name> | CR-0001   | Template | Created from the Project-Kits Django kit
+RequestContextMiddleware takes the caller's X-Request-ID when it is a UUID (otherwise a new
+UUID4), reads the W3C traceparent, puts both in the request context, echoes X-Request-ID, sets
+Cache-Control: no-store on every response, adds X-RateLimit-* headers and writes one JSON
+access-log line (method, route, status, sizes, duration, masked client address, user ID). It
+never logs the query string, headers, cookies or body.
+PreAuthRateLimitMiddleware limits the admin and API paths per client address before any
+login is checked, so password guessing is limited too.
 """
 
 from __future__ import annotations
@@ -41,7 +26,8 @@ from common.logging import log_event, mask_address
 from common.problems import problem_response, render_exception
 from common.throttling import DECISION_ATTR, Decision, ip_limit
 
-logger = logging.getLogger("citizen_api.access")
+logger = logging.getLogger("tenderscout.access")
+LIMITED_PREFIXES = ("/admin/", "/api/")
 _TRACEPARENT = re.compile(r"^00-([0-9a-f]{32})-[0-9a-f]{16}-[0-9a-f]{2}$")
 _UUID = re.compile(
     r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
@@ -116,17 +102,26 @@ class RequestContextMiddleware:
             requestBytes=int(request.headers.get("Content-Length") or 0),
             responseBytes=size,
             clientAddress=mask_address(client_address(request)),
+            userId=_user_id(request),
         )
 
 
+def _user_id(request: HttpRequest) -> str | None:
+    """The signed-in user's primary key (never the username), if the session has one."""
+    user = getattr(request, "user", None)
+    if user is None or not user.is_authenticated:
+        return None
+    return str(user.pk)
+
+
 class PreAuthRateLimitMiddleware:
-    """Per-address limit on /api/ before authentication (D-14: HC-001 via configuration)."""
+    """Per-address limit on the admin and API paths, before any login is checked."""
 
     def __init__(self, get_response: Handler) -> None:
         self.get_response = get_response
 
     def __call__(self, request: HttpRequest) -> HttpResponse:
-        if request.path.startswith("/api/"):
+        if request.path.startswith(LIMITED_PREFIXES):
             try:
                 decision = ip_limit(request, client_address(request))
             except ProblemError as exc:  # limit store down: fail closed (503)

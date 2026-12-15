@@ -1,20 +1,6 @@
-"""
-Module name   : common.tests.test_problems
-Purpose       : Unit tests for the error catalogue and the Problem Details handler (UT-060..UT-065).
-Description   : Each exception class maps to its catalogue code and status; validation
-                details carry rule names only; the Django-level handlers render the same
-                body; titles are localised (3D §4.5; S3-API-09, S3-SEC-21).
-Original author : <name or account>
-Original implementation date : yyyy-mm-dd
-Design ref    : D-05 ERR-01      Requirements : REQ-TBD
-Unit tests    : (this file)
-Hard-coding approval : none
-Sample execute: .venv/bin/pytest src/common/tests/test_problems.py
-
-CHANGE CONTROL LIST
-Date       | Author | Change ID | Reason   | Description
-yyyy-mm-dd | <name> | CR-0001   | Template | Created from the Project-Kits Django kit
-"""
+"""Unit tests for the error catalogue and the Problem Details handler (kept from the kit):
+each exception maps to its catalogue code and status; validation details carry rule names
+only; the Django-level handlers render the same body."""
 
 from __future__ import annotations
 
@@ -28,7 +14,6 @@ from django.core.exceptions import (
 )
 from django.http import Http404
 from django.test import RequestFactory
-from django.utils import translation
 from rest_framework import exceptions as drf
 
 from common.errors import CATALOGUE, ProblemDetail, ProblemError
@@ -39,6 +24,8 @@ from common.problems import (
     handler500,
     problem_exception_handler,
 )
+
+pytestmark = pytest.mark.fr("FR-001")
 
 
 def _body(response: object) -> dict[str, object]:
@@ -118,8 +105,7 @@ def test_ut064_django_handlers_render_problems() -> None:
     assert _body(handler500(request))["code"] == "SERVER_ERROR"
 
 
-def test_ut065_every_title_has_kiswahili() -> None:
-    for entry in CATALOGUE.values():
-        english = str(entry.title)
-        with translation.override("sw"):
-            assert str(entry.title) != english
+def test_ut065_problem_type_is_a_relative_reference() -> None:
+    body = _body(problem_exception_handler(drf.NotFound(), {}))
+    assert body["type"] == "/problems/resource-not-found"
+    assert body["title"] == str(CATALOGUE["RESOURCE_NOT_FOUND"].title)

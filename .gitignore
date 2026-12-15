@@ -1,18 +1,21 @@
-# D-12: Module name .gitignore | Purpose: keep secrets, local settings and build output out of the repository (3D §4.1, §4.6). Change list in CHANGELOG.md
+# Keep secrets, private data, local settings and build output out of the repository.
+# tools/check-config-guards.sh checks the key entries below.
 
-# Secrets and local settings: never committed (S3-SEC-27; InfoSec 11.2.1)
+# Secrets and local settings: never committed (blueprint §12.3, §16)
 .env
 .env.*
+!.env.example
 *.key
 *.pem
+*.p8
 *.p12
 *.pfx
 *.jks
-cosign.key
 
-# Local stand-in IdP keys and tokens (tools/dev_idp.py; dev only)
-/.dev-idp/
-.dev-idp-token*
+# Private company data: compliance status, exports and downloaded tender documents
+compliance_status.yaml
+/exports/
+/data/
 
 # Virtual environment, tool caches and build output (installed from requirements-dev.txt)
 .venv/
@@ -28,9 +31,10 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 .pytest_cache/
-# Compiled message catalogues: build output of `django-admin compilemessages` (GNU gettext), made by
-# tools/verify.sh, tools/smoke.sh, tools/build-release.sh and CI; only the .po is committed (ADR 0003 item 5).
-*.mo
+/.hypothesis/
+
+# Local code-index cache of a developer tool (not part of the project)
+/graft/
 
 # Editors and operating systems
 /.idea
@@ -40,10 +44,3 @@ htmlcov/
 *.swp
 .DS_Store
 Thumbs.db
-
-# Private keys and certificates (KIT-CONVENTIONS §5 item 5; CI checklist K01-A, R24)
-*.p8
-# Schemathesis run cache and its Hypothesis example database, made in the repository root by a
-# local `schemathesis run` (R25)
-/.schemathesis/
-/.hypothesis/

@@ -88,7 +88,7 @@ Source of truth for build progress. Rules: blueprint §19.4 and Appendix J. Run 
 ##### FR-001: Project skeleton, settings and configuration loader
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §18.3, App. A, App. B · **Depends on:** none · **Go-live check:** —
+**Status:** DONE · **Release:** R1 · **Blueprint:** §18.3, App. A, App. B · **Depends on:** none · **Go-live check:** —
 
 
 Starts from the K09 Django kit: the example feature and government-only checks are removed, Django login and admin are switched on. Python 3.14 project with folder layout from Appendix A, typed settings loaded from environment variables and `config/*.yaml`, validated at start-up.
@@ -96,20 +96,20 @@ Starts from the K09 Django kit: the example feature and government-only checks a
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Settings load from env + YAML; missing required variable raises a clear error naming it
-- [ ] Test: Invalid values (e.g. `LLM_AUTH_MODE=foo`, bad cron) are rejected at start-up
-- [ ] Test: `config/keywords.yaml`, `methods.yaml`, `settings.yaml` parse into typed models
-- [ ] Test: `pytest`, `ruff`, `mypy` run from one command (`make check`)
+- [x] Test: Settings load from env + YAML; missing required variable raises a clear error naming it
+- [x] Test: Invalid values (e.g. `LLM_AUTH_MODE=foo`, bad cron) are rejected at start-up
+- [x] Test: `config/keywords.yaml`, `methods.yaml`, `settings.yaml` parse into typed models
+- [x] Test: `pytest`, `ruff`, `mypy` run from one command (`make check`)
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-001: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-001: <title>` with this FR's checklist ticked and status set to DONE
 
 ##### FR-002: Database schema and migrations
 

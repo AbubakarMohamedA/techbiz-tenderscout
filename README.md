@@ -63,13 +63,17 @@ Never use production credentials on your machine.
    - the `conftest.py` FR marker and `--fr` option (§3.2).
 3. **Local environment:**
    ```bash
-   python3.14 -m venv .venv && source .venv/bin/activate
-   pip install --require-hashes --no-deps -r requirements-dev.txt
-   playwright install chromium
-   cp .env.example .env          # fill in staging values only
-   docker compose -f docker/compose.dev.yml up -d   # postgres+pgvector, redis, minio
-   make check
+   make check                    # creates .venv with python3.14 and installs requirements-dev.txt (hashed)
+   cp .env.example .env          # optional: local overrides; no secrets in the file, use *_FILE paths
+   .venv/bin/python src/manage.py migrate
+   .venv/bin/python src/manage.py createsuperuser
+   .venv/bin/python src/manage.py runserver   # admin at http://127.0.0.1:8000/admin/
+   tools/verify.sh               # every local gate: make check, guards, deploy check, Semgrep, gitleaks, pip-audit
    ```
+   State after FR-001: dev and tests use SQLite and no other service. Later FRs add their own setup
+   steps here: PostgreSQL with pgvector, Redis and MinIO in containers (FR-002 onwards),
+   `playwright install chromium` (crawler FRs). `PYTHON=/path/to/python3.14 make check` picks another
+   interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).
 
 ### 3.1 `make check` (created in FR-001)
@@ -89,6 +93,9 @@ quality:        # slower AI-quality tests on the evaluation set (classifier, ext
 live:           # optional live checks against real portals/Claude (never in CI)
 	pytest -m live
 ```
+
+The real `Makefile` runs these tools from `.venv/bin/`, creating `.venv` first if needed. `make quality`
+and `make live` pass when no such tests exist yet (pytest exit code 5).
 
 ### 3.2 Tagging tests with their FR (created in FR-001)
 

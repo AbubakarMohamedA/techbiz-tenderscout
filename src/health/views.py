@@ -1,48 +1,37 @@
-"""
-Module name   : health.views
-Purpose       : Liveness and readiness probes for the load balancer (not routed by the gateway).
-Description   : /health/live answers 200 while the process serves requests. /health/ready
-                calls core.usp_health_ping as the service login (the memory driver always
-                answers) and returns 503 with status "fail" when it cannot; the reason goes to
-                the log only (S3-API-18; 3D §4.12 B-10). Both are on the reviewed public list:
-                no authentication, no throttling, and a public_reason the route test checks.
-Original author : <name or account>
-Original implementation date : yyyy-mm-dd
-Design ref    : D-05 OPS-01      Requirements : REQ-TBD
-Unit tests    : tests/api/test_health.py (IT-001..IT-004)
-Hard-coding approval : none
-Security notes: S3-API-18, S3-SEC-12
-Sample execute: curl https://api.example.go.ke/health/ready
+"""Liveness and readiness probes for the reverse proxy and the container runtime.
 
-CHANGE CONTROL LIST
-Date       | Author | Change ID | Reason   | Description
-yyyy-mm-dd | <name> | CR-0001   | Template | Created from the Project-Kits Django kit
+/health/live answers 200 while the process serves requests. /health/ready opens (or checks) the
+database connection and returns 503 with status "fail" when it cannot; the reason goes to the
+log only. Both are on the reviewed public list: no login, no throttling, and a public_reason.
 """
 
 from __future__ import annotations
 
 import logging
 
-from django.db import DatabaseError
+from django.db import DatabaseError, connections
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from applications.repositories import get_repository
-from common.errors import ProblemError
 from common.http import envelope_metadata
 from common.logging import log_event
 from common.permissions import PublicEndpoint
 
-logger = logging.getLogger("citizen_api.health")
+logger = logging.getLogger("tenderscout.health")
+
+
+def database_reachable() -> bool:
+    """Open the default connection if needed; raises DatabaseError when it cannot."""
+    connections["default"].ensure_connection()
+    return True
 
 
 class _Probe(APIView):
     authentication_classes: list[type] = []
     permission_classes = [PublicEndpoint]
     throttle_classes: list[type] = []
-    versioning_class = None  # outside /api/<version>/
-    public_reason = "Load-balancer probe; not routed by the public gateway (S3-API-18)"
+    public_reason = "Probe for the reverse proxy and container runtime"
 
 
 class LiveView(_Probe):
@@ -53,8 +42,8 @@ class LiveView(_Probe):
 class ReadyView(_Probe):
     def get(self, request: Request) -> Response:
         try:
-            ready = get_repository().ping()
-        except (DatabaseError, ProblemError) as exc:
+            ready = database_reachable()
+        except DatabaseError as exc:
             log_event(
                 logger,
                 "dependency.unavailable",

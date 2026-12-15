@@ -1,8 +1,6 @@
-# D-12: Module name ci.yml | Purpose: CI gates in P3 §17 / 3D §6 order (Django column). Change list in CHANGELOG.md
-# Steps 1-5 run on every pull request and on main; the release job (step 6) runs on version tags only,
-# behind the protected "production" environment. Deployment (7) and promotion (8) are GitOps (README §4).
-# Tool names are industry practice (3D §6); the gates are required by P3 §17 and S3. Pin third-party
-# actions to commit SHAs when the repository is created (S3-SSC-03; Renovate keeps them current).
+# CI gates. They run on every pull request and on main; the release job runs on version tags
+# only, behind the protected "production" environment. Third-party actions are pinned to commit
+# SHAs (Renovate keeps them current). Live checks (make live) never run here.
 name: ci
 on:
   pull_request:
@@ -12,46 +10,27 @@ on:
 permissions:
   contents: read
 env:
-  PYTHON_VERSION: '3.14' # 3D §3.2; .python-version. Verified locally on Python 3.14.6 (ADR 0001); the code
-  # needs 3.14 (PEP 758 syntax, requires-python >=3.14). The database service uses postgres:16, the version the kit was
-  # verified on: match the MCDA's server.
+  PYTHON_VERSION: '3.14'
+  PYTHON: python3.14
   PIP_DISABLE_PIP_VERSION_CHECK: '1'
 
 jobs:
   checks:
-    name: 1-3 install, static checks, tests
+    name: make check, guards, deploy check, secret scan
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: '${{ env.PYTHON_VERSION }}' }
-      # 1 Install from the hashed lockfile (S3-SSC-11); GNU gettext for Django's compilemessages (ADR 0003 item 5)
-      - run: sudo apt-get install -y --no-install-recommends gettext
-      - run: python -m venv .venv && .venv/bin/pip install --require-hashes --no-deps -r requirements-dev.txt && .venv/bin/pip check
-      # 2 Static checks
-      - name: Format (Ruff, check only; never commits)
-        run: .venv/bin/ruff format --check src tests tools conftest.py gunicorn.conf.py
-      - name: Lint (Ruff with the 3D §5.3.7 rules, including S and DJ)
-        run: .venv/bin/ruff check src tests tools conftest.py gunicorn.conf.py
-      - name: Type check (mypy strict with Django and DRF stubs)
-        run: .venv/bin/mypy
-      - name: 'D-12 headers (fields 1-11, and the change ID from the PR title such as "fix(api) ... [CR-0052]")'
-        env:
-          BASE_REF: ${{ github.base_ref }}
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: |
-          CHANGE_ID=$(grep -oE 'CR-[0-9]{4,}' <<<"${PR_TITLE:-}" | head -n1 || true)
-          if [ -n "$BASE_REF" ] && [ -z "$CHANGE_ID" ]; then echo "PR title must carry the change ID (CR-nnnn)"; exit 1; fi
-          CHANGE_ID="$CHANGE_ID" tools/check-headers.sh
+      - name: make check (hashed install, Ruff, format, mypy strict, pytest with coverage >= 85%)
+        run: make check
       - run: tools/check-module-size.sh
       - run: tools/check-config-guards.sh
-      - name: Compile the Kiswahili catalogue (django-admin compilemessages; the .mo is build output) and check it
-        run: |
-          (cd src && ../.venv/bin/django-admin compilemessages)
-          .venv/bin/python tools/check_l10n.py
-      - run: tools/check-traceability.sh
-      - name: Secret scan (S3-SEC-27); gitleaks CLI, ADR 0004
+      - run: shellcheck tools/*.sh
+      - name: Deployment check (manage.py check --deploy --fail-level WARNING, staging and production)
+        run: tools/check-deploy.sh
+      - name: Secret scan (gitleaks CLI, full history)
         env:
           GITLEAKS_VERSION: '8.30.1'
           # SHA-256 of gitleaks_8.30.1_linux_x64.tar.gz from the release's gitleaks_8.30.1_checksums.txt
@@ -61,110 +40,31 @@ jobs:
             "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
           echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check --strict
           tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
-          "$RUNNER_TEMP/gitleaks" git --no-banner --redact --exit-code 1 .   # full history (fetch-depth: 0)
-      # 3 Unit and HTTP tests with the coverage gate (fail_under = 80 in pyproject.toml). The framework
-      # checks run here too: the URL-resolver audit (IT-100..IT-103, every view declares permissions)
-      # and the contract-route test (IT-110).
-      - name: Tests, coverage >= 80% (3D §5.3.6)
-        run: .venv/bin/pytest -m "not integration" --cov --cov-report=xml:build/coverage.xml --junitxml=build/test-results/unit.xml
-      - name: Deployment check (manage.py check --deploy --fail-level WARNING, test/uat/prod)
-        run: tools/check-deploy.sh
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: evidence-tests-${{ github.sha }}
-          path: build/
-
-  database:
-    name: 3 database unit and integration tests (PostgreSQL)
-    runs-on: ubuntu-24.04
-    services:
-      postgres:
-        image: postgres:16
-        env:
-          POSTGRES_USER: ci_admin
-          POSTGRES_PASSWORD: ci-throwaway-password # disposable service container only
-          POSTGRES_DB: postgres
-        ports: ['5432:5432']
-        options: >-
-          --health-cmd "pg_isready -U ci_admin" --health-interval 5s --health-timeout 5s --health-retries 10
-    env:
-      PGHOST: 127.0.0.1
-      PGPORT: '5432'
-      PGUSER: ci_admin
-      PGPASSWORD: ci-throwaway-password
-      PGDATABASE: postgres
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with: { python-version: '${{ env.PYTHON_VERSION }}' }
-      - run: sudo apt-get install -y --no-install-recommends postgresql-client gettext # gettext: smoke.sh compiles the catalogue
-      - run: python -m venv .venv && .venv/bin/pip install --require-hashes --no-deps -r requirements-dev.txt
-      - name: pgTAP database unit tests (3D §4.11)
-        run: tools/test-db.sh | tee build-pgtap.tap
-      - name: Integration tests (IT-120..IT-126) as the EXECUTE-only service login
-        run: tools/test-int.sh
-      - name: Run the example feature against the stored procedures (tools/smoke.sh --sql)
-        run: tools/smoke.sh --sql
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: evidence-database-${{ github.sha }}
-          path: build-pgtap.tap
-
-  contract:
-    name: 4 contract (Spectral, oasdiff, Schemathesis)
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with: { fetch-depth: 0 }
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with: { python-version: '${{ env.PYTHON_VERSION }}' }
-      - run: python -m venv .venv && .venv/bin/pip install --require-hashes --no-deps -r requirements-dev.txt
-      - name: Spectral lint (S3-API-02)
-        run: npx --yes @stoplight/spectral-cli@6 lint --ruleset api/spectral.yaml --fail-severity=warn api/openapi.yaml
-      - name: Breaking-change check against the last release (oasdiff)
-        run: |
-          last=$(git describe --tags --abbrev=0 --match 'v*.*.*' 2>/dev/null || true)
-          if [ -n "$last" ]; then
-            git show "$last:api/openapi.yaml" > build-base-openapi.yaml
-            docker run --rm -v "$PWD:/w" -w /w tufin/oasdiff:v1.43.0@sha256:ffd1d130c021f7bbde609ae96a2e037a2dba9ca765027aeb4b42a721f3ff4214 breaking build-base-openapi.yaml api/openapi.yaml --fail-on ERR
-          else
-            echo "No release tag yet: nothing to compare."
-          fi
-      - name: Schemathesis against the running service (memory driver, dev stand-in IdP)
-        run: |
-          token=$(.venv/bin/python tools/dev_idp.py citizen-demo-001)
-          .venv/bin/python src/manage.py runserver 127.0.0.1:8765 --noreload > /dev/null 2>&1 &
-          for _ in $(seq 1 50); do curl -fsS -o /dev/null http://127.0.0.1:8765/health/live && break; sleep 0.2; done
-          # Settings in schemathesis.toml (read from the repository root; R25).
-          pipx run --spec schemathesis==4.35.3 schemathesis run api/openapi.yaml --url http://127.0.0.1:8765 \
-            -H "Authorization: Bearer $token" --checks all --max-examples 50
-      # Pact provider verification goes here when the first consumer publishes a pact (3D §6 step 4).
+          "$RUNNER_TEMP/gitleaks" git --config .gitleaks.toml --no-banner --redact --exit-code 1 .
 
   security:
-    name: 5 SAST, SCA, licences, SBOM
+    name: SAST, SCA, licences, SBOM
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: '${{ env.PYTHON_VERSION }}' }
       - run: python -m venv .venv && .venv/bin/pip install --require-hashes --no-deps -r requirements-dev.txt
-      - name: SAST (kit rules + Semgrep Python and Django rules; Ruff S rules run in checks)
+      - name: SAST (project rules + Semgrep Python and Django rules; Ruff S rules run in checks)
         run: >
           pipx run --spec semgrep==1.186.0 semgrep scan --metrics=off --config .semgrep/ --config p/python --config p/django
           --error --sarif --output build-semgrep.sarif
-      - name: SCA (pip-audit on both lockfiles; S3-SEC-04)
+      - name: SCA (pip-audit on both lockfiles)
         run: |
           .venv/bin/pip-audit --strict --disable-pip --require-hashes -r requirements.txt
           .venv/bin/pip-audit --strict --disable-pip --require-hashes -r requirements-dev.txt
       - name: OSV scan of the lockfiles
         run: docker run --rm -v "$PWD:/src" ghcr.io/google/osv-scanner:v2.7.1@sha256:a70ffffc2bfd33482953e5d6b64c6fcdb30239717a07b0f0d3ab2859ce3e4cde scan source --lockfile /src/requirements.txt --lockfile /src/requirements-dev.txt
-      - name: Licences of runtime packages (D-49; allow-list to be set by the MCDA)
+      - name: Licences of runtime packages
         run: |
           python -m venv build-rt && build-rt/bin/pip install --require-hashes --no-deps -r requirements.txt
           pipx run pip-licenses --python build-rt/bin/python --format=json --output-file build-licences.json
-      - name: CycloneDX SBOM from requirements.txt (S3-SSC-10)
+      - name: CycloneDX SBOM from requirements.txt
         run: pipx run --spec cyclonedx-bom cyclonedx-py requirements requirements.txt --output-format JSON --output-file build-sbom.cdx.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
@@ -176,32 +76,28 @@ jobs:
             build-sbom.cdx.json
 
   release:
-    # 6 Build, SBOM, provenance: version tags only, after every gate passed; the "production"
-    # environment's approvers release only after D-36 is signed (P3 §17 step 8).
+    # Build and provenance: version tags only, after every gate passed.
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [checks, database, contract, security]
+    needs: [checks, security]
     runs-on: ubuntu-24.04
     environment: production
     permissions:
       contents: read
-      id-token: write # keyless signing of the provenance (S3-SSC-07, -08)
+      id-token: write # keyless signing of the provenance
       attestations: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: '${{ env.PYTHON_VERSION }}' }
-      - run: sudo apt-get install -y --no-install-recommends gettext # REL-02 compiles the catalogue (compilemessages)
-      - name: Runtime-only build from the hashed lockfile, booted once with prod settings over TLS (REL-01..REL-11)
+      - name: Runtime-only build from the hashed lockfile, booted once with production settings over TLS (REL-01..REL-10)
         run: tools/build-release.sh --check
-      - name: Package the release artefact (src with the compiled .mo, gunicorn.conf.py and the lockfile; no settings files, tests, tools or docs)
-        run: tar -czf "citizen-api-${GITHUB_REF_NAME}.tar.gz" --exclude='__pycache__' --exclude='tests' src gunicorn.conf.py requirements.txt
+      - name: Package the release (src, config YAML, gunicorn.conf.py and the lockfile; no env files, tests, tools or docs)
+        run: >
+          tar -czf "tenderscout-${GITHUB_REF_NAME}.tar.gz" --exclude='__pycache__' --exclude='tests'
+          src config/keywords.yaml config/methods.yaml config/settings.yaml gunicorn.conf.py requirements.txt
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
-        with: { subject-path: 'citizen-api-*.tar.gz' }
+        with: { subject-path: 'tenderscout-*.tar.gz' }
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-${{ github.ref_name }}
-          path: citizen-api-*.tar.gz
-      # Container image (3D §5.3.10): build from a pinned Python 3.14 slim base, install with
-      # --require-hashes from requirements.txt, non-root, read-only file system; scan; CycloneDX from the
-      # image; cosign sign with the MCDA key from the secrets manager; push to the private registry
-      # (README §7).
+          path: tenderscout-*.tar.gz

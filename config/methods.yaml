@@ -1,0 +1,170 @@
+# Procurement methods (blueprint §9.7): the code stored in tender.method_code (§7), the label shown
+# on every email, Telegram topic and Deadline Board row, and how the bot handles the method.
+# portal_values: the procurement-method text the portals show (e-GP list and notice; PPIP
+# procurement_method.title), matched without regard to case or surrounding spaces. Starting values
+# from the method names in §7 and §9.7; FR-021 completes them from recorded portal fixtures.
+# Where the notice and the documents disagree with the portal field, the documents win (§9.7.2).
+# act_now: rows marked ACT NOW on the Deadline Board (§14.7: single-source intent, EOI deadlines,
+# best-and-final-offer requests).
+# Source of the rules: Public Procurement and Asset Disposal Act, 2015 (sections as shown).
+#
+# handling:
+#   FULL_PIPELINE    documents -> requirements -> verdict -> draft -> email/topic -> Deadline Board
+#   EOI_DRAFT        EOI draft (firm profile, experience, key staff; no price); RFP linked later
+#   INVITATION_ONLY  invitation-only handling (§11.7), website check (§9.6), RFQ Target List (§15.9)
+#   REGISTRATION     high-priority alert, registration draft pack, tracker (§9.5, §9.6)
+#   STAGE_ONE_DRAFT  stage-1 technical proposal without prices; stage 2 linked and priced
+#   FRAMEWORK        full pipeline; membership recorded; later mini-competitions flagged
+#   RESPONSE_LETTER  ACT NOW alert with a ready response letter, sent by a person
+#   LOG_ONLY         no alert, no draft; logged for market intelligence
+#   SUBMITTED_ONLY   tracked only for tenders we submitted (§15.8)
+#   ALERT_ONLY       alert with the event time; no draft
+#   DESIGN_BRIEF     full email; draft is a design-brief response
+#   PER_NOTICE       full email if the notice invites submissions, otherwise logged only
+
+methods:
+  OPEN:
+    label: "OPEN"
+    name: "Open tender (national or international; may be AGPO-reserved)"
+    act_sections: "s.91, s.96-98"
+    invitation_only: false
+    handling: FULL_PIPELINE
+    act_now: false
+    portal_values:
+      - "Open Tender"
+      - "Open Tendering"
+      - "Open National Tender"
+      - "Open International Tender"
+  EOI:
+    label: "EOI → RFP"
+    name: "Request for Proposals via Expression of Interest"
+    act_sections: "s.116-127"
+    invitation_only: false
+    handling: EOI_DRAFT
+    act_now: true
+    portal_values:
+      - "Expression of Interest"
+      - "EOI"
+  RFP:
+    label: "RFP"
+    name: "Request for Proposals (open RFP)"
+    act_sections: "s.124"
+    invitation_only: false
+    handling: FULL_PIPELINE
+    act_now: false
+    portal_values:
+      - "Request for Proposals"
+      - "Request for Proposal"
+      - "RFP"
+  RFQ:
+    label: "🔒 RFQ"
+    name: "Request for Quotation"
+    act_sections: "s.105-106"
+    invitation_only: true
+    handling: INVITATION_ONLY
+    act_now: false
+    portal_values:
+      - "Request for Quotation"
+      - "Request for Quotations"
+      - "RFQ"
+  RESTRICTED:
+    label: "🔒 RESTRICTED"
+    name: "Restricted tendering"
+    act_sections: "s.102"
+    invitation_only: true
+    handling: INVITATION_ONLY
+    act_now: false
+    portal_values:
+      - "Restricted Tender"
+      - "Restricted Tendering"
+  REGISTRATION:
+    label: "REGISTRATION"
+    name: "Prequalification / supplier registration"
+    act_sections: "s.93-95"
+    invitation_only: false
+    handling: REGISTRATION
+    act_now: false
+    portal_values:
+      - "Prequalification"
+      - "Pre-qualification"
+      - "Registration of Suppliers"
+  TWO_STAGE:
+    label: "TWO-STAGE"
+    name: "Two-stage tendering"
+    act_sections: "s.99"
+    invitation_only: false
+    handling: STAGE_ONE_DRAFT
+    act_now: false
+    portal_values:
+      - "Two Stage Tendering"
+      - "Two-Stage Tendering"
+  FRAMEWORK:
+    label: "FRAMEWORK"
+    name: "Framework agreement"
+    act_sections: "s.114"
+    invitation_only: false
+    handling: FRAMEWORK
+    act_now: false
+    portal_values:
+      - "Framework Agreement"
+  SINGLE_SOURCE_INTENT:
+    label: "SINGLE-SOURCE INTENT"
+    name: "Single-source selection, notice of intention"
+    act_sections: "s.124(12)-(14)"
+    invitation_only: false
+    handling: RESPONSE_LETTER
+    act_now: true
+    portal_values:
+      - "Single Source Selection"
+      - "Single Source"
+  DIRECT:
+    label: "DIRECT"
+    name: "Direct procurement"
+    act_sections: "s.103-104"
+    invitation_only: false
+    handling: LOG_ONLY
+    act_now: false
+    portal_values:
+      - "Direct Procurement"
+  NEGOTIATION:
+    label: "NEGOTIATION"
+    name: "Competitive negotiations"
+    act_sections: "s.131-133"
+    invitation_only: false
+    handling: SUBMITTED_ONLY
+    act_now: true
+    portal_values:
+      - "Competitive Negotiations"
+  E_AUCTION:
+    label: "E-AUCTION"
+    name: "Electronic reverse auction"
+    act_sections: "s.110-113"
+    invitation_only: false
+    handling: ALERT_ONLY
+    act_now: false
+    portal_values:
+      - "Electronic Reverse Auction"
+  DESIGN:
+    label: "DESIGN"
+    name: "Design competition"
+    act_sections: "s.100-101"
+    invitation_only: false
+    handling: DESIGN_BRIEF
+    act_now: false
+    portal_values:
+      - "Design Competition"
+  # §9.7.1 rows 14 and 15 share the code OTHER (the §7 code list has no separate code for them):
+  # low-value and force-account procurement are not advertised to outside firms, so their notices
+  # do not invite submissions and are logged only; specially permitted procurement follows the
+  # notice and is confirmed case by case.
+  OTHER:
+    label: "OTHER"
+    name: "Low-value, force account, specially permitted and other methods"
+    act_sections: "s.92(m), s.107-109, s.114A"
+    invitation_only: false
+    handling: PER_NOTICE
+    act_now: false
+    portal_values:
+      - "Low Value Procurement"
+      - "Force Account"
+      - "Specially Permitted Procurement"

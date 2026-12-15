@@ -1,67 +1,50 @@
-"""
-Module name   : conftest
-Purpose       : Shared pytest fixtures: clean caches per test, an API client and tokens.
-Description   : Every test starts with empty rate-limit counters, a fresh key source and
-                repository choice, and the throwaway IdP key pair of config.settings.test
-                (3D §5.3.6). with_limits() swaps the configured limits for one test.
-Original author : <name or account>
-Original implementation date : yyyy-mm-dd
-Design ref    : D-05 TST-01      Requirements : REQ-TBD
-Unit tests    : (fixtures)
-Hard-coding approval : none
-Sample execute: def test_x(api): api.get("/health/live")
-
-CHANGE CONTROL LIST
-Date       | Author | Change ID | Reason   | Description
-yyyy-mm-dd | <name> | CR-0001   | Template | Created from the Project-Kits Django kit
-"""
+"""Repository-wide pytest setup: the FR marker and `--fr` option (README §3.2), the quality
+and live markers, and a clean rate-limit cache for every test."""
 
 from __future__ import annotations
 
-import dataclasses
-import shutil
-from collections.abc import Callable, Iterator
-from typing import Any
+from collections.abc import Iterator
 
 import pytest
-from django.conf import settings
 from django.core.cache import cache
-from rest_framework.test import APIClient
-
-from applications.repositories import get_repository
-from common.auth import key_source
 
 
-@pytest.fixture(autouse=True, scope="session")
-def _throwaway_keys() -> Iterator[None]:
-    """The test IdP key pair lives outside the repository and is removed afterwards."""
-    yield
-    shutil.rmtree(settings.TEST_KEYS_DIR, ignore_errors=True)
+def pytest_addoption(parser: pytest.Parser) -> None:
+    parser.addoption(
+        "--fr",
+        action="store",
+        default=None,
+        help="run only tests for this FR, e.g. FR-020",
+    )
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    config.addinivalue_line(
+        "markers", "fr(id): functional requirement this test belongs to"
+    )
+    config.addinivalue_line("markers", "quality: AI quality test on the evaluation set")
+    config.addinivalue_line(
+        "markers", "live: calls real external services; never run in CI"
+    )
+
+
+def pytest_collection_modifyitems(
+    config: pytest.Config, items: list[pytest.Item]
+) -> None:
+    fr = config.getoption("--fr")
+    if not fr:
+        return
+    keep = [
+        i
+        for i in items
+        if any(m.args and m.args[0] == fr for m in i.iter_markers("fr"))
+    ]
+    config.hook.pytest_deselected(items=[i for i in items if i not in keep])
+    items[:] = keep
 
 
 @pytest.fixture(autouse=True)
-def _clean_state() -> Iterator[None]:
+def _clean_cache() -> Iterator[None]:
     cache.clear()
-    key_source.cache_clear()
-    get_repository.cache_clear()
     yield
     cache.clear()
-    key_source.cache_clear()
-    get_repository.cache_clear()
-
-
-@pytest.fixture
-def api() -> APIClient:
-    return APIClient()
-
-
-@pytest.fixture
-def with_limits(monkeypatch: pytest.MonkeyPatch) -> Callable[..., None]:
-    def apply(**changes: Any) -> None:
-        config = settings.SERVICE_CONFIG
-        limits = dataclasses.replace(config.limits, **changes)
-        monkeypatch.setattr(
-            settings, "SERVICE_CONFIG", dataclasses.replace(config, limits=limits)
-        )
-
-    return apply

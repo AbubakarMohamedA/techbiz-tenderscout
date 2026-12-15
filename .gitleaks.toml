@@ -1,8 +1,7 @@
-# D-12: Module name .gitleaks.toml | Purpose: secret-scan settings (S3-SEC-27; 3D §6 step 2).
-# Uses gitleaks' default rules. The allow-list covers only paths that .gitignore keeps out of the
-# repository (virtual environment, build output, tool caches, the local stand-in IdP keys), so
-# `gitleaks dir .` on a developer machine reports what would be committed. CI scans the git history,
-# where these paths never exist. Change list in CHANGELOG.md.
+# Secret-scan settings: gitleaks' default rules. The allow-list covers only paths that .gitignore
+# keeps out of the repository (virtual environment, build output, tool caches), so `gitleaks dir .`
+# on a developer machine reports what would be committed. CI scans the git history, where these
+# paths never exist.
 [extend]
 useDefault = true
 
@@ -13,7 +12,7 @@ paths = [
   '''^build/''',
   '''^dist/''',
   '''^\.tools/''',
-  '''^\.dev-idp/''',
+  '''^graft/''',
   '''(^|/)__pycache__/''',
   '''^\.(mypy|ruff|pytest)_cache/''',
 ]

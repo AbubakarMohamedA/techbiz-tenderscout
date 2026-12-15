@@ -1,238 +1,169 @@
-"""
-Module name   : common.env
-Purpose       : Read and check the service settings from the environment before Django starts.
-Description   : load_service_config() turns CITIZEN_API_* variables into one frozen
-                ServiceConfig, or raises ConfigError listing every problem by key name (never
-                the value). Secrets are read from mounted files named by *_FILE variables,
-                never from the variables themselves (3D §4.6; S3-SEC-27). The rules the
-                service refuses to start without (HC-004) are fixed here, so a wrong setting
-                cannot switch them off: shared environments (test, uat, prod) need the SQL
-                driver, verify-full TLS to the database, an https IdP, TLS in front of the
-                process, a TLS cache and a secret key file (S3-SEC-20, S3-SEC-26, S3-ARC-12).
-                read_env_file() parses the non-secret files in config/environments/.
-Original author : <name or account>
-Original implementation date : yyyy-mm-dd
-Design ref    : D-05 CFG-01      Requirements : REQ-TBD
-Unit tests    : src/common/tests/test_env.py (UT-040..UT-055)
-Hard-coding approval : HC-001 (defaults), HC-004 (ceilings and shared-environment rules)
-Security notes: S3-SEC-20, S3-SEC-26, S3-SEC-27, S3-ARC-12, S3-IAM-04, S3-SEC-16
-Sample execute: load_service_config(os.environ)
+"""Load and check the bot's environment settings (blueprint Appendix B) before Django starts.
 
-CHANGE CONTROL LIST
-Date       | Author | Change ID | Reason   | Description
-yyyy-mm-dd | <name> | CR-0001   | Template | Created from the Project-Kits Django kit
+load_env_settings() turns the environment into one frozen EnvSettings, or raises ConfigError
+listing every problem by variable name (never the value). Names are those of Appendix B; the
+web settings that have no name there use the TENDERSCOUT_ prefix. Defaults are the
+blueprint's. Rules that depend on other values (credentials of an enabled channel, the Claude
+key unless Claude is off) and the safety rules for staging and production live in env_rules.
 """
 
 from __future__ import annotations
 
-import re
 import secrets
 from collections.abc import Mapping
-from pathlib import Path
+from datetime import date, time
 
 from common.config_types import (
-    SHARED_ENVIRONMENTS,
-    AuthConfig,
-    DatabaseConfig,
-    LimitsConfig,
-    ServiceConfig,
+    DEPLOYED_ENVIRONMENTS,
+    CrawlConfig,
+    EmbeddingConfig,
+    EnvSettings,
+    GithubConfig,
+    LlmConfig,
+    PipelineConfig,
+    ServicesConfig,
+    StorageConfig,
+    WebConfig,
 )
+from common.env_notify import read_notify
+from common.env_reader import ConfigError, EnvReader, read_env_file
+from common.env_rules import check_rules
 
-PREFIX = "CITIZEN_API_"
-ENVIRONMENTS = ("dev", "test", "uat", "prod")
-ALLOWED_ALGORITHMS = frozenset({"RS256", "PS256", "ES256", "EdDSA"})  # D-14: HC-004
-MAX_TOKEN_AGE_MIN = 60  # D-14: HC-004 (S3-IAM-04)
-MAX_CLIENT_PER_MIN = 1000  # D-14: HC-004 [ERP Annex 3 §3.2.4, p.39]
-MAX_USER_PER_MIN = 100  # D-14: HC-004
-MAX_IP_PER_MIN = 1000  # D-14: HC-004
-MAX_PAGE_SIZE = 100  # D-14: HC-004 (S3-API-16)
-MIN_SECRET_KEY_LENGTH = 50  # Django's own deploy check (security.W009)
-_LINE = re.compile(r"^([A-Z][A-Z0-9_]*)=(.*)$")
+__all__ = ["ConfigError", "load_env_settings", "read_env_file"]
 
-
-class ConfigError(Exception):
-    """Settings are missing or unsafe. Carries key names only, never values."""
-
-    def __init__(self, problems: list[str]) -> None:
-        super().__init__("Invalid service settings: " + "; ".join(problems))
-        self.problems = problems
+ENVIRONMENTS = ("dev", *DEPLOYED_ENVIRONMENTS)
+CATEGORIES = ("CONSULTANCY_SERVICES", "NON_CONSULTANCY_SERVICES", "GOODS", "WORKS")
+P = "TENDERSCOUT_"
+MAX_DAY_S = 86_400
 
 
-def read_env_file(path: Path) -> dict[str, str]:
-    """Parse KEY=value lines; '#' comments and blank lines are skipped. No expansion."""
-    values: dict[str, str] = {}
-    for raw in path.read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
-        match = _LINE.match(line)
-        if match is None:
-            raise ConfigError([f"{path.name}: unreadable line"])
-        values[match.group(1)] = match.group(2).strip().strip('"')
-    return values
-
-
-class _Reader:
-    """Typed access to CITIZEN_API_* values that collects problems instead of failing early."""
-
-    def __init__(self, environ: Mapping[str, str]) -> None:
-        self._environ = environ
-        self.problems: list[str] = []
-
-    def text(self, key: str, default: str | None = None) -> str:
-        value = self._environ.get(PREFIX + key, "").strip()
-        if value:
-            return value
-        if default is None:
-            self.problems.append(f"{PREFIX}{key} is required")
-            return ""
-        return default
-
-    def integer(self, key: str, default: int, low: int, high: int) -> int:
-        raw = self.text(key, str(default))
-        if not re.fullmatch(r"[0-9]{1,9}", raw) or not low <= int(raw) <= high:
-            self.problems.append(f"{PREFIX}{key} must be an integer {low}..{high}")
-            return default
-        return int(raw)
-
-    def choice(self, key: str, options: tuple[str, ...], default: str | None) -> str:
-        value = self.text(key, default)
-        if value and value not in options:
-            self.problems.append(f"{PREFIX}{key} must be one of {', '.join(options)}")
-        return value
-
-    def secret_file(self, key: str, required: bool) -> str:
-        """Read the secret from the file named by <key>_FILE; never from the variable itself."""
-        if self._environ.get(PREFIX + key, ""):
-            self.problems.append(
-                f"{PREFIX}{key} must not hold a secret: use {key}_FILE"
-            )
-        path = self._environ.get(f"{PREFIX}{key}_FILE", "").strip()
-        if not path:
-            if required:
-                self.problems.append(f"{PREFIX}{key}_FILE is required")
-            return ""
-        try:
-            value = Path(path).read_text(encoding="utf-8").strip()
-        except OSError:
-            self.problems.append(f"{PREFIX}{key}_FILE cannot be read")
-            return ""
-        if not value:
-            self.problems.append(f"{PREFIX}{key}_FILE is empty")
-        return value
-
-
-def _database(r: _Reader, driver: str) -> DatabaseConfig:
-    sql = driver == "sql"
-    return DatabaseConfig(
-        host=r.text("DB_HOST", None if sql else ""),
-        port=r.integer("DB_PORT", 5432, 1, 65535),
-        name=r.text("DB_NAME", None if sql else ""),
-        user=r.text("DB_USER", None if sql else ""),
-        password=r.secret_file("DB_PASSWORD", required=False),
-        ssl_mode=r.choice("DB_SSL_MODE", ("disable", "verify-full"), "verify-full"),
-        ssl_root_cert=r.text("DB_SSL_ROOT_CERT", ""),
-        conn_max_age=r.integer("DB_CONN_MAX_AGE", 60, 0, 600),  # D-14: HC-001
-    )
-
-
-def _auth(r: _Reader) -> AuthConfig:
-    algorithms = tuple(a.strip() for a in r.text("AUTH_ALGORITHMS", "ES256").split(","))
-    if not algorithms or not set(algorithms) <= ALLOWED_ALGORITHMS:
-        r.problems.append(
-            f"{PREFIX}AUTH_ALGORITHMS allows only RS256, PS256, ES256, EdDSA"
-        )
-    jwks_url = r.text("AUTH_JWKS_URL", "")
-    jwks_file = r.text("AUTH_JWKS_FILE", "")
-    if bool(jwks_url) == bool(jwks_file):
-        r.problems.append(
-            f"{PREFIX}AUTH_JWKS_URL or AUTH_JWKS_FILE (exactly one) is required"
-        )
-    return AuthConfig(
-        issuer=r.text("AUTH_ISSUER"),
-        audience=r.text("AUTH_AUDIENCE"),
-        jwks_url=jwks_url,
-        jwks_file=jwks_file,
-        algorithms=algorithms,
-        token_type=r.text("AUTH_TOKEN_TYPE", "at+jwt"),
-        max_token_age_min=r.integer("AUTH_MAX_TOKEN_AGE_MIN", 60, 1, MAX_TOKEN_AGE_MIN),
-    )
-
-
-def _limits(r: _Reader) -> LimitsConfig:
-    page_max = r.integer("PAGE_SIZE_MAX", 100, 1, MAX_PAGE_SIZE)  # D-14: HC-001
-    return LimitsConfig(
-        ip_per_min=r.integer("RATE_LIMIT_IP_PER_MIN", 1000, 1, MAX_IP_PER_MIN),
-        client_per_min=r.integer(
-            "RATE_LIMIT_CLIENT_PER_MIN", 1000, 1, MAX_CLIENT_PER_MIN
-        ),
-        user_per_min=r.integer("RATE_LIMIT_USER_PER_MIN", 100, 1, MAX_USER_PER_MIN),
-        page_size_default=r.integer("PAGE_SIZE_DEFAULT", 20, 1, page_max),
-        page_size_max=page_max,
-    )
-
-
-def _shared_rules(config: ServiceConfig) -> list[str]:
-    """Rules for test, UAT and production (D-14: HC-004). None of them is configurable."""
-    problems: list[str] = []
-    checks = [
-        (config.data_driver == "sql", "DATA_DRIVER must be sql (no fake backend)"),
-        (config.database.ssl_mode == "verify-full", "DB_SSL_MODE must be verify-full"),
-        (config.auth.jwks_url.startswith("https://"), "AUTH_JWKS_URL must be https"),
-        (not config.auth.jwks_file, "AUTH_JWKS_FILE is for dev only"),
-        (config.auth.issuer.startswith("https://"), "AUTH_ISSUER must be https"),
-        (config.tls_mode in ("service", "proxy"), "TLS_MODE must be service or proxy"),
-        (config.cache_url.startswith("rediss://"), "CACHE_URL must be rediss:// (TLS)"),
-        (
-            config.problem_base_url.startswith("https://"),
-            "PROBLEM_BASE_URL must be https",
-        ),
-        (bool(config.allowed_hosts), "ALLOWED_HOSTS is required"),
-        ("*" not in config.allowed_hosts, "ALLOWED_HOSTS must not contain *"),
-        (bool(config.database.password), "DB_PASSWORD_FILE is required"),
-    ]
-    problems += [PREFIX + message for ok, message in checks if not ok]
-    if config.tls_mode == "proxy" and config.num_proxies < 1:
-        problems.append(f"{PREFIX}NUM_PROXIES must be at least 1 when TLS_MODE=proxy")
-    return problems
-
-
-def load_service_config(environ: Mapping[str, str]) -> ServiceConfig:
-    """Build the ServiceConfig or raise ConfigError naming every problem."""
-    r = _Reader(environ)
-    env = r.choice("ENV", ENVIRONMENTS, None)
-    shared = env in SHARED_ENVIRONMENTS
-    driver = r.choice("DATA_DRIVER", ("memory", "sql"), "sql")
-    secret_key = r.secret_file("SECRET_KEY", required=shared)
-    if not secret_key and not shared:
-        secret_key = secrets.token_urlsafe(
-            64
-        )  # dev only: a new key per process, never stored
-    if len(secret_key) < MIN_SECRET_KEY_LENGTH:
-        r.problems.append(f"{PREFIX}SECRET_KEY_FILE must hold at least 50 characters")
+def _web(r: EnvReader, deployed: bool) -> WebConfig:
+    secret_key = r.secret(f"{P}SECRET_KEY")
+    if not secret_key and not deployed:
+        # dev only: a new key per process, never stored
+        secret_key = secrets.token_urlsafe(64)
     hosts = tuple(
-        h.strip() for h in r.text("ALLOWED_HOSTS", "").split(",") if h.strip()
+        h.strip() for h in r.text(f"{P}ALLOWED_HOSTS").split(",") if h.strip()
     )
-    config = ServiceConfig(
-        env=env,
+    return WebConfig(
         secret_key=secret_key,
         allowed_hosts=hosts,
-        source_system=r.text("SOURCE_SYSTEM", "mcda-citizen-api"),
-        problem_base_url=r.text("PROBLEM_BASE_URL").rstrip("/"),
-        tls_mode=r.choice("TLS_MODE", ("off", "service", "proxy"), None),
-        num_proxies=r.integer("NUM_PROXIES", 0, 0, 5),
-        log_level=r.choice("LOG_LEVEL", ("DEBUG", "INFO", "WARNING", "ERROR"), "INFO"),
-        data_driver=driver,
-        cache_url=r.text("CACHE_URL", ""),
-        cache_password=r.secret_file("CACHE_PASSWORD", required=False),
-        database=_database(r, driver),
-        auth=_auth(r),
-        limits=_limits(r),
+        tls_mode=r.choice(f"{P}TLS_MODE", ("off", "service", "proxy"), "off"),
+        num_proxies=r.integer(f"{P}NUM_PROXIES", 0, 0, 5),
+        log_level=r.choice(
+            f"{P}LOG_LEVEL", ("DEBUG", "INFO", "WARNING", "ERROR"), "INFO"
+        ),
+        ip_per_min=r.integer(f"{P}RATE_LIMIT_IP_PER_MIN", 1000, 1, 10_000),
+        user_per_min=r.integer(f"{P}RATE_LIMIT_USER_PER_MIN", 100, 1, 10_000),
+        db_conn_max_age=r.integer(f"{P}DB_CONN_MAX_AGE", 60, 0, 600),
     )
-    if shared:
-        r.problems += _shared_rules(config)
-    elif driver == "memory" and env != "dev":
-        r.problems.append(f"{PREFIX}DATA_DRIVER=memory is allowed in dev only")
+
+
+def _crawl(r: EnvReader) -> CrawlConfig:
+    # Rule R1 (blueprint §3.1): at most one page every 3-8 s, so nothing below 3 s.
+    return CrawlConfig(
+        headless=r.boolean("HEADLESS", True),
+        min_delay_s=r.number("CRAWL_MIN_DELAY_S", 3, 3, 3600),
+        max_delay_s=r.number("CRAWL_MAX_DELAY_S", 8, 3, 3600),
+        user_agent_suffix=r.text("CRAWL_USER_AGENT_SUFFIX"),
+    )
+
+
+def _llm(r: EnvReader) -> LlmConfig:
+    return LlmConfig(
+        auth_mode=r.choice("LLM_AUTH_MODE", ("subscription", "api_key"), None),
+        production_mode=r.choice(
+            "LLM_PRODUCTION_MODE", ("full", "light", "off"), "full"
+        ),
+        oauth_token=r.secret("CLAUDE_CODE_OAUTH_TOKEN"),
+        api_key=r.secret("ANTHROPIC_API_KEY"),
+        model_classify=r.text("LLM_MODEL_CLASSIFY", "claude-haiku-5-5"),
+        model_extract=r.text("LLM_MODEL_EXTRACT", "claude-sonnet-5-5"),
+        model_draft=r.text("LLM_MODEL_DRAFT", "claude-opus-5-5"),
+        model_qa=r.text("LLM_MODEL_QA", "claude-sonnet-5-5"),
+        max_input_tokens=r.integer("LLM_MAX_INPUT_TOKENS", 60_000, 1_000, 1_000_000),
+        limit_retry_minutes=r.integer("LLM_LIMIT_RETRY_MINUTES", 30, 1, 1440),
+        min_seconds_between_tasks=r.number(
+            "LLM_MIN_SECONDS_BETWEEN_TASKS", 0, 0, MAX_DAY_S
+        ),
+        max_tasks_per_window=r.integer("LLM_MAX_TASKS_PER_WINDOW", 0, 0, 100_000),
+        daily_budget_usd=r.number("LLM_DAILY_BUDGET_USD", 15, 0, 100_000),
+        monthly_budget_usd=r.number("LLM_MONTHLY_BUDGET_USD", 150, 0, 1_000_000),
+    )
+
+
+def _pipeline(r: EnvReader) -> PipelineConfig:
+    default_categories = ",".join(CATEGORIES[:3])
+    return PipelineConfig(
+        main_run_cron=r.cron("MAIN_RUN_CRON", "0 0 * * *"),
+        deadline_board_cutoff=r.clock("DEADLINE_BOARD_CUTOFF", time(6, 30)),
+        review_window_days=r.integer("REVIEW_WINDOW_DAYS", 14, 1, 365),
+        bid_capacity_points_per_week=r.optional_integer(
+            "BID_CAPACITY_POINTS_PER_WEEK", 1, 10_000
+        ),
+        entity_site_max_pages=r.integer("ENTITY_SITE_MAX_PAGES", 30, 1, 500),
+        entity_site_recheck_days=r.integer("ENTITY_SITE_RECHECK_DAYS", 7, 1, 365),
+        first_night_mode=r.boolean("FIRST_NIGHT_MODE", False),
+        first_night_email_min_score=r.integer(
+            "FIRST_NIGHT_EMAIL_MIN_SCORE", 70, 0, 100
+        ),
+        training_start_date=r.iso_date("TRAINING_START_DATE", date(2025, 7, 1)),
+        tender_categories=r.subset("TENDER_CATEGORIES", CATEGORIES, default_categories),
+    )
+
+
+def _storage(r: EnvReader) -> StorageConfig:
+    return StorageConfig(
+        endpoint=r.text("S3_ENDPOINT"),
+        bucket=r.text("S3_BUCKET"),
+        access_key=r.secret("S3_ACCESS_KEY"),
+        secret_key=r.secret("S3_SECRET_KEY"),
+    )
+
+
+def _github(r: EnvReader) -> GithubConfig:
+    return GithubConfig(
+        enabled=r.boolean("GITHUB_ENABLED", False),
+        app_id=r.text("GITHUB_APP_ID"),
+        private_key=r.secret("GITHUB_APP_PRIVATE_KEY"),
+        installation_id=r.text("GITHUB_INSTALLATION_ID"),
+    )
+
+
+def _services(r: EnvReader) -> ServicesConfig:
+    return ServicesConfig(
+        search_api_key=r.secret("SEARCH_API_KEY"),
+        data_encryption_key=r.secret("DATA_ENCRYPTION_KEY"),
+        sentry_dsn=r.secret("SENTRY_DSN"),
+        sso_issuer=r.text("SSO_ISSUER"),
+        sso_client_id=r.text("SSO_CLIENT_ID"),
+        sso_client_secret=r.secret("SSO_CLIENT_SECRET"),
+    )
+
+
+def load_env_settings(environ: Mapping[str, str]) -> EnvSettings:
+    """Build the EnvSettings or raise ConfigError naming every problem."""
+    r = EnvReader(environ)
+    app_env = r.choice("APP_ENV", ENVIRONMENTS, None)
+    settings = EnvSettings(
+        app_env=app_env,
+        tz=r.timezone("TZ", "Africa/Nairobi"),
+        database_url=r.required_secret("DATABASE_URL"),
+        redis_url=r.secret("REDIS_URL"),
+        web=_web(r, app_env in DEPLOYED_ENVIRONMENTS),
+        storage=_storage(r),
+        crawl=_crawl(r),
+        llm=_llm(r),
+        embeddings=EmbeddingConfig(
+            model=r.text("EMBEDDING_MODEL", "BAAI/bge-m3"),
+            dim=r.integer("EMBEDDING_DIM", 1024, 1, 16_384),
+        ),
+        github=_github(r),
+        notify=read_notify(r),
+        pipeline=_pipeline(r),
+        services=_services(r),
+    )
+    check_rules(r, settings)
     if r.problems:
         raise ConfigError(r.problems)
-    return config
+    return settings
