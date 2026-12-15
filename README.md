@@ -78,8 +78,15 @@ Never use production credentials on your machine.
    database is not running, pytest stops with the command to start it; database tests are never
    skipped. `TEST_DATABASE_URL` points the tests at another database. The schema is every table of
    blueprint §7, §7.1 and those defined next to their features (ADR 0007); on a server, the
-   `vector` extension must exist or the migration user must be allowed to create it. Later FRs add
-   their own setup steps here: Redis and MinIO in containers, `playwright install chromium`
+   `vector` extension must exist or the migration user must be allowed to create it.
+   State after FR-003: files go to S3-compatible object storage through `common.storage`
+   (ADR 0008). Every object gets SSE-S3, so the server must have SSE configured. Staging and
+   production need `S3_BUCKET`, `S3_ACCESS_KEY_FILE` and `S3_SECRET_KEY_FILE`; leave `S3_ENDPOINT`
+   empty for AWS S3. The bucket must exist: the bot never creates it. Unit tests use moto. The test
+   `tests/storage/test_s3_server.py` starts SeaweedFS 4.58 itself as the podman container
+   `tenderscout-s3-test` on `127.0.0.1:18334` and removes it afterwards, or uses the server at
+   `S3_TEST_ENDPOINT`. Later FRs add
+   their own setup steps here: Redis in a container, `playwright install chromium`
    (crawler FRs). `PYTHON=/path/to/python3.14 make check` picks another
    interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

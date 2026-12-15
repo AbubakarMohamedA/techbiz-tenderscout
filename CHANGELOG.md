@@ -7,6 +7,13 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-003: object storage. `common.storage.ObjectStore` for any S3-compatible server (boto3): SSE-S3
+  on every object, SHA-256 of every file in its metadata and checked on read, no second object for
+  the same bytes, clear errors for missing settings, a missing bucket, refused credentials or an
+  unreachable server. `common.storage_keys` builds every key of the blueprint §7 layout. Staging and
+  production require `S3_BUCKET`, `S3_ACCESS_KEY` and `S3_SECRET_KEY`. Unit tests on moto; an
+  integration test on SeaweedFS 4.58 in a podman container. `EGP_ENABLED` (Appendix B, blueprint
+  3.6) is read as a typed setting so FR-001's Appendix B check passes again. ADR 0008.
 - FR-002: database schema. All 47 tables of blueprint §7, §7.1 and those defined next to their
   features (§5.4, §8.4, §8.6, §9.6, §11.9, §12.2, §13.9, §15.10) as Django models in
   `tenderscout.db.models`, with the blueprint's table, column and constraint names, CHECKs,

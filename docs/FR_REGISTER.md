@@ -146,7 +146,7 @@ All tables in §7 and those defined next to their features, created through reve
 ##### FR-003: Object storage and file hashing
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §7 (storage layout) · **Depends on:** FR-001 · **Go-live check:** —
+**Status:** DONE · **Release:** R1 · **Blueprint:** §7 (storage layout) · **Depends on:** FR-001 · **Go-live check:** —
 
 
 S3-compatible storage client with the key layout in §7; SHA-256 for every stored file; server-side encryption on.
@@ -154,20 +154,22 @@ S3-compatible storage client with the key layout in §7; SHA-256 for every store
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Upload/download round-trip returns identical bytes and the same SHA-256
-- [ ] Test: Storing the same file twice does not create a second object
-- [ ] Test: Keys follow the §7 layout for docs, notices, packs, bundles, boards
-- [ ] Test: Missing bucket or credentials fails with a clear error, not a silent skip
+- [x] Test: Upload/download round-trip returns identical bytes and the same SHA-256
+- [x] Test: Storing the same file twice does not create a second object
+- [x] Test: Keys follow the §7 layout for docs, notices, packs, bundles, boards
+- [x] Test: Missing bucket or credentials fails with a clear error, not a silent skip
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-003: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-003: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance: n/a (no go-live check listed for FR-003). Decisions: ADR 0008.*
 
 ##### FR-075: Golden fixtures and evaluation harness
 

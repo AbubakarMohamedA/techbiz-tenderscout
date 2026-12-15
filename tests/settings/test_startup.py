@@ -41,6 +41,8 @@ def _production(tmp_path: Path) -> dict[str, str]:
         "DATABASE_URL_FILE": "postgresql://ts:startup-db-pass@127.0.0.1:9/ts",
         "REDIS_URL_FILE": "redis://127.0.0.1:9/0",
         "ANTHROPIC_API_KEY_FILE": "startup-anthropic-key",
+        "S3_ACCESS_KEY_FILE": "startup-s3-access-key",
+        "S3_SECRET_KEY_FILE": "startup-s3-secret-key",
     }
     for key, content in secrets.items():
         path = tmp_path / key.lower()

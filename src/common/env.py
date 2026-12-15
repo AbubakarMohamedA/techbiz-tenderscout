@@ -66,6 +66,7 @@ def _crawl(r: EnvReader) -> CrawlConfig:
         min_delay_s=r.number("CRAWL_MIN_DELAY_S", 3, 3, 3600),
         max_delay_s=r.number("CRAWL_MAX_DELAY_S", 8, 3, 3600),
         user_agent_suffix=r.text("CRAWL_USER_AGENT_SUFFIX"),
+        egp_enabled=r.boolean("EGP_ENABLED", True),
     )
 
 

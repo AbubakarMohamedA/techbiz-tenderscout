@@ -55,6 +55,10 @@ def _deployed(r: EnvReader, s: EnvSettings) -> None:
     checks = [
         (bool(web.secret_key), f"{P}SECRET_KEY or {P}SECRET_KEY_FILE is required"),
         (bool(s.redis_url), "REDIS_URL or REDIS_URL_FILE is required"),
+        # Object storage holds every document and pack (blueprint §7, FR-003).
+        (bool(s.storage.bucket), "S3_BUCKET is required"),
+        (bool(s.storage.access_key), "S3_ACCESS_KEY or S3_ACCESS_KEY_FILE is required"),
+        (bool(s.storage.secret_key), "S3_SECRET_KEY or S3_SECRET_KEY_FILE is required"),
         (web.tls_mode != "off", f"{P}TLS_MODE must be service or proxy"),
         (bool(web.allowed_hosts), f"{P}ALLOWED_HOSTS is required"),
         ("*" not in web.allowed_hosts, f"{P}ALLOWED_HOSTS must not contain *"),

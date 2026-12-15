@@ -41,6 +41,8 @@ class CrawlConfig:
     min_delay_s: float
     max_delay_s: float
     user_agent_suffix: str
+    # The e-GP adapter's off switch (blueprint 3.6, Appendix B); honoured by FR-011.
+    egp_enabled: bool
 
 
 @dataclass(frozen=True)

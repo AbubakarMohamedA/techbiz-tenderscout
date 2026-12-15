@@ -16,6 +16,7 @@ dependencies = [
   "gunicorn==27.0.1",              # WSGI server
   "pydantic==2.14.4",              # typed config/*.yaml models (blueprint §5.3)
   "pyyaml==6.0.5",                 # reads config/*.yaml (safe_load only)
+  "boto3==1.45.0",                 # S3-compatible object storage client (blueprint §7, FR-003)
 ]
 
 [dependency-groups]
@@ -29,6 +30,8 @@ dev = [
   "pytest-django==4.14.0",
   "pytest-cov==7.1.0",
   "pip-audit==2.10.1",
+  "moto[s3]==5.2.7",               # in-process S3 fake for unit tests (FR-003)
+  "types-boto3[s3]==1.44.23",      # boto3 type stubs for mypy
 ]
 
 [tool.ruff]

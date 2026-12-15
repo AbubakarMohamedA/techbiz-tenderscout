@@ -15,6 +15,8 @@ SECRET_FILES = {
     "REDIS_URL": "redis://redis:6379/0",
     "ANTHROPIC_API_KEY": "anthropic-key-for-tests",
     "CLAUDE_CODE_OAUTH_TOKEN": "oauth-token-for-tests",
+    "S3_ACCESS_KEY": "s3-access-key-for-tests",
+    "S3_SECRET_KEY": "s3-secret-key-for-tests",
 }
 
 
