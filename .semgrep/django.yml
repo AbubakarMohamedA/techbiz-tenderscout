@@ -1,0 +1,127 @@
+# D-12: Module name .semgrep/django.yml | Purpose: the kit's own SAST rules (3D §5.3.7, §6 step 5,
+# §7.4). CI also runs Semgrep's maintained rules (p/python, p/django); Ruff's S rules run in every
+# lint. These rules add what 3D asks for explicitly. Run: semgrep scan --config .semgrep/ --error.
+# Change list in CHANGELOG.md.
+rules:
+  - id: kit-sql-string-building
+    message: >-
+      SQL built with an f-string, % or .format() (S3-SEC-06; 3D §4.4, §5.3.3, §7.4). Call a stored
+      procedure through common.db.fetch_all() with a Procedure and bound parameters.
+    severity: ERROR
+    languages: [python]
+    paths: { include: [/src/**, /tools/**] }
+    pattern-either:
+      - pattern: $C.execute(f"...", ...)
+      - pattern: $C.execute("..." % $X, ...)
+      - pattern: $C.execute("...".format(...), ...)
+      - pattern: $C.execute($A + $B, ...)
+      - pattern: $M.objects.raw(...)
+      - pattern: $Q.extra(...)
+      - pattern: RawSQL(...)
+
+  - id: kit-cursor-outside-db-helper
+    message: >-
+      Direct database cursor. Repositories call stored procedures through common.db only (3D §4.4,
+      §5.3.3; ADR 0002); anything else needs the D-18 data-access deviation.
+    severity: ERROR
+    languages: [python]
+    paths:
+      include: [/src/**]
+      exclude: [/src/common/db.py, '**/tests/**']
+    pattern-either:
+      - pattern: connection.cursor()
+      - pattern: connections[$X].cursor()
+
+  - id: kit-tls-verification-off
+    message: TLS certificate verification switched off (S3-SEC-26; KIT-CONVENTIONS §5 item 6).
+    severity: ERROR
+    languages: [python]
+    pattern-either:
+      - pattern: $F(..., verify=False, ...)
+      - pattern: ssl._create_unverified_context(...)
+      - pattern: $CTX.check_hostname = False
+      - pattern: $CTX.verify_mode = ssl.CERT_NONE
+
+  - id: kit-unsafe-call
+    message: >-
+      eval/exec, unsafe deserialisation or a shell on the request path (S3-SEC-08; 3D §5.3.7).
+    severity: ERROR
+    languages: [python]
+    paths: { include: [/src/**] }
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+      - pattern: yaml.load(...)
+      - pattern: subprocess.$F(..., shell=True, ...)
+      - pattern: os.system(...)
+
+  - id: kit-serializer-all-fields
+    message: >-
+      Serializer with fields = "__all__" or exclude (3D §4.12 B-4, §7.4). List the fields explicitly.
+    severity: ERROR
+    languages: [python]
+    pattern-either:
+      - pattern: |
+          class $S(...):
+              class Meta:
+                  ...
+                  fields = "__all__"
+      - pattern: |
+          class $S(...):
+              class Meta:
+                  ...
+                  exclude = $X
+
+  - id: kit-allow-any
+    message: >-
+      AllowAny. Public endpoints use common.permissions.PublicEndpoint with a public_reason so the
+      route audit (IT-100..IT-103) can list them (3D §5.3.5, §7.4).
+    severity: ERROR
+    languages: [python]
+    paths: { include: [/src/**] }
+    pattern-either:
+      - pattern: AllowAny
+      - pattern: rest_framework.permissions.AllowAny
+
+  - id: kit-csrf-exempt
+    message: csrf_exempt switches off a framework protection (3D §5.3.5); justify it in an ADR first.
+    severity: ERROR
+    languages: [python]
+    paths: { include: [/src/**] }
+    pattern-either:
+      - pattern: '@csrf_exempt'
+      - pattern: csrf_exempt(...)
+
+  - id: kit-debug-true
+    message: DEBUG = True in settings (S3-SEC-20; 3D §5.3.5). Development uses DEBUG = False too (ADR 0003).
+    severity: ERROR
+    languages: [python]
+    paths: { include: [/src/config/**] }
+    pattern: DEBUG = True
+
+  - id: kit-random-for-secrets
+    message: >-
+      The random module is not for tokens, keys or IDs; use secrets or uuid.uuid4 (S3-SEC-29).
+    severity: ERROR
+    languages: [python]
+    paths: { include: [/src/**, /tools/**] }
+    pattern-either:
+      - pattern: random.random(...)
+      - pattern: random.randint(...)
+      - pattern: random.choice(...)
+      - pattern: random.getrandbits(...)
+
+  - id: kit-environ-outside-settings
+    message: >-
+      Environment read outside common/env.py and the settings modules (3D §5.3.5 "Settings"). Read
+      settings.SERVICE_CONFIG instead.
+    severity: ERROR
+    languages: [python]
+    paths:
+      include: [/src/**]
+      exclude: [/src/common/env.py, /src/config/settings/**, /src/manage.py, /src/config/wsgi.py, '**/tests/**']
+    pattern-either:
+      - pattern: os.environ
+      - pattern: os.getenv(...)

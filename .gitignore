@@ -1,0 +1,49 @@
+# D-12: Module name .gitignore | Purpose: keep secrets, local settings and build output out of the repository (3D §4.1, §4.6). Change list in CHANGELOG.md
+
+# Secrets and local settings: never committed (S3-SEC-27; InfoSec 11.2.1)
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+cosign.key
+
+# Local stand-in IdP keys and tokens (tools/dev_idp.py; dev only)
+/.dev-idp/
+.dev-idp-token*
+
+# Virtual environment, tool caches and build output (installed from requirements-dev.txt)
+.venv/
+/.tools/
+/build/
+/dist/
+__pycache__/
+*.py[cod]
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+# Compiled message catalogues: build output of `django-admin compilemessages` (GNU gettext), made by
+# tools/verify.sh, tools/smoke.sh, tools/build-release.sh and CI; only the .po is committed (ADR 0003 item 5).
+*.mo
+
+# Editors and operating systems
+/.idea
+/.vscode
+/.fleet
+/.zed
+*.swp
+.DS_Store
+Thumbs.db
+
+# Private keys and certificates (KIT-CONVENTIONS §5 item 5; CI checklist K01-A, R24)
+*.p8
+# Schemathesis run cache and its Hypothesis example database, made in the repository root by a
+# local `schemathesis run` (R25)
+/.schemathesis/
+/.hypothesis/

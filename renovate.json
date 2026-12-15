@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
+  "schedule": ["before 6am on the first day of the month"],
+  "labels": ["dependencies"],
+  "rangeStrategy": "pin",
+  "pip-compile": { "fileMatch": ["(^|/)requirements(-dev)?\\.txt$"] },
+  "packageRules": [
+    {
+      "description": "Django, DRF and Python majors and feature releases are planned changes with a full regression run (3D §3.2; next: Django 6.2 LTS)",
+      "matchPackageNames": ["django", "djangorestframework", "python"],
+      "matchUpdateTypes": ["major", "minor"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Packages younger than 7 days wait (supply-chain cooling period)",
+      "matchDatasources": ["pypi"],
+      "minimumReleaseAge": "7 days"
+    }
+  ],
+  "vulnerabilityAlerts": { "enabled": true, "schedule": ["at any time"] }
+}

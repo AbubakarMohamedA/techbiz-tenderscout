@@ -1,0 +1,10 @@
+# D-12: Module name .semgrepignore | Purpose: paths Semgrep skips (3D §6 step 5). Change list in CHANGELOG.md
+# Third-party code, build output and the copied playbooks are not the team's code.
+.venv/
+build/
+dist/
+.tools/
+.dev-idp/
+__pycache__/
+docs/playbooks/
+docs/governance/
