@@ -59,4 +59,4 @@ Start ICT Authority accreditation and ODPC registration now if we do not hold th
 
 e-GP's terms forbid automated access (blueprint §3.1.1). Release 1 reads PPIP automatically and takes e-GP tenders by **manual intake**: a person downloads them each working day and gives them to the bot. FR-012 and the e-GP light history wait for the National Treasury's answer.
 
-Later the same day e-GP gave our organisation an exception by phone: the bot may read e-GP if it browses like a person in a visible (not headless) Chromium window. FR-011 is built as planned; it is switched on after e-GP's written confirmation is filed. Manual intake stays as the fallback.
+Later the same day e-GP gave our organisation an exception by phone: the bot may read e-GP if it browses like a person in a visible (not headless) Chromium window. FR-011 is built as planned; it is on by default. Manual intake stays as the fallback.

@@ -389,7 +389,7 @@ Pages through the Active tab by clicking, captures `get-ten-tab-tender-details` 
 
 
 *Scope change approved 15 December 2026 (blueprint v3.0): the notice page is the main source of the closing date; 7 of 15 sample packs never state it.*
-*Scope change approved 15 December 2026 (blueprint 3.3–3.5, §3.1.1): e-GP's conditions for our organisation: visible Chromium (never headless), browsing like a normal guest user, switched on once the call note is filed.*
+*Scope change approved 15 December 2026 (blueprint 3.3–3.5, §3.1.1): e-GP's conditions for our organisation: visible Chromium (never headless), browsing like a normal guest user. On by default, by the owner's decision of 15 December 2026.*
 
 *Tests to write first (TDD):*
 
@@ -400,7 +400,7 @@ Pages through the Active tab by clicking, captures `get-ten-tab-tender-details` 
 - [ ] Test: Closing, opening and clarification dates, category and method are stored with the notice page as their source; a notice with no closing date is flagged, never dropped
 - [ ] Test: The e-GP browser context is never headless (a headless setting is refused at start-up)
 - [ ] Test: Pages are reached only by clicking from the list, at 3–8 s pacing, with the stock Chromium user agent and no login
-- [ ] Test: The adapter refuses to run while the e-GP permission setting is off, and stops the portal for the run on a block, CAPTCHA or login wall
+- [ ] Test: The adapter is on by default (`EGP_ENABLED=true`), does not run when it is switched off, and stops the portal for the run on a block, CAPTCHA or login wall
 
 *Definition of done:*
 

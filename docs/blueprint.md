@@ -37,7 +37,7 @@
 
 **Every tender type is handled differently.** The bot labels each software tender with its procurement method (open tender, EOI → RFP, RFQ, framework, single-source notice…) and tells the team what that method means and **when to act** (§9.7). For example: an EOI is the only way into the later RFP, and a single-source notice can be opened to competition if we respond in time.
 
-**e-GP: permission given to us by phone.** e-GP's Terms of Use (clause 2.4) forbid automatic programs. On 15 December 2026 e-GP told us by phone that **our** bot may read the site if it behaves like a person browsing and runs in a **visible (not headless) Chromium** window. This exception is for our organisation only. The bot reads e-GP automatically once e-GP's written confirmation is filed; until then a person hands e-GP tenders to the bot (§3.1.1).
+**e-GP: permission given to us by phone.** e-GP's Terms of Use (clause 2.4) forbid automatic programs. On 15 December 2026 e-GP told us by phone that **our** bot may read the site if it behaves like a person browsing and runs in a **visible (not headless) Chromium** window. This exception is for our organisation only. The bot reads e-GP automatically from go-live; handing it e-GP tenders by hand stays as the fallback (§3.1.1).
 
 **What it does not do.** It never submits a bid, never logs into e-GP, and never sends anything to a procuring entity. People review every draft and decide.
 
@@ -217,12 +217,12 @@ Both portals were read on 15 December 2026. The copies, with SHA-256 sums, are i
 
 | Portal | What was found | Decision |
 |---|---|---|
-| **e-GP** (`egpkenya.go.ke`) | *General Terms of Use* (PDF dated 22 Nov 2024), privacy statement (Nov 2024), cookies policy, disclaimer. No `robots.txt`. **Clause 2.4:** no "deep-link, page scrappers, robotics, web spiders or other automatic device, program, algorithm or methodology, or any similar or equivalent manual process" to access, copy or monitor the system. Clause 2.2 allows viewing, printing and downloading, with the Treasury named as source. Clause 4.2: terms may change without notice. | **No automated access to e-GP.** The bot does not open e-GP at all until the National Treasury gives written permission or an official data feed. Escalated to management (R6). |
+| **e-GP** (`egpkenya.go.ke`) | *General Terms of Use* (PDF dated 22 Nov 2024), privacy statement (Nov 2024), cookies policy, disclaimer. No `robots.txt`. **Clause 2.4:** no "deep-link, page scrappers, robotics, web spiders or other automatic device, program, algorithm or methodology, or any similar or equivalent manual process" to access, copy or monitor the system. Clause 2.2 allows viewing, printing and downloading, with the Treasury named as source. Clause 4.2: terms may change without notice. | **Automated reading allowed for our organisation only**, under the exception e-GP gave by phone on 15 December 2026 (below). |
 | **PPIP** (`tenders.go.ke`) | `robots.txt` allows all paths. Yearly OCDS datasets offered for download. The footer's *Privacy Policy* and *Disclaimer* links lead nowhere; no terms of use or data licence found. | **Automated reading allowed** under R1–R8. **PPRA confirmed on 15 December 2026 that it has no objection to the bot** ([name, role]); written confirmation requested. |
 
 **Running the bot in Chromium does not change this.** The bot drives Chromium through Playwright on the organisation's behalf. That is still an "automatic program" under clause 2.4, however human its pace, and R4 forbids making it look like a person. The request to the Treasury therefore describes the bot exactly as it is (§3.1 R1–R5) and asks for permission.
 
-**How e-GP tenders reach the bot meanwhile (e-GP manual intake):**
+**Fallback when the e-GP adapter is off (e-GP manual intake):**
 
 1. Each working day a named person opens e-GP in their own browser, searches with the Appendix C keywords, and downloads the notice and documents of every possible software tender (clause 2.2 allows this).
 2. They give the files and the tender reference to the bot (Telegram command or an upload folder). The bot records the portal as `egp`, the source as `manual`, and who supplied it.
@@ -241,7 +241,7 @@ Who gave it: [name, role, e-GP office]; date and time: 15 December 2026, [time].
 What this changes:
 
 - **The e-GP adapter (FR-011, FR-012) is built as designed**, with `HEADLESS=false` for e-GP and the conditions above as tests.
-- **It is switched on once the call note is filed** (R6). Manual intake stays as the fallback if the adapter is ever stopped.
+- **It is on by default** (`EGP_ENABLED=true`), by the owner's decision: permission has been given. The setting is the off switch. Manual intake stays as the fallback if the adapter is ever stopped.
 - "Behaves like a person" is about **how** the bot uses the site. It does not mean hiding who it is: R3, R4 and R5 still apply (no login, no CAPTCHA solving, no stealth plugins or proxies; it stops on any block).
 - The server has no screen, so a virtual display (Xvfb) shows the window: a real, visible Chromium window, not headless mode.
 - If e-GP withdraws or changes the exception, the adapter stops the same day.
@@ -308,7 +308,7 @@ What this changes:
 
 ### 4.2 e-GP Kenya — `https://egpkenya.go.ke`
 
-> **Access:** no automated access until the National Treasury agrees (§3.1.1). This section describes the site as observed on 8 December 2026, for the adapter that would be built if permission is given.
+> **Access:** allowed for our organisation under e-GP's exception of 15 December 2026, on its conditions (§3.1.1). This section describes the site as observed on 8 December 2026.
 
 **Technology:** Angular single-page application (lazy-loaded JS chunks). Data is loaded from `/api/...`. Action links such as *View Tender Notice* and *Download Document* are `javascript:void(0)` handlers, so **a real browser is required**.
 
@@ -1361,7 +1361,7 @@ v1 on **18 Dec** uses the tenders learned by then (newest first) and states the 
 #### 8.3.6 Crawling for training
 
 - Part A: list pages back to 1 July 2025, plus every document of every training tender. At about 5 documents per tender and R1 pacing, roughly 100 tenders take about one night of downloading; larger counts take more nights (00:00–06:00 only).
-- Part B: OCDS files for FY 2025/26 and 2026/27 (2 downloads) + e-GP Closed/Opened/Contracts list pages back to 1 July 2025 (lists are newest first, so the crawl stops at the first page older than the start date). **The e-GP part waits for the Treasury's permission (§3.1.1);** until then training uses PPIP and the 21 analysed tenders.
+- Part B: OCDS files for FY 2025/26 and 2026/27 (2 downloads) + e-GP Closed/Opened/Contracts list pages back to 1 July 2025 (lists are newest first, so the crawl stops at the first page older than the start date). The e-GP part follows the conditions in §3.1.1.
 
 ### 8.4 Read-once rule (incremental processing)
 
@@ -3300,6 +3300,7 @@ techbiz-tenderscout/          # repository (organisation GitHub account); starte
 | `DATABASE_URL` | PostgreSQL |
 | `REDIS_URL` | Queue/broker |
 | `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` | Object storage |
+| `EGP_ENABLED` | `true` (default); `false` switches the e-GP adapter off |
 | `HEADLESS` | `false` for e-GP always (condition of e-GP's exception, §3.1.1); `true` allowed for PPIP |
 | `CRAWL_MIN_DELAY_S`, `CRAWL_MAX_DELAY_S` | Default 3 and 8 |
 | `CRAWL_USER_AGENT_SUFFIX` | R5 |
@@ -3561,6 +3562,7 @@ water supply system, irrigation system, sewerage system, drainage system, solar 
 | 3.3 | 15 Dec 2026 | e-GP's exception by phone recorded (§3.1.1): visible Chromium, human-like browsing, our organisation only; adapter switched on after written confirmation; manual intake kept as fallback |
 | 3.4 | 15 Dec 2026 | e-GP: use the site like a normal guest user, no identification needed (R5 suffix not used on e-GP); PPRA confirmed it has no objection to the bot reading PPIP |
 | 3.5 | 15 Dec 2026 | e-GP: no letter needed; e-GP's recording of the call is the evidence of acceptance for our organisation; adapter switched on once our call note is filed |
+| 3.6 | 15 Dec 2026 | e-GP adapter on by default (owner's decision); `EGP_ENABLED` is the off switch; no call note needed first |
 
 ### Appendix J — Functional Requirements Register (TDD)
 
@@ -4138,7 +4140,7 @@ Pages through the Active tab by clicking, captures `get-ten-tab-tender-details` 
 
 
 *Scope change approved 15 December 2026 (blueprint v3.0): the notice page is the main source of the closing date; 7 of 15 sample packs never state it.*
-*Scope change approved 15 December 2026 (blueprint 3.3–3.5, §3.1.1): e-GP's conditions for our organisation: visible Chromium (never headless), browsing like a normal guest user, switched on once the call note is filed.*
+*Scope change approved 15 December 2026 (blueprint 3.3–3.5, §3.1.1): e-GP's conditions for our organisation: visible Chromium (never headless), browsing like a normal guest user. On by default, by the owner's decision of 15 December 2026.*
 
 *Tests to write first (TDD):*
 
@@ -4149,7 +4151,7 @@ Pages through the Active tab by clicking, captures `get-ten-tab-tender-details` 
 - [ ] Test: Closing, opening and clarification dates, category and method are stored with the notice page as their source; a notice with no closing date is flagged, never dropped
 - [ ] Test: The e-GP browser context is never headless (a headless setting is refused at start-up)
 - [ ] Test: Pages are reached only by clicking from the list, at 3–8 s pacing, with the stock Chromium user agent and no login
-- [ ] Test: The adapter refuses to run while the e-GP permission setting is off, and stops the portal for the run on a block, CAPTCHA or login wall
+- [ ] Test: The adapter is on by default (`EGP_ENABLED=true`), does not run when it is switched off, and stops the portal for the run on a block, CAPTCHA or login wall
 
 *Definition of done:*
 
