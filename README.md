@@ -63,16 +63,24 @@ Never use production credentials on your machine.
    - the `conftest.py` FR marker and `--fr` option (§3.2).
 3. **Local environment:**
    ```bash
-   make check                    # creates .venv with python3.14 and installs requirements-dev.txt (hashed)
+   make check                    # creates .venv with python3.14 and installs requirements-dev.txt (hashed);
+                                 # starts the local PostgreSQL (tools/dev-db.sh start) before the tests
    cp .env.example .env          # optional: local overrides; no secrets in the file, use *_FILE paths
+   make db                       # PostgreSQL 16 + pgvector on 127.0.0.1:5442 (podman, tenderscout-pg)
    .venv/bin/python src/manage.py migrate
    .venv/bin/python src/manage.py createsuperuser
    .venv/bin/python src/manage.py runserver   # admin at http://127.0.0.1:8000/admin/
    tools/verify.sh               # every local gate: make check, guards, deploy check, Semgrep, gitleaks, pip-audit
    ```
-   State after FR-001: dev and tests use SQLite and no other service. Later FRs add their own setup
-   steps here: PostgreSQL with pgvector, Redis and MinIO in containers (FR-002 onwards),
-   `playwright install chromium` (crawler FRs). `PYTHON=/path/to/python3.14 make check` picks another
+   State after FR-002: dev and tests use **PostgreSQL 16 with pgvector** in the podman container
+   `tenderscout-pg` on `127.0.0.1:5442` (no password; local only). `tools/dev-db.sh start|stop|rm|status`
+   manages it; with Docker Compose use `docker compose -f docker/compose.dev.yml up -d` instead. If the
+   database is not running, pytest stops with the command to start it; database tests are never
+   skipped. `TEST_DATABASE_URL` points the tests at another database. The schema is every table of
+   blueprint §7, §7.1 and those defined next to their features (ADR 0007); on a server, the
+   `vector` extension must exist or the migration user must be allowed to create it. Later FRs add
+   their own setup steps here: Redis and MinIO in containers, `playwright install chromium`
+   (crawler FRs). `PYTHON=/path/to/python3.14 make check` picks another
    interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).
 

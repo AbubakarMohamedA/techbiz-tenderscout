@@ -1,12 +1,39 @@
 """Repository-wide pytest setup: the FR marker and `--fr` option (README §3.2), the quality
-and live markers, and a clean rate-limit cache for every test."""
+and live markers, a clean rate-limit cache for every test, and a clear stop when the test
+database (PostgreSQL, tools/dev-db.sh) does not answer: database tests are never skipped."""
 
 from __future__ import annotations
 
+import socket
 from collections.abc import Iterator
+from typing import Any
 
 import pytest
 from django.core.cache import cache
+
+START_COMMAND = "tools/dev-db.sh start"
+
+
+def database_unreachable_message(db: dict[str, Any]) -> str | None:
+    """None when the database server accepts connections, else what to do about it."""
+    host, port = str(db.get("HOST") or "127.0.0.1"), int(db.get("PORT") or 5432)
+    try:
+        with socket.create_connection((host, port), timeout=3):
+            return None
+    except OSError as error:
+        return (
+            f"PostgreSQL does not answer on {host}:{port} ({error.strerror or error}). "
+            f"Start it with: {START_COMMAND}  (make check starts it for you)"
+        )
+
+
+@pytest.fixture(scope="session")
+def django_db_modify_db_settings(django_db_modify_db_settings: None) -> None:
+    from django.conf import settings
+
+    message = database_unreachable_message(settings.DATABASES["default"])
+    if message:
+        pytest.exit(message, returncode=1)
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:

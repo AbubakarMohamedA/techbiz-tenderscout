@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "common",
     "health",
+    "django.contrib.postgres",  # ArrayField lookups; migrations create pgvector (FR-002)
     "tenderscout.db",
 ]
 AUTH_USER_MODEL = "tenderscout.User"

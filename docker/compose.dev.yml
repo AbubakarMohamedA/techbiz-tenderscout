@@ -1,0 +1,26 @@
+# Local services for development and the tests, for people who have Docker Compose (ADR 0006).
+# Without Compose, tools/dev-db.sh starts the same database with podman (make check does this).
+#   docker compose -f docker/compose.dev.yml up -d      start
+#   docker compose -f docker/compose.dev.yml down       stop (add -v to delete the data)
+# Bound to 127.0.0.1 only; trust authentication, so no password exists to leak. Never use these
+# settings on a server. Redis and MinIO join this file with the FRs that need them.
+name: tenderscout-dev
+services:
+  postgres:
+    image: docker.io/pgvector/pgvector:pg16
+    container_name: tenderscout-pg
+    environment:
+      POSTGRES_USER: tenderscout
+      POSTGRES_DB: tenderscout
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:5442:5432"
+    volumes:
+      - tenderscout-pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "tenderscout", "-d", "tenderscout"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  tenderscout-pg-data:

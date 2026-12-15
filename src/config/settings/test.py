@@ -1,8 +1,10 @@
 """Settings for the automated tests (pytest-django).
 
 Starts from config/environments/dev.env, never from a developer's .env, so every machine runs
-the tests with the same values; uses an in-memory SQLite database and the local-memory cache.
-Values already in the environment win. Cookies keep the Secure flag, as on the servers.
+the tests with the same values. The database is the local PostgreSQL 16 with pgvector
+(tools/dev-db.sh, started by `make check`; ADR 0006): pytest-django creates its own test_
+database there and drops it afterwards. TEST_DATABASE_URL points the tests elsewhere. Values
+already in the environment win. The cache is local memory. Cookies keep the Secure flag.
 """
 
 import os
@@ -12,7 +14,9 @@ from common.env import read_env_file
 
 _REPO = Path(__file__).resolve().parents[3]
 _values = read_env_file(_REPO / "config" / "environments" / "dev.env")
-_values["DATABASE_URL"] = "sqlite:///:memory:"
+_values["DATABASE_URL"] = os.environ.get(
+    "TEST_DATABASE_URL", "postgresql://tenderscout@127.0.0.1:5442/tenderscout"
+)
 _values["REDIS_URL"] = ""
 for _key, _value in _values.items():
     os.environ.setdefault(_key, _value)

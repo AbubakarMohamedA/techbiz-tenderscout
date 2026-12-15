@@ -25,7 +25,8 @@ GUNICORN_KEYS = {
     "TENDERSCOUT_TLS_CERT_FILE",
     "TENDERSCOUT_TLS_KEY_FILE",
 }
-# Read as secrets (deployed URLs carry passwords) but the dev values hold none: SQLite, no Redis.
+# Read as secrets (deployed URLs carry passwords) but the dev values hold none: the local
+# PostgreSQL without a password, no Redis.
 URLS_WITHOUT_CREDENTIALS_IN_DEV = {"DATABASE_URL", "REDIS_URL"}
 
 

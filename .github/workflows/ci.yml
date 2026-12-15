@@ -18,6 +18,19 @@ jobs:
   checks:
     name: make check, guards, deploy check, secret scan
     runs-on: ubuntu-24.04
+    services:
+      # The tests' PostgreSQL 16 with pgvector (ADR 0006), the same image and port as
+      # tools/dev-db.sh, which finds it already answering. Pinned by digest.
+      postgres:
+        image: docker.io/pgvector/pgvector:pg16@sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30
+        env:
+          POSTGRES_USER: tenderscout
+          POSTGRES_DB: tenderscout
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ['127.0.0.1:5442:5432']
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U tenderscout -d tenderscout"
+          --health-interval 2s --health-timeout 3s --health-retries 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0 }

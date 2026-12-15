@@ -1,6 +1,6 @@
 # ADR 0003: Two settings layers checked at start-up; SQLite only in dev and tests until FR-002
 
-- Status: Accepted
+- Status: Accepted; point 5 replaced by ADR 0006 (FR-002)
 - Date: 2026-12-15 (FR-001)
 
 ## Context

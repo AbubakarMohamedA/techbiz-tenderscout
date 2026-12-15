@@ -114,7 +114,7 @@ Starts from the K09 Django kit: the example feature and government-only checks a
 ##### FR-002: Database schema and migrations
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §7, §8.4, §8.6, §9.6, §11.9, §12.2, §13.9, §15.10 · **Depends on:** FR-001 · **Go-live check:** —
+**Status:** DONE · **Release:** R1 · **Blueprint:** §7, §8.4, §8.6, §9.6, §11.9, §12.2, §13.9, §15.10 · **Depends on:** FR-001 · **Go-live check:** —
 
 
 All tables in §7 and those defined next to their features, created through reversible Django migrations and Django models.
@@ -124,21 +124,23 @@ All tables in §7 and those defined next to their features, created through reve
 
 *Tests to write first (TDD):*
 
-- [ ] Test: `manage.py migrate` then `migrate` back to zero runs cleanly on an empty database, and `makemigrations --check` finds nothing missing
-- [ ] Test: Unique keys hold: `(portal, portal_key)`, `(portal, portal_doc_id)`, `(tender_id, sha256)`
-- [ ] Test: Foreign keys and CHECK constraints reject invalid values (e.g. unknown verdict, unknown method_code)
-- [ ] Test: pgvector extension present; vector column accepts the configured dimension
-- [ ] Test: The fact, source, lot, evaluation and template tables in §7.1 exist, and only one chosen value per tender, lot and key is accepted
+- [x] Test: `manage.py migrate` then `migrate` back to zero runs cleanly on an empty database, and `makemigrations --check` finds nothing missing
+- [x] Test: Unique keys hold: `(portal, portal_key)`, `(portal, portal_doc_id)`, `(tender_id, sha256)`
+- [x] Test: Foreign keys and CHECK constraints reject invalid values (e.g. unknown verdict, unknown method_code)
+- [x] Test: pgvector extension present; vector column accepts the configured dimension
+- [x] Test: The fact, source, lot, evaluation and template tables in §7.1 exist, and only one chosen value per tender, lot and key is accepted
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-002: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-002: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance: n/a (no go-live check listed for FR-002). Decisions: ADR 0006, ADR 0007.*
 
 ##### FR-003: Object storage and file hashing
 
