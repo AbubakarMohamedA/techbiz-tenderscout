@@ -37,7 +37,7 @@
 
 **Every tender type is handled differently.** The bot labels each software tender with its procurement method (open tender, EOI → RFP, RFQ, framework, single-source notice…) and tells the team what that method means and **when to act** (§9.7). For example: an EOI is the only way into the later RFP, and a single-source notice can be opened to competition if we respond in time.
 
-**e-GP is read by people until the National Treasury agrees.** e-GP's General Terms of Use (clause 2.4) forbid robots, spiders and any other automatic program on the system. Until the Treasury gives written permission, a person checks e-GP each day and hands the downloaded tender files to the bot, which then reads, scores and emails them as usual. PPIP is read automatically (§3.1.1).
+**e-GP: permission given to us by phone.** e-GP's Terms of Use (clause 2.4) forbid automatic programs. On 15 December 2026 e-GP told us by phone that **our** bot may read the site if it behaves like a person browsing and runs in a **visible (not headless) Chromium** window. This exception is for our organisation only. The bot reads e-GP automatically once e-GP's written confirmation is filed; until then a person hands e-GP tenders to the bot (§3.1.1).
 
 **What it does not do.** It never submits a bid, never logs into e-GP, and never sends anything to a procuring entity. People review every draft and decide.
 
@@ -229,7 +229,23 @@ Both portals were read on 15 December 2026. The copies, with SHA-256 sums, are i
 3. From there everything is the same as for PPIP: reading, requirements, score, email, Deadline Board.
 4. Management and legal also confirm that this daily search by a person is acceptable, because clause 2.4 also mentions an "equivalent manual process".
 
-**Effect on the build.** FR-011 (e-GP adapter) becomes **e-GP manual intake** for Release 1. FR-012 (e-GP results and contracts) and the e-GP part of the light history wait for the Treasury's answer. The FR register and Appendix J.6 change after build stage 1 finishes, so that the stage 1 work is not disturbed. If permission is given, the adapter is built as first designed (§4.2, §6.2), still following R1–R8.
+**Exception granted by e-GP (15 December 2026, by phone).** During a call with e-GP the owner was told that our bot may read e-GP on these conditions:
+
+- it **behaves like a person** browsing the site: it opens the pages a person would open, clicks the links, scrolls, and works at a person's pace (R1);
+- it runs **Chromium in a visible window, never headless**;
+- the exception is **given to our organisation only, because we asked**. It is not general permission, cannot be passed on (clause 9.2), and is not to be relied on by anyone else.
+
+Who gave it: [name, role, e-GP office]; date and time: 15 December 2026, [time]. **Written confirmation requested; file it here when it arrives.**
+
+What this changes:
+
+- **The e-GP adapter (FR-011, FR-012) is built as designed**, with `HEADLESS=false` for e-GP and the conditions above as tests.
+- **It is switched on only after the written confirmation is filed** (R6). Until then the manual intake below stays in use, and it stays as the fallback if the adapter is stopped.
+- "Behaves like a person" is about **how** the bot uses the site. It does not mean hiding who it is: R3, R4 and R5 still apply (no login, no CAPTCHA solving, no stealth plugins or proxies; it stops on any block).
+- The server has no screen, so a virtual display (Xvfb) shows the window. Ask e-GP to confirm in writing that this counts as "not headless".
+- If e-GP withdraws or changes the exception, the adapter stops the same day.
+
+**Effect on the build (before the phone call; kept as the fallback).** Manual intake is built as a small FR of its own so that it stays available. The FR register and Appendix J.6 change after build stage 1 finishes, so that the stage 1 work is not disturbed. If permission is given, the adapter is built as first designed (§4.2, §6.2), still following R1–R8.
 
 **Recheck.** e-GP's terms may change without notice: the System Admin rereads both portals' terms on the first working day of each month and files any new version.
 
@@ -3283,7 +3299,7 @@ techbiz-tenderscout/          # repository (organisation GitHub account); starte
 | `DATABASE_URL` | PostgreSQL |
 | `REDIS_URL` | Queue/broker |
 | `S3_ENDPOINT`, `S3_BUCKET`, `S3_ACCESS_KEY`, `S3_SECRET_KEY` | Object storage |
-| `HEADLESS` | `true` in production |
+| `HEADLESS` | `false` for e-GP always (condition of e-GP's exception, §3.1.1); `true` allowed for PPIP |
 | `CRAWL_MIN_DELAY_S`, `CRAWL_MAX_DELAY_S` | Default 3 and 8 |
 | `CRAWL_USER_AGENT_SUFFIX` | R5 |
 | `LLM_AUTH_MODE` | `subscription` (testing) or `api_key` (production) |
@@ -3541,6 +3557,7 @@ water supply system, irrigation system, sewerage system, drainage system, solar 
 | 3.0 | 15 Dec 2026 | Four decisions approved after studying 21 real tenders: Goods tenders checked for software instead of dropped (§9.0); FR-071 to FR-075 added to R1 with their tables (§7.1) and work type (§9.3.1); catalogue and checklists start from the 21 tenders (§15.5), Telegram topics (FR-079) and dashboard (FR-046) moved to R2; a person checks the 21 analyses before they are used as tests (§8.3.3). Register now 76 FRs / 840 items. Other proposals in `tender/synthesis/BOT-REQUIREMENTS-DELTA.md` are not yet approved |
 | 3.1 | 15 Dec 2026 | Built on Django 6.1 and Python 3.14, starting from the K09 kit; Django models and migrations instead of SQLAlchemy and Alembic; new repository layout (App. A); go-live checks tracked in `docs/ACCEPTANCE.md`; `TENDER_CATEGORIES` now includes Goods, as approved in 3.0 |
 | 3.2 | 15 Dec 2026 | Portal terms filed (§3.1.1): e-GP forbids automated access, so e-GP tenders come in by manual intake until the National Treasury agrees; PPIP stays automated. FR register and J.6 follow after build stage 1 |
+| 3.3 | 15 Dec 2026 | e-GP's exception by phone recorded (§3.1.1): visible Chromium, human-like browsing, our organisation only; adapter switched on after written confirmation; manual intake kept as fallback |
 
 ### Appendix J — Functional Requirements Register (TDD)
 

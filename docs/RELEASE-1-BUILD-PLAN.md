@@ -18,7 +18,7 @@ These dates are targets worked back from that limit, not estimates. Nobody has m
 | Stage | Done by | FRs, in order | Result |
 |---|---|---|---|
 | 1. Base | 17 Dec | FR-001, FR-002, FR-003, FR-075, FR-004, FR-007 | Skeleton, database, storage, test fixtures, audit log, scheduler |
-| 2. Two tracks | 20 Dec | **Documents:** FR-005, FR-006, FR-019, FR-071, FR-072, FR-073. **Portals:** FR-008, FR-009, FR-011 (now e-GP manual intake, blueprint §3.1.1), FR-013, FR-014, FR-015, FR-017 | Reads real packs; finds tenders on both portals |
+| 2. Two tracks | 20 Dec | **Documents:** FR-005, FR-006, FR-019, FR-071, FR-072, FR-073. **Portals:** FR-008, FR-009, FR-011 (e-GP adapter: visible Chromium, human-like browsing, blueprint §3.1.1), FR-013, FR-014, FR-015, FR-017 | Reads real packs; finds tenders on both portals |
 | 3. Understanding | 23 Dec | FR-020, FR-021, FR-074, FR-022, FR-024, FR-025, FR-026, FR-028, FR-029 | Requirements, method, work type, how to submit, verdict |
 | 4. Output | 26 Dec | FR-027, FR-030, FR-031, FR-032, FR-043, FR-044, FR-047, FR-048, FR-049 | Email, board, Telegram alerts, staging server |
 | 5. Pilot | 27–31 Dec | Five staging nights; then, in order: FR-016, FR-045, FR-034, FR-035, FR-033 | Fixes, catch-up runs, reminders, first-night mode |
@@ -58,3 +58,5 @@ Start ICT Authority accreditation and ODPC registration now if we do not hold th
 ## Change on 15 December 2026: e-GP
 
 e-GP's terms forbid automated access (blueprint §3.1.1). Release 1 reads PPIP automatically and takes e-GP tenders by **manual intake**: a person downloads them each working day and gives them to the bot. FR-012 and the e-GP light history wait for the National Treasury's answer.
+
+Later the same day e-GP gave our organisation an exception by phone: the bot may read e-GP if it browses like a person in a visible (not headless) Chromium window. FR-011 is built as planned; it is switched on after e-GP's written confirmation is filed. Manual intake stays as the fallback.
