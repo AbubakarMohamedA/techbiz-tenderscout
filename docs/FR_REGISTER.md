@@ -833,27 +833,29 @@ Maps portal method fields and document wording to the 15 method labels; document
 
 ##### FR-074: Work type and "nothing to build" triage
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §9.3, §9.7.1, §11.2 · **Depends on:** FR-017, FR-020, FR-021 · **Go-live check:** —
+**Status:** DONE · **Release:** R1 · **Blueprint:** §9.3, §9.7.1, §11.2 · **Depends on:** FR-017, FR-020, FR-021 · **Go-live check:** —
 
 Labels what the tender really asks for, and keeps licence, support, direct and locked tenders out of the main queue.
 
 *Tests to write first (TDD):*
-- [ ] Test: T16 and T17 are `LICENCES_ONLY`, T18 is `SUPPORT_MAINTENANCE`; each sets `nothing_to_build`
-- [ ] Test: T21 is kept as buildable although its documents are goods-type
-- [ ] Test: T13 stores Atos as the named supplier and goes to the digest with no draft
-- [ ] Test: T14 (documents disagree on the method) gets a low-priority "confirm the method" note
-- [ ] Test: T12's mandatory AGPO Youth certificate marks the tender as reserved although the method is OPEN
-- [ ] Test: A tender with several systems of different types takes the label of the main one and lists the others
-- [ ] Test: Every triaged-out tender stays searchable and appears in the digest with its reason
+- [x] Test: T16 and T17 are `LICENCES_ONLY`, T18 is `SUPPORT_MAINTENANCE`; each sets `nothing_to_build`
+- [x] Test: T21 is kept as buildable although its documents are goods-type
+- [x] Test: T13 stores Atos as the named supplier and goes to the digest with no draft
+- [x] Test: T14 (documents disagree on the method) gets a low-priority "confirm the method" note
+- [x] Test: T12's mandatory AGPO Youth certificate marks the tender as reserved although the method is OPEN
+- [x] Test: A tender with several systems of different types takes the label of the main one and lists the others
+- [x] Test: Every triaged-out tender stays searchable and appears in the digest with its reason
 
 *Definition of done:*
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-074: Work type and "nothing to build" triage` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-074: Work type and "nothing to build" triage` with this FR's checklist ticked and status set to DONE
+
+*Acceptance: n/a (no go-live check listed for FR-074). Decisions: ADR 0025.*
 
 ##### FR-022: Submission method and "How to submit" extraction
 

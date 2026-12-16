@@ -277,6 +277,14 @@ Never use production credentials on your machine.
    `config/methods.yaml`; a portal value that is not mapped there is named in the note, so add it to
    `portal_values`. A new wording is a new rule in `methods/cues.py` and a case in
    `tests/fixtures/methods/cases.json`.
+   **Work-type triage (FR-074, ADR 0025).** `tenderscout.triage.triage_tender(tender_id)` runs after
+   the method label and the extraction. It stores `tender.work_type` (what the tender really asks
+   for), `nothing_to_build` (licences, support, hardware or a service), the supplier a direct
+   procurement names (`named_supplier`) and the AGPO reservation the mandatory documents imply
+   (`reserved_group`, `reserved_basis`). `digest()` lists the tenders kept out of the main queue with
+   their reason and any low-priority "Confirm the method" note; `in_main_queue(tender)` is false for
+   them, so they get no draft. Nothing is deleted: they stay searchable. No Claude: a new wording is
+   a new rule in `triage/worktype.py` (or `supplier.py`) and a test in `tests/triage/`.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

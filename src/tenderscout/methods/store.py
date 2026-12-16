@@ -20,7 +20,7 @@ def label_tender(tender_id: int) -> MethodDecision:
     When no method is found, what was stored stays."""
     with transaction.atomic():
         tender = Tender.objects.select_for_update().get(pk=tender_id)
-        decision = identify(tender.method, _passages(tender_id))
+        decision = identify(tender.method, tender_passages(tender_id))
         if decision.code is not None:
             tender.method_code = decision.code
             tender.is_invitation_only = decision.invitation_only
@@ -38,7 +38,7 @@ def label_tender(tender_id: int) -> MethodDecision:
     return decision
 
 
-def _passages(tender_id: int) -> Iterator[Passage]:
+def tender_passages(tender_id: int) -> Iterator[Passage]:
     chunks = (
         DocChunk.objects.filter(document__tender_id=tender_id)
         .select_related("document")
