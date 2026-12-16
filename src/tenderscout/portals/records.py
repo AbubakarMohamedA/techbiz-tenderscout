@@ -2,8 +2,9 @@
 
 The portal's own key finds it again: PPIP's ocid, e-GP's Tender ID. A tender that came by
 manual intake keeps its "added by hand" mark, and gets its Tender ID if it had none (FR-080).
-Merging the same tender seen on both portals (FR-014) and deciding what changed (FR-015) come
-later.
+A tender already recorded from the other portal gets a second `tender_source` row instead of a
+new `tender` (§6.2.4, `dedup`). The portal that recorded it first keeps its values; the other
+fills only what is missing. Deciding what changed comes later (FR-015).
 """
 
 from __future__ import annotations
@@ -16,7 +17,7 @@ from django.utils import timezone
 
 from tenderscout import audit
 from tenderscout.db.models import ProcuringEntity, Tender, TenderSource
-from tenderscout.portals import by_hand
+from tenderscout.portals import by_hand, dedup
 from tenderscout.portals.types import TenderStub
 
 NOTICE = "notice"  # in an e-GP record, next to "list"
@@ -27,6 +28,7 @@ def store_tender(stub: TenderStub) -> tuple[int, bool]:
     fields: dict[str, Any] = {
         "title": stub.title,
         "tender_ref": stub.tender_ref,
+        "tender_ref_normalised": dedup.normalise_ref(stub.tender_ref) or None,
         "pe": _entity(stub),
         "category": stub.category,
         "method": stub.method,
@@ -47,18 +49,24 @@ def store_tender(stub: TenderStub) -> tuple[int, bool]:
             .filter(portal=stub.portal, portal_key=stub.portal_key)
             .first()
         ) or by_hand.waiting_for_id(stub.portal, stub.tender_ref)
-        created = source is None
+        merged: dict[str, str] = {}
+        created = False
         if source is None:
-            tender = Tender.objects.create(**fields)
+            twin = dedup.find_twin(stub, fields["pe"].pk)
+            created = twin is None
+            if twin is None:
+                tender = Tender.objects.create(**fields)
+            else:
+                tender, how = twin
+                merged = {"with": _first_portal(tender), "by": how}
+                _update(tender, fields, only_gaps=True)
             source = TenderSource(
                 tender=tender, portal=stub.portal, portal_key=stub.portal_key
             )
         else:
             tender = _tender_of(source)
             source.portal_key = stub.portal_key
-            for name, value in fields.items():
-                setattr(tender, name, value)
-            tender.save(update_fields=list(fields))
+            _update(tender, fields, only_gaps=_first_portal(tender) != stub.portal)
         mark = {"manual_mark": "kept"} if by_hand.is_marked(source) else {}
         source.raw_json = by_hand.with_mark(source, _with_notice(source, stub))
         source.last_seen_at = timezone.now()
@@ -74,9 +82,37 @@ def store_tender(stub: TenderStub) -> tuple[int, bool]:
                 "portal_key": stub.portal_key,
                 "new": created,
                 **mark,
+                **({"merged": merged} if merged else {}),
             },
         )
     return tender.pk, created
+
+
+# Set from any portal: only ever sent when true.
+_ANY_PORTAL = {"is_registration_call", "status"}
+
+
+def _update(tender: Tender, fields: Mapping[str, Any], *, only_gaps: bool) -> None:
+    """Write `fields` to the tender; with `only_gaps`, only where it has no value yet."""
+    changed = [
+        name
+        for name, value in fields.items()
+        if not only_gaps or name in _ANY_PORTAL or getattr(tender, name) in (None, "")
+    ]
+    for name in changed:
+        setattr(tender, name, fields[name])
+    if changed:
+        tender.save(update_fields=changed)
+
+
+def _first_portal(tender: Tender) -> str:
+    """The portal that recorded the tender first."""
+    first: str = (
+        TenderSource.objects.filter(tender=tender)
+        .order_by("first_seen_at", "pk")
+        .values_list("portal", flat=True)[0]
+    )
+    return first
 
 
 def _with_notice(source: TenderSource, stub: TenderStub) -> Mapping[str, Any]:

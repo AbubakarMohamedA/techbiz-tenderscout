@@ -519,7 +519,7 @@ Keeps Consultancy / Non-Consultancy tenders, and Goods tenders whose title, item
 ##### FR-014: Cross-portal de-duplication
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §6.2.4 · **Depends on:** FR-013 · **Go-live check:** —
+**Status:** DONE · **Release:** R1 · **Blueprint:** §6.2.4 · **Depends on:** FR-013 · **Go-live check:** —
 
 
 Merges the same tender seen on both portals into one `tender` with two `tender_source` rows.
@@ -527,19 +527,21 @@ Merges the same tender seen on both portals into one `tender` with two `tender_s
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Same normalised reference + PE → one tender
-- [ ] Test: Different reference but title similarity ≥ 0.92 and same closing date → one tender
-- [ ] Test: Similar titles from different PEs stay separate
+- [x] Test: Same normalised reference + PE → one tender
+- [x] Test: Different reference but title similarity ≥ 0.92 and same closing date → one tender
+- [x] Test: Similar titles from different PEs stay separate
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-014: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-014: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance: n/a (no go-live check listed for FR-014). Red: with the matching helpers in place but not wired into `store_tender`, the first two listed tests failed on the missing merge (a second tender was created); the third is a guard that holds without it. Tests: 19 tagged FR-014 (`tests/portals/test_dedup.py`), made-up tenders. Decisions: ADR 0035.*
 
 ##### FR-015: Read-once ledger and change detection
 

@@ -7,6 +7,11 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-014: cross-portal de-duplication (`tenderscout.portals.dedup`). A tender listed on one portal that is
+  already recorded from the other, with the same procuring entity and either the same normalised
+  reference or a title at least 0.92 similar closing the same day, gets a second `tender_source` row
+  instead of a new `tender`. The first portal keeps its values; the second fills gaps. Every recorded
+  tender now has `tender_ref_normalised`. No migration, setting or dependency. ADR 0035.
 - FR-013: category gate (`tenderscout.portals.gate`) for both portals, before any download. Services are
   kept. Goods are kept when their title, description or e-GP notice looks like software or is unclear.
   Works are dropped. Supplier-registration calls are kept in every category and marked

@@ -147,6 +147,9 @@ Never use production credentials on your machine.
    workers. Dropped tenders are in the audit log: action `DECISION`, entity `listed_tender`, with
    category and reason. The first run that records tenders reads every page of PPIP's list, and on e-GP
    opens the notice of each unclear Goods tender, so expect it to take much longer than later nights.
+   State after FR-014: a tender listed on both portals is one `tender` with a `tender_source` row per
+   portal (ADR 0035). It must have the same procuring entity name on both, and the same reference or
+   a title at least 0.92 similar closing the same day. Merges are in the audit log (`merged`).
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).
