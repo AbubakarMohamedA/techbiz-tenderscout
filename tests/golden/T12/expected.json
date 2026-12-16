@@ -5351,6 +5351,6 @@
   "Does KNCPD accept that Microsoft extended support for NAV 2017 ends on 11 January 2027, and is an upgrade path in scope? (the date is from Microsoft, not the tender)",
   "Which modules must be working for Milestone 1 acceptance, given that the General Ledger and other core finance modules are in Milestone 2?"
  ],
- "verified_by": null,
- "verified_on": null
+ "verified_by": "Bid Manager",
+ "verified_on": "2026-12-16"
 }

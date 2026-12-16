@@ -117,14 +117,14 @@ def test_unchecked_fixtures_are_apart_and_cannot_pass_a_go_live_check(
     tmp_path: Path, by_tid: dict[str, Fixture]
 ) -> None:
     [checked] = _checked(by_tid["T15"])
-    report = _run(tmp_path, checked, by_tid["T21"])
+    report = _run(tmp_path, checked, by_tid["T05"])
     text = render(report)
     assert "Checked by a person (1): T15" in text
-    assert "Machine only, not checked by a person (1): T21" in text
+    assert "Machine only, not checked by a person (1): T05" in text
 
     for check in go_live(report):
         assert not check.passed
-        assert any("T21" in b and "person" in b for b in check.blockers)
+        assert any("T05" in b and "person" in b for b in check.blockers)
     assert _check(report, "A5").met  # the numbers are good: only the person is missing
     assert "A5: CANNOT PASS" in text
 
