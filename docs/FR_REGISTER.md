@@ -41,7 +41,7 @@ Source of truth for build progress. Rules: blueprint §19.4 and Appendix J. Run 
 | FR-029 | Eligibility matching and verdicts | R1 | FR-020, FR-026, FR-028 | A6 | 12 |
 | FR-030 | Estimated Score and "Best chances" | R1 | FR-027, FR-029, FR-073 | A35 | 15 |
 | FR-031 | Tender bundle and portal-documents ZIP | R1 | FR-015, FR-003 | A16 | 10 |
-| FR-032 | Per-tender email | R1 | FR-031, FR-030, FR-027, FR-022, FR-021, FR-074 | A7, A10, A16, A33 | 14 |
+| FR-032 | Per-tender email | R1 | FR-031, FR-030, FR-027, FR-022, FR-021, FR-074 | A7, A10, A16, A33 | 15 |
 | FR-033 | First-night mode | R1 | FR-015, FR-030, FR-032 | A36 | 10 |
 | FR-034 | Gap classification: Compliance and Hard | R1 | FR-029 | — | 10 |
 | FR-035 | Automatic Watch for undecided eligible tenders | R1 | FR-029 | A30 | 10 |
@@ -52,8 +52,8 @@ Source of truth for build progress. Rules: blueprint §19.4 and Appendix J. Run 
 | FR-040 | Entity website check: registration information and fees | R1 | FR-008, FR-005, FR-039 | A28, A29 | 11 |
 | FR-041 | Buyer Map and Registration Plan | R1 | FR-039, FR-040, FR-023 | A45 | 13 |
 | FR-042 | Knowledge-first production pipeline (Claude-light) and no-Claude fallback | R1 | FR-024, FR-025, FR-038, FR-017, FR-020 | A43, A44 | 14 |
-| FR-043 | Private Telegram bot and commands | R1 | FR-031, FR-026, FR-028 | A7, A8 | 10 |
-| FR-044 | Deadline Board, Best chances, pin, xlsx, ics, holiday warnings | R1 | FR-032, FR-043, FR-030 | A18, A38 | 12 |
+| FR-043 | Private Telegram bot and commands | R1 | FR-031, FR-026, FR-028 | A7, A8 | 11 |
+| FR-044 | Deadline Board, Best chances, pin, xlsx, ics, holiday warnings | R1 | FR-032, FR-043, FR-030 | A18, A38 | 13 |
 | FR-045 | Closing reminders | R1 | FR-044 | — | 10 |
 | FR-047 | Monitoring and system alerts | R1 | FR-007, FR-005 | — | 9 |
 | FR-048 | Security and private-data controls | R1 | FR-026, FR-043 | A23 | 11 |
@@ -461,7 +461,7 @@ Reads Closed, Terminated and Opened Bid(s) tabs and the Contracts list back to 1
 **Status:** TODO · **Release:** R1 · **Blueprint:** §3.1.1 · **Depends on:** FR-002, FR-003 · **Go-live check:** —
 
 
-A person's downloaded e-GP files and the tender reference come in by Telegram command or an upload folder and join the normal pipeline. Used whenever the e-GP adapter is switched off.
+A person's downloaded e-GP files and the tender reference come in by an upload folder and join the normal pipeline; the Telegram command for it comes with FR-043. Used whenever the e-GP adapter is switched off.
 
 
 *Scope change approved 15 December 2026 (blueprint 3.2 and 3.3, §3.1.1).*
@@ -470,7 +470,7 @@ A person's downloaded e-GP files and the tender reference come in by Telegram co
 
 - [ ] Test: Files with a tender reference are stored once by hash and create or update the tender with portal `egp` and source `manual`
 - [ ] Test: Intake without a tender reference is refused with a clear message
-- [ ] Test: The tender email and Deadline Board show the tender as added by hand
+- [ ] Test: The tender keeps an "added by hand" mark and who supplied the files, ready for the email (FR-032) and the Board (FR-044) to show
 - [ ] Test: Intake never opens egpkenya.go.ke
 
 *Definition of done:*
@@ -1109,6 +1109,7 @@ One email per tender when it finishes: verdict + score, How to submit, Checklist
 - [ ] Test: Idempotency: same tender/version/recipient is never sent twice
 - [ ] Test: Conflicting values are shown with both sources, and open questions are listed
 - [ ] Test: Tenders with nothing to build go to the digest with their reason, not to a full email
+- [ ] Test: A tender that came by manual intake (FR-080) is shown as added by hand
 
 *Definition of done:*
 
@@ -1397,6 +1398,7 @@ Owner-only bot: alerts with the portal-documents ZIP in the main chat, and all c
 - [ ] Test: Messages from any user other than `TELEGRAM_OWNER_USER_ID` are ignored and logged
 - [ ] Test: Each tender alert is posted in the main chat with its buttons and the portal-documents ZIP
 - [ ] Test: Commands work from the main chat
+- [ ] Test: The manual intake command passes files and a tender reference to FR-080's intake
 
 *Definition of done:*
 
@@ -1424,6 +1426,7 @@ Final email of the night after all tenders are done (or 06:30 cut-off), earliest
 - [ ] Test: Closing on or right after a Kenyan public holiday/weekend shows the warning
 - [ ] Test: ics contains one event per closing and per clarification deadline
 - [ ] Test: Sent every night even with no new tenders
+- [ ] Test: A tender that came by manual intake (FR-080) is shown as added by hand
 
 *Definition of done:*
 
