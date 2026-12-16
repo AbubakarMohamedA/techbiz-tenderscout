@@ -49,11 +49,12 @@ def with_notice(stub: TenderStub, read: NoticeRead) -> TenderStub:
         title=notice.title,
         tender_ref=notice.tender_ref or stub.tender_ref,
         category=notice.category or stub.category,
-        category_id=notice.category_id,
+        category_id=notice.category_id or stub.category_id,
         method=notice.method or stub.method,
         published_at=notice.advertised_at,
         close_at=notice.closing_at or stub.close_at,
         raw={**stub.raw, "notice": read.record},
+        description=notice.description,
     )
 
 

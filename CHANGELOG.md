@@ -7,6 +7,35 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-017: software classifier (`tenderscout.classify`). The keyword rules (Appendix C, plus our own
+  `include_more` words in `config/keywords.yaml`) send likely tenders to Claude (`CLASSIFY`, Haiku), with
+  the notice on e-GP. Accepted at ≥ 0.6; 0.4 to 0.6 is listed under "Possible software tenders"
+  (`manage.py possible_tenders show`), and `/promote <id>` fetches and processes one at once (task
+  `crawl.fetch_tender`, run mode `ONE_TENDER`). Decisions are audit rows (`tender_classification`). The
+  nightly runs now download the software tenders, and each stored document goes to the processor
+  exactly once (`documents.handover`), also from manual e-GP intake. New setting
+  `classifier.wait_minutes` (30). `portals/ledger.py` split (`portals/snapshot.py`). No migration or
+  dependency. ADR 0037.
+- FR-015: read-once ledger (`tenderscout.portals.ledger`). Before any download, each wanted tender's
+  fingerprint (closing time, file and addendum ids, status; on e-GP the list row and notice) is checked
+  against `processing_ledger`. An unchanged tender is skipped completely. A new or changed one gets only its
+  new files and goes to the pipeline soonest closing first, with pack version = evaluations. A change
+  queues one `UPDATED` notification saying what changed. A cancellation queues one `CANCELLED`, if the
+  tender was notified before. PPIP addenda and their files are now read. A file that failed is tried
+  again the next night. PPIP's list is read on past its early stop until every open tender in the
+  ledger has been listed. No migration, setting or dependency. ADR 0036.
+- FR-014: cross-portal de-duplication (`tenderscout.portals.dedup`). A tender listed on one portal that is
+  already recorded from the other, with the same procuring entity and either the same normalised
+  reference or a title at least 0.92 similar closing the same day, gets a second `tender_source` row
+  instead of a new `tender`. The first portal keeps its values; the second fills gaps. Every recorded
+  tender now has `tender_ref_normalised`. No migration, setting or dependency. ADR 0035.
+- FR-013: category gate (`tenderscout.portals.gate`) for both portals, before any download. Services are
+  kept. Goods are kept when their title, description or e-GP notice looks like software or is unclear.
+  Works are dropped. Supplier-registration calls are kept in every category and marked
+  `is_registration_call`. Categories are matched by each portal's own ID (3 and 4 are swapped between
+  them). Every drop is an audit row with category and reason. The main run now records the kept
+  tenders, without documents until FR-017, and its first such run reads every page. Golden fixtures:
+  the nine "goods-type" tenders now have the portal's real category, and T06 its method (RFP). ADR 0034.
 - FR-072: facts with sources, conflicts and questions, `tenderscout.facts`. `save_facts` keeps every value
   of a key fact with its source, state and citation in `tender_fact`; one is chosen by the order of
   blueprint §7.1 or by a person (`confirm`), and an addendum replaces both. `deadlines` and

@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from datetime import datetime
 from typing import Annotated, Any, NamedTuple
 
-from pydantic import BeforeValidator, ConfigDict, Field, ValidationError
+from pydantic import BeforeValidator, ConfigDict, Field, TypeAdapter, ValidationError
 
 from tenderscout.portals.base import PortalStop, StopReason
 from tenderscout.portals.shapes import Model, local_time, nairobi, place
@@ -20,6 +20,7 @@ from tenderscout.portals.types import TenderStub
 
 PORTAL = "EGP"
 TEN_TAB = "/api/xcommon/get-ten-tab-tender-details"
+TYPES = "/api/xcommon/get-master-procurementtype"
 DETAILS = "/api/tender/get-tender-details"
 LIST_TIME = "%d/%m/%Y %H:%M:%S"
 NOTICE_TIME = "%Y-%m-%dT%H:%M:%S"
@@ -73,8 +74,30 @@ class ListPage:
     drift: tuple[str, ...]  # e.g. "tenderDetails[3].bidsubmissionenddate: value_error"
 
 
-def parse_list(body: object) -> ListPage:
-    """One page of a tab. Raises PortalStop when the answer's shape changed."""
+class _Type(_Model):
+    procurementTypeId: int
+    procurementType: str
+
+
+_TYPES = TypeAdapter(Annotated[list[_Type], Field(min_length=1)])
+
+
+def parse_categories(body: object) -> dict[str, int]:
+    """The portal's lookup of procurement categories: name → ID. The list gives names only."""
+    try:
+        types = _TYPES.validate_python(body)
+    except ValidationError as exc:
+        raise changed(TYPES, place(exc)) from None
+    return {_name(t.procurementType): t.procurementTypeId for t in types}
+
+
+def _name(category: str) -> str:
+    return " ".join(category.split()).casefold()
+
+
+def parse_list(body: object, category_ids: Mapping[str, int] | None = None) -> ListPage:
+    """One page of a tab. Raises PortalStop when the answer's shape changed. `category_ids` is
+    what `parse_categories` gave; a row whose category is not in it is kept, and named."""
     try:
         found = _ListAnswer.model_validate(body).respData
     except ValidationError as exc:
@@ -83,15 +106,23 @@ def parse_list(body: object) -> ListPage:
     drift: list[str] = []
     for index, record in enumerate(found.tenderDetails):
         try:
-            stubs.append(_stub(_Row.model_validate(record), record))
+            row = _Row.model_validate(record)
         except ValidationError as exc:
             drift.append(place(exc, f"tenderDetails[{index}]"))
+            continue
+        category_id = None
+        if category_ids is not None and row.procurementCategory:
+            category_id = category_ids.get(_name(row.procurementCategory))
+            if category_id is None:
+                where = f"tenderDetails[{index}].procurementCategory"
+                drift.append(f"{where}: not in the portal's lookup")
+        stubs.append(_stub(row, record, category_id))
     if drift and not stubs:
         raise changed(TEN_TAB, drift[0])
     return ListPage(found.totalCount, tuple(stubs), tuple(drift))
 
 
-def _stub(row: _Row, record: dict[str, Any]) -> TenderStub:
+def _stub(row: _Row, record: dict[str, Any], category_id: int | None) -> TenderStub:
     return TenderStub(
         portal=PORTAL,
         portal_key=str(row.tenderdetailid),
@@ -99,7 +130,7 @@ def _stub(row: _Row, record: dict[str, Any]) -> TenderStub:
         tender_ref=row.tenderrefno,
         pe_name=row.procuringEntity,
         pe_portal_id=None,
-        category_id=None,
+        category_id=category_id,
         category=row.procurementCategory,
         method=row.procurementMethod,
         published_at=None,  # on the notice only
@@ -118,6 +149,7 @@ class Notice(_Model):
     title: str = Field(alias="tenderTitle")
     pe_name: str = Field(alias="procuringEntity")
     tender_ref: str | None = Field(None, alias="tenderRefNo")
+    description: str | None = Field(None, alias="reqBrief")
     pe_address: str | None = Field(None, alias="procuringEntityAdder")
     category: str | None = Field(None, alias="procurementType")
     category_id: int | None = Field(None, alias="procurementTypeId")

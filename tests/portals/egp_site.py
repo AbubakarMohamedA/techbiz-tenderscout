@@ -16,6 +16,7 @@ from tests.portals.site import Answer, Site, as_json
 FIXTURES = Path(__file__).resolve().parent.parent / "fixtures" / "egp"
 APP = Path(__file__).with_name("egp_app.html")
 LIST = "/api/xcommon/get-ten-tab-tender-details"
+TYPES = "/api/xcommon/get-master-procurementtype"
 DETAILS = "/api/tender/get-tender-details/"
 PACK = "/api/tender/download-officer-tender-doc/"
 ATTACHMENT = "/api/tender/attachment/"
@@ -28,13 +29,14 @@ Run = Callable[..., CrawlRun]  # the `run` fixture: run(*wanted Tender IDs)
 NOTICES = (41495, 41361, 41449, 41447, 41410)
 
 
-def load(name: str) -> dict[str, Any]:
-    data: dict[str, Any] = json.loads((FIXTURES / name).read_text(encoding="utf-8"))
+def load(name: str) -> Any:
+    data: Any = json.loads((FIXTURES / name).read_text(encoding="utf-8"))
     return data
 
 
 def notice(tender_id: int) -> dict[str, Any]:
-    return load(f"notice-{tender_id}.json")
+    data: dict[str, Any] = load(f"notice-{tender_id}.json")
+    return data
 
 
 def recorded_rows() -> list[dict[str, Any]]:
@@ -55,6 +57,7 @@ class EgpSite:
         app = Answer(APP.read_bytes())
         site.serve("/tender", app)
         site.serve_under("/tender/before-view-tender-notice/", app)  # a reload
+        site.serve(TYPES, as_json(load("procurement-types.json")))
         site.on_post(LIST, self._list)
         site.on_post(DETAILS, self._details)
         site.on_post(PACK, lambda path, _: self.file(path))
@@ -82,7 +85,24 @@ class EgpSite:
             return self.notice_answers.pop(0)
         found = re.fullmatch(rf"{DETAILS}0/(\d+)/1/0", path)
         assert found, path
-        return as_json(self.notices[int(found[1])])
+        tender_id = int(found[1])
+        return as_json(self.notices.get(tender_id) or self._plain_notice(tender_id))
+
+    def _plain_notice(self, tender_id: int) -> dict[str, Any]:
+        """For a listed tender whose notice was not recorded: it repeats the list."""
+        (row,) = [r for r in self.rows if r["tenderdetailid"] == tender_id]
+        body = notice(WORKS)
+        types = {t["procurementType"]: t for t in load("procurement-types.json")}
+        body["respData"].update(
+            tenderTitle=row["tendertitle"],
+            reqBrief=row["tendertitle"],
+            tenderRefNo=row["tenderrefno"],
+            procuringEntity=row["procuringEntity"],
+            procurementType=row["procurementCategory"],
+            procurementTypeId=types[row["procurementCategory"]]["procurementTypeId"],
+            procuringMethod=row["procurementMethod"],
+        )
+        return body
 
     @property
     def pages_asked(self) -> list[int]:

@@ -16,11 +16,24 @@ from playwright.async_api import Locator, Response
 
 from tenderscout.portals.base import PageFailed
 from tenderscout.portals.browser import PortalBrowser
-from tenderscout.portals.egp.parse import TEN_TAB, ListPage, changed, parse_list
+from tenderscout.portals.egp.parse import (
+    TEN_TAB,
+    TYPES,
+    ListPage,
+    changed,
+    parse_categories,
+    parse_list,
+)
 from tenderscout.portals.types import TenderStub
 
 LIST_PAGE = "/tender"
 NOTICE_PAGE = "app-view-tender-notice"
+# Label and value of every field the notice page shows.
+SHOWN_JS = """groups => groups.map(group => {
+  const label = group.querySelector('label');
+  const value = label && label.nextElementSibling;
+  return value ? [label.innerText, value.innerText] : null;
+}).filter(Boolean)"""
 PER_PAGE = 10
 ACTIVE_TAB = "1"
 
@@ -44,13 +57,16 @@ class ActiveList:
     def __init__(self, browser: PortalBrowser) -> None:
         self._browser = browser
         self._list: _Shown | None = None  # None: a notice, or an unknown state
+        self._category_ids: dict[str, int] = {}  # the portal's lookup
         self._listed_on: dict[str, int] = {}  # tender → list page
         self.drift: list[str] = []  # rows that could not be read
 
     async def open(self) -> None:
         """The Tenders page, which shows page 1 of the Active tab."""
         self._list = None
-        await self._browser.goto(LIST_PAGE, expects=TEN_TAB)
+        await self._browser.goto(LIST_PAGE, expects=(TEN_TAB, TYPES))
+        lookup = (await self._browser.read(TYPES)).responses
+        self._category_ids = parse_categories(lookup[-1].body if lookup else None)
         self._list = await self._read_list(1)
         await self._browser.screenshot("egp-active")
 
@@ -135,7 +151,7 @@ class ActiveList:
         bodies = [r.body for r in data.responses if _asks_for(r.sent, number)]
         if not bodies:
             raise changed(TEN_TAB, f"no JSON answer for page {number}")
-        shown = _Shown(number, parse_list(bodies[-1]))
+        shown = _Shown(number, parse_list(bodies[-1], self._category_ids))
         if not shown.page.stubs and number < shown.last:
             raise changed(TEN_TAB, f"page {number} of {shown.last} is empty")
         return shown

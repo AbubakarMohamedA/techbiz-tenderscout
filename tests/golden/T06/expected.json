@@ -38,9 +38,9 @@
    "note": "No source-of-funds statement anywhere in the document; presumed Kenya Re own budget (open question)."
   },
   "procurement_rules": "PPADA_2015_REGS_2020",
-  "method": "OPEN",
+  "method": "RFP",
   "method_detail": "Open national competitive tender, single stage, one sealed outer envelope holding an ORIGINAL and a COPY (technical and price together, no separate financial envelope); PPRA standard tender document for supply and installation of information systems (GCC/SCC of the IS SPD), Section III rewritten by Kenya Re: mandatory pass/fail, Yes/No technical compliance (Sections A-F), scored technical section (pass 80/100), pass/fail demo, pass/fail reference site visits, then lowest evaluated price.",
-  "portal_category": "GOODS",
+  "portal_category": "CONSULTANCY",
   "market": "NATIONAL",
   "reserved_group": "NONE",
   "lots_count": 1,

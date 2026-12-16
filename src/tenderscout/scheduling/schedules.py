@@ -15,6 +15,9 @@ from common.app_config_models import Schedule
 # A job still waiting in the queue after this long is dropped: after an outage the worker must
 # not run every missed night at once. Long enough for a catch-up to wait for a slow main run.
 EXPIRES_S = 4 * 60 * 60
+# PPIP may be read every hour (ADR 0051): a run that could not start within the hour is replaced by
+# the next one, or the two would follow each other at once.
+PPIP_EXPIRES_S = 55 * 60
 
 # Not a time of §8.1: a look at the Claude queue every minute, which is what makes work go on by
 # itself after a limit (§5.4.1). A look that waited a minute is dropped: the next one is there.
@@ -56,8 +59,11 @@ def crontab_of(expression: str) -> crontab:
     )
 
 
-def beat_schedule(main_run_cron: str, schedule: Schedule) -> dict[str, dict[str, Any]]:
-    """The CELERY_BEAT_SCHEDULE setting: one entry per job and time of §8.1."""
+def beat_schedule(
+    main_run_cron: str, schedule: Schedule, egp_run_cron: str = ""
+) -> dict[str, dict[str, Any]]:
+    """The CELERY_BEAT_SCHEDULE setting: one entry per job and time of §8.1. With `egp_run_cron`
+    the main run reads PPIP only, and e-GP has its own times (ADR 0051)."""
     jobs = [
         ("portfolio-reindex", "process.portfolio_reindex", schedule.portfolio_reindex),
         ("main-run", "crawl.main_run", main_run_cron),
@@ -80,4 +86,14 @@ def beat_schedule(main_run_cron: str, schedule: Schedule) -> dict[str, dict[str,
         }
         for name, task, cron in jobs
     }
+    if egp_run_cron:
+        main = entries["main-run"]
+        entries["egp-run"] = main | {
+            "schedule": crontab_of(egp_run_cron),
+            "args": ("EGP",),
+        }
+        entries["main-run"] = main | {
+            "args": ("PPIP",),
+            "options": {"expires": PPIP_EXPIRES_S},
+        }
     return entries | {"llm-queue": LLM_QUEUE}

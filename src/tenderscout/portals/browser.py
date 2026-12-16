@@ -44,6 +44,7 @@ from tenderscout.scheduling.runs import PortalRun
 
 # One page or file, all of it. With the longest back-off it stays within the run lock's TTL.
 ATTEMPT_S = 10 * 60
+Paths = tuple[str, ...]
 
 logger = logging.getLogger("tenderscout.portals")
 
@@ -87,7 +88,7 @@ class PortalBrowser:
         return self._run
 
     # --- pages -------------------------------------------------------------------------------
-    async def goto(self, address: str, *, expects: str | None = None) -> None:
+    async def goto(self, address: str, *, expects: str | Paths | None = None) -> None:
         """Open an address of the portal. e-GP's inner pages are reached with click only."""
         url = self._own(address)
         check_typed_address(url)
@@ -107,10 +108,14 @@ class PortalBrowser:
         await self.visit(follow, expects=expects)
 
     async def visit(
-        self, action: Callable[[], Awaitable[object]], *, expects: str | None = None
+        self,
+        action: Callable[[], Awaitable[object]],
+        *,
+        expects: str | Paths | None = None,
     ) -> None:
         """Do anything that loads a page or data, as one paced and retried visit. `expects` is
-        the path of the API call the page needs: if that fails, the page failed."""
+        the path of the API call the page needs, or several: if one fails, the page failed."""
+        needed = (expects,) if isinstance(expects, str) else expects or ()
 
         async def attempt() -> None:
             await action()
@@ -120,8 +125,8 @@ class PortalBrowser:
             status = self._traffic.document_status
             if status is not None and status >= BAD_REQUEST:
                 raise http_error(status, self.page.url)
-            if expects is not None:
-                self._traffic.expect(expects)
+            for path in needed:
+                self._traffic.expect(path)
 
         async with self._turn:
             await self._retrying(attempt)

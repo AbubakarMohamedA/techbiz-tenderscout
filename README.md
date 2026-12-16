@@ -188,6 +188,27 @@ Never use production credentials on your machine.
    files are all copied, run `.venv/bin/python src/manage.py egp_intake <upload folder>` (needs the `S3_*`
    settings). Each folder moves to `done/` or `refused/`, with a note beside it. Other code calls
    `portals.egp.manual.take_in()`, and `portals.by_hand.manual_mark(tender_id)` for the mark.
+   State after FR-013: the main run records every tender the category gate keeps, on both portals, and
+   still downloads nothing until FR-017 (ADR 0034). This replaces "only counts" in the FR-009 and FR-011
+   notes above. The gate uses the words in `config/keywords.yaml`; after changing them, restart the
+   workers. Dropped tenders are in the audit log: action `DECISION`, entity `listed_tender`, with
+   category and reason. The first run that records tenders reads every page of PPIP's list, and on e-GP
+   opens the notice of each unclear Goods tender, so expect it to take much longer than later nights.
+   State after FR-014: a tender listed on both portals is one `tender` with a `tender_source` row per
+   portal (ADR 0035). It must have the same procuring entity name on both, and the same reference or
+   a title at least 0.92 similar closing the same day. Merges are in the audit log (`merged`).
+   State after FR-015: a tender the classifier wants is downloaded and processed only when it is new or
+   changed (read-once ledger, ADR 0036). Each evaluation is an audit row (`DECISION`, entity
+   `processing_ledger`) with what was seen and what changed. `UPDATED` and `CANCELLED` messages wait
+   in `notification` as `PENDING` for the senders (FR-032, FR-043). On e-GP, the notice of each wanted
+   tender is still opened every night to see whether it changed.
+   State after FR-017: the main run now downloads software tenders and sends each stored document to the
+   processor once (ADR 0037). The classifier asks Claude through the LLM queue, so run the LLM worker
+   too; a run waits at most `classifier.wait_minutes` for its answers, and what comes later is fetched
+   the next night. `.venv/bin/python src/manage.py possible_tenders show` lists the possible software
+   tenders (confidence 0.4 to 0.6); `possible_tenders promote <id>` fetches and processes one now.
+   Decisions are in the audit log: action `DECISION`, entity `tender_classification`. Words that the
+   rules should also take as software go in `include_more` in `config/keywords.yaml`.
    **Compliance Catalogue (FR-024, ADR 0018).** `.venv/bin/python src/manage.py compliance_catalogue load`
    makes version 1 from the 21 analysed tenders. It needs no census, and it adds the missing Compliance
    Register rows as unknown. `show [--method RFQ] [--level FIRM|INDIVIDUAL]` prints it, `export <file.xlsx>`

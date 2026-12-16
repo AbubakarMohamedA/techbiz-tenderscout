@@ -33,6 +33,12 @@ async function post(path, body) {
 }
 
 // --- the list ---------------------------------------------------------------------------------
+// The page asks for the procurement types each time the list is opened, before the tenders.
+async function openList() {
+  await fetch('/api/xcommon/get-master-procurementtype');
+  return showList(0);
+}
+
 async function showList(wanted) {
   const answer = await post(LIST, {
     pageSize: 10, page: wanted, procuringEntity: '', procuringCategory: '', tenderRefNo: '', tab: '1',
@@ -109,7 +115,7 @@ async function showNotice(id) {
   const back = make('a', {class: 'go-back-text ml-1'}, make('span', {class: 'go-back-text ml-1'}, 'Go Back'));
   back.addEventListener('click', () => {
     history.pushState({}, '', '/tender');
-    showList(0);
+    openList();
   });
   root.replaceChildren(make('app-view-tender-notice', {}, back, form));
 }
@@ -122,7 +128,7 @@ async function download(path, name) {
 }
 
 const route = location.pathname.match(/before-view-tender-notice\/(\d+)/);
-if (route) showNotice(route[1]); else showList(0);
+if (route) showNotice(route[1]); else openList();
 </script>
 </body>
 </html>

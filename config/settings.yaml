@@ -51,6 +51,7 @@ llm:
 classifier:
   accept_confidence: 0.6           # is_software=true at or above this
   possible_min_confidence: 0.4     # 0.4-0.6: "Possible software tenders, please check"
+  wait_minutes: 30                 # a run waits this long, per portal, for Claude's answers
 
 # §6.2.4 cross-portal de-duplication.
 dedupe:

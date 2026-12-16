@@ -8,6 +8,7 @@ from typing import Any
 from celery import shared_task
 from celery.signals import worker_ready
 
+from tenderscout import classify
 from tenderscout.llm import queue, runner
 
 QUEUE = "llm"
@@ -17,6 +18,7 @@ QUEUE = "llm"
 def run_queue() -> None:
     """Beat sends this every minute, so nothing has to be started by hand after a limit."""
     runner.drain()
+    classify.apply_answers()
 
 
 @worker_ready.connect

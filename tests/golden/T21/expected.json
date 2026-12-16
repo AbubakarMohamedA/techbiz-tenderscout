@@ -41,7 +41,7 @@
   "procurement_rules": "PPADA_2015_REGS_2020",
   "method": "OPEN",
   "method_detail": "Open national tender on e-GP, PPRA standard document for supply and installation of information systems, single stage, one envelope. Mandatory documents, then a scored technical stage (70 of 100, with a minimum per criterion), then price. The TDS says award by \"rated scoring\"; Section III says lowest evaluated price; no weights are given.",
-  "portal_category": "GOODS",
+  "portal_category": "NON_CONSULTANCY",
   "market": "NATIONAL",
   "reserved_group": "NONE",
   "lots_count": 1,

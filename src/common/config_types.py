@@ -116,6 +116,7 @@ class NotifyConfig:
 @dataclass(frozen=True)
 class PipelineConfig:
     main_run_cron: str
+    egp_run_cron: str  # empty: e-GP is read in the main run
     deadline_board_cutoff: time
     review_window_days: int
     bid_capacity_points_per_week: int | None
