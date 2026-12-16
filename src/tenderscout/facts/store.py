@@ -43,6 +43,7 @@ from tenderscout.facts.observation import (
     State,
 )
 from tenderscout.facts.questions import questions, update_questions
+from tenderscout.facts.scores import update_tables
 from tenderscout.facts.sources import SourceKind, precedence
 
 DAYS, UNTIL = "bid_validity_days", "bid_validity_until"
@@ -230,6 +231,7 @@ def _settle(
     groups = load([tender.pk]).get(tender.pk, {})
     new = _values(groups)
     _copy_to_tender(tender, old, groups)
+    update_tables(tender.pk)
     missing = earliest(groups, CLOSING) is None and tender.closing_at is None
     _mark_missing_date(tender.pk, missing)
     update_questions(tender.pk, questions(groups, closing_missing=missing))

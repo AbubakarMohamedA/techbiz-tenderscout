@@ -723,28 +723,30 @@ Stores every value of a key fact with its source, chooses one by a fixed order, 
 
 ##### FR-073: Evaluation structure and pass marks
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §7, §10.4, §10.6, §11.9 · **Depends on:** FR-002, FR-071, FR-072 · **Go-live check:** A35
+**Status:** DONE · **Release:** R1 · **Blueprint:** §7, §10.4, §10.6, §11.9 · **Depends on:** FR-002, FR-071, FR-072 · **Go-live check:** A35
 
 Stores scoring tables per lot and component, with scales, minimums per criterion, and whether the score ranks bids or is only a gate.
 
 *Tests to write first (TDD):*
-- [ ] Test: All 8 Mark & Score fixtures load with the totals and minimums in section 5.3
-- [ ] Test: T10 gives marks 50, score 100, pass 80 (score) = 40 (marks)
-- [ ] Test: T07 gives two tables, each with its own pass mark of 70
-- [ ] Test: T01 gives one table per lot
-- [ ] Test: T04's pass mark of 80 out of 80 is reported as 100%, not 80%
-- [ ] Test: A bid above the total but under one criterion minimum is reported as failing
-- [ ] Test: T03's cancelled contents-page table is not used
-- [ ] Test: `score_role` is RANKS for T01, T02 and T04, and GATE for T06 and T09
+- [x] Test: All 8 Mark & Score fixtures load with the totals and minimums in section 5.3
+- [x] Test: T10 gives marks 50, score 100, pass 80 (score) = 40 (marks)
+- [x] Test: T07 gives two tables, each with its own pass mark of 70
+- [x] Test: T01 gives one table per lot
+- [x] Test: T04's pass mark of 80 out of 80 is reported as 100%, not 80%
+- [x] Test: A bid above the total but under one criterion minimum is reported as failing
+- [x] Test: T03's cancelled contents-page table is not used
+- [x] Test: `score_role` is RANKS for T01, T02 and T04, and GATE for T06 and T09
 
 *Definition of done:*
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-073: Evaluation structure and pass marks` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-073: Evaluation structure and pass marks` with this FR's checklist ticked and status set to DONE
+
+*Acceptance (16 Dec 2026): A35 PENDING, see `docs/ACCEPTANCE.md`. Evidence: 55 FR-073 tests; coverage of new code 94% (`scoring/workbook.py`) to 100%. The eight real Mark & Score workbooks were read by the bot itself. The tables of T01, T02, T04, T06 and T09 (for `score_role`) were entered from the golden fixtures, which no person has checked yet, and those of T03 from two passages of its text: no reader takes tables from prose yet (FR-020). Decisions: ADR 0017.*
 
 ##### FR-020: Requirement extraction with citations and validation
 

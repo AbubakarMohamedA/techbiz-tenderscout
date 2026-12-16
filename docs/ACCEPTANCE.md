@@ -44,7 +44,7 @@ The result of each check in blueprint §19.2. Every check starts as **NOT RUN**.
 | A32 | Training Census counts every software tender since 1 July 2025 (checked by hand against both portals for one m... | FR-018, FR-023 | R1 | NOT RUN | | |
 | A33 | Every tender email has a "How to submit" box (channel, deadline, venue or e-GP steps, copies, labelling) with ... | FR-022, FR-032 | R1 | NOT RUN | | |
 | A34 | Each tender shows its method checklist with true/false answers, and correctly lists New / Not required / Chang... | FR-025, FR-027 | R1 | NOT RUN | | |
-| A35 | Estimated score computed from the tender's own scoring table with citations for every criterion; certain vs as... | FR-073, FR-030 | R1 | NOT RUN | | |
+| A35 | Estimated score computed from the tender's own scoring table with citations for every criterion; certain vs as... | FR-073, FR-030 | R1 | PENDING | 2026-12-16 | Scoring tables built (FR-073): the 8 real Mark & Score workbooks are stored with their totals, pass marks and criterion minimums, and all their criteria have an exact citation (`tests/scoring/test_workbook.py`). Waits for the tables of the other tenders (FR-020), and for the estimated score, its certain and assumed points and "Best chances" (FR-030) |
 | A36 | First night: emails only for tenders scoring ≥ 70 (mandatory PASS) or closing within 7 days; all others archiv... | FR-033 | R1 | NOT RUN | | |
 | A37 | Addendum on a SUBMITTED tender produces a ⚠ CHANGED AFTER SUBMISSION alert showing what changed | FR-062 | R2 | NOT RUN | | |
 | A38 | Holiday/weekend warning shown when closing or clarification deadline falls on or right after one | FR-044 | R1 | NOT RUN | | |

@@ -19,6 +19,7 @@ NEAR_RATIO = 0.9
 _THOUSANDS = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
 _NOT_WORDS = re.compile(r"[\W_]+")
 _DIGITS = re.compile(r"\d+")
+_CONTENTS_ENTRY = re.compile(r"(?:[.…·_]\s?){4,}\s*\d+\s*$")
 
 
 def match_quote(text: str, snippet: str) -> Match:
@@ -43,6 +44,20 @@ def find_quote(
         chunks = chunks.filter(section=sheet)
     texts = chunks.order_by("id").values_list("text", flat=True)
     return match_quote("\n".join(text or "" for text in texts), snippet)
+
+
+def is_contents_entry(document_id: int, snippet: str, page: int) -> bool:
+    """The words are on that page only in a list of contents: dots and a page number follow."""
+    chunks = DocChunk.objects.filter(
+        document_id=document_id, page_from__lte=page, page_to__gte=page
+    )
+    lines = [
+        line
+        for text in chunks.values_list("text", flat=True)
+        for line in (text or "").split("\n")
+        if match_quote(line, snippet) == "EXACT"
+    ]
+    return bool(lines) and all(_CONTENTS_ENTRY.search(line) for line in lines)
 
 
 def _normal(text: str) -> str:

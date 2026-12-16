@@ -68,8 +68,12 @@ class Form:
     sheet: str
     title: str | None  # cell B1
     last_row: int
-    rows: list[list[str]]  # the cells with text of each row that has any
+    cells: list[dict[str, str]]  # column -> text, for each row that has any text
     defaults: list[Default]
+
+    @property
+    def rows(self) -> list[list[str]]:
+        return [list(row.values()) for row in self.cells]
 
     @property
     def text(self) -> str:
@@ -106,11 +110,11 @@ def _form(sheet: Any) -> Form:
         for rule in sheet.data_validations.dataValidation
         if rule.type == "list"
     ]
-    rows: list[list[str]] = []
+    rows: list[dict[str, str]] = []
     defaults: list[Default] = []
     year_columns: set[int] = set()
     for cells in sheet.iter_rows():
-        row = []
+        row: dict[str, str] = {}
         for cell in cells:
             value = _text(cell.value)
             if not value:
@@ -122,7 +126,7 @@ def _form(sheet: Any) -> Form:
                 continue
             if "YEAR" in value.upper():
                 year_columns.add(cell.column)
-            row.append(value)
+            row[cell.column_letter] = value
         if row:
             rows.append(row)
     title = _text(sheet["B1"].value) or None

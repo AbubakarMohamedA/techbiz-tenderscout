@@ -152,6 +152,11 @@ Never use production credentials on your machine.
    board, reminders and alerts use `deadlines()` or `alert_dates()`, not `tender.closing_at`:** when
    sources disagree they give the earliest date until a person confirms one with `confirm()`.
    `email_section()` gives the conflicts and open questions for the e-mail.
+   State after FR-073: scoring tables are in `tenderscout.scoring` (ADR 0017). e-GP's Mark & Score workbook
+   is read by the `process.document` task. Any other reader calls `save_tables(tender_id, source,
+   [ScoringTable(...)])` with the pass mark inside the table, because **the `passmark` fact and
+   `tender.passmark` are out of 100**. `pass_mark_text()` gives the pass mark in words, and `check_bid()`
+   lists every minimum that a bid misses: total, lot, component and criterion.
    Later FRs add their own setup steps here: `playwright install chromium` (crawler FRs).
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

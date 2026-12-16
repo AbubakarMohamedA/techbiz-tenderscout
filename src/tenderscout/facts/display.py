@@ -20,6 +20,7 @@ _LABELS = {
     "site_visit_at": "date of the site visit",
     "method": "procurement method",
     "passmark": "pass mark",
+    "marks_total": "total of the scoring table",
     "bid_validity_days": "bid validity in days",
     "bid_validity_until": "end of the bid validity",
     "tender_security_amount": "amount of the tender security",
