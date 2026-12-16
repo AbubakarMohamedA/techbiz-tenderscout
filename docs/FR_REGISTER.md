@@ -458,7 +458,7 @@ Reads Closed, Terminated and Opened Bid(s) tabs and the Contracts list back to 1
 ##### FR-080: e-GP manual intake (fallback)
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §3.1.1 · **Depends on:** FR-002, FR-003 · **Go-live check:** —
+**Status:** DONE · **Release:** R1 · **Blueprint:** §3.1.1 · **Depends on:** FR-002, FR-003 · **Go-live check:** —
 
 
 A person's downloaded e-GP files and the tender reference come in by an upload folder and join the normal pipeline; the Telegram command for it comes with FR-043. Used whenever the e-GP adapter is switched off.
@@ -468,20 +468,22 @@ A person's downloaded e-GP files and the tender reference come in by an upload f
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Files with a tender reference are stored once by hash and create or update the tender with portal `egp` and source `manual`
-- [ ] Test: Intake without a tender reference is refused with a clear message
-- [ ] Test: The tender keeps an "added by hand" mark and who supplied the files, ready for the email (FR-032) and the Board (FR-044) to show
-- [ ] Test: Intake never opens egpkenya.go.ke
+- [x] Test: Files with a tender reference are stored once by hash and create or update the tender with portal `egp` and source `manual`
+- [x] Test: Intake without a tender reference is refused with a clear message
+- [x] Test: The tender keeps an "added by hand" mark and who supplied the files, ready for the email (FR-032) and the Board (FR-044) to show
+- [x] Test: Intake never opens egpkenya.go.ke
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-080: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-080: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance: n/a (no go-live check listed for FR-080). Red: 36 of the first 38 tests failed on the missing behaviour; the other 2 are guards that hold without it. Decisions: ADR 0033.*
 
 ##### FR-013: Category gate with registration-call exception
 

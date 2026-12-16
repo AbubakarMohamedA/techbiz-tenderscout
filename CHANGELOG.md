@@ -7,6 +7,11 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-080: e-GP manual intake, the fallback for when the adapter is off. `take_in()` records files a person
+  downloaded as a tender of portal `EGP` and source `manual`, each file once by hash, and refuses them
+  without a tender reference. `manage.py egp_intake <folder>` reads an upload folder. `manual_mark()` says
+  that a tender was added by hand and by whom (a role or short handle). `store_tender` keeps that mark
+  when the adapter later sees the tender. No migration, setting or dependency. ADR 0033.
 - FR-011: e-GP adapter (`tenderscout.portals.egp`), on by default, off with `EGP_ENABLED=false`. The main
   run opens `/tender` in a visible Chromium and pages through the whole Active tab by clicking. For a
   wanted tender it clicks to the notice, saves the page as PDF, stores the details, and downloads the

@@ -127,6 +127,20 @@ Never use production credentials on your machine.
    or the e-GP run is recorded as `FAILED`. As for PPIP, it only counts tenders until FR-013 and FR-017
    exist. Tests click through a small copy of the pages (`tests/portals/egp_app.html`) that answers
    from `tests/fixtures/egp/` (made by `tools/egp_fixtures.py`).
+   State after FR-080: e-GP tenders can also be given by hand, for when the adapter is off (ADR 0033).
+   Nothing in it opens e-GP. Make one folder per tender in an upload folder, with the downloaded files
+   and a text file `intake.txt`:
+   ```
+   reference: NIRA/913/0463/2026-27
+   supplied_by: bid-manager
+   egp_tender_id: 41495
+   title: Lining of a canal
+   ```
+   `reference` and `supplied_by` are required. `supplied_by` is a role or short handle, never a name or
+   contact details. Give the Tender ID when you can: two entities can use the same reference. When the
+   files are all copied, run `.venv/bin/python src/manage.py egp_intake <upload folder>` (needs the `S3_*`
+   settings). Each folder moves to `done/` or `refused/`, with a note beside it. Other code calls
+   `portals.egp.manual.take_in()`, and `portals.by_hand.manual_mark(tender_id)` for the mark.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

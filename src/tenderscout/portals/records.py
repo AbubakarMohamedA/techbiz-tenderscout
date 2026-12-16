@@ -1,7 +1,9 @@
 """A listed tender becomes a `tender` row with its `tender_source` (§6.2.2 step 3, §7).
 
-The portal's own key finds it again: PPIP's ocid, e-GP's Tender ID. Merging the same tender seen
-on both portals (FR-014) and deciding what changed (FR-015) come later.
+The portal's own key finds it again: PPIP's ocid, e-GP's Tender ID. A tender that came by
+manual intake keeps its "added by hand" mark, and gets its Tender ID if it had none (FR-080).
+Merging the same tender seen on both portals (FR-014) and deciding what changed (FR-015) come
+later.
 """
 
 from __future__ import annotations
@@ -11,6 +13,7 @@ from django.utils import timezone
 
 from tenderscout import audit
 from tenderscout.db.models import ProcuringEntity, Tender, TenderSource
+from tenderscout.portals import by_hand
 from tenderscout.portals.types import TenderStub
 
 
@@ -32,7 +35,7 @@ def store_tender(stub: TenderStub) -> tuple[int, bool]:
             TenderSource.objects.select_for_update()
             .filter(portal=stub.portal, portal_key=stub.portal_key)
             .first()
-        )
+        ) or by_hand.waiting_for_id(stub.portal, stub.tender_ref)
         created = source is None
         if source is None:
             tender = Tender.objects.create(**fields)
@@ -41,10 +44,12 @@ def store_tender(stub: TenderStub) -> tuple[int, bool]:
             )
         else:
             tender = _tender_of(source)
+            source.portal_key = stub.portal_key
             for name, value in fields.items():
                 setattr(tender, name, value)
             tender.save(update_fields=list(fields))
-        source.raw_json = dict(stub.raw)
+        mark = {"manual_mark": "kept"} if by_hand.is_marked(source) else {}
+        source.raw_json = by_hand.with_mark(source, stub.raw)
         source.last_seen_at = timezone.now()
         source.save()
         audit.record(
@@ -57,6 +62,7 @@ def store_tender(stub: TenderStub) -> tuple[int, bool]:
                 "portal": stub.portal,
                 "portal_key": stub.portal_key,
                 "new": created,
+                **mark,
             },
         )
     return tender.pk, created
