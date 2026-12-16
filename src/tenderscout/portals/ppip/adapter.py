@@ -7,23 +7,25 @@ The app's page is opened first; then `/api/active-tenders` is fetched from insid
 newest first, until a page holds only tenders published before the last successful run minus two
 days and every open tender in the read-once ledger has been listed (ADR 0036). The list JSON already
 has every field of §4.1.2, documents included, so there is no detail page to open (ADR 0031). The
-category gate decides which tenders are recorded (ADR 0034), and `wanted`, for the classifier
-(FR-017), which of those get their documents.
+category gate decides which tenders are recorded (ADR 0034), and the classifier which of those get
+their documents (ADR 0037).
 """
 
 from __future__ import annotations
 
 import asyncio
 import logging
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from datetime import datetime, timedelta
 from urllib.parse import parse_qs, urlencode, urlsplit
 
 from asgiref.sync import sync_to_async
 from django.conf import settings
+from django.utils import timezone
 
 from common.logging import log_event
 from common.storage import ObjectStore
+from tenderscout.classify.night import Classifier
 from tenderscout.db.models import CrawlRun, Document
 from tenderscout.portals import alerts, ledger
 from tenderscout.portals.base import PageFailed, PortalStop, Sleep, StopReason
@@ -31,6 +33,7 @@ from tenderscout.portals.browser import PortalBrowser
 from tenderscout.portals.downloads import PortalFile
 from tenderscout.portals.engine import Work, crawl
 from tenderscout.portals.gate import CategoryGate
+from tenderscout.portals.one import find
 from tenderscout.portals.ppip.parse import (
     ACTIVE_TENDERS,
     PORTAL,
@@ -39,7 +42,7 @@ from tenderscout.portals.ppip.parse import (
 )
 from tenderscout.portals.records import store_tender
 from tenderscout.portals.types import TenderDetail, TenderStub
-from tenderscout.portals.wanted import Wanted, nothing_yet
+from tenderscout.portals.wanted import Chooser, Wanted, chooser, nothing_yet
 from tenderscout.scheduling.runs import PortalRun, RunMode, RunStatus
 
 PPIP_URL = "https://tenders.go.ke"
@@ -65,6 +68,7 @@ __all__ = [
     "last_success",
     "nothing_yet",
     "read_active",
+    "read_one",
 ]
 
 
@@ -84,7 +88,7 @@ class PpipAdapter:
         tab: str,
         since: datetime | None,
         tracked: frozenset[str] = frozenset(),
-    ) -> AsyncIterator[TenderStub]:
+    ) -> AsyncGenerator[TenderStub]:
         """Active tenders, newest first. `since` is the start of the last successful run.
         Old pages are read too while one of the `tracked` ocids has not been listed (§8.4)."""
         if tab != "active":
@@ -111,12 +115,16 @@ class PpipAdapter:
         if drift:
             await sync_to_async(alerts.schema_drift)(self._browser.run, drift)
 
-    async def fetch_detail(self, stub: TenderStub) -> TenderDetail:
-        """Record the tender. PPIP's list already holds its details: no page is opened."""
+    async def record(self, stub: TenderStub) -> tuple[int, bool]:
+        """The tender's row id, and whether it is new."""
         tender_id, created = await sync_to_async(store_tender)(stub)
         if created:
             await sync_to_async(self._browser.run.progress)(tenders_new=1)
-        return TenderDetail(stub, tender_id, created)
+        return tender_id, created
+
+    async def fetch_detail(self, stub: TenderStub) -> TenderDetail:
+        """Record the tender. PPIP's list already holds its details: no page is opened."""
+        return TenderDetail(stub, *await self.record(stub))
 
     async def fetch_documents(self, detail: TenderDetail) -> list[Document]:
         """Every listed document, each fetched once ever (R8). One that cannot be had is
@@ -171,40 +179,68 @@ def _page_number(url: str) -> int | None:
 
 def active_work(
     since: datetime | None,
-    wanted: Wanted,
+    wanted: Wanted | Chooser,
     gate: CategoryGate | None = None,
-    pipeline: ledger.Pipeline = ledger.not_built,
+    pipeline: ledger.Pipeline = ledger.to_processor,
 ) -> Work:
     """Record what the gate admits. Of what is wanted, the read-once ledger picks the new and
     changed tenders; their files are fetched soonest closing first, and each goes on to the
     `pipeline` as soon as it has them (§8.4). Without a gate only wanted tenders are recorded."""
+    choice = chooser(wanted, record_others=gate is not None)
 
     async def work(browser: PortalBrowser) -> None:
         adapter = PpipAdapter(browser)
         await adapter.open()
         todo: dict[int, TenderDetail] = {}
         verdicts: list[ledger.Verdict] = []
-        tracked = await sync_to_async(ledger.tracked)(PORTAL)
-        async for stub in adapter.list_tenders("active", since, tracked):
-            admitted = await gate.admit(stub) if gate else stub
-            if admitted is None:
-                continue
-            if not wanted(admitted):
-                if gate:
-                    await adapter.fetch_detail(admitted)
-                continue
-            detail = await adapter.fetch_detail(admitted)
-            verdict = await sync_to_async(ledger.check)(detail.tender_id, admitted)
+
+        async def take(stub: TenderStub) -> None:
+            detail = await adapter.fetch_detail(stub)
+            verdict = await sync_to_async(ledger.check)(detail.tender_id, stub)
             if verdict.needs_documents:
                 todo[detail.tender_id] = detail
                 verdicts.append(verdict)
             else:
                 await sync_to_async(ledger.done)(verdict)
+
+        tracked = await sync_to_async(ledger.tracked)(PORTAL)
+        tracked |= await sync_to_async(choice.follow)(PORTAL)
+        async for stub in adapter.list_tenders("active", since, tracked):
+            admitted = await gate.admit(stub) if gate else stub
+            if admitted and await choice.choose(admitted, adapter.record):
+                await take(admitted)
+        for stub in await choice.late(browser.run):
+            await take(stub)
         for verdict in ledger.soonest_first(verdicts):
-            await adapter.fetch_documents(todo[verdict.tender_id])
-            work = await sync_to_async(ledger.done)(verdict)
-            if work is not None:
-                await sync_to_async(pipeline)(work)
+            await _fetch(adapter, todo[verdict.tender_id], verdict, pipeline)
+
+    return work
+
+
+async def _fetch(
+    adapter: PpipAdapter,
+    detail: TenderDetail,
+    verdict: ledger.Verdict,
+    pipeline: ledger.Pipeline,
+) -> None:
+    if verdict.needs_documents:
+        await adapter.fetch_documents(detail)
+    work = await sync_to_async(ledger.done)(verdict)
+    if work is not None:
+        await sync_to_async(pipeline)(work)
+
+
+def one_work(key: str, pipeline: ledger.Pipeline = ledger.to_processor) -> Work:
+    """Find one tender in the list, and fetch it as a nightly run would."""
+
+    async def work(browser: PortalBrowser) -> None:
+        adapter = PpipAdapter(browser)
+        await adapter.open()
+        listed = adapter.list_tenders("active", timezone.now(), frozenset({key}))
+        if stub := await find(listed, key, browser.run):
+            detail = await adapter.fetch_detail(stub)
+            verdict = await sync_to_async(ledger.check)(detail.tender_id, stub)
+            await _fetch(adapter, detail, verdict, pipeline)
 
     return work
 
@@ -229,13 +265,27 @@ def last_success(portal: str) -> datetime | None:
 def read_active(  # noqa: PLR0913  (all by name)
     run: PortalRun,
     *,
-    wanted: Wanted = nothing_yet,
-    pipeline: ledger.Pipeline = ledger.not_built,
+    wanted: Wanted | None = None,
+    pipeline: ledger.Pipeline = ledger.to_processor,
     base_url: str = PPIP_URL,
     store: ObjectStore | None = None,
     sleep: Sleep = asyncio.sleep,
 ) -> bool:
-    """The daily PPIP discovery (§8.1). False when a stop condition halted the run."""
+    """The daily PPIP discovery (§8.1). The classifier chooses, unless `wanted` is given.
+    False when a stop condition halted the run."""
     gate = CategoryGate(settings.TENDERSCOUT_CONFIG.keywords, run.row.pk)
-    work = active_work(last_success(PORTAL), wanted, gate, pipeline)
+    choice = wanted or Classifier(sleep)
+    work = active_work(last_success(PORTAL), choice, gate, pipeline)
     return crawl(run, base_url, work, store=store, sleep=sleep)
+
+
+def read_one(
+    run: PortalRun,
+    key: str,
+    *,
+    base_url: str = PPIP_URL,
+    store: ObjectStore | None = None,
+    sleep: Sleep = asyncio.sleep,
+) -> bool:
+    """Fetch the tender with this ocid now, for /promote (§9.1)."""
+    return crawl(run, base_url, one_work(key), store=store, sleep=sleep)

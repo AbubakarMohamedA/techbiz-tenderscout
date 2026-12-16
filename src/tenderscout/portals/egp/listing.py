@@ -28,6 +28,12 @@ from tenderscout.portals.types import TenderStub
 
 LIST_PAGE = "/tender"
 NOTICE_PAGE = "app-view-tender-notice"
+# Label and value of every field the notice page shows.
+SHOWN_JS = """groups => groups.map(group => {
+  const label = group.querySelector('label');
+  const value = label && label.nextElementSibling;
+  return value ? [label.innerText, value.innerText] : null;
+}).filter(Boolean)"""
 PER_PAGE = 10
 ACTIVE_TAB = "1"
 

@@ -7,6 +7,15 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-017: software classifier (`tenderscout.classify`). The keyword rules (Appendix C, plus our own
+  `include_more` words in `config/keywords.yaml`) send likely tenders to Claude (`CLASSIFY`, Haiku), with
+  the notice on e-GP. Accepted at ≥ 0.6; 0.4 to 0.6 is listed under "Possible software tenders"
+  (`manage.py possible_tenders show`), and `/promote <id>` fetches and processes one at once (task
+  `crawl.fetch_tender`, run mode `ONE_TENDER`). Decisions are audit rows (`tender_classification`). The
+  nightly runs now download the software tenders, and each stored document goes to the processor
+  exactly once (`documents.handover`), also from manual e-GP intake. New setting
+  `classifier.wait_minutes` (30). `portals/ledger.py` split (`portals/snapshot.py`). No migration or
+  dependency. ADR 0037.
 - FR-015: read-once ledger (`tenderscout.portals.ledger`). Before any download, each wanted tender's
   fingerprint (closing time, file and addendum ids, status; on e-GP the list row and notice) is checked
   against `processing_ledger`. An unchanged tender is skipped completely. A new or changed one gets only its

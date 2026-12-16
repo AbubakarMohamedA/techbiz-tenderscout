@@ -202,6 +202,13 @@ Never use production credentials on your machine.
    `processing_ledger`) with what was seen and what changed. `UPDATED` and `CANCELLED` messages wait
    in `notification` as `PENDING` for the senders (FR-032, FR-043). On e-GP, the notice of each wanted
    tender is still opened every night to see whether it changed.
+   State after FR-017: the main run now downloads software tenders and sends each stored document to the
+   processor once (ADR 0037). The classifier asks Claude through the LLM queue, so run the LLM worker
+   too; a run waits at most `classifier.wait_minutes` for its answers, and what comes later is fetched
+   the next night. `.venv/bin/python src/manage.py possible_tenders show` lists the possible software
+   tenders (confidence 0.4 to 0.6); `possible_tenders promote <id>` fetches and processes one now.
+   Decisions are in the audit log: action `DECISION`, entity `tender_classification`. Words that the
+   rules should also take as software go in `include_more` in `config/keywords.yaml`.
    **Compliance Catalogue (FR-024, ADR 0018).** `.venv/bin/python src/manage.py compliance_catalogue load`
    makes version 1 from the 21 analysed tenders. It needs no census, and it adds the missing Compliance
    Register rows as unknown. `show [--method RFQ] [--level FIRM|INDIVIDUAL]` prints it, `export <file.xlsx>`

@@ -10,6 +10,7 @@ from celery import shared_task
 from common.logging import log_event
 from tenderscout.compliance import check_register
 from tenderscout.documents.errors import ArchiveFound, DocumentError
+from tenderscout.documents.handover import was_sent
 from tenderscout.documents.pack_rows import store_pack
 from tenderscout.documents.process import process_document
 from tenderscout.scoring import save_workbook
@@ -28,7 +29,8 @@ def document(document_id: int) -> None:
             save_workbook(document_id)
         except ArchiveFound:
             for file_id in store_pack(document_id):
-                document.delay(file_id)
+                if not was_sent(file_id):  # the portal listed the same file itself
+                    document.delay(file_id)
     except DocumentError as error:
         # The file's own fault, already in the audit log: trying again would not help.
         code = type(error).__name__

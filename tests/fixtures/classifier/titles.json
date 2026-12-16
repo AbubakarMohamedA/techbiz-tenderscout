@@ -1,0 +1,716 @@
+{
+ "labelled_by": "MACHINE",
+ "note": "Labelled by the FR-017 build session from the titles alone, not by a person, so this set cannot pass A2. Software is judged by the work, not by the portal category.",
+ "titles": [
+  {
+   "source": "EGP 41495",
+   "title": "CONSTRUCTION WORKS FOR LAST MILE CONNECTIVITY FOR IRRIGATION SYSTEM DEVELOPMENT FOR KAPKUONG TAMBUL BLOCKS IN KAPTAMWUA IN TINDERET CONSTITUENCY NANDI COUNTY",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41490",
+   "title": "MAINTENANCE OF KAPTIS -LUKOSE ROAD LOT 1 MAINTENANCE OF MUNOYWA - BUKHOBE ROAD LOT 2 AT SHIRU WARD",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41449",
+   "title": "PROVISION OF CONFERENCE FACILITY",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41447",
+   "title": "PROCUREMENT OF OFFICE STATIONERY AND RELATED SUPPLIES",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41431",
+   "title": "PROVISION OF GROUP PERSONAL ACCIDENT GROUP LIFE ASSURANCE AND WORK INJURY BENEFIT INSURANCE COVER - REFLOAT",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41410",
+   "title": "SUPPLY AND DELIVERY OF VEHICLE TYRES",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41386",
+   "title": "PROVISION OF MAINTENANCE OF COMPUTERS SOFTWARE",
+   "is_software": true
+  },
+  {
+   "source": "EGP 41379",
+   "title": "SUPPLY DELIVERY AND INSTALLATION OF TRANSACTION SECURITY AND VIRUS PROTECTION SOFTWARE",
+   "is_software": true
+  },
+  {
+   "source": "EGP 41366",
+   "title": "PROPOSED SUPPLY AND DELIVERY OF FURNITURE",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41362",
+   "title": "FRAMEWORK AGREEMENT FOR REPAIRS- MAINTENANCE AND SMALL WORKS FOR TEA BOARD OF KENYA NAIROBI KERICHO AND MOMBASA AND ANY OTHER AREA WHEN NEED ARISES FOR THREE YEARS",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41361",
+   "title": "PROVISION OF CATERING SERVICES",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41358",
+   "title": "PROPOSED SUPPLY AND DELIVERY OF FILING CABINETS",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41345",
+   "title": "FRAMEWORK AGREEMENT FOR PROVISION OF CONFERENCE FACILITIES FOR FY 2026-2027",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41326",
+   "title": "PROVISION OF STAFF AIRTICKETS NAIROBI-MOMBASA-NAIROBI",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41323",
+   "title": "PROVISION OF STAFF AIRTICKETS NAIROBI-CHINA-NAIROBI",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41319",
+   "title": "PROVISION OF STAFF AIRTICKET FROM NAIROBI -JOHANSBURG-NAIROBI",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41305",
+   "title": "FRAMEWORK AGREEMENT FOR THE SUPPLY AND DELIVERY OF SUMMATIVE ASSESSMENT SCRIPTS",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41285",
+   "title": "FRAMEWORK AGREEMENT FOR SUPPLY AND DELIVERY OF FORMATIVE ASSESSMENT SCRIPTS",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41277",
+   "title": "SERVICING OF AIR CONDITIONERS",
+   "is_software": false
+  },
+  {
+   "source": "EGP 41239",
+   "title": "BARINGO NORTH PIPES",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317213",
+   "title": "PROPOSED CONSTRUCTION OF WORKS AT KWAITHI ECDE CENTRE IN TULIMANI WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 316633",
+   "title": "Oldonyo Sabuk - Kayata Rd(C1199)",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 303648",
+   "title": "proposed renovation of njabini market",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317260",
+   "title": "PROPOSED CONSTRUCTION OF TWO NO OF CLASSROOMS AT OLULUNGA PRIMARY SCHOOL",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317262",
+   "title": "PROPOSED CONSTRUCTION OF ADMINISTRATION BLOCK AT KALESHIRWA PRIMARY SCHOOL",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317264",
+   "title": "PROPOSED CONSTRUCTION OF ADMINISTRATION BLOCK AT SHILISHILI PRIMARY SCHOOL",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317267",
+   "title": "PROPOSED RENOVATION OF KAJIADO SOUTH SUB COUNTY DCC OFFICE",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317270",
+   "title": "PROPOSED CONSTRUCTION OF ADMINSTRATION BLOCK AT AMBOSELI ACC OFFICE",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317274",
+   "title": "PROPOSED CONSTRUCTION OF NAMELOK POLICE POST",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317275",
+   "title": "PROPOSED CONSTRUCTION OF NKAMA DIGITAL HUB",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317279",
+   "title": "PROPOSED CONSTRUCTION OF THREE NO OF STAFF HOUSES AT LOLAGIL PRIMARY SCHOOL",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317254",
+   "title": "PROVISION OF COMPREHENSIVE INSURANCE COVER FOR MOTOR VEHICLES",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317258",
+   "title": "PROCUREMENT OF NATIONAL OPERATOR",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317265",
+   "title": "Renovation, repair and maintenance of existing infrastructure - PROPOSED DEVELOPMENT OF DRAINAGE SYSTEM WITHIN WERU TOWNSHIP",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317269",
+   "title": "PROPOSED CABRO WORKS AT MURUNGARU AND MUNYAKA TOWNS",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317271",
+   "title": "CONSTRUCTION AND EQUIPPING OF MOTHER AND CHILD CARE COMPLEX AT SAMBURU COUNTY REFERRAL HOSPITAL AT MARALAL SAMBURU CENTRAL",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317273",
+   "title": "PROPOSED INFRASTRUCTURE UPGRADE DRAINAGE WORKS ENGINEER MUNICIPALITY -MUNYAKA TOWN DRAINAGE UPGRADE",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317304",
+   "title": "Renovation to completion of 9no. classroom at Siakago Primary School",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317307",
+   "title": "SUPPLY, INSTALLATION, CONFIGURATION AND COMMISSIONING OF PERIMETER FIREWALL FOR KENYATTA NATIONAL HOSPITAL.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317309",
+   "title": "SUPPLY AND DELIVERY OF LOCKERS AND SEATS IN 18 SCHOOLS",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317316",
+   "title": "drilling and upgrading of nalondo borehole with pipeline extension in soysambu/mitua ward",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317317",
+   "title": "SUPPLY, INSTALLATION, TESTING AND COMMISSIONING OF 10 NUMBER STANDARD SOLAR DRYING TUNNELS COMPLETE WITH FABRICATED METALLIC DRYING BEDS",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317318",
+   "title": "UPGRADING OF SIRISIA PRIMARY AND CHENGOLI PRIMARY BOREHOLE IN MISIKHU WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317320",
+   "title": "ESTABLISHMENT OF PRODUCTIVE TEA PROCESSING, BLENDING AND PACKAGING MACHINERY.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317321",
+   "title": "FRAME WORK CONTRACT FOR SUPPLY AND DELIVERY OF RIG MATERIALS AND ITS ACCESSORIES",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317323",
+   "title": "INTEGRATED ENERGY DEVELOPMENT FOR NANDI COFFEE MILLING PLANT, CHEBONET- TINDERET",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317324",
+   "title": "ESTABLISHMENT OF FODDER JUNCAO GRASS.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317325",
+   "title": "SUPPLY , INSTALLATION ,TESTING, TRAINING AND COMMISSIONING OF A 250KG PER DAY HONEY PROCESSING AND PACKAGING EQUIPMENT AND A MODERN APIARY FOR NANDI HIGHLANDS BEEKEEPERS.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317327",
+   "title": "CONSTRUCTION OF WORKSHOP, PERIMETER WALL, ABLUTION BLOCK AND RENOVATION OF EXISTING WORKSHOP AND OFFICES AT NDUMBERI VTC",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317329",
+   "title": "CONSTRUCTION OF GATUNDU FIRE STATION",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317331",
+   "title": "PROPOSED ERECTION AND COMPLETION OF MUSEUM PERIMETER WALL AT ELGON VIEW IN KESSES SUB COUNTY, UASIN GISHU COUNTY.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317334",
+   "title": "PROPOSED CONSTRUCTION OF MARKET STALLS AND CIVIL WORKS AT KIPKORGOT MARKET PHASE 2 IN UASIN GISHU COUNTY.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317336",
+   "title": "PROVISION OF CONFERENCE ANDACCOMODATIONSERVICES IN NAKURU",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317343",
+   "title": "PROPOSED CONSTRUCTION OF MARKET STALLS AT KERITA MARKET,KESSES SUB COUNTY, UASIN GISHU COUNTY.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317344",
+   "title": "SUPPLY, DELIVERY, INSTALLATION, TESTING, TRAINING AND COMMISSIONING OF A WEB OFFSET MACHINE",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317349",
+   "title": "SUPPLY AND DELIVERY OF 57 HIGH PEAK (PYRAMID) 100-SEATER TENTS BRANDED WITH NGAAF LOGO & COLOURS",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317350",
+   "title": "PROVISION OF SECURITY, GUARDING AND RECEPTIONIST SERVICES",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317354",
+   "title": "Supply and Delivery of 39,500 Grafted Hass Avocado Tree Seedlings",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317360",
+   "title": "PURCHASE OF LAND FOR MULALA PLAYGROUND",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317361",
+   "title": "PROPOSED CONSTRUCTION OF MARKET STALLS AT BINDURA MARKET,KESSES SUB COUNTY, UASIN GISHU COUNTY.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317362",
+   "title": "FRAME WORK CONTRACT FOR SUPPLY AND DELIVERY OF CARDIOTHORACIC CONSUMABLES",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317365",
+   "title": "PROPOSED CONSTRUCTION OF MARKET STALLS AT CHEBOIYWO MARKET,KESSES SUB COUNTY, UASIN GISHU COUNTY.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317368",
+   "title": "SUPPLY AND DELIVERY OF BRANDED APRONS AND DUST COATS FOR COOPERATIVE DEVELOPMENT",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317370",
+   "title": "PROVISION OF CONSULTANCY SERVICES FOR DEVELOPMENT OF FIVE YEAR STRATEGIC PLANS FOR NAIROBI CITY COUNTY LEVEL 4 HOSPITALS",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317379",
+   "title": "PROPOSED COMPLETION OF MICROWAVE MEDICAL WASTE EQUIPMENT HOUSING AT VIHIGA COUNTY REFERRAL HOSPITAL-VIHIGA COUNTY.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317386",
+   "title": "TENDER RE-ADVERTISEMENT FOR PROPOSED IMPROVEMENT OF RAILWAY JEMROAN ROAD IN NANYUKI TOWN, LAIKIPIA COUNTY",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317393",
+   "title": "Proposed Construction Of Ablution Block,Water Tank & Associated Works In Sergoik Dispensary And Renovation & Associated Works At Mogoon Dispensary,Uasin Gishu County.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317394",
+   "title": "TENDER FOR SUPPLY AND DELIVERY OF SOLID WASTE EQUIPMENT, TIPPER, SELF COMPACTING TRUCK, WHELLOADER AND WHEELBACKHOE (KUSPII)",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317399",
+   "title": "PROPOSED REFURBISHMENT OF JUDICIARY EXECUTIVE OFFICES AT KENYA NATIONAL LIBRARY",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317401",
+   "title": "PROPOSED RENOVATIONS AT MILIMANI COMMERCIAL COURTS",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317403",
+   "title": "PROPOSED COMPLETION OF VOI LAW COURTS",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317404",
+   "title": "PROPOSED NATIONAL TRANSCRIPTION CENTRE AT NANYUKI LAW COURTS",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317405",
+   "title": "SUPPLY & DELIVERY OF 6 NO.TYRES FOR KCA 992F AS PER THE ATTACHED PRE-INSPECTION REPORT",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317407",
+   "title": "PROPOSED RENOVATION WORKS OF 10 CLASSROOMS AT ST.PAUL PRIMARY SCHOOL.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317408",
+   "title": "SUPPLY & DELIVERY OF PERSONAL PROTECTIVE GEARS AND TOOLS AS PER THE ATTACHED SPECIFICATIONS",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317409",
+   "title": "SUPPLY AND DELIVERY OF 5NO. SKIP BINS AS PER THE ATTACHED SPECIFICATIONS.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317414",
+   "title": "Proposed Construction Of Laboratory And Pharmacy At Kimoning Dispensary And Proposed Construction Of Staff Houses At Elgeyo Border Dispensary In Uasin Gishu County.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317192",
+   "title": "Supply and Delivery of Sanitary Towels to Public Primary and Junior Secondary Schools in Trans-Nzoia County",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317196",
+   "title": "PROPOSED CONSTRUCTION WORKS FOR PHARMACY 40 AT THE SECOND FLOOR (2C) IN KENYATTA NATIONAL HOSPITAL",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317198",
+   "title": "PROPOSED COMPLETION WORKS AT THE STAFF DEPOT HOUSES IN THIKA, KIAMBU COUNTY",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317200",
+   "title": "SUPPLY AND DELIVERY OF 2(TWO) LAPTOPS AND 2(TWO) TABLETS",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317202",
+   "title": "PROPOSED CONSTRUCTION OF WORKS AT KATUMA ECDE CENTRE IN KISAU/KITETA WARD.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317203",
+   "title": "PROPOSED CONSTRUCTION OF WORKS AT MUMANI ECDE CENTRE IN KITHUNGO/KITUNDU WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317206",
+   "title": "PROPOSED CONSTRUCTION OF WORKS AT IMANDINI ECDE CENTRE IN KITHUNGO/KITUNDU WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317207",
+   "title": "PROPOSED CONSTRUCTION OF KYANGWASI ECDE CENTRE IN NZAUI/KILILI/KALAMBA WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317208",
+   "title": "PROPOSED CONSTRUCTION OF MWEINI ECDE CENTRE IN MASONGALENI WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317209",
+   "title": "PROPOSED CONSTRUCTION OF WORKS AT NTHANGATHIN ECDE CENTRE IN ILIMA WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317210",
+   "title": "PROPOSED CONSTRUCTION OF KWAMBATA ECDE CENTRE IN KITISE/KITHUKI WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317211",
+   "title": "PROPOSED CONSTRUCTION OF WORKS AT KALAKALYA ECDE CENTRE IN NGUUMO",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317212",
+   "title": "PROPOSED CONSTRUCTION OF MIANGENI ECDE CENTRE IN MASONGALENI WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317214",
+   "title": "PROPOSED CONSTRUCTION OF NGWIWA ECDE CENTRE IN NGUUMO WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317215",
+   "title": "PROPOSED CONSTRUCTION OF MULILUNI ECDE CENTRE IN MASONGALENI WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317216",
+   "title": "PROPOSED CONSTRUCTION OF WORKS AT UVILENI ECDE CENTRE IN NGUUMO WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317217",
+   "title": "Supply, Installation, Testing, and Commissioning of A 130.6 kWp / 125 kWac grid-tied hybrid solar PV Carport system with 260 kWh Lithium-ION (LiFePO4) Battery Energy storage system (BESS)",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317218",
+   "title": "PROPOSED CONSTRUCTION OF KATHUMA ECDE CENTRE IN MUVAU/KIKUMINI WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317219",
+   "title": "PROPOSED CONSTRUCTION OF WORKS AT KITIVO ECDE CENTRE IN KASIKEU WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317220",
+   "title": "PROPOSED CONSTRUCTION OF MIKOMANI ECDE CENTRE IN MTITO ANDEI WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317221",
+   "title": "PROPOSED CONSTRUCTION OF WORKS AT MAKUTANO ECDE CENTRE IN MAVINDINI WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317222",
+   "title": "THE PROPOSED CONSTRUCTION OF PERIMETER WALL ,MALE WARD,PIT LATRINE AND REHABILITATION WORKS AT MAKHONGE HEALTH CENTRE IN BUNGOMA COUNTY",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317223",
+   "title": "THE PROPOSED ERECTION AND COMPLETION OF MATERNITY WING AT MATULO DISPENSARY IN MATULO WARD BUNGOMA COUNTY",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317225",
+   "title": "THE PROPOSED COMPLETION OF REVERSIDE DESPENSARY AT MILIMA SUB -LOCATION AT MILIMA WARD -BUNGOMA COUNTY",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317226",
+   "title": "KARURA COMMUNITY WATER PROJECT LAST MILE DISTRIBUTION",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317227",
+   "title": "WEBUYE WEST NG-CDF PROPOSED RENOVATIONS OF NG-CDF OFFICE AT WEBUYE WEST NG-CDF",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317228",
+   "title": "WEBUYE WEST NG-CDF PROPOSED COMPLETION OF 80 No. CAPACITY DORMITORY AT MILO GIRLS SECONDARY SCHOOL IN WEBUYE WEST CONSTITUENCY, BUNGOMA COUNTY",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317229",
+   "title": "SUPPLY AND DELIVERY OF 2(TWO) NO GARBAGE COMPACTOR TRUCKS 15m3 CAPACITY",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317230",
+   "title": "PROVISION OF AIR TICKETING SERVICES FOR LOCAL AND FOREIGN TRAVEL",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317231",
+   "title": "PROVISION OF COMPREHESIVE CLEANING SERVICES TO SOCIAL HEALTH AUTHORITY OFFICES",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317232",
+   "title": "Provision of conference facilities and outside catering services to SHA offices under Framework agreement.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317233",
+   "title": "PROVISION OF AGENCY MODEL SERVICES FOR SHIF CONTRIBUTION MOBILISATION (LOT 1: AGENT AGGREGATOR / AGENT AGGREGATOR; LOT 2: INSTITUTIONAL AGENTS; LOT 3: PUBLICITY, MARKETING AND BEHAVIOUR CHANGE COMMUNICATION SERVICES)",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317236",
+   "title": "PROVISION OF MEDICAL INSURANCE,E (GLA),(GPA),(WIBA) COVER FOR STAFF AND MEMBERS OF COUNTY ASSEMBLY OF TURKANA",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317241",
+   "title": "RE-ADVERTISEMENT FOR THE PROPOSED CAR PARK AT THE NEW ASSEMBLY BUILDING, COUNTY ASSEMBLY OF TURKANA COUNTY ASSEMBLY OF TURKANA",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317245",
+   "title": "RE-ADVERTISEMENT FOR THE PROPOSED RENOVATION OF OLD CHAMBER AT THE ASSEMBLY BUILDING, COUNTY ASSEMBLY OF TURKANA",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317251",
+   "title": "RE-ADVERTISEMENT FOR THE PROPOSED REPAIR AND RENOVATION OF STAFF CAFETERIA AT NEW ASSEMBLY BUILDING",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317285",
+   "title": "PURCHASE OF HOUSEHOLD AND INSTITUTIONAL APPLIANCIES FOR SIBOTI WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317288",
+   "title": "THE PROPOSED CONSTRUCTION OF 4NO. DOORS PIT LATRINE AT CHEPYUK MARKET IN CHEPYUK WARD IN BUNGOMA COUNTY",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317293",
+   "title": "THE PROPOSED CONSTRUCTION OF 4NO. DOORS PIT LATRINE AT KWA MARKO MARKET IN MALAKISI/KULISIRU WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317299",
+   "title": "THE PROPOSED COMPLETION OF OPD BUILDING, CONSTRUCTION OF 4NO. DOORS PIT LATRINE AND CONTRUCTION OF CHAINLINK FENCE ON A PARCEL OF LAND AT LUNAO DISPENSARY",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317371",
+   "title": "ROUTINE MAINTENANCE OF GESIMA BOTANA – GETARE-OMOYO JUNCT-GESIMA WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317372",
+   "title": "ROUTINE MAINTENANCE OF MOGUMO –GESERO-NDURURUMO –RIAMANOTI – BOSAMARO WARD",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317374",
+   "title": "ROUTINE MAINTENANCE OF NYABOMITE BRIDGE-NYABOMITE TBC-NYAMERU SDA–OTANYORE JUNCTION-BOGICHORA WARD.",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 315889",
+   "title": "PROVISION FOR THE UPGRADE AND ENHANCEMENT OF THE INTEGRATED POLITICAL PARTIES MANAGEMENT SYSTEM (IPPMS) IN PREPARATION FOR THE 2027 GENERAL ELECTIONS",
+   "is_software": true
+  },
+  {
+   "source": "PPIP 315539",
+   "title": "Cosultancy services for the comprehensive assessment of the National land information system",
+   "is_software": true
+  },
+  {
+   "source": "PPIP 311131",
+   "title": "DESIGN, SUPPLY, DELIVERY, INSTALLATION, TESTING AND COMMISSIONING OF GRID-TIED SOLAR POWER SYSTEM AND CHILLING ACCESSORIES AT MERU CENTRAL DAIRY CO OPERATIVE UNION LTD IN NTIMA EAST WARD, IMENTI NORTH SUBCOUNTY AND SIX COLLECTION CENTERS",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 317110",
+   "title": "SUPPLY, INSTALLATION, CONFIGURATION,INTEGRATION,TESTING,TRAINING AND COMMISSIONING OF COMPREHENSIVE DIGITAL PATIENT QUEUE AND FLOW MANAGEMENT SYSTEM,BIOMETRIC STAFF DATA CAPTURE,STAFF TIME AND ATTENDANCE MANAGEMENT SYSTEM AND IP CCTV SURVEILLANCE SYSTEM",
+   "is_software": true
+  },
+  {
+   "source": "PPIP 316622",
+   "title": "SUPPLY OF FUEL, LUBRICANTS, PITSTOP SERVICES AND BASIC VEHICLE ACCESSORIES USING FUEL CARD SYSTEM FOR THREE YEARS FRAMEWORK CONTRACT",
+   "is_software": false
+  },
+  {
+   "source": "PPIP 316712",
+   "title": "SUPPLY, INSTALLATION, COMMISSIONING AND MAINTENANCE OF CUSTOMER RELATIONSHIP MANAGEMENT (CRM) SYSTEM",
+   "is_software": true
+  },
+  {
+   "source": "PPIP 312158",
+   "title": "Enhancement of the Smart Academy Portal as Kenya’s National Digital Skills Marketplace and Ecosystem Aggregator",
+   "is_software": true
+  },
+  {
+   "source": "PPIP 316062",
+   "title": "SUPPLY, DELIVERY, INSTALLATION, TESTING AND COMMISSIONING OF THREE (3 NO) DN200 CORIOLIS CUSTODY TRANSFER METERING SYSTEMS FOR CRUDE OIL AT LOKICHAR AND MOMBASA",
+   "is_software": false
+  },
+  {
+   "source": "T01",
+   "title": "Supply, Design, Delivery, Installation, Configuration, Testing, Commissioning and Maintenance of an Integrated Government Resource Platform (IGRP) in Three (3) Lots",
+   "is_software": true
+  },
+  {
+   "source": "T02",
+   "title": "Enhancement of the Smart Academy Portal as Kenya's National Digital Skills Marketplace and Ecosystem Aggregator",
+   "is_software": true
+  },
+  {
+   "source": "T04",
+   "title": "Request for Proposal for Provision for the Upgrade and Enhancement of the Integrated Political Parties Management System (IPPMS) in Preparation for the 2027 General Elections",
+   "is_software": true
+  },
+  {
+   "source": "T06",
+   "title": "Supply, installation, commissioning and maintenance of a Customer Relationship Management (CRM) system",
+   "is_software": true
+  },
+  {
+   "source": "T07",
+   "title": "Supply, delivery, configuration and data migration of an enterprise email solution and collaboration tool",
+   "is_software": true
+  },
+  {
+   "source": "T08",
+   "title": "Tender for provision of bulk SMS services under framework agreement for a period of two years",
+   "is_software": true
+  },
+  {
+   "source": "T09",
+   "title": "Tender for supply, design, implementation, support and maintenance of secret management solution for a period of one year",
+   "is_software": true
+  },
+  {
+   "source": "T11",
+   "title": "Tender for supply, delivery, implementation, support and maintenance of a Database Activity Monitoring (DAM) solution for a period of one year",
+   "is_software": true
+  },
+  {
+   "source": "T13",
+   "title": "Tender for provision of maintenance (AMC) and support services for the Integrated Customs Management System (iCMS) for a period of two (2) years",
+   "is_software": true
+  },
+  {
+   "source": "T15",
+   "title": "Provision of Professional Data Recovery Software",
+   "is_software": true
+  },
+  {
+   "source": "T16",
+   "title": "Supply, delivery, installation, configuration and commissioning of specialized engineering design and simulation softwares",
+   "is_software": true
+  },
+  {
+   "source": "T17",
+   "title": "Provision of Annual IFMIS Oracle Application and Database Support Licenses for a Period of Three (3No.) Years",
+   "is_software": true
+  },
+  {
+   "source": "T19",
+   "title": "Provision of Audit Management System",
+   "is_software": true
+  },
+  {
+   "source": "T20",
+   "title": "Provision of Web Hosting Services and SSL",
+   "is_software": true
+  }
+ ]
+}

@@ -405,14 +405,6 @@ def test_soonest_first_puts_tenders_without_a_closing_date_last() -> None:
     assert [v.tender_id for v in order] == [3, 2, 1]
 
 
-def test_until_the_pipeline_exists_starting_it_is_only_logged(
-    caplog: pytest.LogCaptureFixture,
-) -> None:
-    ledger.not_built(Verdict(1, "PPIP", Seen.NEW, Snapshot(None, "OPEN"), None))
-
-    assert "task.not_built" in caplog.text
-
-
 def test_a_change_to_a_tender_published_long_ago_is_still_found(
     nights: Nights, site: Site
 ) -> None:
