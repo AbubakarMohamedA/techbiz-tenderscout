@@ -1009,7 +1009,7 @@ True/false answers via `/checklist` buttons (and the dashboard from R2); per ten
 ##### FR-028: Staff role profiles and /staff
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §12.3 · **Depends on:** FR-002, FR-004 · **Go-live check:** —
+**Status:** DONE · **Release:** R1 · **Blueprint:** §12.3 · **Depends on:** FR-002, FR-004 · **Go-live check:** —
 
 
 Pseudonymous role profiles (code, role, degree, years, certifications true/false, availability). No names or documents.
@@ -1017,19 +1017,19 @@ Pseudonymous role profiles (code, role, degree, years, certifications true/false
 
 *Tests to write first (TDD):*
 
-- [ ] Test: `/staff PM-1 ...` creates/updates a profile with an audit row
-- [ ] Test: Fields for names, IDs or files do not exist in the model
-- [ ] Test: Profiles are matched to key-staff requirements by role, degree, years and certification
+- [x] Test: `/staff PM-1 ...` creates/updates a profile with an audit row
+- [x] Test: Fields for names, IDs or files do not exist in the model
+- [x] Test: Profiles are matched to key-staff requirements by role, degree, years and certification
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-028: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-028: <title>` with this FR's checklist ticked and status set to DONE
 
 ##### FR-029: Eligibility matching and verdicts
 

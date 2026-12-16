@@ -230,6 +230,13 @@ Never use production credentials on your machine.
    deletes the file. The register is not encrypted until FR-048, so enter no real values before that.
    The 23:30 job leaves PENDING alerts `reminders.register_days_before` (30, 14, 3) days before a date,
    a monthly prompt for items without a date, and an alert when a pursued tender closes after a date.
+   **Staff role profiles (FR-028, ADR 0021).** `tenderscout.compliance.staff(text, actor="OWNER")` carries
+   out a `/staff` message and returns the reply; the Telegram bot (FR-043) will pass it the text.
+   `/staff PM-1 "Project Manager" bachelors 12 PMP=true PRINCE2=false available=true` makes or updates a
+   profile, `/staff PM-1 available=false` changes only that, `active=false` retires it, and `/staff` lists
+   them. Never type a name: who PM-1 is stays outside the bot. Like the register, the profiles are not
+   encrypted until FR-048, so enter no real ones before that. `match_key_staff([KeyStaffNeed(...)])` gives,
+   for each key position, the profiles in that role and what each one lacks.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).
