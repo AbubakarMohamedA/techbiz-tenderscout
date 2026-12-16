@@ -546,7 +546,7 @@ Merges the same tender seen on both portals into one `tender` with two `tender_s
 ##### FR-015: Read-once ledger and change detection
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §8.4 · **Depends on:** FR-014 · **Go-live check:** —
+**Status:** DONE · **Release:** R1 · **Blueprint:** §8.4 · **Depends on:** FR-014 · **Go-live check:** —
 
 
 Fingerprint per tender; unchanged tenders are skipped entirely; changes (addendum, document, date, cancellation) re-run only what changed.
@@ -554,20 +554,22 @@ Fingerprint per tender; unchanged tenders are skipped entirely; changes (addendu
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Unchanged fingerprint → no download, no LLM call, no message
-- [ ] Test: New addendum → only new files downloaded; pack version increments; UPDATED message queued
-- [ ] Test: Cancellation → one CANCELLED message if previously notified
-- [ ] Test: Processing order is soonest closing first
+- [x] Test: Unchanged fingerprint → no download, no LLM call, no message
+- [x] Test: New addendum → only new files downloaded; pack version increments; UPDATED message queued
+- [x] Test: Cancellation → one CANCELLED message if previously notified
+- [x] Test: Processing order is soonest closing first
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-015: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-015: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance: n/a (no go-live check listed for FR-015). Red: with an empty ledger module in place, the listed tests failed on the missing behaviour. The pipeline (and so every Claude call) is a fake in the tests, as FR-019 is not built. e-GP cancellations are found only once FR-012 reads the Terminated tab. Tests: `tests/portals/test_ledger.py`. Decisions: ADR 0036.*
 
 ##### FR-016: Missed-run recovery and catch-up runs
 

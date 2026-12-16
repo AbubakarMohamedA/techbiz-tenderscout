@@ -25,6 +25,7 @@ LOCAL_FORMAT = "%Y-%m-%d %H:%M:%S"  # §4.1.2: local time in Nairobi, no zone
 
 # PPIP's document type codes, as document.doc_type names them.
 DOC_TYPES = {"tenderNotice": "NOTICE", "tenderDocument": "TENDER_DOCUMENT"}
+ADDENDUM = "ADDENDUM"  # an addendum's files: in `addenda[].documents` (§8.4)
 
 
 LocalTime = Annotated[datetime, local_time(LOCAL_FORMAT)]
@@ -57,6 +58,11 @@ class _Document(Model):
     type: _DocType | None = None
 
 
+class _Addendum(Model):
+    id: int
+    documents: list[_Document] | None = None
+
+
 class _Tender(Model):
     id: int
     ocid: str
@@ -70,6 +76,7 @@ class _Tender(Model):
     procurement_category: _Lookup | None = None
     procurement_method: _Lookup | None = None
     documents: list[_Document]
+    addenda: list[_Addendum] | None = None
 
 
 class _Page(Model):
@@ -110,6 +117,7 @@ def parse_active_page(body: object) -> ActivePage:
 
 def _stub(tender: _Tender, record: dict[str, Any]) -> TenderStub:
     category, method = tender.procurement_category, tender.procurement_method
+    addenda = tender.addenda or []
     return TenderStub(
         portal=PORTAL,
         portal_key=tender.ocid,
@@ -126,16 +134,20 @@ def _stub(tender: _Tender, record: dict[str, Any]) -> TenderStub:
         documents=tuple(_link(d) for d in tender.documents),
         raw=scrub(record),
         description=tender.description,
+        addenda=tuple(str(a.id) for a in addenda),
+        addendum_documents=tuple(
+            _link(d, ADDENDUM) for a in addenda for d in a.documents or []
+        ),
     )
 
 
-def _link(document: _Document) -> DocumentLink:
+def _link(document: _Document, doc_type: str | None = None) -> DocumentLink:
     code = document.type.code if document.type else None
     return DocumentLink(
         portal_doc_id=str(document.id),
         url=document.url,
         title=document.description,
-        doc_type=DOC_TYPES.get(code or "", "OTHER"),
+        doc_type=doc_type or DOC_TYPES.get(code or "", "OTHER"),
     )
 
 

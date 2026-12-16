@@ -150,6 +150,11 @@ Never use production credentials on your machine.
    State after FR-014: a tender listed on both portals is one `tender` with a `tender_source` row per
    portal (ADR 0035). It must have the same procuring entity name on both, and the same reference or
    a title at least 0.92 similar closing the same day. Merges are in the audit log (`merged`).
+   State after FR-015: a tender the classifier wants is downloaded and processed only when it is new or
+   changed (read-once ledger, ADR 0036). Each evaluation is an audit row (`DECISION`, entity
+   `processing_ledger`) with what was seen and what changed. `UPDATED` and `CANCELLED` messages wait
+   in `notification` as `PENDING` for the senders (FR-032, FR-043). On e-GP, the notice of each wanted
+   tender is still opened every night to see whether it changed.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

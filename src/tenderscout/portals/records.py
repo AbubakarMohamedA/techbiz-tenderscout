@@ -4,7 +4,7 @@ The portal's own key finds it again: PPIP's ocid, e-GP's Tender ID. A tender tha
 manual intake keeps its "added by hand" mark, and gets its Tender ID if it had none (FR-080).
 A tender already recorded from the other portal gets a second `tender_source` row instead of a
 new `tender` (§6.2.4, `dedup`). The portal that recorded it first keeps its values; the other
-fills only what is missing. Deciding what changed comes later (FR-015).
+fills only what is missing. What changed since the last evaluation is `ledger`'s (FR-015).
 """
 
 from __future__ import annotations

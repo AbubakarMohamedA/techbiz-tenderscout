@@ -5,9 +5,10 @@
 
 The app's page is opened first; then `/api/active-tenders` is fetched from inside it, 50 a page,
 newest first, until a page holds only tenders published before the last successful run minus two
-days. The list JSON already has every field of §4.1.2, documents included, so there is no detail
-page to open (ADR 0031). The category gate decides which tenders are recorded (ADR 0034), and
-`wanted`, for the classifier (FR-017), which of those get their documents.
+days and every open tender in the read-once ledger has been listed (ADR 0036). The list JSON already
+has every field of §4.1.2, documents included, so there is no detail page to open (ADR 0031). The
+category gate decides which tenders are recorded (ADR 0034), and `wanted`, for the classifier
+(FR-017), which of those get their documents.
 """
 
 from __future__ import annotations
@@ -24,7 +25,7 @@ from django.conf import settings
 from common.logging import log_event
 from common.storage import ObjectStore
 from tenderscout.db.models import CrawlRun, Document
-from tenderscout.portals import alerts
+from tenderscout.portals import alerts, ledger
 from tenderscout.portals.base import PageFailed, PortalStop, Sleep, StopReason
 from tenderscout.portals.browser import PortalBrowser
 from tenderscout.portals.downloads import PortalFile
@@ -79,19 +80,26 @@ class PpipAdapter:
         await self._browser.screenshot("ppip-active")
 
     async def list_tenders(
-        self, tab: str, since: datetime | None
+        self,
+        tab: str,
+        since: datetime | None,
+        tracked: frozenset[str] = frozenset(),
     ) -> AsyncIterator[TenderStub]:
-        """Active tenders, newest first. `since` is the start of the last successful run."""
+        """Active tenders, newest first. `since` is the start of the last successful run.
+        Old pages are read too while one of the `tracked` ocids has not been listed (§8.4)."""
         if tab != "active":
             raise ValueError(f"PPIP lists active tenders only, not {tab!r}")
         cutoff = since - OVERLAP if since is not None else None
         drift: list[str] = []
+        waiting = set(tracked)
         number = 1
         while True:
             page = await self._page(number)
             drift += [f"page {number}: {place}" for place in page.drift]
-            if cutoff is not None and all(_older(s, cutoff) for s in page.stubs):
+            old = cutoff is not None and all(_older(s, cutoff) for s in page.stubs)
+            if old and not waiting:
                 break
+            waiting -= {s.portal_key for s in page.stubs}
             await sync_to_async(self._browser.run.progress)(
                 tenders_seen=len(page.stubs)
             )
@@ -114,7 +122,7 @@ class PpipAdapter:
         """Every listed document, each fetched once ever (R8). One that cannot be had is
         logged and counted, and the others still come."""
         documents = []
-        for link in detail.stub.documents:
+        for link in detail.stub.files:
             file = PortalFile(
                 detail.tender_id, link.portal_doc_id, link.title, link.doc_type
             )
@@ -162,22 +170,41 @@ def _page_number(url: str) -> int | None:
 
 
 def active_work(
-    since: datetime | None, wanted: Wanted, gate: CategoryGate | None = None
+    since: datetime | None,
+    wanted: Wanted,
+    gate: CategoryGate | None = None,
+    pipeline: ledger.Pipeline = ledger.not_built,
 ) -> Work:
-    """Record what the gate admits, and fetch the documents of what is wanted. Without a gate
-    only wanted tenders are recorded."""
+    """Record what the gate admits. Of what is wanted, the read-once ledger picks the new and
+    changed tenders; their files are fetched soonest closing first, and each goes on to the
+    `pipeline` as soon as it has them (§8.4). Without a gate only wanted tenders are recorded."""
 
     async def work(browser: PortalBrowser) -> None:
         adapter = PpipAdapter(browser)
         await adapter.open()
-        async for stub in adapter.list_tenders("active", since):
+        todo: dict[int, TenderDetail] = {}
+        verdicts: list[ledger.Verdict] = []
+        tracked = await sync_to_async(ledger.tracked)(PORTAL)
+        async for stub in adapter.list_tenders("active", since, tracked):
             admitted = await gate.admit(stub) if gate else stub
             if admitted is None:
                 continue
-            if wanted(admitted):
-                await adapter.fetch_documents(await adapter.fetch_detail(admitted))
-            elif gate:
-                await adapter.fetch_detail(admitted)
+            if not wanted(admitted):
+                if gate:
+                    await adapter.fetch_detail(admitted)
+                continue
+            detail = await adapter.fetch_detail(admitted)
+            verdict = await sync_to_async(ledger.check)(detail.tender_id, admitted)
+            if verdict.needs_documents:
+                todo[detail.tender_id] = detail
+                verdicts.append(verdict)
+            else:
+                await sync_to_async(ledger.done)(verdict)
+        for verdict in ledger.soonest_first(verdicts):
+            await adapter.fetch_documents(todo[verdict.tender_id])
+            work = await sync_to_async(ledger.done)(verdict)
+            if work is not None:
+                await sync_to_async(pipeline)(work)
 
     return work
 
@@ -199,15 +226,16 @@ def last_success(portal: str) -> datetime | None:
     )
 
 
-def read_active(
+def read_active(  # noqa: PLR0913  (all by name)
     run: PortalRun,
     *,
     wanted: Wanted = nothing_yet,
+    pipeline: ledger.Pipeline = ledger.not_built,
     base_url: str = PPIP_URL,
     store: ObjectStore | None = None,
     sleep: Sleep = asyncio.sleep,
 ) -> bool:
     """The daily PPIP discovery (§8.1). False when a stop condition halted the run."""
     gate = CategoryGate(settings.TENDERSCOUT_CONFIG.keywords, run.row.pk)
-    work = active_work(last_success(PORTAL), wanted, gate)
+    work = active_work(last_success(PORTAL), wanted, gate, pipeline)
     return crawl(run, base_url, work, store=store, sleep=sleep)

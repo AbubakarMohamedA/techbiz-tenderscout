@@ -25,7 +25,7 @@ from playwright.async_api import Locator
 from common.logging import log_event
 from common.storage import ObjectStore
 from tenderscout.db.models import Document
-from tenderscout.portals import alerts
+from tenderscout.portals import alerts, ledger
 from tenderscout.portals.base import PageFailed, PortalStop, Sleep
 from tenderscout.portals.browser import PortalBrowser
 from tenderscout.portals.downloads import PortalFile
@@ -195,13 +195,20 @@ def _log(event: str, item: str, exc: Exception) -> None:
     )
 
 
-def active_work(wanted: Wanted, gate: CategoryGate | None = None) -> Work:
-    """Record what the gate admits, and read the notice and documents of what is wanted.
-    Without a gate only wanted tenders are recorded."""
+def active_work(
+    wanted: Wanted,
+    gate: CategoryGate | None = None,
+    pipeline: ledger.Pipeline = ledger.not_built,
+) -> Work:
+    """Record what the gate admits, and read the notice of what is wanted. The read-once ledger
+    says from the list row and the notice whether a tender is new or changed; only then are its
+    files fetched, from the notice page (§8.4). After the list, those tenders go on to the
+    `pipeline`, soonest closing first. Without a gate only wanted tenders are recorded."""
 
     async def work(browser: PortalBrowser) -> None:
         adapter = EgpAdapter(browser)
         await adapter.open()
+        ready: list[ledger.Verdict] = []
         async for stub in adapter.list_tenders("active", None):
             admitted = await gate.admit(stub, adapter.read_notice) if gate else stub
             if admitted is None:
@@ -211,18 +218,30 @@ def active_work(wanted: Wanted, gate: CategoryGate | None = None) -> Work:
                     await adapter.record(admitted)
                 continue
             try:
-                await adapter.fetch_documents(await adapter.fetch_detail(admitted))
+                detail = await adapter.fetch_detail(admitted)
+                verdict = await sync_to_async(ledger.check)(
+                    detail.tender_id, detail.stub
+                )
+                if verdict.needs_documents:
+                    await adapter.fetch_documents(detail)
             except PageFailed as exc:  # still on the list tomorrow
                 _log("tender.not_read", stub.portal_key, exc)
+                continue
+            work = await sync_to_async(ledger.done)(verdict)
+            if work is not None:
+                ready.append(work)
         await adapter.report()
+        for work in ledger.soonest_first(ready):
+            await sync_to_async(pipeline)(work)
 
     return work
 
 
-def read_active(
+def read_active(  # noqa: PLR0913  (all by name)
     run: PortalRun,
     *,
     wanted: Wanted = nothing_yet,
+    pipeline: ledger.Pipeline = ledger.not_built,
     base_url: str = EGP_URL,
     store: ObjectStore | None = None,
     sleep: Sleep = asyncio.sleep,
@@ -233,4 +252,5 @@ def read_active(
         run.finish(RunStatus.SKIPPED, "e-GP is switched off (EGP_ENABLED=false)")
         return False
     gate = CategoryGate(settings.TENDERSCOUT_CONFIG.keywords, run.row.pk)
-    return crawl(run, base_url, active_work(wanted, gate), store=store, sleep=sleep)
+    work = active_work(wanted, gate, pipeline)
+    return crawl(run, base_url, work, store=store, sleep=sleep)

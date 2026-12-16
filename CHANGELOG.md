@@ -7,6 +7,14 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-015: read-once ledger (`tenderscout.portals.ledger`). Before any download, each wanted tender's
+  fingerprint (closing time, file and addendum ids, status; on e-GP the list row and notice) is checked
+  against `processing_ledger`. An unchanged tender is skipped completely. A new or changed one gets only its
+  new files and goes to the pipeline soonest closing first, with pack version = evaluations. A change
+  queues one `UPDATED` notification saying what changed. A cancellation queues one `CANCELLED`, if the
+  tender was notified before. PPIP addenda and their files are now read. A file that failed is tried
+  again the next night. PPIP's list is read on past its early stop until every open tender in the
+  ledger has been listed. No migration, setting or dependency. ADR 0036.
 - FR-014: cross-portal de-duplication (`tenderscout.portals.dedup`). A tender listed on one portal that is
   already recorded from the other, with the same procuring entity and either the same normalised
   reference or a title at least 0.92 similar closing the same day, gets a second `tender_source` row
