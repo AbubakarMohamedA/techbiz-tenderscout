@@ -1194,6 +1194,8 @@ tenderscout/
 
 The main work runs **at midnight**, when the portals are quietest and the bot has the whole night to analyse each tender properly.
 
+> **Changed on 16 December 2026 by the owner (ADR 0051):** PPIP is read **every hour**, and e-GP at **00:00, 08:00, 12:00 and 16:00**. e-GP is read less often because every run opens its whole Active list, and its exception is for a bot that browses like a person (§3.1.1). Unchanged tenders are skipped (§8.4). The other times below stay. `MAIN_RUN_CRON` and `EGP_RUN_CRON` hold the times.
+
 | Time (EAT) | Job |
 |---|---|
 | 23:30 | Portfolio re-index (only changed repos, if GitHub is connected) and Compliance Register expiry check, so evidence is current before the main run |
@@ -3323,7 +3325,8 @@ techbiz-tenderscout/          # repository (organisation GitHub account); starte
 | `GITHUB_ENABLED` | `true`/`false`; GitHub is optional |
 | `TELEGRAM_FALLBACK_GROUP_ID` | Optional: owner-only private supergroup with Topics, used only if private-chat topics fail |
 | `DEADLINE_BOARD_CUTOFF` | `06:30`: send the board even if a tender is still processing |
-| `MAIN_RUN_CRON` | `0 0 * * *` (00:00 Africa/Nairobi) |
+| `MAIN_RUN_CRON` | `0 * * * *`: PPIP every hour (Africa/Nairobi) |
+| `EGP_RUN_CRON` | `0 0,8,12,16 * * *`: e-GP four times a day. Empty: e-GP is read in the main run |
 | `SEARCH_API_KEY` | Optional web-search API used only to find an entity's official website (§9.6) |
 | `ENTITY_SITE_MAX_PAGES`, `ENTITY_SITE_RECHECK_DAYS` | Website check limits: default 30 pages, 7 days |
 | `FIRST_NIGHT_MODE`, `FIRST_NIGHT_EMAIL_MIN_SCORE` | `true` for go-live night only; default 70 (§8.7) |
@@ -3563,6 +3566,7 @@ water supply system, irrigation system, sewerage system, drainage system, solar 
 | 3.4 | 15 Dec 2026 | e-GP: use the site like a normal guest user, no identification needed (R5 suffix not used on e-GP); PPRA confirmed it has no objection to the bot reading PPIP |
 | 3.5 | 15 Dec 2026 | e-GP: no letter needed; e-GP's recording of the call is the evidence of acceptance for our organisation; adapter switched on once our call note is filed |
 | 3.6 | 15 Dec 2026 | e-GP adapter on by default (owner's decision); `EGP_ENABLED` is the off switch; no call note needed first |
+| 3.7 | 16 Dec 2026 | Owner's decision: PPIP is read every hour, e-GP at 00:00, 08:00, 12:00 and 16:00, instead of one nightly run (§8.1, Appendix B, ADR 0051) |
 
 ### Appendix J — Functional Requirements Register (TDD)
 

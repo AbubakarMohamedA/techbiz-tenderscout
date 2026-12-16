@@ -44,6 +44,12 @@ def test_the_main_run_takes_ppip_first_then_egp() -> None:
     assert _runs() == [("PPIP", "MAIN", "SUCCEEDED"), ("EGP", "MAIN", "SUCCEEDED")]
 
 
+def test_a_portal_with_its_own_time_is_read_alone() -> None:
+    crawl.main_run.apply(args=("PPIP",), throw=True)
+    crawl.main_run.apply(args=("EGP",), throw=True)
+    assert _runs() == [("PPIP", "MAIN", "SUCCEEDED"), ("EGP", "MAIN", "SUCCEEDED")]
+
+
 def test_history_and_midday_record_their_mode() -> None:
     crawl.history.apply(throw=True)
     crawl.midday_check.apply(throw=True)
@@ -58,6 +64,7 @@ def test_the_switched_off_egp_adapter_is_not_run() -> None:
     off = dataclasses.replace(env.crawl, egp_enabled=False)
     with override_settings(TENDERSCOUT_ENV=dataclasses.replace(env, crawl=off)):
         crawl.main_run.apply(throw=True)
+        crawl.main_run.apply(args=("EGP",), throw=True)
     assert _runs() == [("PPIP", "MAIN", "SUCCEEDED")]
 
 

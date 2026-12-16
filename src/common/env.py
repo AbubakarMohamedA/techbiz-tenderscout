@@ -97,6 +97,7 @@ def _pipeline(r: EnvReader) -> PipelineConfig:
     default_categories = ",".join(CATEGORIES[:3])
     return PipelineConfig(
         main_run_cron=r.cron("MAIN_RUN_CRON", "0 0 * * *"),
+        egp_run_cron=r.cron("EGP_RUN_CRON", "") if r.text("EGP_RUN_CRON") else "",
         deadline_board_cutoff=r.clock("DEADLINE_BOARD_CUTOFF", time(6, 30)),
         review_window_days=r.integer("REVIEW_WINDOW_DAYS", 14, 1, 365),
         bid_capacity_points_per_week=r.optional_integer(

@@ -4,17 +4,20 @@ cron forms our settings accept mean the same to Celery Beat."""
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 import pytest
 from celery.schedules import crontab
 from django.conf import settings
 
+from common.env import read_env_file
 from config.celery import app
 from tenderscout.scheduling.schedules import beat_schedule, crontab_of
 
 pytestmark = pytest.mark.fr("FR-007")
 
+ENVIRONMENTS = Path(__file__).resolve().parents[2] / "config" / "environments"
 # Thursday 31 December 2026, 15:00 in Nairobi: the afternoon before go-live.
 AFTERNOON = datetime(2026, 12, 31, 12, 0, tzinfo=UTC)
 
@@ -67,6 +70,19 @@ def test_the_main_run_time_comes_from_the_environment_setting() -> None:
     configured = settings.TENDERSCOUT_CONFIG.settings.schedule
     entry = beat_schedule("15 1 * * *", configured)["main-run"]
     assert _next_utc(entry["schedule"], AFTERNOON).strftime("%H:%M") == "22:15"
+
+
+def test_ppip_every_hour_and_egp_four_times_a_day() -> None:
+    """The times staging and production use (ADR 0051)."""
+    configured = settings.TENDERSCOUT_CONFIG.settings.schedule
+    for name in ("staging", "production"):
+        env = read_env_file(ENVIRONMENTS / f"{name}.env")
+        entries = beat_schedule(env["MAIN_RUN_CRON"], configured, env["EGP_RUN_CRON"])
+        ppip, egp = entries["main-run"], entries["egp-run"]
+        assert (ppip["args"], egp["args"]) == (("PPIP",), ("EGP",))
+        assert (ppip["schedule"].minute, ppip["schedule"].hour) == ({0}, set(range(24)))
+        assert (egp["schedule"].minute, egp["schedule"].hour) == ({0}, {0, 8, 12, 16})
+        assert ppip["options"]["expires"] < 3600
 
 
 def test_celery_runs_this_schedule_in_nairobi_time() -> None:

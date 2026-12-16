@@ -35,9 +35,11 @@ def _crawl(run: PortalRun) -> None:
         egp.read_active(run)
 
 
-def _run_portals(mode: RunMode) -> None:
+def _run_portals(mode: RunMode, only: str | None = None) -> None:
     """A portal that is busy or fails does not keep the other from being read."""
     for portal in _portals():
+        if only not in (None, portal):
+            continue
         try:
             with portal_run(portal, mode) as run:
                 _crawl(run)
@@ -55,8 +57,9 @@ def _run_portals(mode: RunMode) -> None:
 
 
 @shared_task(name="crawl.main_run")
-def main_run() -> None:
-    _run_portals(RunMode.MAIN)
+def main_run(portal: str | None = None) -> None:
+    """Both portals, or the one whose own time it is (EGP_RUN_CRON)."""
+    _run_portals(RunMode.MAIN, portal)
 
 
 @shared_task(name="crawl.catch_up")
