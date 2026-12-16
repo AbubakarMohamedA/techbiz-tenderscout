@@ -1,0 +1,23 @@
+{
+  "_comment": "Invented tender-style passages for the FR-006 search tests (no real tender text). Each query names the section whose chunk must come first.",
+  "chunks": [
+    {"section": "Instructions to tenderers", "page_from": 3, "page_to": 3,
+     "text": "Bids must be submitted before the closing date and time stated in the tender data sheet. Late bids will be rejected."},
+    {"section": "Tender security", "page_from": 5, "page_to": 5,
+     "text": "A tender security of KES 200,000 in the form of a bank guarantee or insurance guarantee is required, valid for 120 days."},
+    {"section": "Mandatory requirements", "page_from": 8, "page_to": 9,
+     "text": "Copy of a valid tax compliance certificate, certificate of incorporation and CR12 issued within the last twelve months."},
+    {"section": "Technical specifications", "page_from": 14, "page_to": 16,
+     "text": "The revenue collection system must integrate with M-Pesa Daraja for payments and produce daily reconciliation reports."},
+    {"section": "Evaluation criteria", "page_from": 18, "page_to": 18,
+     "text": "Technical proposals scoring below 70 points will not proceed to financial evaluation; experience carries 30 points."},
+    {"section": "Schedule of requirements", "page_from": 21, "page_to": 22,
+     "text": "Training of twenty county staff on system administration and user support after go-live, with user manuals."}
+  ],
+  "queries": [
+    {"query": "What bank guarantee security amount is required?", "section": "Tender security"},
+    {"query": "M-Pesa payments integration and reconciliation", "section": "Technical specifications"},
+    {"query": "tax compliance certificate and CR12", "section": "Mandatory requirements"},
+    {"query": "staff training and user manuals", "section": "Schedule of requirements"}
+  ]
+}

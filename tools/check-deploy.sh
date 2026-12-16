@@ -8,7 +8,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-py=${PYTHON:-.venv/bin/python}
+py=.venv/bin/python  # not $PYTHON: CI and the Makefile use that for the interpreter that builds .venv
 envs=("$@")
 [ "${#envs[@]}" -eq 0 ] && envs=(staging production)
 

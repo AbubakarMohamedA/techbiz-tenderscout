@@ -13,11 +13,13 @@ from django.contrib.auth.models import AbstractUser
 from tenderscout.db.models.assessment import (
     EligibilityAssessment,
     MethodChecklistItem,
+    MethodChecklistVersion,
     RequirementMatch,
     TenderChecklistDiff,
     TenderDecision,
     TenderScore,
 )
+from tenderscout.db.models.catalogue import CatalogueItem, CatalogueVersion
 from tenderscout.db.models.entities import PeRegistration, PeRegistrationInfo, PeWebsite
 from tenderscout.db.models.evidence import (
     Capability,
@@ -78,9 +80,10 @@ class User(AbstractUser):
 
 
 __all__ = [
-    "AuditLog", "Award", "Capability", "Citation", "ComplianceItem", "Correction",
-    "CrawlRun", "DocChunk", "Document", "EligibilityAssessment", "EvaluationCriterion",
+    "AuditLog", "Award", "Capability", "CatalogueItem", "CatalogueVersion", "Citation",
+    "ComplianceItem", "Correction", "CrawlRun", "DocChunk", "Document", "EligibilityAssessment", "EvaluationCriterion",
     "EvaluationTable", "KnownTemplate", "LibrarySection", "LlmTask", "MethodChecklistItem",
+    "MethodChecklistVersion",
     "Notification", "OpenQuestion", "OpeningBid", "OpeningRecord", "OurBidOutcome",
     "PeRegistration", "PeRegistrationInfo", "PeWebsite", "PortfolioAsset",
     "PortfolioProject", "ProcessingLedger", "ProcuringEntity", "Requirement",

@@ -7,6 +7,7 @@ blueprint's ranges, and the models are frozen after loading.
 from __future__ import annotations
 
 import datetime as dt
+from decimal import Decimal
 from typing import Annotated, Literal
 
 from pydantic import (
@@ -127,6 +128,7 @@ class Schedule(Frozen):
     history: Cron
     reminders: Cron
     weekly_digest: Cron
+    catalogue_refresh: Cron
     midday_check: MiddayCheck
 
 
@@ -235,6 +237,7 @@ class Reminders(Frozen):
     event_days_before: list[Days]
     bid_validity_days_before: Days
     security_days_before: Days
+    register_days_before: list[Days]
 
 
 class RfqTargets(Frozen):
@@ -260,8 +263,33 @@ class Recipients(Frozen):
     roles: dict[Role, RoleRecipients]
 
 
+Usd = Annotated[Decimal, Field(ge=0, le=1_000)]
+
+
+class TokenPrices(Frozen):
+    """USD per million tokens."""
+
+    input: Usd
+    output: Usd
+    cache_write: Usd
+    cache_hit: Usd
+
+
+class LongPromptPrices(TokenPrices):
+    above_tokens: Annotated[int, Field(ge=1)]
+
+
+class ModelPrices(TokenPrices):
+    long_prompt: LongPromptPrices | None = None
+
+
+class LlmSettings(Frozen):
+    prices_usd_per_million: dict[Text, ModelPrices]
+
+
 class SettingsConfig(Frozen):
     schedule: Schedule
+    llm: LlmSettings
     classifier: Classifier
     dedupe: Dedupe
     verdict: VerdictRules

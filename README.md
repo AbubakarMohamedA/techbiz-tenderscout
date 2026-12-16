@@ -110,6 +110,53 @@ Never use production credentials on your machine.
    Crawling code runs inside `scheduling.runs.portal_run()` and calls `run.progress()` after every
    page: that saves the counters and keeps the portal's lock. Until the crawlers exist (FR-009,
    FR-011) the scheduled crawls only record `SKIPPED` runs.
+   State after FR-005: Claude is reached only through the queue in `tenderscout.llm` (ADR 0012).
+   A feature registers a `TaskKind`, calls `queue.enqueue(...)` and reads `llm_task.output` once the
+   row is DONE. Never call a client directly: that would skip the checkpoint and the budget stop.
+   Beat looks at the queue every minute; the Claude worker is
+   `.venv/bin/celery --workdir src -A config worker -Q llm -c 4`. Claude is off in dev and in the
+   tests (`LLM_PRODUCTION_MODE=off`), and every test gets the fake client (`fake_llm` fixture).
+   Subscription mode needs the Claude Code CLI (`claude`) on the PATH and
+   `CLAUDE_CODE_OAUTH_TOKEN_FILE`; API mode needs `ANTHROPIC_API_KEY_FILE` and a price for every
+   model in `config/settings.yaml` (`llm.prices_usd_per_million`). Pause and resume messages for the
+   owner wait in the `notification` table until FR-043 sends them. Check A22 by hand (costs money):
+   export both `*_FILE` settings, then `make live`.
+   State after FR-006: embeddings and vector search are in `tenderscout.embeddings` (ADR 0013):
+   `embed_texts()`, `embed_pending_chunks()`, `search_chunks()` and `nearest()` for any table with
+   an `embedding` column. torch is the CPU-only build from PyTorch's index; `tools/lock.sh` writes
+   that index into both lockfiles, so `pip install -r` reaches `download.pytorch.org`. The model
+   is never downloaded by the bot: before processing documents, run once
+   `.venv/bin/hf download BAAI/bge-m3` (about 2.3 GB, into `HF_HOME`). Every test gets the
+   deterministic `fake_embedder` fixture; the real-model test runs with `make live`.
+   State after FR-019: `tenderscout.documents` turns a stored file into `doc_chunk` rows (ADR 0014).
+   After saving a `document` row, send `tenderscout.tasks.process.document.delay(document.id)`; the
+   worker is `.venv/bin/celery --workdir src -A config worker -Q process -c 2`. It needs LibreOffice
+   (Writer and Calc), Tesseract 5 with English, and Ghostscript in `/usr/bin`; on Ubuntu: `apt-get
+   install --no-install-recommends libreoffice-writer libreoffice-calc tesseract-ocr ghostscript`.
+   The tests use them too and fail without them. State after FR-071: send a stored ZIP to the same task, and every file in it gets a labelled
+   `document` row and a task of its own (ADR 0015). The tests read the 15 real e-GP packs, which are
+   not in Git: `echo 'EGP_PACK_DIR ?= /path/to/tender/egp' >> local.mk` (the folder holds
+   `<e-GP id>_<date>.zip`; the default is `data/egp-packs`). Without them `make check` fails;
+   `EGP_PACK_DIR=none` skips those tests on purpose (CI). After reading a PPRA file that comes back in
+   many packs, a person approves it once, and its exact copies need no Claude call:
+   ```bash
+   .venv/bin/python src/manage.py approve_template <document id> --name "SD1 and SD2 forms" \
+       --reviewed-by "Bid Manager" --family PPRA_IS --result reviewed.json   # give a role, not a name
+   ```
+   `reviewed.json` is a JSON object with the requirements and form fields. Code that asks Claude about
+   a document calls `documents.templates.reviewed_result()` first; `changes_from()` lists the lines in
+   which a document differs from a reviewed template, with their PDF page.
+   State after FR-072: key facts (closing date, method, pass mark, ...) go through `tenderscout.facts`
+   (ADR 0016). Code that reads a portal or a document calls `save_facts(tender_id, [Observation(...)])`
+   with the value, the tender's own words and the quote, after the document was processed. **For the
+   board, reminders and alerts use `deadlines()` or `alert_dates()`, not `tender.closing_at`:** when
+   sources disagree they give the earliest date until a person confirms one with `confirm()`.
+   `email_section()` gives the conflicts and open questions for the e-mail.
+   State after FR-073: scoring tables are in `tenderscout.scoring` (ADR 0017). e-GP's Mark & Score workbook
+   is read by the `process.document` task. Any other reader calls `save_tables(tender_id, source,
+   [ScoringTable(...)])` with the pass mark inside the table, because **the `passmark` fact and
+   `tender.passmark` are out of 100**. `pass_mark_text()` gives the pass mark in words, and `check_bid()`
+   lists every minimum that a bid misses: total, lot, component and criterion.
    State after FR-008: the browser engine `tenderscout.portals` drives Chromium through Playwright
    (ADR 0030). Install the browser once with `.venv/bin/playwright install chromium`. The tests start it
    against small pages on 127.0.0.1 and never open a portal. e-GP always runs in a visible window, so
@@ -155,6 +202,34 @@ Never use production credentials on your machine.
    `processing_ledger`) with what was seen and what changed. `UPDATED` and `CANCELLED` messages wait
    in `notification` as `PENDING` for the senders (FR-032, FR-043). On e-GP, the notice of each wanted
    tender is still opened every night to see whether it changed.
+   **Compliance Catalogue (FR-024, ADR 0018).** `.venv/bin/python src/manage.py compliance_catalogue load`
+   makes version 1 from the 21 analysed tenders. It needs no census, and it adds the missing Compliance
+   Register rows as unknown. `show [--method RFQ] [--level FIRM|INDIVIDUAL]` prints it, `export <file.xlsx>`
+   writes the file for management (it shows our status, so keep it private), and
+   `lead-time <KEY> "<text>" --by COMPLIANCE_OFFICER` fills in a usual lead time (a role, never a name).
+   `refresh` counts again with the learned tenders; the beat job `catalogue.refresh` does it monthly
+   (`schedule.catalogue_refresh`). Every list says who checked the analyses it comes from. To rebuild
+   `src/tenderscout/catalogue/sample.yaml` after the synthesis changes, run
+   `.venv/bin/python tools/catalogue_sample.py <path to the tender folder>`.
+   **Method Checklists (FR-025, ADR 0019).** `.venv/bin/python src/manage.py method_checklists load` makes
+   version 1 of the OPEN, RFP, RFQ, EOI and FRAMEWORK checklists from the 21 analysed tenders (T06 counts
+   as an RFP, as the portal shows). Every Core or Common item becomes a Compliance Register key, unknown
+   until answered. `show [METHOD]` prints them, `export Method_Checklists.xlsx` writes one sheet per
+   method, and `rebuild` counts again with the learned tenders. The monthly `catalogue.refresh` job also
+   rebuilds them and leaves a PENDING `checklist_changes` notification when an item joins, leaves or
+   changes tier. The thresholds are `checklists.checklist_core_pct` and `checklist_common_pct` in
+   `config/settings.yaml`. Checklists with fewer than 5 tenders say they are provisional, and every one
+   says who checked its tenders. To rebuild `src/tenderscout/checklists/sample.yaml` after the synthesis
+   changes, run `.venv/bin/python tools/checklist_sample.py <path to the tender folder>`.
+   **Compliance Register (FR-026, ADR 0020).** `.venv/bin/python src/manage.py compliance_register show`
+   prints every item with its status and dates. `tenderscout.compliance.comply(text, actor="OWNER")`
+   carries out a `/comply` message and returns the reply; the Telegram bot (FR-043) will pass it the text.
+   To load the first values, write `compliance_status.yaml` **on the server only**, one line per item
+   with what follows the key in `/comply` (`TAX_COMPLIANCE: true 30/06/2027`), and run
+   `compliance_register import compliance_status.yaml --by OWNER`: it loads all lines or none, then
+   deletes the file. The register is not encrypted until FR-048, so enter no real values before that.
+   The 23:30 job leaves PENDING alerts `reminders.register_days_before` (30, 14, 3) days before a date,
+   a monthly prompt for items without a date, and an alert when a pursued tender closes after a date.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

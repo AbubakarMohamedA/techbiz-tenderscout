@@ -2,6 +2,6 @@
 
 from __future__ import annotations
 
-from tenderscout.tasks import crawl, notify, process
+from tenderscout.tasks import catalogue, crawl, llm, notify, process
 
-__all__ = ["crawl", "notify", "process"]
+__all__ = ["catalogue", "crawl", "llm", "notify", "process"]

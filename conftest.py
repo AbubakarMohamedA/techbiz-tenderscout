@@ -1,6 +1,7 @@
 """Repository-wide pytest setup: the FR marker and `--fr` option (README §3.2), the quality
-and live markers, a clean rate-limit cache for every test, and a clear stop when the test
-database (PostgreSQL, tools/dev-db.sh) does not answer: database tests are never skipped."""
+and live markers, a fake Claude and a clean rate-limit cache for every test, and a clear stop
+when the test database (PostgreSQL, tools/dev-db.sh) does not answer: database tests are never
+skipped."""
 
 from __future__ import annotations
 
@@ -68,6 +69,36 @@ def pytest_collection_modifyitems(
     ]
     config.hook.pytest_deselected(items=[i for i in items if i not in keep])
     items[:] = keep
+
+
+@pytest.fixture(autouse=True)
+def fake_llm(request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch) -> Any:
+    """Every Claude client the bot makes is this fake one (README §4.4): script its replies.
+    Only tests marked `live` get the real ones."""
+    from tenderscout.llm import factory
+    from tests.llm.fake_client import FakeClaude
+
+    claude = FakeClaude()
+    if request.node.get_closest_marker("live") is None:
+        monkeypatch.setattr(factory, "make_client", claude.client)
+    return claude
+
+
+@pytest.fixture(autouse=True)
+def fake_embedder(
+    request: pytest.FixtureRequest, monkeypatch: pytest.MonkeyPatch
+) -> Any:
+    """The embedding model the bot uses is this small deterministic fake (FR-006): no network,
+    no model download, no torch. Only tests marked `live` get the real model."""
+    from django.conf import settings
+
+    from tenderscout.embeddings import model
+    from tests.embeddings.fake_embedder import FakeEmbedder
+
+    fake = FakeEmbedder(dim=settings.TENDERSCOUT_ENV.embeddings.dim)
+    if request.node.get_closest_marker("live") is None:
+        monkeypatch.setattr(model, "make_embedder", lambda: fake)
+    return fake
 
 
 @pytest.fixture(autouse=True)

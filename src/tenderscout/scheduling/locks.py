@@ -35,13 +35,18 @@ def _client(url: str) -> Redis:
     return Redis.from_url(url, socket_connect_timeout=5, socket_timeout=5)
 
 
+def queue_redis() -> Redis:
+    """The Redis of the job queue and the locks."""
+    return _client(settings.QUEUE_REDIS_URL)
+
+
 class PortalLock:
     def __init__(self, portal: str, ttl_s: float = LOCK_TTL_S) -> None:
         if portal not in PORTALS:
             raise ValueError(f"unknown portal {portal!r}: use {' or '.join(PORTALS)}")
         self.portal = portal
         self._ttl_s = ttl_s
-        self._lock = _client(settings.QUEUE_REDIS_URL).lock(
+        self._lock = queue_redis().lock(
             f"tenderscout:run:{portal}",
             timeout=ttl_s,
             blocking=False,

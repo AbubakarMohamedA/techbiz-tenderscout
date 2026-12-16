@@ -15,7 +15,6 @@ for arg in "$@"; do
   esac
 done
 step() { echo; echo "== $*"; }
-V=.venv/bin
 
 step "1 make check: install from the hashed lockfile, Ruff, format, mypy, pytest with coverage"
 make --no-print-directory check
@@ -41,8 +40,7 @@ else
 fi
 
 step "5 Dependency audit (pip-audit on both lockfiles)"
-"$V/pip-audit" --strict --progress-spinner off --disable-pip --require-hashes -r requirements.txt
-"$V/pip-audit" --strict --progress-spinner off --disable-pip --require-hashes -r requirements-dev.txt
+tools/audit-deps.sh
 
 if [ "$release" -eq 1 ]; then
   step "6 Release build and probe"

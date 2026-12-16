@@ -27,6 +27,30 @@ project started from is in git (commit 7ef918a) and is not repeated here.
   them). Every drop is an audit row with category and reason. The main run now records the kept
   tenders, without documents until FR-017, and its first such run reads every page. Golden fixtures:
   the nine "goods-type" tenders now have the portal's real category, and T06 its method (RFP). ADR 0034.
+- FR-072: facts with sources, conflicts and questions, `tenderscout.facts`. `save_facts` keeps every value
+  of a key fact with its source, state and citation in `tender_fact`; one is chosen by the order of
+  blueprint §7.1 or by a person (`confirm`), and an addendum replaces both. `deadlines` and
+  `alert_dates` give the earliest date while sources disagree; a tender without a closing date is
+  NEEDS_REVIEW and "date missing". Blanks, "N/A" and "as per contract" are states, never values. The end
+  of the bid validity is computed and shows its rule. Conflicts and gaps become questions in
+  `open_question` and in `email_section`; nothing is sent. `documents.quotes` checks that a quote is on
+  its page. ADR 0016.
+- FR-071: e-GP pack reader and known templates. A stored ZIP becomes one `document` row per file with
+  `origin`, `doc_type`, `pack_path` and, for forms, `form_id` and `form_title` from cell B1; the task
+  `process.document` does it and sends each file on. Sheets are read in full although they declare
+  `A1`; answers that e-GP filled in never reach the text; a pack without Mark & Score workbook is
+  recorded as such; `tender.doc_family` is set from the main document. `manage.py approve_template`
+  records a person's review of a template: exact copies are recognised by SHA-256, and for other files
+  the differing lines are found with their page. ZIP names without the UTF-8 flag are repaired.
+  `EGP_PACK_DIR` names the real packs for the tests. ADR 0015.
+- FR-019: document processor, `tenderscout.documents`. The type comes from the file's bytes; `.doc`,
+  `.rtf` and `.docx` become PDF and `.xls` becomes `.xlsx` with headless LibreOffice; text per page
+  (workbooks: per sheet); OCR of pages with fewer than 50 characters, recorded in `document.ocr_used`;
+  sections of Kenyan standard tender documents; chunks of about 1,000 tokens with 15% overlap and
+  page numbers, embedded into `doc_chunk`; ZIP files unpacked within 200 MB and 500 files, with path
+  traversal, links and passwords refused. Celery task `process.document` on the new queue `process`.
+  New dependencies `pymupdf`, `ocrmypdf`, `openpyxl`, `defusedxml`, `olefile`; the worker and CI need
+  LibreOffice, Tesseract and Ghostscript. ADR 0014.
 - FR-080: e-GP manual intake, the fallback for when the adapter is off. `take_in()` records files a person
   downloaded as a tender of portal `EGP` and source `manual`, each file once by hash, and refuses them
   without a tender reference. `manage.py egp_intake <folder>` reads an upload folder. `manual_mark()` says

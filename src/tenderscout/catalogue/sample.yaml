@@ -1,0 +1,1832 @@
+# The catalogue items of the 21 analysed tenders (blueprint §15.5, version 1). Made by
+# tools/catalogue_sample.py: do not edit. No person has checked a tender with `checked: false`.
+tenders:
+  T01:
+    reference: KE-ICTA-571739-NC-RFP
+    egp_id: null
+    method: RFP
+    entity_type: STATE_CORPORATION
+    checked: false
+  T02:
+    reference: KE-ICTA-571747-NC-RFP
+    egp_id: null
+    method: RFP
+    entity_type: STATE_CORPORATION
+    checked: false
+  T03:
+    reference: KE-ICTA-580413-NC-RFB
+    egp_id: null
+    method: OPEN
+    entity_type: STATE_CORPORATION
+    checked: false
+  T04:
+    reference: ORPP/OT/02/2026-2027
+    egp_id: null
+    method: RFP
+    entity_type: REGULATOR
+    checked: false
+  T05:
+    reference: CBK/EOI/001/2026-2027
+    egp_id: null
+    method: EOI
+    entity_type: REGULATOR
+    checked: false
+  T06:
+    reference: KRC/2026/3006/600
+    egp_id: null
+    method: OPEN
+    entity_type: STATE_CORPORATION
+    checked: false
+  T07:
+    reference: SDPSHCD/55/0024/2026-27
+    egp_id: '34850'
+    method: OPEN
+    entity_type: MINISTRY_STATE_DEPARTMENT
+    checked: false
+  T08:
+    reference: EBK/931/0007/2026-27
+    egp_id: '37619'
+    method: FRAMEWORK
+    entity_type: REGULATOR
+    checked: false
+  T09:
+    reference: KRA/934/0019/2026-27
+    egp_id: '38536'
+    method: OPEN
+    entity_type: STATE_CORPORATION
+    checked: false
+  T10:
+    reference: KRA/934/0021/2026-27
+    egp_id: '38714'
+    method: OPEN
+    entity_type: STATE_CORPORATION
+    checked: false
+  T11:
+    reference: KRA/934/0022/2026-27
+    egp_id: '38719'
+    method: OPEN
+    entity_type: STATE_CORPORATION
+    checked: false
+  T12:
+    reference: NCPD/1085/0103/2026-27
+    egp_id: '38724'
+    method: OPEN
+    entity_type: STATE_CORPORATION
+    checked: false
+  T13:
+    reference: KRA/934/0024/2026-27
+    egp_id: '38825'
+    method: DIRECT
+    entity_type: STATE_CORPORATION
+    checked: false
+  T14:
+    reference: EACC/183/0085/2026-27
+    egp_id: '39249'
+    method: DIRECT
+    entity_type: CONSTITUTIONAL_INDEPENDENT_OFFICE
+    checked: false
+  T15:
+    reference: OAG/7/RFQ/0048/2026-27
+    egp_id: '39296'
+    method: RFQ
+    entity_type: CONSTITUTIONAL_INDEPENDENT_OFFICE
+    checked: false
+  T16:
+    reference: TMU/849/0050/2026-27
+    egp_id: '39406'
+    method: OPEN
+    entity_type: UNIVERSITY_COLLEGE
+    checked: false
+  T17:
+    reference: TNT/14/0097/2026-27
+    egp_id: '39571'
+    method: OPEN
+    entity_type: MINISTRY_STATE_DEPARTMENT
+    checked: false
+  T18:
+    reference: OAG/7/0059/2026-27
+    egp_id: '39584'
+    method: OPEN
+    entity_type: CONSTITUTIONAL_INDEPENDENT_OFFICE
+    checked: false
+  T19:
+    reference: KMA/969/0015/2026-27
+    egp_id: '40087'
+    method: DIRECT
+    entity_type: REGULATOR
+    checked: false
+  T20:
+    reference: NCA/965/0255/2026-27
+    egp_id: '40134'
+    method: OPEN
+    entity_type: STATE_CORPORATION
+    checked: false
+  T21:
+    reference: 5011/1334/0028/2026-27
+    egp_id: '40627'
+    method: OPEN
+    entity_type: COUNTY
+    checked: false
+items:
+- key: CERT_OF_INCORPORATION
+  item: Copy of certificate of incorporation / registration
+  kind: Registration
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: CERT_OF_INCORPORATION
+  typical_threshold: Copy; certified copy for some entities (T01, T17); each JV member
+  issuing_body: Business Registration Service (BRS)
+  validity: Does not expire
+  lead_time: Not stated
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T04
+  - T05
+  - T06
+  - T07
+  - T08
+  - T09
+  - T10
+  - T11
+  - T12
+  - T13
+  - T14
+  - T15
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 57
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 53
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 42
+- key: TAX_COMPLIANCE
+  item: Valid Tax Compliance Certificate issued by KRA
+  kind: Certificate
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: TAX_COMPLIANCE
+  typical_threshold: Valid at opening; exemption certificate accepted by most PPRA templates
+  issuing_body: Kenya Revenue Authority (iTax)
+  validity: 12 months from issue; must be valid at opening. KRA can withdraw it earlier
+  lead_time: 1 day for compliant taxpayers; free. Returns filed, tax paid, eTIMS in order first
+  official_sources:
+  - https://www.kra.go.ke/images/publications/KRA---Citizens-Service-Delivery-Charter.pdf
+  - https://www.kra.go.ke/individual/filing-paying/types-of-taxes/tax-compliance
+  - https://www.kra.go.ke/helping-tax-payers/faqs/enhanced-tax-compliance-certificate-tcc
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T04
+  - T05
+  - T06
+  - T07
+  - T08
+  - T09
+  - T10
+  - T11
+  - T12
+  - T13
+  - T14
+  - T15
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 57
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 53
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 158
+- key: FORM_OF_TENDER_SIGNED
+  item: Duly filled, signed and stamped Form of Tender
+  kind: Declaration
+  stage: MANDATORY
+  level: FIRM
+  answered_by: PER_BID
+  answer_key: null
+  typical_threshold: By the holder of the power of attorney
+  issuing_body: Signed by us
+  validity: Per bid
+  lead_time: Same day
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T04
+  - T06
+  - T07
+  - T08
+  - T09
+  - T10
+  - T11
+  - T12
+  - T13
+  - T14
+  - T15
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 59
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 80
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 158
+- key: SELF_DECLARATION_NOT_DEBARRED
+  item: Self-declaration that the person is not debarred (SD1)
+  kind: Declaration
+  stage: MANDATORY
+  level: FIRM
+  answered_by: PER_BID
+  answer_key: null
+  typical_threshold: Signed by a director; World Bank tenders use the Letter of Bid instead
+  issuing_body: Signed by us (SD1)
+  validity: Per bid
+  lead_time: Same day
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T04
+  - T06
+  - T07
+  - T08
+  - T09
+  - T10
+  - T11
+  - T12
+  - T13
+  - T14
+  - T15
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 95
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 53
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 53
+- key: SIMILAR_PROJECTS_COMPLETED
+  item: Similar contracts completed, with LPO/LSO or contract and completion certificate
+  kind: Evidence
+  stage: TECHNICAL
+  level: FIRM
+  answered_by: PORTFOLIO
+  answer_key: null
+  typical_threshold: 2 to 5 projects in the last 5 years; World Bank tenders add a minimum value (KES
+    84M to 300M each)
+  issuing_body: Clients (contract, LPO or LSO)
+  validity: Normally work in the last 5 years
+  lead_time: 'Cannot be obtained: JV or no bid'
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T04
+  - T05
+  - T06
+  - T07
+  - T08
+  - T09
+  - T10
+  - T11
+  - T12
+  - T13
+  - T14
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 67
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 76
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 43
+- key: PERFORMANCE_SECURITY
+  item: Performance security, unconditional demand bank guarantee
+  kind: Security
+  stage: POST_QUALIFICATION
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: BID_SECURITY_FACILITY
+  typical_threshold: 5% (KRA, T07, T21) or 10%; 1% for AGPO; within 21 days of the letter of award (PPADA)
+    or 28 days (World Bank)
+  issuing_body: Bank (unconditional demand guarantee)
+  validity: To 28 days after completion (T13, T14, T17)
+  lead_time: Must reach the entity within 21 days of the award letter (28 under World Bank rules). By
+    regulation the threshold is contracts above KES 5 million, and 1% at most for AGPO groups (r.135)
+  official_sources:
+  - https://www.treasury.go.ke/sites/default/files/PPDA/Public-Procurement-and-Asset-Disposal-Regulations-2020.pdf
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T06
+  - T07
+  - T08
+  - T09
+  - T10
+  - T11
+  - T12
+  - T13
+  - T14
+  - T15
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 349
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 254
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 304
+- key: BENEFICIAL_OWNERSHIP_REGISTER
+  item: Beneficial Ownership Disclosure Form
+  kind: Declaration
+  stage: POST_QUALIFICATION
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: BENEFICIAL_OWNERSHIP_REGISTER
+  typical_threshold: 'PPADA: owners of 10% or more, returned with the acceptance within 21 days; World
+    Bank: 25% or more, within 8 business days'
+  issuing_body: Signed by us, from the BRS register
+  validity: Per award
+  lead_time: 21 days after the award letter (PPADA), 8 business days (World Bank)
+  official_sources:
+  - https://thedocs.worldbank.org/en/doc/c84273d1b230aeb2b0b8134de5dc8cd7-0290012025/original/Procurement-Regulations-7th-Edition-Sep-2025.pdf
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T07
+  - T08
+  - T09
+  - T10
+  - T11
+  - T12
+  - T13
+  - T14
+  - T15
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 58
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 44
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 39
+- key: POWER_OF_ATTORNEY
+  item: Power of attorney for the authorised signatory
+  kind: Authority
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: POWER_OF_ATTORNEY
+  typical_threshold: Commissioned by a Commissioner for Oaths or notarised; no template in most packs
+  issuing_body: Company directors, before a Commissioner for Oaths or notary
+  validity: As drafted
+  lead_time: Not stated; prepare once a year
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T04
+  - T06
+  - T07
+  - T08
+  - T09
+  - T10
+  - T11
+  - T13
+  - T14
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 50
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 52
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 38
+- key: CONFIDENTIAL_BUSINESS_QUESTIONNAIRE
+  item: Duly filled, signed and stamped Confidential Business Questionnaire
+  kind: Declaration
+  stage: MANDATORY
+  level: FIRM
+  answered_by: PER_BID
+  answer_key: null
+  typical_threshold: PPADA tenders; on e-GP it is form CON-1 or CBQ
+  issuing_body: Signed by us
+  validity: Per bid
+  lead_time: Same day
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T06
+  - T07
+  - T08
+  - T09
+  - T10
+  - T11
+  - T12
+  - T13
+  - T14
+  - T15
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 58
+  - tender: T06
+    file: 1796792169861-rfp.pdf.txt
+    page: 29
+  - tender: T07
+    file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt
+    page: 107
+- key: AUDITED_ACCOUNTS_YEARS
+  item: Audited financial statements for the last three years
+  kind: Accounts
+  stage: TECHNICAL
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: AUDITED_ACCOUNTS_YEARS
+  typical_threshold: Last 3 years (2023 to 2025); 2 years in T08 and T14; certified by an ICPAK-registered
+    auditor (T16)
+  issuing_body: Registered auditor (ICPAK)
+  validity: The last 3 completed years
+  lead_time: Not stated; a new year's accounts are needed as soon as the year closes
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T04
+  - T07
+  - T08
+  - T09
+  - T11
+  - T13
+  - T14
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 58
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 74
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 42
+- key: CR12
+  item: Copy of CR12 (CR13 or ID cards for partnerships and sole proprietors)
+  kind: Certificate
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: CR12
+  typical_threshold: Issued within 6 months of closing or opening is the commonest rule; 12 months or
+    no limit also seen, so request a fresh one per bid
+  issuing_body: BRS, through eCitizen
+  validity: No legal expiry; tenders set the age limit (6 months is the commonest)
+  lead_time: Computer-generated for verified companies; KES 650. No service time stated
+  official_sources:
+  - https://brs.go.ke/wp-content/uploads/2024/05/FAQs.pdf
+  knockout: true
+  tenders:
+  - T01
+  - T04
+  - T06
+  - T07
+  - T08
+  - T09
+  - T10
+  - T11
+  - T13
+  - T14
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 57
+  - tender: T04
+    file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt
+    page: 24
+  - tender: T06
+    file: 1796792169861-rfp.pdf.txt
+    page: 28
+- key: LITIGATION_REGISTER
+  item: Historical contract non-performance, pending litigation and litigation history (CON-2)
+  kind: Declaration
+  stage: POST_QUALIFICATION
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: LITIGATION_REGISTER
+  typical_threshold: Last 5 years or since 1 Jan 2021; e-GP pre-sets some answers to YES, so check each
+    one
+  issuing_body: Signed by us (CON-2)
+  validity: Per bid
+  lead_time: Same day if a register is kept
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T07
+  - T08
+  - T09
+  - T10
+  - T11
+  - T13
+  - T14
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 86
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 72
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 60
+- key: SELF_DECLARATION_NO_CORRUPTION
+  item: Self-declaration not to engage in corrupt or fraudulent practice (SD2)
+  kind: Declaration
+  stage: MANDATORY
+  level: FIRM
+  answered_by: PER_BID
+  answer_key: null
+  typical_threshold: Combined with SD1 on e-GP
+  issuing_body: Signed by us (SD2)
+  validity: Per bid
+  lead_time: Same day
+  official_sources: []
+  knockout: true
+  tenders:
+  - T04
+  - T06
+  - T07
+  - T08
+  - T10
+  - T11
+  - T12
+  - T13
+  - T14
+  - T15
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T04
+    file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt
+    page: 43
+  - tender: T06
+    file: 1796792169861-rfp.pdf.txt
+    page: 28
+  - tender: T07
+    file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt
+    page: 108
+- key: EGP_SUPPLIER_REG
+  item: Registered supplier on egpkenya.go.ke
+  kind: Registration
+  stage: OTHER
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: EGP_SUPPLIER_REG
+  typical_threshold: Every e-GP tender
+  issuing_body: e-GP Kenya (National Treasury)
+  validity: Not stated
+  lead_time: Not stated; have it before the tender opens
+  official_sources: []
+  knockout: true
+  tenders:
+  - T07
+  - T08
+  - T09
+  - T10
+  - T11
+  - T12
+  - T13
+  - T14
+  - T15
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T07
+    file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt
+    page: 54
+  - tender: T08
+    file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt
+    page: 43
+  - tender: T09
+    file: Document_by_PE_INVITATION_TO_TENDER_-_SECRET_MGT.pdf.txt
+    page: 1
+- key: CLIENT_REFERENCES
+  item: Recommendation letters from clients, with contact details
+  kind: Letter
+  stage: TECHNICAL
+  level: FIRM
+  answered_by: PORTFOLIO
+  answer_key: null
+  typical_threshold: 3 letters for similar work in the last 5 years; sometimes addressed to the entity
+    (T08)
+  issuing_body: Clients
+  validity: Sometimes addressed to the entity, so one per bid (T08)
+  lead_time: Not stated; ask early
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T04
+  - T06
+  - T07
+  - T08
+  - T09
+  - T11
+  - T12
+  - T13
+  - T17
+  - T18
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 72
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 78
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 156
+- key: CONFLICT_OF_INTEREST_DECLARATION
+  item: Disclosure of interest in the procuring entity
+  kind: Declaration
+  stage: MANDATORY
+  level: FIRM
+  answered_by: PER_BID
+  answer_key: null
+  typical_threshold: 8 rows inside the questionnaire; never pre-answer
+  issuing_body: Signed by us
+  validity: Per bid
+  lead_time: Same day
+  official_sources: []
+  knockout: true
+  tenders:
+  - T04
+  - T07
+  - T08
+  - T09
+  - T10
+  - T12
+  - T14
+  - T15
+  - T16
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T04
+    file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt
+    page: 14
+  - tender: T07
+    file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt
+    page: 108
+  - tender: T08
+    file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt
+    page: 74
+- key: OEM_AUTHORISATIONS
+  item: Manufacturer's Authorisation Form (MAF) on OEM letterhead, for this tender
+  kind: Letter
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: OEM_AUTHORISATIONS
+  typical_threshold: One per OEM, tender-specific; ask the OEM in the first days
+  issuing_body: OEM (software or hardware maker)
+  validity: Normally one tender
+  lead_time: Not stated; it depends on the OEM, so ask in the first two days
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T03
+  - T05
+  - T06
+  - T07
+  - T09
+  - T10
+  - T11
+  - T12
+  - T13
+  - T14
+  - T15
+  - T16
+  - T17
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 58
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 158
+  - tender: T05
+    file: 1796314626916-express-of-interest.pdf.txt
+    page: 7
+- key: CERT_INDEPENDENT_TENDER_DETERMINATION
+  item: Certificate of Independent Tender (Proposal) Determination
+  kind: Declaration
+  stage: MANDATORY
+  level: FIRM
+  answered_by: PER_BID
+  answer_key: null
+  typical_threshold: Often named in the list with no template in the pack
+  issuing_body: Signed by us
+  validity: Per bid
+  lead_time: Same day
+  official_sources: []
+  knockout: true
+  tenders:
+  - T04
+  - T06
+  - T07
+  - T08
+  - T10
+  - T13
+  - T14
+  - T15
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T04
+    file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt
+    page: 6
+  - tender: T06
+    file: 1796792169861-rfp.pdf.txt
+    page: 28
+  - tender: T07
+    file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt
+    page: 108
+- key: TENDER_SECURITY
+  item: Tender (bid, proposal) security
+  kind: Security
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: BID_SECURITY_FACILITY
+  typical_threshold: KES 8,000 (T20) to KES 12M (T01 Lot 1); valid 28 to 30 days beyond tender validity;
+    bank guarantee only under World Bank rules, insurer or bank under PPADA
+  issuing_body: 'Bank licensed by CBK, or insurer listed by PPRA; cash also allowed (r.45). World Bank
+    tenders here: bank guarantee'
+  validity: 28 to 30 days beyond the tender validity
+  lead_time: Not stated; ask for the bank's time and keep a facility. Not required from AGPO groups in
+    reserved tenders (r.155)
+  official_sources:
+  - https://www.treasury.go.ke/sites/default/files/PPDA/Public-Procurement-and-Asset-Disposal-Regulations-2020.pdf
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T04
+  - T06
+  - T07
+  - T09
+  - T10
+  - T11
+  - T17
+  - T18
+  - T20
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 50
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 51
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 42
+- key: SINGLE_BUSINESS_PERMIT
+  item: Copy of valid single (unified) business permit from the county government
+  kind: Permit
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: SINGLE_BUSINESS_PERMIT
+  typical_threshold: Current year; the county where the business is domiciled
+  issuing_body: County government
+  validity: The year it is issued for (T08 asks for the 2026 permit)
+  lead_time: Not stated; renew in January
+  official_sources: []
+  knockout: true
+  tenders:
+  - T04
+  - T08
+  - T09
+  - T10
+  - T11
+  - T12
+  - T15
+  - T16
+  - T17
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T04
+    file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt
+    page: 24
+  - tender: T08
+    file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt
+    page: 77
+  - tender: T09
+    file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt
+    page: 90
+- key: LIQUID_ASSETS_OR_CREDIT
+  item: Access to liquid assets, lines of credit or other financial resources
+  kind: Letter
+  stage: POST_QUALIFICATION
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: LIQUID_ASSETS_OR_CREDIT
+  typical_threshold: KES 32.5M (T02), 48M (T03), 80M (T01 Lot 1); amount blank in most PPRA templates
+  issuing_body: Bank
+  validity: As stated in the tender
+  lead_time: Not stated; ask the bank at the start
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T05
+  - T09
+  - T11
+  - T13
+  - T16
+  - T17
+  - T19
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 63
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 75
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 43
+- key: CODE_OF_ETHICS_DECLARATION
+  item: Declaration and commitment to the Code of Ethics
+  kind: Declaration
+  stage: MANDATORY
+  level: FIRM
+  answered_by: PER_BID
+  answer_key: null
+  typical_threshold: Needs a witness
+  issuing_body: Signed by us, with a witness
+  validity: Per bid
+  lead_time: Same day
+  official_sources: []
+  knockout: true
+  tenders:
+  - T04
+  - T06
+  - T08
+  - T14
+  - T17
+  - T18
+  - T19
+  - T20
+  - T21
+  citations:
+  - tender: T04
+    file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt
+    page: 44
+  - tender: T06
+    file: 1796792169861-rfp.pdf.txt
+    page: 28
+  - tender: T08
+    file: Bidding_Form_Non-Financial_For..._37619_FORM_OF_TEND....xlsx.txt
+    page: null
+    sheet: Form
+- key: INSURANCE_THIRD_PARTY
+  item: Third-party liability and installation all-risks insurance
+  kind: Insurance
+  stage: OTHER
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: INSURANCE_COVERS
+  typical_threshold: 110% of goods value for cargo and installation; third-party amount often blank
+  issuing_body: Insurer licensed by IRA
+  validity: Contract period
+  lead_time: Not stated
+  official_sources: []
+  knockout: false
+  tenders:
+  - T01
+  - T06
+  - T07
+  - T09
+  - T10
+  - T11
+  - T16
+  - T19
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 353
+  - tender: T06
+    file: 1796792169861-rfp.pdf.txt
+    page: 89
+  - tender: T07
+    file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt
+    page: 318
+- key: KEY_STAFF_CVS
+  item: Signed CV (PER-2 or TECH-6B) with certified certificates
+  kind: Document
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  answered_by: STAFF
+  answer_key: null
+  typical_threshold: Signed by the person; the entity may check
+  issuing_body: Each staff member, signed
+  validity: Per bid
+  lead_time: Same week
+  official_sources: []
+  knockout: true
+  tenders:
+  - T03
+  - T04
+  - T09
+  - T12
+  - T13
+  - T14
+  - T18
+  - T19
+  - T21
+  citations:
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 49
+  - tender: T04
+    file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt
+    page: 41
+  - tender: T09
+    file: Bidding_Form_Non-Financial_For..._38536_TECHNICAL_EV....xlsx.txt
+    page: null
+    sheet: Form
+- key: KEY_STAFF_PROJECT_MANAGER
+  item: Project manager / team leader with PMP, PRINCE2 or equivalent
+  kind: Staff certificate
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  answered_by: STAFF
+  answer_key: null
+  typical_threshold: Bachelor's, 5 to 10 years, PMP or PRINCE2; Master's for full marks in T01 and T21
+  issuing_body: PMI (PMP) or PeopleCert (PRINCE2)
+  validity: As on the certificate
+  lead_time: Not stated
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T04
+  - T06
+  - T07
+  - T12
+  - T13
+  - T17
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 68
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 57
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 48
+- key: OEM_PARTNER_TIERS
+  item: OEM partnership certificate stating the level
+  kind: Certificate
+  stage: TECHNICAL
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: OEM_PARTNER_TIERS
+  typical_threshold: 'KRA: intermediate or higher is pass/fail; top tier for full marks'
+  issuing_body: OEM
+  validity: As on the certificate
+  lead_time: Cannot be obtained inside a tender period
+  official_sources: []
+  knockout: true
+  tenders:
+  - T07
+  - T09
+  - T10
+  - T11
+  - T12
+  - T17
+  - T18
+  citations:
+  - tender: T07
+    file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt
+    page: 91
+  - tender: T09
+    file: Mandatory_Evaluation_Requirements_Mandatory_Technical_Requirements_-_Secret.pdf.txt
+    page: 5
+  - tender: T10
+    file: Schedule_of_Requirement_Document_by_PE_NDR_PROCUREMENT_EN....pdf.txt
+    page: 7
+- key: TURNOVER_AVG_3Y
+  item: Minimum (average) annual turnover
+  kind: Figure
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: TURNOVER_AVG_3Y
+  typical_threshold: KES 20M (T14) to KES 292M (T03); 2 x bid price (T21); many PPRA templates leave the
+    amount blank
+  issuing_body: Audited accounts
+  validity: Per year asked
+  lead_time: 'Cannot be obtained: JV or no bid'
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T14
+  - T17
+  - T21
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 58
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 74
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 43
+- key: COMPLETION_CERTIFICATES
+  item: Completion (operational acceptance) certificates
+  kind: Evidence
+  stage: TECHNICAL
+  level: FIRM
+  answered_by: PORTFOLIO
+  answer_key: null
+  typical_threshold: One per claimed project, showing dates and value
+  issuing_body: Clients
+  validity: '-'
+  lead_time: Not stated; collect at the end of every project
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T03
+  - T04
+  - T08
+  - T17
+  - T19
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 67
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 158
+  - tender: T04
+    file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt
+    page: 25
+- key: YEARS_IN_BUSINESS
+  item: Years of general experience
+  kind: Evidence
+  stage: TECHNICAL
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: YEARS_IN_BUSINESS
+  typical_threshold: 3 to 5 years minimum; 10 years for full marks (T04) or Lot 1 of T01
+  issuing_body: Shown by incorporation date and contracts
+  validity: '-'
+  lead_time: 'Cannot be obtained: JV or no bid'
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  - T04
+  - T13
+  - T18
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 67
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 76
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 158
+- key: ICTA_ACCREDITATION
+  item: ICT Authority accreditation (category and grade as stated)
+  kind: Accreditation
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: ICTA_ACCREDITATION
+  typical_threshold: Information Security grade ICTA 1 for full marks (T09, T10, T11, T17); ICTA 4 (T07);
+    ICTA 1 in Systems and Applications and in Cloud (T17); unspecified (T06)
+  issuing_body: ICT Authority
+  validity: 'Unclear: the standards page says renewal review every two years, the public register shows
+    expiry about one year after approval. Record the date on the certificate'
+  lead_time: 'Not stated: treat as long and start first. Fee KES 2,000 (ICTA 8) to 30,000 (ICTA 1)'
+  official_sources:
+  - https://icta.go.ke/standards
+  - https://accreditation.icta.go.ke/faqs
+  - https://accreditation.icta.go.ke/application/accredited-suppliers
+  knockout: true
+  tenders:
+  - T06
+  - T07
+  - T09
+  - T10
+  - T11
+  - T17
+  citations:
+  - tender: T06
+    file: 1796792169861-rfp.pdf.txt
+    page: 25
+  - tender: T07
+    file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt
+    page: 107
+  - tender: T09
+    file: Bidding_Form_Non-Financial_For..._38536_TECHNICAL_EV....xlsx.txt
+    page: null
+    sheet: Form
+- key: LOCAL_OFFICE
+  item: Local presence or local partner in Kenya with certified staff and on-site support
+  kind: Evidence
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: LOCAL_OFFICE
+  typical_threshold: An office the entity can visit
+  issuing_body: Lease, permit or title
+  validity: '-'
+  lead_time: '-'
+  official_sources: []
+  knockout: true
+  tenders:
+  - T02
+  - T03
+  - T05
+  - T12
+  - T16
+  - T18
+  citations:
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 64
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 158
+  - tender: T05
+    file: 1796314626916-express-of-interest.pdf.txt
+    page: 7
+- key: OEM_CERTIFIED_STAFF
+  item: Degree holders with valid OEM product certification
+  kind: Staff certificate
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  answered_by: STAFF
+  answer_key: null
+  typical_threshold: 2 staff, each with more than 3 years on the product (KRA)
+  issuing_body: OEM
+  validity: As on the certificate
+  lead_time: Not stated
+  official_sources: []
+  knockout: true
+  tenders:
+  - T07
+  - T09
+  - T10
+  - T11
+  - T17
+  - T18
+  citations:
+  - tender: T07
+    file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt
+    page: 92
+  - tender: T09
+    file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt
+    page: 94
+  - tender: T10
+    file: Evaluation_and_Qualification_Mark_Score.xlsx.txt
+    page: null
+    sheet: TECHNICAL EVALUATION FORM
+- key: KEY_STAFF_SOLUTION_ARCHITECT
+  item: Solution (enterprise) architect
+  kind: Staff certificate
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  answered_by: STAFF
+  answer_key: null
+  typical_threshold: Bachelor's, 5 to 10 years, TOGAF or cloud architect
+  issuing_body: The Open Group (TOGAF), AWS, Microsoft
+  validity: As on the certificate
+  lead_time: Not stated
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T03
+  - T04
+  - T06
+  - T13
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 68
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 48
+  - tender: T04
+    file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt
+    page: 25
+- key: TENDER_SECURING_DECLARATION
+  item: Duly filled, signed and stamped Tender-Securing Declaration
+  kind: Declaration
+  stage: MANDATORY
+  level: FIRM
+  answered_by: PER_BID
+  answer_key: null
+  typical_threshold: Replaces the tender security where the TDS says so
+  issuing_body: Signed by us
+  validity: Until 30 days after tender validity; breach can lead to debarment (r.155)
+  lead_time: Same day
+  official_sources:
+  - https://www.treasury.go.ke/sites/default/files/PPDA/Public-Procurement-and-Asset-Disposal-Regulations-2020.pdf
+  knockout: true
+  tenders:
+  - T07
+  - T08
+  - T14
+  - T16
+  - T19
+  citations:
+  - tender: T07
+    file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt
+    page: 107
+  - tender: T08
+    file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt
+    page: 56
+  - tender: T14
+    file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt
+    page: 72
+- key: ODPC_REGISTRATION
+  item: Valid registration certificate from the Office of the Data Protection Commissioner
+  kind: Registration
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: ODPC_REGISTRATION
+  typical_threshold: Valid certificate; both roles asked in T17, processor in T08
+  issuing_body: Office of the Data Protection Commissioner
+  validity: 24 months; apply to renew at least 30 days before expiry
+  lead_time: 14 days once the application is complete. Controller and processor are separate applications
+  official_sources:
+  - https://www.odpc.go.ke/faqs/
+  - https://www.odpc.go.ke/wp-content/uploads/2024/03/THE-DATA-PROTECTION-REGISTRATION-OF-DATA-CONTROLLERS-AND-DATA-PROCESSORS-REGULATIONS-2021.pdf
+  knockout: true
+  tenders:
+  - T02
+  - T08
+  - T17
+  - T21
+  citations:
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 53
+  - tender: T08
+    file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt
+    page: 77
+  - tender: T17
+    file: 39571-PROVISION_OF_ANNUAL_IFMIS_ORACLE_APPLICATION_AND_DATABASE_SUPPORT_LICENSES_FOR_A_PERIOD_OF_THREE_3NO._YEARS_.pdf.txt
+    page: 64
+- key: PROFESSIONAL_LIABILITY_INSURANCE
+  item: Professional liability (indemnity) insurance
+  kind: Insurance
+  stage: POST_QUALIFICATION
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: INSURANCE_COVERS
+  typical_threshold: 100% of the contract sum (T03, T17)
+  issuing_body: Insurer licensed by IRA
+  validity: Contract period
+  lead_time: Not stated; get a quote before bidding
+  official_sources: []
+  knockout: true
+  tenders:
+  - T02
+  - T03
+  - T04
+  - T17
+  citations:
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 260
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 303
+  - tender: T04
+    file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt
+    page: 90
+- key: WIBA_EMPLOYER_LIABILITY_INSURANCE
+  item: Employer's liability / WIBA insurance
+  kind: Insurance
+  stage: POST_QUALIFICATION
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: INSURANCE_COVERS
+  typical_threshold: null
+  issuing_body: Insurer licensed by IRA
+  validity: Contract period
+  lead_time: Not stated
+  official_sources: []
+  knockout: false
+  tenders:
+  - T02
+  - T04
+  - T13
+  - T21
+  citations:
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 260
+  - tender: T04
+    file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt
+    page: 90
+  - tender: T13
+    file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt
+    page: 176
+- key: AGPO_CERT
+  item: Valid AGPO certificate issued by the National Treasury
+  kind: Certificate
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: AGPO_CERT
+  typical_threshold: 'Only for reserved tenders: Youth (T12, T15) and Women (T16)'
+  issuing_body: The National Treasury (AGPO)
+  validity: 2 years, renewable to a maximum of 10 years (r.156)
+  lead_time: Not stated. Needs ID, incorporation, CR12 and tax compliance first
+  official_sources:
+  - https://www.treasury.go.ke/sites/default/files/PPDA/Public-Procurement-and-Asset-Disposal-Regulations-2020.pdf
+  - https://agpo.go.ke/pages/agpo-registration-requirements
+  knockout: true
+  tenders:
+  - T12
+  - T15
+  - T16
+  citations:
+  - tender: T12
+    file: 38724-PROVISION_SUPPORT_AND_MAINTENANCE_OF_THE_MICROSOFT_DYNAMICS_NAV_2017_ERP_SYSTEM.pdf.txt
+    page: 18
+  - tender: T15
+    file: 39296-PROVISION_OF_PROFESSIONAL_DATA_RECOVERY_SOFTWARE.pdf.txt
+    page: 21
+  - tender: T16
+    file: 39406-SUPPLY_DELIVERY_INSTALLATION_CONFIGURATION_AND_COMMISSIONING_OF_SPECIALIZED_ENGINEERING_DESIGN_AND_SIMULATION_SOFTWARES.pdf.txt
+    page: 102
+- key: BANK_REFERENCE
+  item: Letter from the bank confirming that the firm operates an account
+  kind: Letter
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: BANK_REFERENCE
+  typical_threshold: Dated within 12 months of closing (KRA tenders)
+  issuing_body: Bank
+  validity: Dated within 12 months of closing
+  lead_time: Not stated
+  official_sources: []
+  knockout: true
+  tenders:
+  - T09
+  - T10
+  - T11
+  citations:
+  - tender: T09
+    file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt
+    page: 90
+  - tender: T10
+    file: ONFIGURATION_INTEGRATION_TESTING_COMMISIONING_IMPLEMENTATION_AND_SUPPORT_OF_A_NETWORK_DETECTION_AND_RESPONSE_NDR_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt
+    page: 89
+  - tender: T11
+    file: 38719-TENDER_FOR_SUPPLY_DELIVERY_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_DATABASE_ACTIVITY_MONITORING_DAM_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt
+    page: 90
+- key: ES_CODE_OF_CONDUCT
+  item: ES Code of Conduct and management strategies (MSIP)
+  kind: Document
+  stage: MANDATORY
+  level: FIRM
+  answered_by: PER_BID
+  answer_key: null
+  typical_threshold: World Bank only
+  issuing_body: Written by us on the World Bank form
+  validity: Per bid
+  lead_time: '-'
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T02
+  - T03
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 48
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 49
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 36
+- key: ISO_27001
+  item: Valid ISO/IEC 27001 certificate or equivalent
+  kind: Certificate
+  stage: TECHNICAL
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: ISO_27001
+  typical_threshold: Pass/fail where asked
+  issuing_body: Accredited certification body
+  validity: As on the certificate
+  lead_time: Not stated in the documents; a certification audit cannot be done inside a tender period
+  official_sources: []
+  knockout: true
+  tenders:
+  - T03
+  - T13
+  - T17
+  citations:
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 156
+  - tender: T13
+    file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt
+    page: 13
+  - tender: T17
+    file: 39571-PROVISION_OF_ANNUAL_IFMIS_ORACLE_APPLICATION_AND_DATABASE_SUPPORT_LICENSES_FOR_A_PERIOD_OF_THREE_3NO._YEARS_.pdf.txt
+    page: 64
+- key: KEY_STAFF_QA
+  item: QA / test lead
+  kind: Staff certificate
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  answered_by: STAFF
+  answer_key: null
+  typical_threshold: Bachelor's, 4 to 6 years, ISTQB
+  issuing_body: ISTQB member board
+  validity: As on the certificate
+  lead_time: Not stated
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T03
+  - T13
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 69
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 49
+  - tender: T13
+    file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt
+    page: 14
+- key: CA_LICENCE
+  item: Valid Communications Authority of Kenya licence
+  kind: Licence
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: CA_LICENCE
+  typical_threshold: Telecommunications contractor licence (T08); category not stated (T06)
+  issuing_body: Communications Authority of Kenya
+  validity: 15 years for the Communications Equipment Contractor licence, with an annual operating fee
+  lead_time: Not stated. Application KES 1,000, initial fee KES 10,000; the older form needs a letter
+    from registered technical personnel
+  official_sources:
+  - https://www.ca.go.ke/sites/default/files/2026-06/Revised%20Telecommunications%20Market%20Structure-June%202026.pdf
+  - https://ca.go.ke/sites/default/files/articles/Telecoms%20Forms/Application-For-Telecommunications-Contractors-Licence-Form-TL-2.5.pdf
+  knockout: true
+  tenders:
+  - T06
+  - T08
+  citations:
+  - tender: T06
+    file: 1796792169861-rfp.pdf.txt
+    page: 25
+  - tender: T08
+    file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt
+    page: 77
+- key: ETIMS_REGISTERED
+  item: Active KRA PIN and eTIMS registration
+  kind: Registration
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: ETIMS_REGISTERED
+  typical_threshold: World Bank-financed ICTA tenders only so far
+  issuing_body: Kenya Revenue Authority
+  validity: Does not expire while active; also a condition for the tax compliance certificate
+  lead_time: Not stated
+  official_sources:
+  - https://www.kra.go.ke/helping-tax-payers/faqs/enhanced-tax-compliance-certificate-tcc
+  knockout: true
+  tenders:
+  - T02
+  - T03
+  citations:
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 53
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 305
+- key: ISO_9001
+  item: Valid ISO 9001 certificate
+  kind: Certificate
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: ISO_9001
+  typical_threshold: ISO 9001:2015 or equivalent
+  issuing_body: Accredited certification body
+  validity: As on the certificate
+  lead_time: Not stated in the documents; a certification audit cannot be done inside a tender period
+  official_sources: []
+  knockout: true
+  tenders:
+  - T13
+  - T17
+  citations:
+  - tender: T13
+    file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt
+    page: 13
+  - tender: T17
+    file: 39571-PROVISION_OF_ANNUAL_IFMIS_ORACLE_APPLICATION_AND_DATABASE_SUPPORT_LICENSES_FOR_A_PERIOD_OF_THREE_3NO._YEARS_.pdf.txt
+    page: 64
+- key: KEY_STAFF_DEVOPS
+  item: DevOps / infrastructure engineer
+  kind: Staff certificate
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  answered_by: STAFF
+  answer_key: null
+  typical_threshold: 3 to 6 years, CKA/CKAD, cloud, RHCE, MCSE or VCP
+  issuing_body: CNCF (CKA, CKAD), cloud vendors
+  validity: As on the certificate
+  lead_time: Not stated
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T13
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 69
+  - tender: T13
+    file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt
+    page: 14
+- key: KEY_STAFF_SECURITY
+  item: Cybersecurity specialist
+  kind: Staff certificate
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  answered_by: STAFF
+  answer_key: null
+  typical_threshold: Bachelor's, 5 years, CISSP, CISM or CEH
+  issuing_body: ISC2 (CISSP), ISACA (CISM), EC-Council (CEH)
+  validity: As on the certificate
+  lead_time: Not stated
+  official_sources: []
+  knockout: true
+  tenders:
+  - T01
+  - T03
+  citations:
+  - tender: T01
+    file: 1794337574039-tender-document.pdf.txt
+    page: 69
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 49
+- key: SEA_SH_NOT_DISQUALIFIED
+  item: SEA and/or SH performance declaration
+  kind: Declaration
+  stage: MANDATORY
+  level: FIRM
+  answered_by: PER_BID
+  answer_key: null
+  typical_threshold: World Bank only
+  issuing_body: Signed by us
+  validity: Per bid
+  lead_time: Same day
+  official_sources: []
+  knockout: true
+  tenders:
+  - T02
+  - T03
+  citations:
+  - tender: T02
+    file: 1794338005949-tender-document.pdf.txt
+    page: 73
+  - tender: T03
+    file: 1794907510252-terms-of-reference.pdf.txt
+    page: 62
+- key: COMPANY_PROFILE
+  item: Company profile
+  kind: Document
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: COMPANY_PROFILE
+  typical_threshold: null
+  issuing_body: Written by us
+  validity: Keep current
+  lead_time: '-'
+  official_sources: []
+  knockout: true
+  tenders:
+  - T05
+  citations:
+  - tender: T05
+    file: 1796314626916-express-of-interest.pdf.txt
+    page: 7
+- key: KENYAN_CITIZEN_OWNED
+  item: Citizen contractor / Kenyan-owned firm
+  kind: Status
+  stage: MANDATORY
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: KENYAN_CITIZEN_OWNED
+  typical_threshold: Reserved to citizen contractors (T17)
+  issuing_body: Shown by the CR12
+  validity: 'While shareholding stays the same. Local contractor: more than 51% Kenyan; citizen contractor:
+    wholly Kenyan-owned (r.147)'
+  lead_time: '-'
+  official_sources:
+  - https://www.treasury.go.ke/sites/default/files/PPDA/Public-Procurement-and-Asset-Disposal-Regulations-2020.pdf
+  knockout: true
+  tenders:
+  - T17
+  citations:
+  - tender: T17
+    file: 39571-PROVISION_OF_ANNUAL_IFMIS_ORACLE_APPLICATION_AND_DATABASE_SUPPORT_LICENSES_FOR_A_PERIOD_OF_THREE_3NO._YEARS_.pdf.txt
+    page: 64
+- key: LIQUIDITY_RATIO
+  item: Liquidity ratio (current assets / current liabilities)
+  kind: Figure
+  stage: TECHNICAL
+  level: FIRM
+  answered_by: REGISTER
+  answer_key: LIQUIDITY_RATIO
+  typical_threshold: 1.2 to 2.0 (T17)
+  issuing_body: Audited accounts
+  validity: '-'
+  lead_time: Cannot be obtained
+  official_sources: []
+  knockout: true
+  tenders:
+  - T17
+  citations:
+  - tender: T17
+    file: Bidding_Form_Non-Financial_For..._39571_TECHNICAL_EV....xlsx.txt
+    page: null
+    sheet: Form

@@ -1,0 +1,2927 @@
+# The method checklist items of the 21 analysed tenders (blueprint §15.10.1, version 1). Made by
+# tools/checklist_sample.py: do not edit. No person has checked a tender with `checked: false`.
+tenders:
+  T01: {reference: KE-ICTA-571739-NC-RFP, egp_id: null, method: RFP, entity_type: STATE_CORPORATION, checked: false}
+  T02: {reference: KE-ICTA-571747-NC-RFP, egp_id: null, method: RFP, entity_type: STATE_CORPORATION, checked: false}
+  T03: {reference: KE-ICTA-580413-NC-RFB, egp_id: null, method: OPEN, entity_type: STATE_CORPORATION,
+    checked: false}
+  T04: {reference: ORPP/OT/02/2026-2027, egp_id: null, method: RFP, entity_type: REGULATOR, checked: false}
+  T05: {reference: CBK/EOI/001/2026-2027, egp_id: null, method: EOI, entity_type: REGULATOR, checked: false}
+  T06: {reference: KRC/2026/3006/600, egp_id: null, method: RFP, entity_type: STATE_CORPORATION, checked: false}
+  T07: {reference: SDPSHCD/55/0024/2026-27, egp_id: '34850', method: OPEN, entity_type: MINISTRY_STATE_DEPARTMENT,
+    checked: false}
+  T08: {reference: EBK/931/0007/2026-27, egp_id: '37619', method: FRAMEWORK, entity_type: REGULATOR, checked: false}
+  T09: {reference: KRA/934/0019/2026-27, egp_id: '38536', method: OPEN, entity_type: STATE_CORPORATION,
+    checked: false}
+  T10: {reference: KRA/934/0021/2026-27, egp_id: '38714', method: OPEN, entity_type: STATE_CORPORATION,
+    checked: false}
+  T11: {reference: KRA/934/0022/2026-27, egp_id: '38719', method: OPEN, entity_type: STATE_CORPORATION,
+    checked: false}
+  T12: {reference: NCPD/1085/0103/2026-27, egp_id: '38724', method: OPEN, entity_type: STATE_CORPORATION,
+    checked: false}
+  T13: {reference: KRA/934/0024/2026-27, egp_id: '38825', method: DIRECT, entity_type: STATE_CORPORATION,
+    checked: false}
+  T14: {reference: EACC/183/0085/2026-27, egp_id: '39249', method: DIRECT, entity_type: CONSTITUTIONAL_INDEPENDENT_OFFICE,
+    checked: false}
+  T15: {reference: OAG/7/RFQ/0048/2026-27, egp_id: '39296', method: RFQ, entity_type: CONSTITUTIONAL_INDEPENDENT_OFFICE,
+    checked: false}
+  T16: {reference: TMU/849/0050/2026-27, egp_id: '39406', method: OPEN, entity_type: UNIVERSITY_COLLEGE,
+    checked: false}
+  T17: {reference: TNT/14/0097/2026-27, egp_id: '39571', method: OPEN, entity_type: MINISTRY_STATE_DEPARTMENT,
+    checked: false}
+  T18: {reference: OAG/7/0059/2026-27, egp_id: '39584', method: OPEN, entity_type: CONSTITUTIONAL_INDEPENDENT_OFFICE,
+    checked: false}
+  T19: {reference: KMA/969/0015/2026-27, egp_id: '40087', method: DIRECT, entity_type: REGULATOR, checked: false}
+  T20: {reference: NCA/965/0255/2026-27, egp_id: '40134', method: OPEN, entity_type: STATE_CORPORATION,
+    checked: false}
+  T21: {reference: 5011/1334/0028/2026-27, egp_id: '40627', method: OPEN, entity_type: COUNTY, checked: false}
+items:
+- key: ACCEPTANCE_TESTING
+  source: acceptance_testing
+  catalogue: false
+  question: Can we pass the acceptance tests that release payment?
+  stage: OTHER
+  level: FIRM
+  wording: Acceptance testing
+  deal_breaker: false
+  tenders: [T12, T15]
+  citations:
+  - {tender: T15, file: 39296-PROVISION_OF_PROFESSIONAL_DATA_RECOVERY_SOFTWARE.pdf.txt, page: 46}
+- key: ADVANCE_PAYMENT_GUARANTEE
+  source: advance_payment_guarantee
+  catalogue: false
+  question: If we take an advance, can our bank guarantee the full amount?
+  stage: OTHER
+  stage_by_method: {DIRECT: FINANCIAL, RFP: POST_QUALIFICATION}
+  level: FIRM
+  wording: Advance payment security equal to the advance
+  threshold: Optional; advance normally 10% to 20%
+  deal_breaker: false
+  tenders: [T02, T04, T06, T07, T09, T10, T11, T16, T19]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 252}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 85}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 73}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 271}
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 266}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 189}
+- key: AGPO_CERT
+  source: agpo_certificate
+  catalogue: true
+  question: Do we hold a valid AGPO certificate in the group this tender is reserved for?
+  stage: MANDATORY
+  level: FIRM
+  wording: Valid AGPO certificate issued by the National Treasury
+  threshold: 'Only for reserved tenders: Youth (T12, T15) and Women (T16)'
+  deal_breaker: true
+  tenders: [T12, T15, T16]
+  citations:
+  - {tender: T15, file: 39296-PROVISION_OF_PROFESSIONAL_DATA_RECOVERY_SOFTWARE.pdf.txt, page: 21}
+- key: AI_ASSISTANCE_IN_PRODUCT
+  source: ai_assistance_in_product
+  catalogue: false
+  question: Does the product have AI assistance that we can show live?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Does the product have AI assistance that we can show live?
+  deal_breaker: false
+  tenders: [T19]
+  citations:
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 93}
+- key: ALL_PAGES_INITIALLED
+  source: all_pages_initialled
+  catalogue: false
+  question: Are all pages initialled and submission letters signed by the authorised representative?
+  stage: MANDATORY
+  level: FIRM
+  wording: Are all pages initialled and submission letters signed by the authorised representative?
+  deal_breaker: false
+  tenders: [T04]
+  citations:
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 12}
+- key: ARCHITECTURE_DESIGN
+  source: architecture_design
+  catalogue: false
+  question: Have we drawn the architecture asked for (sites, high availability, DR)?
+  stage: TECHNICAL
+  level: FIRM
+  wording: High- and low-level design
+  threshold: 5 to 15 marks
+  deal_breaker: false
+  tenders: [T03, T09, T10, T11]
+  citations:
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 185}
+  - {tender: T09, file: Bidding_Form_Non-Financial_For..._38536_TECHNICAL_EV....xlsx.txt, sheet: Form}
+  - {tender: T10, file: Evaluation_and_Qualification_Mark_Score.xlsx.txt, sheet: TECHNICAL EVALUATION
+      FORM}
+- key: ARCHITECTURE_REVIEWS_NO_EXTRA_CHARGE
+  source: architecture_reviews_no_extra_charge
+  catalogue: false
+  question: Do we accept architecture reviews, reports and roadmaps at no additional charge?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Do we accept architecture reviews, reports and roadmaps at no additional charge?
+  deal_breaker: false
+  tenders: [T13]
+  citations:
+  - {tender: T13, file: Mandatory_Evaluation_Requirements_CLAUSE_MINIMUM_TECHNICAL_SPECIFICATIONS_FOR_ICMS_.pdf.txt,
+    page: 5}
+- key: ASSETS_IN_CLIENT_NAME
+  source: assets_in_client_name
+  catalogue: false
+  question: Will licences, domains and cloud accounts be registered to the client?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Licences and accounts in the client's name
+  deal_breaker: true
+  tenders: [T02, T20]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 154}
+- key: ATTEND_BID_OPENING
+  source: attend_bid_opening
+  catalogue: false
+  question: Do we know the opening time and place, and will we attend?
+  stage: OTHER
+  level: FIRM
+  wording: Tender opening
+  threshold: At or minutes after the deadline
+  deal_breaker: false
+  tenders: [T03, T04, T05, T08, T09, T10, T13, T14, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T03, file: 1794907510277-tender-notiice.pdf.txt, page: 1}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 15}
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 2}
+  - {tender: T08, file: Document_by_PE_INVITATION_TO_TENDER_-_Framework_Bulk_SMS.pdf.txt, page: 1}
+  - {tender: T09, file: Document_by_PE_INVITATION_TO_TENDER_-_SECRET_MGT.pdf.txt, page: 1}
+  - {tender: T10, file: Document_by_PE_INVITATION_TO_TENDER_-_NDR.pdf.txt, page: 1}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 56}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 56}
+  - {tender: T19, file: Document_by_PE_Invitation_To_Tender_-_Provision_of_Internal_Audit_Management_System_.pdf.txt,
+    page: 1}
+- key: AUDITED_ACCOUNTS_YEARS
+  source: audited_accounts
+  catalogue: true
+  question: Do we have audited accounts for the last three years?
+  stage: POST_QUALIFICATION
+  stage_by_method: {DIRECT: TECHNICAL, RFP: MANDATORY, FRAMEWORK: TECHNICAL}
+  level: FIRM
+  wording: Audited financial statements for the last three years
+  threshold: Last 3 years (2023 to 2025); 2 years in T08 and T14; certified by an ICPAK-registered auditor
+    (T16)
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04, T07, T08, T09, T11, T13, T14, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 58}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 74}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 42}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 24}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 108}
+  - {tender: T08, file: Bidding_Form_Non-Financial_For..._37619_TECHNICAL_EV....xlsx.txt, sheet: Form}
+  - {tender: T09, file: Bidding_Form_Non-Financial_For..._38536_FORM_FIN_1....xlsx.txt, sheet: Form}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 13}
+  - {tender: T14, file: Bidding_Form_Non-Financial_For..._39249_MANDATORY_TE....xlsx.txt, sheet: Form}
+  - {tender: T19, file: Bidding_Form_Non-Financial_For..._40087_FORM_FIN_1....xlsx.txt, sheet: Form}
+- key: BACKUP_DR_PLAN
+  source: backup_dr_plan
+  catalogue: false
+  question: Have we prepared a backup and disaster recovery plan for the NAV/SQL environment and backup
+    site?
+  stage: OTHER
+  level: FIRM
+  tenders: [T12]
+  citations: []
+- key: BANK_REFERENCE
+  source: bank_account_letter
+  catalogue: true
+  question: Do we have a bank letter confirming our account, dated within 12 months?
+  stage: MANDATORY
+  level: FIRM
+  wording: Letter from the bank confirming that the firm operates an account
+  threshold: Dated within 12 months of closing (KRA tenders)
+  deal_breaker: true
+  tenders: [T09, T10, T11]
+  citations:
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 90}
+  - {tender: T10, file: ONFIGURATION_INTEGRATION_TESTING_COMMISIONING_IMPLEMENTATION_AND_SUPPORT_OF_A_NETWORK_DETECTION_AND_RESPONSE_NDR_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 89}
+  - {tender: T11, file: 38719-TENDER_FOR_SUPPLY_DELIVERY_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_DATABASE_ACTIVITY_MONITORING_DAM_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 90}
+- key: BANK_REFERENCE_AUTHORIZATION
+  source: bank_reference_authorization
+  catalogue: false
+  question: Have we signed an authority for ICTA to seek references from our bankers?
+  stage: OTHER
+  level: FIRM
+  tenders: [T03]
+  citations: []
+- key: BENEFICIAL_OWNERSHIP_REGISTER
+  source: beneficial_ownership_disclosure
+  catalogue: true
+  question: Can we return the beneficial ownership form on time after award?
+  stage: POST_QUALIFICATION
+  level: FIRM
+  wording: Beneficial Ownership Disclosure Form
+  threshold: 'PPADA: owners of 10% or more, returned with the acceptance within 21 days; World Bank: 25%
+    or more, within 8 business days'
+  deal_breaker: true
+  tenders: [T01, T02, T03, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 58}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 44}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 39}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 48}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 38}
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 48}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 38}
+  - {tender: T14, file: Contract_Other_Forms_LETTER_OF_AWARD.docx.txt, page: 1}
+  - {tender: T15, file: Contract_Other_Forms_BENEFICIAL_OWNERSH....docx.txt, page: 4}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 48}
+- key: BID_VALIDITY
+  source: bid_validity
+  catalogue: false
+  question: Does our bid state the validity period asked for?
+  stage: MANDATORY
+  level: FIRM
+  wording: Tender validity period
+  threshold: 120 to 150 days; 336 days for every KRA tender
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
+    T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 50}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 51}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 37}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 22}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 25}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 71}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 55}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 53}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 53}
+  - {tender: T15, file: 39296-PROVISION_OF_PROFESSIONAL_DATA_RECOVERY_SOFTWARE.pdf.txt, page: 10}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 71}
+- key: BOTH_COMPONENTS_BID
+  source: both_components_bid
+  catalogue: false
+  question: Can we offer both components (mail and collaboration) as one bid?
+  stage: OTHER
+  level: FIRM
+  tenders: [T07]
+  citations: []
+- key: CA_LICENCE
+  source: ca_licence
+  catalogue: true
+  question: Do we hold the Communications Authority licence asked for?
+  stage: MANDATORY
+  level: FIRM
+  wording: Valid Communications Authority of Kenya licence
+  threshold: Telecommunications contractor licence (T08); category not stated (T06)
+  deal_breaker: true
+  tenders: [T06, T08]
+  citations:
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 77}
+- key: CERT_INDEPENDENT_TENDER_DETERMINATION
+  source: cert_independent_tender_determination
+  catalogue: true
+  question: Is the Certificate of Independent Tender Determination signed?
+  stage: MANDATORY
+  level: FIRM
+  wording: Certificate of Independent Tender (Proposal) Determination
+  threshold: Often named in the list with no template in the pack
+  deal_breaker: true
+  tenders: [T04, T06, T07, T08, T10, T13, T14, T15, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 6}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 28}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 108}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 5}
+  - {tender: T10, file: ONFIGURATION_INTEGRATION_TESTING_COMMISIONING_IMPLEMENTATION_AND_SUPPORT_OF_A_NETWORK_DETECTION_AND_RESPONSE_NDR_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 6}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 5}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 5}
+  - {tender: T15, file: Bidding_Form_Non-Financial_For..._39296_FORM_OF_TEND....xlsx.txt, sheet: Form}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 6}
+- key: CERT_OF_INCORPORATION
+  source: certificate_of_incorporation
+  catalogue: true
+  question: Do we hold a certificate of incorporation or business registration?
+  stage: MANDATORY
+  level: FIRM
+  wording: Copy of certificate of incorporation / registration
+  threshold: Copy; certified copy for some entities (T01, T17); each JV member
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18,
+    T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 57}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 53}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 42}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 24}
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 7}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 28}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 107}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 77}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 63}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 72}
+  - {tender: T15, file: 39296-PROVISION_OF_PROFESSIONAL_DATA_RECOVERY_SOFTWARE.pdf.txt, page: 21}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 89}
+- key: CHANGE_ISSUE_MANAGEMENT_PLAN
+  source: change_issue_management_plan
+  catalogue: false
+  question: Have we written a detailed change and issue management plan?
+  stage: OTHER
+  level: FIRM
+  tenders: [T12]
+  citations: []
+- key: CHANGE_OF_NAME_CERTIFICATE
+  source: change_of_name_certificate
+  catalogue: false
+  question: If our company changed its name, do we have the certificate of change of name?
+  stage: MANDATORY
+  level: FIRM
+  wording: If our company changed its name, do we have the certificate of change of name?
+  deal_breaker: true
+  tenders: [T13]
+  citations:
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 63}
+- key: CLARIFICATION_RESPONSE_READY
+  source: clarification_response_ready
+  catalogue: false
+  question: Can we answer an evaluation question by the date set?
+  stage: OTHER
+  level: FIRM
+  wording: Clarification during evaluation
+  threshold: The reply may not change price or substance
+  deal_breaker: false
+  tenders: [T02, T04, T07, T08, T09, T11, T13, T14, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 32}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 16}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 42}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 34}
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 33}
+  - {tender: T11, file: 38719-TENDER_FOR_SUPPLY_DELIVERY_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_DATABASE_ACTIVITY_MONITORING_DAM_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 32}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 34}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 29}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 33}
+- key: CLARIFICATION_SENT_BY_DEADLINE
+  source: clarification_sent_by_deadline
+  catalogue: false
+  question: Did we send our questions before the clarification deadline?
+  stage: OTHER
+  level: FIRM
+  wording: Clarification requests in writing
+  threshold: Date in the notice; 3 to 7 days before closing on e-GP, about two weeks under World Bank
+    rules
+  deal_breaker: false
+  tenders: [T01, T02, T04, T05, T07, T08, T09, T10, T11, T12, T13, T14, T15, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 48}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 48}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 22}
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 7}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 59}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 50}
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 59}
+  - {tender: T10, file: Document_by_PE_INVITATION_TO_TENDER_-_NDR.pdf.txt, page: 1}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 48}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 48}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 14}
+- key: CLIENT_REFERENCES
+  source: client_references
+  catalogue: true
+  question: Can we get the number of signed client reference letters asked for?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Recommendation letters from clients, with contact details
+  threshold: 3 letters for similar work in the last 5 years; sometimes addressed to the entity (T08)
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04, T06, T07, T08, T09, T11, T12, T13, T17, T18, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 72}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 78}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 156}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 25}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 28}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 91}
+  - {tender: T08, file: Bidding_Form_Non-Financial_For..._37619_TECHNICAL_EV....xlsx.txt, sheet: Form}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 13}
+- key: CODE_OF_ETHICS_DECLARATION
+  source: code_of_ethics_declaration
+  catalogue: true
+  question: Is the Code of Ethics declaration signed and witnessed?
+  stage: MANDATORY
+  level: FIRM
+  wording: Declaration and commitment to the Code of Ethics
+  threshold: Needs a witness
+  deal_breaker: true
+  tenders: [T04, T06, T08, T14, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 44}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 28}
+  - {tender: T08, file: Bidding_Form_Non-Financial_For..._37619_FORM_OF_TEND....xlsx.txt, sheet: Form}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 78}
+  - {tender: T17, file: 39571-PROVISION_OF_ANNUAL_IFMIS_ORACLE_APPLICATION_AND_DATABASE_SUPPORT_LICENSES_FOR_A_PERIOD_OF_THREE_3NO._YEARS_.pdf.txt,
+    page: 64}
+  - {tender: T18, file: 39584-PROVISION_OF_BACKUP_SYSTEM_SUPPORT_AND_MAINTENANCE.pdf.txt, page: 136}
+  - {tender: T19, file: Bidding_Form_Non-Financial_For..._40087_FORM_OF_TEND....xlsx.txt, sheet: Form}
+- key: COMMITMENT_LETTER_SPECIFICATIONS
+  source: commitment_letter_specifications
+  catalogue: false
+  question: Have we signed a commitment letter to adhere to the specification?
+  stage: MANDATORY
+  level: FIRM
+  wording: Have we signed a commitment letter to adhere to the specification?
+  deal_breaker: true
+  tenders: [T14]
+  citations:
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 73}
+- key: COMPANY_PROFILE
+  source: company_profile_current
+  catalogue: true
+  question: Do we have a current company profile?
+  stage: MANDATORY
+  level: FIRM
+  wording: Company profile
+  deal_breaker: true
+  tenders: [T05]
+  citations:
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 7}
+- key: COMPLETION_CERTIFICATES
+  source: completion_certificates
+  catalogue: true
+  question: Do we hold a completion certificate for every project we claim?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Completion (operational acceptance) certificates
+  threshold: One per claimed project, showing dates and value
+  deal_breaker: false
+  tenders: [T01, T03, T04, T08, T17, T19]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 67}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 25}
+  - {tender: T08, file: Bidding_Form_Non-Financial_For..._37619_TECHNICAL_EV....xlsx.txt, sheet: Form}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 92}
+- key: CONFIDENTIAL_BUSINESS_QUESTIONNAIRE
+  source: confidential_business_questionnaire
+  catalogue: true
+  question: Is the Confidential Business Questionnaire complete, signed and stamped?
+  stage: MANDATORY
+  level: FIRM
+  wording: Duly filled, signed and stamped Confidential Business Questionnaire
+  threshold: PPADA tenders; on e-GP it is form CON-1 or CBQ
+  deal_breaker: true
+  tenders: [T01, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 58}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 29}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 107}
+  - {tender: T08, file: Bidding_Form_Non-Financial_For..._37619_TENDERER_S_E....xlsx.txt, sheet: Form}
+  - {tender: T09, file: Bidding_Form_Non-Financial_For..._38536_FORM_CON-1_T....xlsx.txt, sheet: Form}
+  - {tender: T13, file: Bidding_Form_Non-Financial_For..._38825_TENDERER_S_E....xlsx.txt, sheet: Form}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 79}
+  - {tender: T15, file: Bidding_Form_Non-Financial_For..._39296_TENDERER_S_I....xlsx.txt, sheet: Form}
+  - {tender: T19, file: Bidding_Form_Non-Financial_For..._40087_FORM_CON-1_T....xlsx.txt, sheet: Form}
+- key: CONFLICT_OF_INTEREST_DECLARATION
+  source: conflict_of_interest_declaration
+  catalogue: true
+  question: Have we checked all conflict-of-interest questions and declared the truth?
+  stage: MANDATORY
+  level: FIRM
+  wording: Disclosure of interest in the procuring entity
+  threshold: 8 rows inside the questionnaire; never pre-answer
+  deal_breaker: true
+  tenders: [T04, T07, T08, T09, T10, T12, T14, T15, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 14}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 108}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 74}
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 100}
+  - {tender: T10, file: ONFIGURATION_INTEGRATION_TESTING_COMMISIONING_IMPLEMENTATION_AND_SUPPORT_OF_A_NETWORK_DETECTION_AND_RESPONSE_NDR_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 7}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 6}
+  - {tender: T15, file: Bidding_Form_Non-Financial_For..._39296_TENDERER_S_I....xlsx.txt, sheet: Form}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 7}
+- key: CONTRACT_SIGNED_IN_TIME
+  source: contract_signed_in_time
+  catalogue: false
+  question: Can we sign and return the contract in time?
+  stage: OTHER
+  stage_by_method: {RFP: POST_QUALIFICATION}
+  level: FIRM
+  wording: Signed contract agreement
+  threshold: 14 days (PPADA), 21 days (T04), 28 days (World Bank)
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04, T06, T07, T08, T09, T10, T11, T13, T14, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 45}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 44}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 34}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 19}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 23}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 49}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 38}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 38}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 38}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 49}
+- key: COPIES_PREPARED
+  source: copies_prepared
+  catalogue: false
+  question: Do we have the original, copies and flash drive asked for?
+  stage: MANDATORY
+  level: FIRM
+  wording: Original, copies and soft copy
+  threshold: 'Physical bids only: 1 original plus 1 or 2 copies and a USB drive'
+  deal_breaker: true
+  tenders: [T01, T02, T03, T06]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 59}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 52}
+- key: COUNTRY_OF_ORIGIN_EVIDENCE
+  source: country_of_origin_evidence
+  catalogue: false
+  question: Have we attached evidence of the product's country of origin?
+  stage: MANDATORY
+  level: FIRM
+  wording: Have we attached evidence of the product's country of origin?
+  deal_breaker: false
+  tenders: [T15]
+  citations:
+  - {tender: T15, file: 39296-PROVISION_OF_PROFESSIONAL_DATA_RECOVERY_SOFTWARE.pdf.txt, page: 6}
+- key: CR12
+  source: cr12_recent
+  catalogue: true
+  question: Do we hold a CR12 that is recent enough for this tender?
+  stage: MANDATORY
+  level: FIRM
+  wording: Copy of CR12 (CR13 or ID cards for partnerships and sole proprietors)
+  threshold: Issued within 6 months of closing or opening is the commonest rule; 12 months or no limit
+    also seen, so request a fresh one per bid
+  deal_breaker: true
+  tenders: [T01, T04, T06, T07, T08, T09, T10, T11, T13, T14, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 57}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 24}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 28}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 107}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 77}
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 90}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 63}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 72}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 89}
+- key: CREDIT_TERMS_LETTER
+  source: credit_terms_letter
+  catalogue: false
+  question: Commitment letter on credit terms (30 days or more) signed
+  stage: TECHNICAL
+  level: FIRM
+  wording: Commitment letter on credit terms (30 days or more) signed
+  deal_breaker: false
+  tenders: [T08]
+  citations:
+  - {tender: T08, file: Bidding_Form_Non-Financial_For..._37619_TECHNICAL_EV....xlsx.txt, sheet: Form}
+- key: DATA_RESIDENCY
+  source: data_residency
+  catalogue: false
+  question: Can all data, backups and DR copies stay where the tender says (normally Kenya)?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Data residency
+  threshold: Kenya; approved jurisdiction in T06
+  deal_breaker: true
+  tenders: [T01, T05, T06]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 230}
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 6}
+- key: DEBRIEF_COMPLAINT_WINDOW_TRACKED
+  source: debrief_complaint_window_tracked
+  catalogue: false
+  question: Are the debriefing and complaint deadlines in our calendar?
+  stage: OTHER
+  level: FIRM
+  wording: Standstill, debriefing and review window
+  threshold: 14 days to the PPARB; 3 and 10 business days under World Bank rules
+  deal_breaker: false
+  tenders: [T01, T02, T04, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 54}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 43}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 17}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 47}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 37}
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 47}
+  - {tender: T10, file: ONFIGURATION_INTEGRATION_TESTING_COMMISIONING_IMPLEMENTATION_AND_SUPPORT_OF_A_NETWORK_DETECTION_AND_RESPONSE_NDR_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 47}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 37}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 37}
+  - {tender: T15, file: Contract_Other_Forms_NOTIFICATION_OF_IN....docx.txt, page: 1}
+  - {tender: T19, file: Contract_Other_Forms_NOTIFICATION_OF_IN....docx.txt, page: 1}
+- key: DELIVERY_PERIOD_FEASIBLE
+  source: delivery_period_feasible
+  catalogue: false
+  question: Can we start and finish inside the delivery period?
+  stage: OTHER
+  stage_by_method: {DIRECT: TECHNICAL, RFQ: TECHNICAL}
+  level: FIRM
+  wording: Delivery or implementation period
+  threshold: 2 weeks to 2 months for products and support; 6 to 18 months for custom systems
+  deal_breaker: true
+  tenders: [T02, T03, T04, T08, T10, T11, T12, T13, T14, T15, T16, T18, T19, T20]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 251}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 164}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 68}
+  - {tender: T08, file: Schedule_of_Requirement_Document_by_PE_Terms_of_Reference....pdf.txt, page: 9}
+  - {tender: T10, file: Bidding_Form_Financial_38714_PRICE_SCHEDU....xlsx.txt, sheet: Form}
+  - {tender: T11, file: Bidding_Form_Financial_38719_PRICE_SCHEDU....xlsx.txt, sheet: Form}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 16}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 163}
+  - {tender: T15, file: Bidding_Form_Non-Financial_For..._39296_SCHEDULE_OF_....xlsx.txt, sheet: Form}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 249}
+- key: DEMO_READY
+  source: demo_ready
+  catalogue: false
+  question: Can we show the demonstration scenarios live?
+  stage: TECHNICAL
+  stage_by_method: {RFP: OTHER}
+  level: FIRM
+  wording: Demonstration or proof of concept
+  threshold: Scored 20 marks (T01, T19) or 3 marks (T21); pass/fail in T06
+  deal_breaker: true
+  tenders: [T01, T03, T06, T07, T19, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 71}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 49}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 40}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 93}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 92}
+- key: DEV_TOOLCHAIN_LICENCES
+  source: dev_toolchain_licences
+  catalogue: false
+  question: Do we own or hold enterprise licences for CI/CD, SAST/DAST, API load-testing tools and staging
+    infrastructure?
+  stage: OTHER
+  level: FIRM
+  tenders: [T03]
+  citations: []
+- key: DOCUMENTS_TRANSLATED_ENGLISH
+  source: documents_translated_english
+  catalogue: false
+  question: Are all mandatory documents in English or officially translated?
+  stage: MANDATORY
+  level: FIRM
+  wording: Are all mandatory documents in English or officially translated?
+  deal_breaker: true
+  tenders: [T13]
+  citations:
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 74}
+- key: DONOR_RULES_WORLD_BANK
+  source: donor_rules_world_bank
+  catalogue: false
+  question: Are we eligible and ready to bid under the World Bank Procurement Regulations?
+  stage: OTHER
+  level: FIRM
+  wording: Eligibility under the World Bank Procurement Regulations for IPF Borrowers
+  threshold: World Bank-financed tenders only
+  deal_breaker: false
+  tenders: [T01, T02]
+  citations:
+  - {tender: T01, file: 1794337574077-tender-notice.pdf.txt, page: 1}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 2}
+- key: DPA_2019_COMPLIANCE
+  source: dpa_2019_compliance
+  catalogue: false
+  question: Will personal data be handled under the Data Protection Act 2019?
+  stage: TECHNICAL
+  stage_by_method: {DIRECT: OTHER}
+  level: FIRM
+  wording: Data Protection Act 2019 compliance
+  deal_breaker: true
+  tenders: [T04, T06, T07, T08, T10, T18, T19, T20, T21]
+  citations:
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 65}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 36}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 90}
+  - {tender: T08, file: Schedule_of_Requirement_Document_by_PE_Terms_of_Reference....pdf.txt, page: 6}
+  - {tender: T10, file: Schedule_of_Requirement_Document_by_PE_NDR_PROCUREMENT_EN....pdf.txt, page: 6}
+- key: DR_TEST_BEFORE_ACCEPTANCE
+  source: dr_test_before_acceptance
+  catalogue: false
+  question: Can we design BC/DR with RPO/RTO and run a DR test before final acceptance?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Can we design BC/DR with RPO/RTO and run a DR test before final acceptance?
+  deal_breaker: false
+  tenders: [T04]
+  citations:
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 67}
+- key: DUE_DILIGENCE_READY
+  source: due_diligence_ready
+  catalogue: false
+  question: Will our claims stand a due-diligence check of originals, clients and office?
+  stage: POST_QUALIFICATION
+  level: FIRM
+  wording: Post-qualification / due diligence
+  threshold: Before award
+  deal_breaker: true
+  tenders: [T01, T02, T03, T06, T07, T08, T09, T10, T11, T12, T13, T14, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 53}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 34}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 49}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 40}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 45}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 36}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 36}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 36}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 93}
+- key: EGP_INTEGRATION_CAPABILITY
+  source: egp_integration_capability
+  catalogue: false
+  question: Can our solution integrate with the national e-GP (egpkenya.go.ke) and enforce PPADA methods,
+    AGPO 30% and PPRA reporting?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Can our solution integrate with the national e-GP (egpkenya.go.ke) and enforce PPADA methods,
+    AGPO 30% and PPRA reporting?
+  deal_breaker: false
+  tenders: [T05]
+  citations:
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 5}
+- key: EGP_SUPPLIER_REG
+  source: egp_account_ready
+  catalogue: true
+  question: Do we have an active e-GP Kenya supplier account with an authorised user?
+  stage: OTHER
+  level: FIRM
+  wording: Registered supplier on egpkenya.go.ke
+  threshold: Every e-GP tender
+  deal_breaker: true
+  tenders: [T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 54}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 43}
+  - {tender: T09, file: Document_by_PE_INVITATION_TO_TENDER_-_SECRET_MGT.pdf.txt, page: 1}
+  - {tender: T10, file: Document_by_PE_INVITATION_TO_TENDER_-_NDR.pdf.txt, page: 1}
+  - {tender: T13, file: Document_by_PE_INVITATION_TO_TENDER_-_ICMS.pdf.txt, page: 1}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 43}
+  - {tender: T15, file: 39296-PROVISION_OF_PROFESSIONAL_DATA_RECOVERY_SOFTWARE.pdf.txt, page: 10}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 54}
+- key: ENVELOPES_SEALED_MARKED
+  source: envelopes_sealed_marked
+  catalogue: false
+  question: Are the envelopes separate, sealed and marked as asked?
+  stage: MANDATORY
+  level: FIRM
+  wording: Sealed and marked envelopes
+  threshold: Physical bids only
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 18}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 28}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 12}
+- key: EOI_ALL_CRITERIA_YES
+  source: eoi_all_criteria_yes
+  catalogue: false
+  question: Does our EOI answer Yes, with evidence, to all Section 5 items 1-8?
+  stage: MANDATORY
+  level: FIRM
+  wording: Does our EOI answer Yes, with evidence, to all Section 5 items 1-8?
+  deal_breaker: true
+  tenders: [T05]
+  citations:
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 7}
+- key: ERP_VERSION_IN_PRODUCTION_COMPARABLE
+  source: erp_version_in_production_comparable
+  catalogue: false
+  question: Is the proposed product version in production at institutions comparable to a central bank?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Is the proposed product version in production at institutions comparable to a central bank?
+  deal_breaker: true
+  tenders: [T05]
+  citations:
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 6}
+- key: ES_CODE_OF_CONDUCT
+  source: es_code_of_conduct
+  catalogue: true
+  question: Have we prepared the environmental and social code of conduct and plans?
+  stage: MANDATORY
+  level: FIRM
+  wording: ES Code of Conduct and management strategies (MSIP)
+  threshold: World Bank only
+  deal_breaker: true
+  tenders: [T01, T02, T03]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 48}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 49}
+- key: ETIMS_REGISTERED
+  source: etims_registered
+  catalogue: true
+  question: Are we registered on KRA eTIMS?
+  stage: MANDATORY
+  level: FIRM
+  wording: Active KRA PIN and eTIMS registration
+  threshold: World Bank-financed ICTA tenders only so far
+  deal_breaker: true
+  tenders: [T02, T03]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 53}
+- key: FINANCIAL_BREAKDOWNS_PREPARED
+  source: financial_breakdowns_prepared
+  catalogue: false
+  question: Have we prepared the remuneration, reimbursables and tax statements for the Financial Part?
+  stage: FINANCIAL
+  level: FIRM
+  wording: Have we prepared the remuneration, reimbursables and tax statements for the Financial Part?
+  deal_breaker: false
+  tenders: [T02]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 49}
+- key: FOREIGN_LOCAL_CONTENT_40PCT
+  source: foreign_local_content_40pct
+  catalogue: false
+  question: If we are a foreign tenderer, do we source at least 40% of inputs in Kenya?
+  stage: MANDATORY
+  level: FIRM
+  wording: 'Foreign tenderers: 40% local content'
+  threshold: Not applicable to firms more than 51% Kenyan-owned
+  deal_breaker: true
+  tenders: [T07, T08, T09, T10, T11, T13, T14, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 45}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 9}
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 9}
+  - {tender: T10, file: ONFIGURATION_INTEGRATION_TESTING_COMMISIONING_IMPLEMENTATION_AND_SUPPORT_OF_A_NETWORK_DETECTION_AND_RESPONSE_NDR_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 9}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 9}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 9}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 9}
+- key: FORM_OF_TENDER_SIGNED
+  source: form_of_tender_signed
+  catalogue: true
+  question: Is the Form of Tender (Letter of Bid or Proposal) complete, signed and stamped?
+  stage: MANDATORY
+  level: FIRM
+  wording: Duly filled, signed and stamped Form of Tender
+  threshold: By the holder of the power of attorney
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
+    T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 59}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 80}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 158}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 29}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 28}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 107}
+  - {tender: T08, file: Bidding_Form_Non-Financial_For..._37619_FORM_OF_TEND....xlsx.txt, sheet: Form}
+  - {tender: T13, file: Bidding_Form_Non-Financial_For..._38825_FORM_OF_TEND....xlsx.txt, sheet: Form}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 79}
+  - {tender: T15, file: Bidding_Form_Non-Financial_For..._39296_FORM_OF_TEND....xlsx.txt, sheet: Form}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 89}
+- key: FRAMEWORK_ANNUAL_REVIEW_ACCEPTED
+  source: framework_annual_review_accepted
+  catalogue: false
+  question: We accept a 2-year framework reviewed annually for performance and value for money, with consumption-based
+    revenue (about 50,000 SMS/month)
+  stage: OTHER
+  level: FIRM
+  wording: We accept a 2-year framework reviewed annually for performance and value for money, with consumption-based
+    revenue (about 50,000 SMS/month)
+  deal_breaker: false
+  tenders: [T08]
+  citations:
+  - {tender: T08, file: Schedule_of_Requirement_Document_by_PE_Terms_of_Reference....pdf.txt, page: 9}
+- key: HARDWARE_SUPPLY
+  source: hardware_supply
+  catalogue: false
+  question: Do we have a supplier for the hardware in scope?
+  stage: OTHER
+  level: FIRM
+  tenders: [T11, T21]
+  citations: []
+- key: HEALTH_SAFETY_MANUAL
+  source: health_safety_manual
+  catalogue: false
+  question: Do we have a health and safety manual?
+  stage: POST_QUALIFICATION
+  level: FIRM
+  wording: Do we have a health and safety manual?
+  deal_breaker: false
+  tenders: [T02]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 251}
+- key: HOSTING_CAPACITY_STATEMENT
+  source: hosting_capacity_statement
+  catalogue: false
+  question: Have we stated the compute, storage, backup and network capacity Government must provision
+    at Konza?
+  stage: OTHER
+  level: FIRM
+  tenders: [T03]
+  citations: []
+- key: ICTA_ACCREDITATION
+  source: icta_accreditation
+  catalogue: true
+  question: Do we hold ICT Authority accreditation in the category and grade asked for?
+  stage: MANDATORY
+  level: FIRM
+  wording: ICT Authority accreditation (category and grade as stated)
+  threshold: Information Security grade ICTA 1 for full marks (T09, T10, T11, T17); ICTA 4 (T07); ICTA
+    1 in Systems and Applications and in Cloud (T17); unspecified (T06)
+  deal_breaker: true
+  tenders: [T06, T07, T09, T10, T11, T17]
+  citations:
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 25}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 107}
+  - {tender: T09, file: Bidding_Form_Non-Financial_For..._38536_TECHNICAL_EV....xlsx.txt, sheet: Form}
+- key: INCIDENT_REPORTING_24H
+  source: incident_reporting_24h
+  catalogue: false
+  question: Can we report security incidents within 24 hours?
+  stage: OTHER
+  level: FIRM
+  wording: Security incident reporting
+  threshold: 24 hours
+  deal_breaker: false
+  tenders: [T01, T02]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 351}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 256}
+- key: INDEPENDENT_VAPT
+  source: independent_vapt
+  catalogue: false
+  question: Have we planned and priced an independent VAPT before go-live?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Independent vulnerability assessment and penetration test
+  threshold: All critical and high findings fixed first
+  deal_breaker: false
+  tenders: [T01, T02, T03, T04, T08]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 212}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 149}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 65}
+  - {tender: T08, file: Schedule_of_Requirement_Document_by_PE_Terms_of_Reference....pdf.txt, page: 6}
+- key: INSTALLATION_REPORT_SUBMITTED
+  source: installation_report_submitted
+  catalogue: false
+  question: Will we hand over an installation report with installation and expiry dates?
+  stage: OTHER
+  level: FIRM
+  tenders: [T20]
+  citations: []
+- key: INSURANCE_THIRD_PARTY
+  source: insurance_third_party
+  catalogue: true
+  question: Can we buy third-party and cargo or installation cover?
+  stage: OTHER
+  stage_by_method: {RFP: POST_QUALIFICATION}
+  level: FIRM
+  wording: Third-party liability and installation all-risks insurance
+  threshold: 110% of goods value for cargo and installation; third-party amount often blank
+  deal_breaker: false
+  tenders: [T01, T06, T07, T09, T10, T11, T16, T19, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 353}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 89}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 318}
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 315}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 306}
+- key: INVITED_BY_ENTITY
+  source: invited_by_entity
+  catalogue: false
+  question: Has the entity invited us to this RFQ or direct procurement?
+  stage: OTHER
+  level: FIRM
+  wording: Invitation from the procuring entity
+  threshold: RFQ and direct procurement only
+  deal_breaker: true
+  tenders: [T13, T14, T15, T19]
+  citations:
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 1}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 1}
+  - {tender: T15, file: Document_Upload_By_PPRA_PREFACE_FOR_STD._N....docx.txt, page: 1}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 1}
+- key: IP_HOLDER_OR_SOURCE_CODE_ACCESS
+  source: ip_holder_or_source_code_access
+  catalogue: false
+  question: Do we hold the IPR or the source code of the system to be maintained (iCMS)?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Do we hold the IPR or the source code of the system to be maintained (iCMS)?
+  deal_breaker: true
+  tenders: [T13]
+  citations:
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 2}
+- key: ISO_27001
+  source: iso_27001_certified
+  catalogue: true
+  question: Do we hold a valid ISO/IEC 27001 certificate?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Valid ISO/IEC 27001 certificate or equivalent
+  threshold: Pass/fail where asked
+  deal_breaker: true
+  tenders: [T03, T13, T17]
+  citations:
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 13}
+- key: ISO_9001
+  source: iso_9001_certified
+  catalogue: true
+  question: Do we hold a valid ISO 9001 certificate?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Valid ISO 9001 certificate
+  threshold: ISO 9001:2015 or equivalent
+  deal_breaker: true
+  tenders: [T13, T17]
+  citations:
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 13}
+- key: ITEMS_TO_BID_SELECTED
+  source: items_to_bid_selected
+  catalogue: false
+  question: Have we decided which of the 4 items to price, knowing award is item-wise to the lowest evaluated
+    bidder?
+  stage: OTHER
+  level: FIRM
+  tenders: [T16]
+  citations: []
+- key: JV_COMPETITION_AUTHORITY_EXEMPTION
+  source: jv_competition_authority_exemption
+  catalogue: false
+  question: If we bid as a JV, can we obtain the Competition Authority exemption before signing?
+  stage: POST_QUALIFICATION
+  level: FIRM
+  wording: If we bid as a JV, can we obtain the Competition Authority exemption before signing?
+  deal_breaker: true
+  tenders: [T14]
+  citations:
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 9}
+- key: JV_LETTER_OF_INTENT_SIGNED
+  source: jv_letter_of_intent_signed
+  catalogue: false
+  question: If we bid as a JV, is the agreement or letter of intent signed by all members?
+  stage: MANDATORY
+  level: FIRM
+  wording: JV agreement or letter of intent
+  threshold: Only for JVs
+  deal_breaker: false
+  tenders: [T05, T13, T14, T18, T19, T20, T21]
+  citations:
+  - {tender: T05, file: 1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt, page: 1}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 15}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 15}
+  - {tender: T18, file: 39584-PROVISION_OF_BACKUP_SYSTEM_SUPPORT_AND_MAINTENANCE.pdf.txt, page: 15}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 16}
+  - {tender: T20, file: 40134-PROVISION_OF_WEB_HOSTING_SERVICES_AND_SSL.pdf.txt, page: 16}
+  - {tender: T21, file: 40627-DESIGN_SUPPLY_INSTALLATION_TESTING_AND_COMMISSIONING_OF_INTEGRATED_ASSET_MANAGEMENT_SYSTEM.pdf.txt,
+    page: 16}
+- key: JV_PARTNER_NEEDED
+  source: jv_partner_needed
+  catalogue: false
+  question: Have we decided whether we need a JV partner to meet the experience or money thresholds?
+  stage: OTHER
+  level: FIRM
+  wording: Joint venture decision
+  threshold: 'World Bank: lead at least 40%, others at least 25% (T01, T03)'
+  deal_breaker: false
+  tenders: [T01, T02, T03, T04, T05, T08, T10, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 47}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 47}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 35}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 21}
+  - {tender: T05, file: 1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt, page: 1}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 46}
+  - {tender: T10, file: ONFIGURATION_INTEGRATION_TESTING_COMMISIONING_IMPLEMENTATION_AND_SUPPORT_OF_A_NETWORK_DETECTION_AND_RESPONSE_NDR_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 10}
+  - {tender: T21, file: 40627-DESIGN_SUPPLY_INSTALLATION_TESTING_AND_COMMISSIONING_OF_INTEGRATED_ASSET_MANAGEMENT_SYSTEM.pdf.txt,
+    page: 57}
+- key: KENYAN_CITIZEN_OWNED
+  source: kenyan_citizen_owned
+  catalogue: true
+  question: Is our firm owned by Kenyan citizens?
+  stage: OTHER
+  level: FIRM
+  tenders: [T17]
+  citations: []
+- key: KENYAN_STATUTORY_PAYROLL
+  source: kenyan_statutory_payroll
+  catalogue: false
+  question: Does our payroll handle PAYE, SHIF, NSSF, Affordable Housing Levy and KRA/SHA/NSSF returns?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Does our payroll handle PAYE, SHIF, NSSF, Affordable Housing Levy and KRA/SHA/NSSF returns?
+  deal_breaker: false
+  tenders: [T05]
+  citations:
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 5}
+- key: KEY_STAFF_CVS
+  source: key_staff_cvs
+  catalogue: true
+  question: Is there a signed CV with certificates for every named person?
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  wording: Signed CV (PER-2 or TECH-6B) with certified certificates
+  threshold: Signed by the person; the entity may check
+  deal_breaker: false
+  tenders: [T03, T04, T09, T12, T13, T14, T18, T19, T21]
+  citations:
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 49}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 41}
+  - {tender: T09, file: Bidding_Form_Non-Financial_For..._38536_TECHNICAL_EV....xlsx.txt, sheet: Form}
+  - {tender: T12, file: Bidding_Form_Non-Financial_For..._38724_TECHNICAL_TE....xlsx.txt, sheet: Form}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 13}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 72}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 92}
+- key: KEY_STAFF_DATA
+  source: key_staff_data
+  catalogue: false
+  question: Do we have a data architect or migration specialist?
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  wording: Data architect / database and migration specialist
+  threshold: 3 to 6 years
+  deal_breaker: false
+  tenders: [T01, T02, T03, T06]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 69}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 153}
+- key: KEY_STAFF_DEVELOPERS
+  source: key_staff_developers
+  catalogue: false
+  question: Do we have developers certified or experienced in the stack asked for?
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  wording: Software developers (backend, frontend, mobile)
+  threshold: Bachelor's, 5 to 8 years; a platform certificate in T12 and T13
+  deal_breaker: true
+  tenders: [T04, T12, T13]
+  citations:
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 26}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 14}
+- key: KEY_STAFF_DEVOPS
+  source: key_staff_devops
+  catalogue: true
+  question: Do we have a DevOps or infrastructure engineer with a cloud or Kubernetes certificate?
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  wording: DevOps / infrastructure engineer
+  threshold: 3 to 6 years, CKA/CKAD, cloud, RHCE, MCSE or VCP
+  deal_breaker: true
+  tenders: [T01, T13]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 69}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 14}
+- key: KEY_STAFF_DOMAIN_EXPERTS
+  source: key_staff_domain_experts
+  catalogue: false
+  question: Can we field the subject experts asked for (finance, HR, legal, safeguarding, training)?
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  wording: Subject-matter experts outside software
+  threshold: Plan to contract them in
+  deal_breaker: true
+  tenders: [T01, T03, T06, T12]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 69}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 48}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 39}
+  - {tender: T12, file: Bidding_Form_Non-Financial_For..._38724_TECHNICAL_TE....xlsx.txt, sheet: Form}
+- key: KEY_STAFF_INTEGRATION
+  source: key_staff_integration
+  catalogue: false
+  question: Do we have an integration and API specialist?
+  stage: OTHER
+  level: FIRM
+  tenders: [T03, T06]
+  citations: []
+- key: KEY_STAFF_PROJECT_MANAGER
+  source: key_staff_project_manager
+  catalogue: true
+  question: Do we have a project manager with the degree, years and PMP or PRINCE2 certificate asked for?
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  wording: Project manager / team leader with PMP, PRINCE2 or equivalent
+  threshold: Bachelor's, 5 to 10 years, PMP or PRINCE2; Master's for full marks in T01 and T21
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04, T06, T07, T12, T13, T17]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 68}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 57}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 48}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 25}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 39}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 92}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 13}
+- key: KEY_STAFF_QA
+  source: key_staff_qa
+  catalogue: true
+  question: Do we have a QA or test lead (ISTQB)?
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  wording: QA / test lead
+  threshold: Bachelor's, 4 to 6 years, ISTQB
+  deal_breaker: true
+  tenders: [T01, T03, T13]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 69}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 14}
+- key: KEY_STAFF_SECURITY
+  source: key_staff_security
+  catalogue: true
+  question: Do we have a security specialist with CISSP, CISM or CEH?
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  wording: Cybersecurity specialist
+  threshold: Bachelor's, 5 years, CISSP, CISM or CEH
+  deal_breaker: false
+  tenders: [T01, T03]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 69}
+- key: KEY_STAFF_SOLUTION_ARCHITECT
+  source: key_staff_solution_architect
+  catalogue: true
+  question: Do we have a solution architect with the years and certificate asked for?
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  wording: Solution (enterprise) architect
+  threshold: Bachelor's, 5 to 10 years, TOGAF or cloud architect
+  deal_breaker: true
+  tenders: [T01, T03, T04, T06, T13]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 68}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 25}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 14}
+- key: KEY_STAFF_TEAM_AVAILABLE
+  source: key_staff_team_available
+  catalogue: false
+  question: Is the whole proposed team available, with a commitment for the contract period?
+  stage: MANDATORY
+  stage_by_method: {RFP: TECHNICAL, FRAMEWORK: TECHNICAL}
+  level: INDIVIDUAL
+  wording: Key personnel schedule (PER-1 or TECH-6)
+  threshold: 3 to 10 named people
+  deal_breaker: true
+  tenders: [T02, T04, T08, T14, T19, T21]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 49}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 22}
+  - {tender: T08, file: Bidding_Form_Non-Financial_For..._37619_TECHNICAL_EV....xlsx.txt, sheet: Form}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 72}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 92}
+- key: LICENCE_DISCLOSURE_EXIT_STRATEGY
+  source: licence_disclosure_exit_strategy
+  catalogue: false
+  question: Have we prepared the Licence Disclosure Schedule and Exit and Transition Strategy?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Have we prepared the Licence Disclosure Schedule and Exit and Transition Strategy?
+  deal_breaker: true
+  tenders: [T01]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 231}
+- key: LICENCE_GAP_FROM_2026_12_01_ACCEPTED
+  source: licence_gap_from_2026_12_01_accepted
+  catalogue: false
+  question: Oracle and we have priced the support period that starts on 1 December 2026, before the contract
+    can be signed.
+  stage: OTHER
+  level: FIRM
+  tenders: [T17]
+  citations: []
+- key: LICENCE_TERM_MIN_1_YEAR
+  source: licence_term_min_1_year
+  catalogue: false
+  question: Does the quote cover a licence of at least 1 year for organisational use, with no recovery
+    size limit?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Does the quote cover a licence of at least 1 year for organisational use, with no recovery
+    size limit?
+  deal_breaker: true
+  tenders: [T15]
+  citations:
+  - {tender: T15, file: Schedule_of_Requirement_Document_by_PE_Specifications_for....pdf.txt, page: 3}
+- key: LIQUIDATED_DAMAGES_RISK_ACCEPTED
+  source: liquidated_damages_risk_accepted
+  catalogue: false
+  question: Do we accept the delay damages for the period promised?
+  stage: OTHER
+  level: FIRM
+  wording: Liquidated damages
+  threshold: '0.5% per week up to 10%; KRA: 0.5% per calendar day up to 20 days'
+  deal_breaker: false
+  tenders: [T02, T07, T09, T10, T11, T13, T14, T16, T19, T20, T21]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 259}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 227}
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 305}
+  - {tender: T10, file: ONFIGURATION_INTEGRATION_TESTING_COMMISIONING_IMPLEMENTATION_AND_SUPPORT_OF_A_NETWORK_DETECTION_AND_RESPONSE_NDR_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 305}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 181}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 170}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 297}
+- key: LIQUIDITY_RATIO
+  source: liquidity_ratio
+  catalogue: true
+  question: Is our current ratio inside the range asked?
+  stage: OTHER
+  level: FIRM
+  tenders: [T17]
+  citations: []
+- key: LIQUID_ASSETS_OR_CREDIT
+  source: financial_resources_credit
+  catalogue: true
+  question: Can we show liquid assets or a credit line for the amount asked?
+  stage: POST_QUALIFICATION
+  stage_by_method: {DIRECT: TECHNICAL, RFP: FINANCIAL, EOI: MANDATORY}
+  level: FIRM
+  wording: Access to liquid assets, lines of credit or other financial resources
+  threshold: KES 32.5M (T02), 48M (T03), 80M (T01 Lot 1); amount blank in most PPRA templates
+  deal_breaker: false
+  tenders: [T01, T02, T03, T05, T09, T11, T13, T16, T17, T19]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 63}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 75}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 43}
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 7}
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 101}
+  - {tender: T11, file: Bidding_Form_Non-Financial_For..._38719_FORM_FIN_1....xlsx.txt, sheet: Form}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 13}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 97}
+- key: LITIGATION_REGISTER
+  source: litigation_history_clean
+  catalogue: true
+  question: Is our litigation and non-performance history clean and stated correctly in CON-2?
+  stage: POST_QUALIFICATION
+  stage_by_method: {RFP: MANDATORY}
+  level: FIRM
+  wording: Historical contract non-performance, pending litigation and litigation history (CON-2)
+  threshold: Last 5 years or since 1 Jan 2021; e-GP pre-sets some answers to YES, so check each one
+  deal_breaker: false
+  tenders: [T01, T02, T03, T07, T08, T09, T10, T11, T13, T14, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 86}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 72}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 60}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 104}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 74}
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 100}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 70}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 69}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 98}
+- key: LOCAL_OFFICE
+  source: local_presence_kenya
+  catalogue: true
+  question: Do we have an office or partner in Kenya that can give on-site support?
+  stage: TECHNICAL
+  stage_by_method: {RFP: MANDATORY, EOI: MANDATORY}
+  level: FIRM
+  wording: Local presence or local partner in Kenya with certified staff and on-site support
+  threshold: An office the entity can visit
+  deal_breaker: true
+  tenders: [T02, T03, T05, T12, T16, T18]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 64}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 158}
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 7}
+  - {tender: T12, file: Schedule_of_Requirement_Document_by_PE_TOR_for_ERP_2026-2....pdf.txt, page: 10}
+  - {tender: T16, file: 39406-SUPPLY_DELIVERY_INSTALLATION_CONFIGURATION_AND_COMMISSIONING_OF_SPECIALIZED_ENGINEERING_DESIGN_AND_SIMULATION_SOFTWARES.pdf.txt,
+    page: 310}
+- key: M365_SHAREPOINT_INTEGRATION_READY
+  source: m365_sharepoint_integration_ready
+  catalogue: false
+  question: Does the product co-edit workpapers in Microsoft 365 and SharePoint?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Does the product co-edit workpapers in Microsoft 365 and SharePoint?
+  deal_breaker: false
+  tenders: [T19]
+  citations:
+  - {tender: T19, file: Schedule_of_Requirement_Document_by_PE_AUDIT_MANAGEMENT_S....pdf.txt, page: 4}
+- key: METHODOLOGY
+  source: methodology
+  catalogue: false
+  question: Is the methodology written for this tender and does it cover every sub-item?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Technical approach and methodology
+  threshold: Tender-specific; generic text loses marks
+  deal_breaker: false
+  tenders: [T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T16, T17, T18, T19,
+    T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 73}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 48}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 156}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 27}
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 6}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 38}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 89}
+  - {tender: T08, file: Bidding_Form_Non-Financial_For..._37619_TECHNICAL_EV....xlsx.txt, sheet: Form}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 14}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 73}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 20}
+- key: MIGRATION_ACCURACY_99_95
+  source: migration_accuracy_99_95
+  catalogue: false
+  question: Can we prove >= 99.95% verified migration accuracy with signed reconciliation?
+  stage: OTHER
+  level: FIRM
+  tenders: [T03]
+  citations: []
+- key: MINIMUM_WAGE_COMPLIANT_PRICING
+  source: minimum_wage_compliant_pricing
+  catalogue: false
+  question: Do our labour rates respect the gazetted minimum wage?
+  stage: MANDATORY
+  level: FIRM
+  wording: Minimum wage compliance
+  deal_breaker: true
+  tenders: [T13, T14, T18]
+  citations:
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 10}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 10}
+- key: MNO_CONNECTIVITY_MULTI_OPERATOR
+  source: mno_connectivity_multi_operator
+  catalogue: false
+  question: We (or a licensed aggregator partner approved by EBK) have connectivity to several Kenyan
+    MNOs with route switching
+  stage: TECHNICAL
+  level: FIRM
+  wording: We (or a licensed aggregator partner approved by EBK) have connectivity to several Kenyan MNOs
+    with route switching
+  deal_breaker: false
+  tenders: [T08]
+  citations:
+  - {tender: T08, file: Schedule_of_Requirement_Document_by_PE_Terms_of_Reference....pdf.txt, page: 3}
+- key: MOBILE_MONEY_INTEGRATION
+  source: mobile_money_integration
+  catalogue: false
+  question: We can integrate M-PESA, Airtel Money and T-Kash for credit purchase
+  stage: TECHNICAL
+  level: FIRM
+  wording: We can integrate M-PESA, Airtel Money and T-Kash for credit purchase
+  deal_breaker: false
+  tenders: [T08]
+  citations:
+  - {tender: T08, file: Schedule_of_Requirement_Document_by_PE_Terms_of_Reference....pdf.txt, page: 6}
+- key: NDA_SIGNED
+  source: nda_signed
+  catalogue: false
+  question: Will we sign the entity's non-disclosure agreement?
+  stage: OTHER
+  level: FIRM
+  wording: Non-disclosure agreement
+  deal_breaker: false
+  tenders: [T05, T10, T18]
+  citations:
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 7}
+- key: NEGOTIATION_POA
+  source: negotiation_poa
+  catalogue: false
+  question: Will our negotiator hold a written power of attorney to negotiate and sign?
+  stage: POST_QUALIFICATION
+  level: FIRM
+  wording: Will our negotiator hold a written power of attorney to negotiate and sign?
+  deal_breaker: false
+  tenders: [T04]
+  citations:
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 18}
+- key: NOT_PUBLIC_OFFICER_RELATIVE
+  source: not_public_officer_relative
+  catalogue: false
+  question: Are our owners and team free of public officers of the entity and their close relatives?
+  stage: MANDATORY
+  level: FIRM
+  wording: Not a public officer of the entity or close relative
+  deal_breaker: true
+  tenders: [T04, T08, T10, T13, T14, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 14}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 7}
+  - {tender: T10, file: ONFIGURATION_INTEGRATION_TESTING_COMMISIONING_IMPLEMENTATION_AND_SUPPORT_OF_A_NETWORK_DETECTION_AND_RESPONSE_NDR_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 7}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 6}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 6}
+  - {tender: T16, file: 39406-SUPPLY_DELIVERY_INSTALLATION_CONFIGURATION_AND_COMMISSIONING_OF_SPECIALIZED_ENGINEERING_DESIGN_AND_SIMULATION_SOFTWARES.pdf.txt,
+    page: 56}
+  - {tender: T17, file: 39571-PROVISION_OF_ANNUAL_IFMIS_ORACLE_APPLICATION_AND_DATABASE_SUPPORT_LICENSES_FOR_A_PERIOD_OF_THREE_3NO._YEARS_.pdf.txt,
+    page: 6}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 7}
+- key: NO_CONFLICT_FUTURE_SUPPLY
+  source: no_conflict_future_supply
+  catalogue: false
+  question: Are we willing to be barred from later goods/non-consulting work (e.g. support or hosting)
+    resulting from this consultancy (GCC 21.1.3)?
+  stage: OTHER
+  level: FIRM
+  wording: Are we willing to be barred from later goods/non-consulting work (e.g. support or hosting)
+    resulting from this consultancy (GCC 21.1.3)?
+  deal_breaker: false
+  tenders: [T04]
+  citations:
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 80}
+- key: NO_JOINT_VENTURE_SOLE_BIDDER
+  source: no_joint_venture_sole_bidder
+  catalogue: false
+  question: We meet every requirement alone, without a joint venture or teaming partner.
+  stage: OTHER
+  level: FIRM
+  tenders: [T17]
+  citations: []
+- key: NO_LMS_FUNCTIONALITY_OFFERED
+  source: no_lms_functionality_offered
+  catalogue: false
+  question: Have we kept LMS functions (content hosting, SCORM/xAPI, grading, credential issuance, provider
+    payments) out of our offer?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Have we kept LMS functions (content hosting, SCORM/xAPI, grading, credential issuance, provider
+    payments) out of our offer?
+  deal_breaker: true
+  tenders: [T02]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 147}
+- key: NO_PRICE_IN_TECHNICAL
+  source: no_price_in_technical
+  catalogue: false
+  question: Is the technical proposal free of any price information?
+  stage: MANDATORY
+  level: FIRM
+  wording: Is the technical proposal free of any price information?
+  deal_breaker: true
+  tenders: [T04]
+  citations:
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 11}
+- key: NO_ROADMAP_OR_UNPRICED_MODULES
+  source: no_roadmap_or_unpriced_modules
+  catalogue: false
+  question: Is every claimed capability generally available and included in the price (nothing on the
+    roadmap or as an unpriced add-on)?
+  stage: OTHER
+  level: FIRM
+  tenders: [T10]
+  citations: []
+- key: OAG_CHANGE_MANAGEMENT_FOLLOWED
+  source: oag_change_management_followed
+  catalogue: false
+  question: Will every significant change and upgrade go through OAG change management with minimal backup
+    interruption?
+  stage: OTHER
+  level: FIRM
+  tenders: [T18]
+  citations: []
+- key: ODPC_REGISTRATION
+  source: odpc_registration_valid
+  catalogue: true
+  question: Are we registered with the ODPC as data controller and as data processor?
+  stage: MANDATORY
+  level: FIRM
+  wording: Valid registration certificate from the Office of the Data Protection Commissioner
+  threshold: Valid certificate; both roles asked in T17, processor in T08
+  deal_breaker: true
+  tenders: [T02, T08, T17, T21]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 53}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 77}
+- key: OEM_AUTHORISATIONS
+  source: oem_authorisation
+  catalogue: true
+  question: Can we get a manufacturer's authorisation for every OEM product offered?
+  stage: MANDATORY
+  stage_by_method: {RFQ: TECHNICAL}
+  level: FIRM
+  wording: Manufacturer's Authorisation Form (MAF) on OEM letterhead, for this tender
+  threshold: One per OEM, tender-specific; ask the OEM in the first days
+  deal_breaker: true
+  tenders: [T01, T03, T05, T06, T07, T09, T10, T11, T12, T13, T14, T15, T16, T17]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 58}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 158}
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 7}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 28}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 108}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 63}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 72}
+  - {tender: T15, file: Schedule_of_Requirement_Document_by_PE_Specifications_for....pdf.txt, page: 4}
+- key: OEM_CERTIFIED_STAFF
+  source: oem_certified_staff
+  catalogue: true
+  question: Do we have staff certified by the OEM on the product offered?
+  stage: TECHNICAL
+  level: INDIVIDUAL
+  wording: Degree holders with valid OEM product certification
+  threshold: 2 staff, each with more than 3 years on the product (KRA)
+  deal_breaker: true
+  tenders: [T07, T09, T10, T11, T17, T18]
+  citations:
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 92}
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 94}
+  - {tender: T10, file: Evaluation_and_Qualification_Mark_Score.xlsx.txt, sheet: TECHNICAL EVALUATION
+      FORM}
+- key: OEM_ISO27001_OR_SOC2
+  source: oem_iso27001_or_soc2
+  catalogue: false
+  question: Does the OEM hold current ISO/IEC 27001 or a SOC 2 Type II report?
+  stage: OTHER
+  level: FIRM
+  tenders: [T06]
+  citations: []
+- key: OEM_NDR_PRODUCT_MQ_LEADER
+  source: oem_ndr_product_mq_leader
+  catalogue: false
+  question: Can we offer an NDR product that was a Gartner MQ NDR Leader in the last year, is in the latest
+    IDC MarketScape for NDR and took part in MITRE ATT&CK Evaluations?
+  stage: OTHER
+  level: FIRM
+  tenders: [T10]
+  citations: []
+- key: OEM_PARTNER_TIERS
+  source: oem_partner_tier
+  catalogue: true
+  question: Do we hold the OEM partner level asked for?
+  stage: TECHNICAL
+  level: FIRM
+  wording: OEM partnership certificate stating the level
+  threshold: 'KRA: intermediate or higher is pass/fail; top tier for full marks'
+  deal_breaker: true
+  tenders: [T07, T09, T10, T11, T12, T17, T18]
+  citations:
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 91}
+  - {tender: T09, file: Mandatory_Evaluation_Requirements_Mandatory_Technical_Requirements_-_Secret.pdf.txt,
+    page: 5}
+  - {tender: T10, file: Schedule_of_Requirement_Document_by_PE_NDR_PROCUREMENT_EN....pdf.txt, page: 7}
+- key: OEM_QUOTES
+  source: oem_quotes
+  catalogue: false
+  question: Do we have a written licence quote from the OEM or distributor?
+  stage: FINANCIAL
+  level: FIRM
+  wording: Licence quote covering the warranty or renewal term
+  deal_breaker: false
+  tenders: [T12, T14, T19]
+  citations: []
+- key: OEM_SUPPORT_ACCESS
+  source: oem_support_access
+  catalogue: false
+  question: Can we buy or open OEM support for the whole contract?
+  stage: MANDATORY
+  level: FIRM
+  wording: OEM premium support for the contract period
+  threshold: 24x7 for the licence or warranty term
+  deal_breaker: true
+  tenders: [T07, T09, T11, T18]
+  citations:
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 108}
+  - {tender: T09, file: Mandatory_Evaluation_Requirements_Mandatory_Technical_Requirements_-_Secret.pdf.txt,
+    page: 6}
+  - {tender: T11, file: Schedule_of_Requirement_Document_by_PE_Technical_TORs_for....pdf.txt, page: 8}
+- key: OFFICE_VISIT_READY
+  source: office_visit_ready
+  catalogue: false
+  question: Is our office ready for a KNCPD visit to verify location and organisational composition?
+  stage: OTHER
+  level: FIRM
+  tenders: [T12]
+  citations: []
+- key: ONE_LOT_AWARD_LIMIT_UNDERSTOOD
+  source: one_lot_award_limit_understood
+  catalogue: false
+  question: Have we chosen which lot(s) to bid knowing only one lot can be awarded per proposer?
+  stage: OTHER
+  level: FIRM
+  wording: Have we chosen which lot(s) to bid knowing only one lot can be awarded per proposer?
+  deal_breaker: false
+  tenders: [T01]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 52}
+- key: ONE_TENDER_PER_FIRM
+  source: one_tender_per_firm
+  catalogue: false
+  question: Are we in only one bid for this tender, alone or in a JV?
+  stage: MANDATORY
+  level: FIRM
+  wording: One tender per tenderer
+  deal_breaker: true
+  tenders: [T13, T14, T15, T19, T20, T21]
+  citations:
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 7}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 7}
+  - {tender: T15, file: Bidding_Form_Non-Financial_For..._39296_FORM_OF_TEND....xlsx.txt, sheet: Form}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 8}
+- key: PAGINATION_SERIALISED
+  source: pagination_serialised
+  catalogue: false
+  question: Is every page of the bid numbered in one sequence?
+  stage: MANDATORY
+  level: FIRM
+  wording: All pages serialised
+  threshold: Every page, including attachments
+  deal_breaker: true
+  tenders: [T01, T04, T05, T06, T07, T08, T10, T11, T13, T14, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 59}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 2}
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 7}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 29}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 109}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 15}
+  - {tender: T10, file: ONFIGURATION_INTEGRATION_TESTING_COMMISIONING_IMPLEMENTATION_AND_SUPPORT_OF_A_NETWORK_DETECTION_AND_RESPONSE_NDR_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 15}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 15}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 15}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 17}
+- key: PARTICULARS_SENT_TO_PE
+  source: particulars_sent_to_pe
+  catalogue: false
+  question: Have we e-mailed our contact details to the entity after downloading the document?
+  stage: OTHER
+  level: FIRM
+  wording: Register particulars with the entity to receive addenda
+  threshold: Immediately after download
+  deal_breaker: false
+  tenders: [T03, T04, T06, T07, T08, T12, T14, T15, T16, T17, T18, T20]
+  citations:
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 5}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 2}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 4}
+  - {tender: T07, file: Document_by_PE_INVITATION_TO_TENDER-EMAIL_COLLABORATION.pdf.txt, page: 1}
+  - {tender: T08, file: Document_by_PE_INVITATION_TO_TENDER_-_Framework_Bulk_SMS.pdf.txt, page: 1}
+  - {tender: T14, file: Document_by_PE_INVITATION_TO_TENDER_-_EGp_SYSTEM_TEMPLATE_1_2_.pdf.txt, page: 1}
+  - {tender: T15, file: Document_by_PE_INVITATION_TO_TENDER_-_PROVISION_OF_PROFESSIONAL_DATA_RECOVERY_SOFTWARE_2.pdf.txt,
+    page: 1}
+- key: PAYMENT_SCHEDULE_AGREED
+  source: payment_schedule_agreed
+  catalogue: false
+  question: Are the payment milestones written into the contract before we sign?
+  stage: FINANCIAL
+  level: FIRM
+  wording: Payment schedule
+  threshold: Often left 'as per contract'
+  deal_breaker: false
+  tenders: [T14, T19, T21]
+  citations:
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 174}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 258}
+- key: PAYMENT_TERMS_CASHFLOW
+  source: payment_terms_cashflow
+  catalogue: false
+  question: Can we fund the work until we are paid on this tender's payment terms?
+  stage: OTHER
+  stage_by_method: {DIRECT: FINANCIAL, FRAMEWORK: FINANCIAL, RFQ: FINANCIAL}
+  level: FIRM
+  wording: Payment terms accepted (no or late payment, milestones, no interest)
+  threshold: Payment 30 or 60 days after invoice, usually no advance and no interest
+  deal_breaker: false
+  tenders: [T01, T04, T08, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 347}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 85}
+  - {tender: T08, file: Bidding_Form_Non-Financial_For..._37619_TECHNICAL_EV....xlsx.txt, sheet: Form}
+  - {tender: T12, file: Schedule_of_Requirement_Document_by_PE_TOR_for_ERP_2026-2....pdf.txt, page: 2}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 184}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 173}
+  - {tender: T15, file: 39296-PROVISION_OF_PROFESSIONAL_DATA_RECOVERY_SOFTWARE.pdf.txt, page: 48}
+  - {tender: T16, file: 39406-SUPPLY_DELIVERY_INSTALLATION_CONFIGURATION_AND_COMMISSIONING_OF_SPECIALIZED_ENGINEERING_DESIGN_AND_SIMULATION_SOFTWARES.pdf.txt,
+    page: 266}
+  - {tender: T17, file: 39571-PROVISION_OF_ANNUAL_IFMIS_ORACLE_APPLICATION_AND_DATABASE_SUPPORT_LICENSES_FOR_A_PERIOD_OF_THREE_3NO._YEARS_.pdf.txt,
+    page: 184}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 188}
+- key: PENDING_WORK_COMPLETED_IN_AMC
+  source: pending_work_completed_in_amc
+  catalogue: false
+  question: Can we complete the API module, HA, platform upgrade, pending integrations and the Bugzilla
+    backlog inside the AMC price?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Can we complete the API module, HA, platform upgrade, pending integrations and the Bugzilla
+    backlog inside the AMC price?
+  deal_breaker: true
+  tenders: [T13]
+  citations:
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 15}
+- key: PERFORMANCE_SECURITY
+  source: performance_security
+  catalogue: true
+  question: Can our bank issue the performance security in time after award?
+  stage: POST_QUALIFICATION
+  stage_by_method: {FRAMEWORK: OTHER}
+  level: FIRM
+  wording: Performance security, unconditional demand bank guarantee
+  threshold: 5% (KRA, T07, T21) or 10%; 1% for AGPO; within 21 days of the letter of award (PPADA) or
+    28 days (World Bank)
+  deal_breaker: true
+  tenders: [T01, T02, T03, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20,
+    T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 349}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 254}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 304}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 26}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 279}
+  - {tender: T08, file: Contract_Other_Forms_LETTER_OF_AWARD.docx.txt, page: 1}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 59}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 59}
+  - {tender: T15, file: Contract_Other_Forms_Letter_of_Award.docx.txt, page: 1}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 267}
+- key: PER_CRITERION_MINIMUMS_REACHABLE
+  source: per_criterion_minimums_reachable
+  catalogue: false
+  question: Do we reach the minimum in every single criterion, not only the total?
+  stage: TECHNICAL
+  level: FIRM
+  wording: e-GP minimum score per criterion
+  threshold: 70% to 83% of each criterion; also found in T07, T08, T09 and T11 (see EVALUATION-PATTERNS.md)
+  deal_breaker: true
+  tenders: [T10, T17, T19, T21]
+  citations:
+  - {tender: T10, file: Evaluation_and_Qualification_Mark_Score.xlsx.txt, sheet: TECHNICAL EVALUATION
+      FORM}
+  - {tender: T17, file: Evaluation_and_Qualification_Mark_Score.xlsx.txt, sheet: Sheet0}
+  - {tender: T19, file: Evaluation_and_Qualification_Mark_Score.xlsx.txt, sheet: 'TECHNICAL EVALUATION '}
+  - {tender: T21, file: Evaluation_and_Qualification_Mark_Score.xlsx.txt, sheet: TECHNICAL EVALUATION
+      FORM}
+- key: POST_QUALIFICATION_TESTS_READY
+  source: post_qualification_tests_ready
+  catalogue: false
+  question: Can we demonstrate or benchmark the offered system if KRA tests it before award (PPADA s.83)?
+  stage: OTHER
+  level: FIRM
+  tenders: [T10]
+  citations: []
+- key: POWER_OF_ATTORNEY
+  source: power_of_attorney
+  catalogue: true
+  question: Does the person signing hold a power of attorney in the form asked?
+  stage: MANDATORY
+  level: FIRM
+  wording: Power of attorney for the authorised signatory
+  threshold: Commissioned by a Commissioner for Oaths or notarised; no template in most packs
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04, T06, T07, T08, T09, T10, T11, T13, T14, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 50}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 52}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 38}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 13}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 16}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 73}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 77}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 74}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 85}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 73}
+- key: PRE_BID_MEETING_ATTENDED
+  source: pre_bid_meeting_attended
+  catalogue: false
+  question: Did we attend the pre-bid meeting?
+  stage: OTHER
+  level: FIRM
+  wording: Pre-tender or pre-proposal meeting
+  threshold: Optional in every tender that has one
+  deal_breaker: false
+  tenders: [T01, T02, T09, T10, T13, T18]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 48}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 48}
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 58}
+  - {tender: T10, file: ONFIGURATION_INTEGRATION_TESTING_COMMISIONING_IMPLEMENTATION_AND_SUPPORT_OF_A_NETWORK_DETECTION_AND_RESPONSE_NDR_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 58}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 48}
+  - {tender: T18, file: 39584-PROVISION_OF_BACKUP_SYSTEM_SUPPORT_AND_MAINTENANCE.pdf.txt, page: 47}
+- key: PRICE_ARITHMETIC_CHECKED
+  source: price_arithmetic_checked
+  catalogue: false
+  question: Is the price arithmetic correct?
+  stage: FINANCIAL
+  level: FIRM
+  wording: No arithmetic errors
+  threshold: 'Errors are not corrected under PPADA: they can disqualify'
+  deal_breaker: true
+  tenders: [T08, T12, T13, T14, T15, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T08, file: Schedule_of_Requirement_Document_by_PE_Terms_of_Reference....pdf.txt, page: 9}
+  - {tender: T12, file: Bidding_Form_Financial_38724_PRICE_SCHEDU....xlsx.txt, sheet: Form}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 31}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 31}
+  - {tender: T15, file: Bidding_Form_Financial_39296_PRICE_SCHEDU....xlsx.txt, sheet: Form}
+  - {tender: T17, file: 39571-PROVISION_OF_ANNUAL_IFMIS_ORACLE_APPLICATION_AND_DATABASE_SUPPORT_LICENSES_FOR_A_PERIOD_OF_THREE_3NO._YEARS_.pdf.txt,
+    page: 31}
+  - {tender: T18, file: 39584-PROVISION_OF_BACKUP_SYSTEM_SUPPORT_AND_MAINTENANCE.pdf.txt, page: 31}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 36}
+- key: PRICE_SCHEDULE_COMPLETED
+  source: price_schedule_completed
+  catalogue: false
+  question: Is every line of the price schedule filled, with taxes and levies?
+  stage: FINANCIAL
+  stage_by_method: {FRAMEWORK: MANDATORY}
+  level: FIRM
+  wording: Duly filled, signed and stamped price schedule
+  threshold: Includes the 0.03% capacity building levy column on e-GP
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
+    T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 132}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 122}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 64}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 49}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 28}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 107}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 78}
+  - {tender: T13, file: Mandatory_Evaluation_Requirements_PRICE_SCHEDULE_BREAKDOWN.pdf.txt, page: 1}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 73}
+  - {tender: T15, file: Bidding_Form_Financial_39296_PRICE_SCHEDU....xlsx.txt, sheet: Form}
+  - {tender: T19, file: Bidding_Form_Financial_40087_PRICE_SCHEDU....xlsx.txt, sheet: Form}
+- key: PRICE_TOTAL_MATCHES_FORM_OF_TENDER
+  source: price_total_matches_form_of_tender
+  catalogue: false
+  question: Is the price in the Form of Tender the same as the price schedule total?
+  stage: FINANCIAL
+  level: FIRM
+  wording: Form of Tender price equals the price schedule total
+  threshold: Exact match
+  deal_breaker: true
+  tenders: [T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T10, file: Bidding_Form_Financial_38714_PRICE_SCHEDU....xlsx.txt, sheet: Form}
+  - {tender: T11, file: Bidding_Form_Financial_38719_PRICE_SCHEDU....xlsx.txt, sheet: Form}
+  - {tender: T12, file: Bidding_Form_Financial_38724_PRICE_SCHEDU....xlsx.txt, sheet: Form}
+  - {tender: T13, file: Bidding_Form_Financial_38825_THE_SPECIFIC....xlsx.txt, sheet: Form}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 31}
+  - {tender: T15, file: Bidding_Form_Financial_39296_PRICE_SCHEDU....xlsx.txt, sheet: Form}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 36}
+- key: PRINCIPAL_PLACE_OF_BUSINESS_EVIDENCE
+  source: principal_place_of_business_evidence
+  catalogue: false
+  question: Can we evidence our principal place of business (lease, title deed or rent receipt)?
+  stage: OTHER
+  level: FIRM
+  tenders: [T03]
+  citations: []
+- key: PRODUCT_END_OF_SUPPORT_ADDRESSED
+  source: product_end_of_support_addressed
+  catalogue: false
+  question: Have we confirmed that NAV 2017 licences and fixes can still be supplied after Microsoft extended
+    support ends on 11 January 2027 (external fact, not in the tender)?
+  stage: OTHER
+  level: FIRM
+  tenders: [T12]
+  citations: []
+- key: PRODUCT_ISO42001_EVIDENCE
+  source: product_iso42001_evidence
+  catalogue: false
+  question: Can the OEM provide evidence of ISO/IEC 42001 (AI management system) compliance?
+  stage: OTHER
+  level: FIRM
+  tenders: [T10]
+  citations: []
+- key: PRODUCT_LITERATURE
+  source: product_literature
+  catalogue: false
+  question: Are datasheets or brochures attached that prove each specification?
+  stage: MANDATORY
+  stage_by_method: {RFQ: TECHNICAL}
+  level: FIRM
+  wording: Manufacturer's literature
+  deal_breaker: false
+  tenders: [T01, T09, T10, T13, T15, T19, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 59}
+  - {tender: T09, file: Mandatory_Evaluation_Requirements_Mandatory_Technical_Requirements_-_Secret.pdf.txt,
+    page: 1}
+  - {tender: T10, file: Schedule_of_Requirement_Document_by_PE_NDR_PROCUREMENT_EN....pdf.txt, page: 5}
+  - {tender: T13, file: Mandatory_Evaluation_Requirements_CLAUSE_MINIMUM_TECHNICAL_SPECIFICATIONS_FOR_ICMS_.pdf.txt,
+    page: 1}
+  - {tender: T15, file: 39296-PROVISION_OF_PROFESSIONAL_DATA_RECOVERY_SOFTWARE.pdf.txt, page: 6}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 21}
+  - {tender: T21, file: 40627-DESIGN_SUPPLY_INSTALLATION_TESTING_AND_COMMISSIONING_OF_INTEGRATED_ASSET_MANAGEMENT_SYSTEM.pdf.txt,
+    page: 21}
+- key: PRODUCT_MEETS_SPEC
+  source: product_meets_spec
+  catalogue: false
+  question: Does our product or design meet every pass/fail technical clause?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Mandatory technical specifications
+  threshold: 10 to 61 pass/fail clauses
+  deal_breaker: true
+  tenders: [T02, T05, T06, T08, T09, T10, T11, T15, T16, T19]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 54}
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 6}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 33}
+  - {tender: T08, file: Schedule_of_Requirement_Document_by_PE_Terms_of_Reference....pdf.txt, page: 3}
+  - {tender: T09, file: Mandatory_Evaluation_Requirements_Mandatory_Technical_Requirements_-_Secret.pdf.txt,
+    page: 2}
+  - {tender: T10, file: Schedule_of_Requirement_Document_by_PE_NDR_PROCUREMENT_EN....pdf.txt, page: 3}
+  - {tender: T15, file: Schedule_of_Requirement_Document_by_PE_Specifications_for....pdf.txt, page: 1}
+  - {tender: T19, file: Evaluation_and_Qualification_Mark_Score.xlsx.txt, sheet: 'TECHNICAL EVALUATION '}
+- key: PRODUCT_NO_EOL_5_YEARS
+  source: product_no_eol_5_years
+  catalogue: false
+  question: Is every offered component free of EOL/EOS announcements for 5 years from bid submission,
+    with OEM documentation?
+  stage: OTHER
+  level: FIRM
+  tenders: [T10]
+  citations: []
+- key: PROFESSIONAL_LIABILITY_INSURANCE
+  source: professional_liability_insurance
+  catalogue: true
+  question: Can we buy professional indemnity cover for the amount asked?
+  stage: POST_QUALIFICATION
+  level: FIRM
+  wording: Professional liability (indemnity) insurance
+  threshold: 100% of the contract sum (T03, T17)
+  deal_breaker: true
+  tenders: [T02, T03, T04, T17]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 260}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 90}
+- key: PROFESSIONAL_RATES_SCHEDULE
+  source: professional_rates_schedule
+  catalogue: false
+  question: Have we filled the Schedule of Professional Rates (KES per person-day, 11 categories)?
+  stage: OTHER
+  level: FIRM
+  tenders: [T03]
+  citations: []
+- key: RECOVERY_TESTING_CAPABILITY
+  source: recovery_testing_capability
+  catalogue: false
+  question: Can we run the 8 restore-test types and produce Recovery Test Reports?
+  stage: OTHER
+  level: FIRM
+  tenders: [T18]
+  citations: []
+- key: REFERENCE_SITES_AVAILABLE
+  source: reference_sites_available
+  catalogue: false
+  question: Will our reference clients receive a site visit?
+  stage: OTHER
+  level: FIRM
+  tenders: [T06, T12]
+  citations: []
+- key: RISK_MANAGEMENT_APPROACH_WRITTEN
+  source: risk_management_approach_written
+  catalogue: false
+  question: Have we written a KNCPD-specific risk management approach?
+  stage: OTHER
+  level: FIRM
+  tenders: [T12]
+  citations: []
+- key: SCOPE_GAPS_CLARIFIED
+  source: scope_gaps_clarified
+  catalogue: false
+  question: Do we have written answers on the missing quantities, sizes or interfaces that change the
+    price?
+  stage: OTHER
+  stage_by_method: {DIRECT: FINANCIAL, RFQ: FINANCIAL}
+  level: FIRM
+  wording: Scope gaps to clarify before pricing
+  threshold: Most e-GP tenders leave users, sizes or quantities out
+  deal_breaker: false
+  tenders: [T15, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T15, file: 39296-PROVISION_OF_PROFESSIONAL_DATA_RECOVERY_SOFTWARE.pdf.txt, page: 13}
+  - {tender: T17, file: Schedule_of_Requirement_Document_by_PE_SCHEDULE_OF_REQUIR....pdf.txt, page: 2}
+  - {tender: T18, file: Mandatory_Evaluation_Requirements_Technical_Specifications_for_Veeam_Backup_System_Support_and_Maintenance.pdf.txt,
+    page: 1}
+  - {tender: T20, file: Schedule_of_Requirement_Document_by_PE_www_site_operation....pdf.txt, page: 1}
+- key: SEA_SH_NOT_DISQUALIFIED
+  source: sea_sh_not_disqualified
+  catalogue: true
+  question: Are we free of any World Bank SEA/SH disqualification?
+  stage: MANDATORY
+  level: FIRM
+  wording: SEA and/or SH performance declaration
+  threshold: World Bank only
+  deal_breaker: true
+  tenders: [T02, T03]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 73}
+- key: SECURITY_PLAN
+  source: security_plan
+  catalogue: false
+  question: Have we written the security, privacy and DPIA plan asked for?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Cybersecurity and privacy management plan
+  threshold: World Bank tenders
+  deal_breaker: false
+  tenders: [T02, T03]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 49}
+- key: SELF_DECLARATION_NOT_DEBARRED
+  source: self_declaration_not_debarred
+  catalogue: true
+  question: Is form SD1 (not debarred) signed, stamped and true?
+  stage: MANDATORY
+  level: FIRM
+  wording: Self-declaration that the person is not debarred (SD1)
+  threshold: Signed by a director; World Bank tenders use the Letter of Bid instead
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19,
+    T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 95}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 53}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 53}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 42}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 28}
+  - {tender: T07, file: Mandatory_Evaluation_Requirements_SELF-DECLARATION_FORMS_SD1_and_SD2.docx.txt,
+    page: 1}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 77}
+  - {tender: T13, file: Mandatory_Evaluation_Requirements_SELF-DECLARATION_FORMS_SD1_and_SD2.docx.txt,
+    page: 1}
+  - {tender: T14, file: Mandatory_Evaluation_Requirements_SELF-DECLARATION_FORMS_SD1_and_SD2.docx.txt,
+    page: 1}
+  - {tender: T15, file: Mandatory_Evaluation_Requirements_SELF-DECLARATION_FORMS_SD1_and_SD2.docx.txt,
+    page: 1}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 89}
+- key: SELF_DECLARATION_NO_CORRUPTION
+  source: self_declaration_no_corruption
+  catalogue: true
+  question: Is form SD2 (no corrupt or fraudulent practice) signed, stamped and true?
+  stage: MANDATORY
+  level: FIRM
+  wording: Self-declaration not to engage in corrupt or fraudulent practice (SD2)
+  threshold: Combined with SD1 on e-GP
+  deal_breaker: true
+  tenders: [T04, T06, T07, T08, T10, T11, T12, T13, T14, T15, T16, T17, T18, T19, T20, T21]
+  citations:
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 43}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 28}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 108}
+  - {tender: T08, file: Mandatory_Evaluation_Requirements_SELF-DECLARATION_FORMS_SD1_and_SD2.docx.txt,
+    page: 1}
+  - {tender: T10, file: Mandatory_Evaluation_Requirements_SELF-DECLARATION_FORMS_SD1_and_SD2.docx.txt,
+    page: 1}
+  - {tender: T13, file: Mandatory_Evaluation_Requirements_SELF-DECLARATION_FORMS_SD1_and_SD2.docx.txt,
+    page: 1}
+  - {tender: T14, file: Mandatory_Evaluation_Requirements_SELF-DECLARATION_FORMS_SD1_and_SD2.docx.txt,
+    page: 1}
+  - {tender: T15, file: Mandatory_Evaluation_Requirements_SELF-DECLARATION_FORMS_SD1_and_SD2.docx.txt,
+    page: 1}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 89}
+- key: SENDER_ID_REGISTRATION_CA
+  source: sender_id_registration_ca
+  catalogue: false
+  question: We can register and maintain the 'EBK'/'EBK Info' sender ID/short code with the CA
+  stage: TECHNICAL
+  level: FIRM
+  wording: We can register and maintain the 'EBK'/'EBK Info' sender ID/short code with the CA
+  deal_breaker: false
+  tenders: [T08]
+  citations:
+  - {tender: T08, file: Schedule_of_Requirement_Document_by_PE_Terms_of_Reference....pdf.txt, page: 3}
+- key: SERVICE_PROGRAM_APPROVED
+  source: service_program_approved
+  catalogue: false
+  question: Can we submit the program of activities for approval before services start?
+  stage: OTHER
+  level: FIRM
+  wording: Can we submit the program of activities for approval before services start?
+  deal_breaker: false
+  tenders: [T14, T18]
+  citations:
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 139}
+- key: SERVICE_REPORTS
+  source: service_reports
+  catalogue: false
+  question: Can we deliver the periodic reports and health checks?
+  stage: OTHER
+  level: FIRM
+  wording: Progress and service reports, health checks
+  threshold: Monthly reports; quarterly or half-yearly checks
+  deal_breaker: false
+  tenders: [T11, T13, T16, T18, T19]
+  citations:
+  - {tender: T11, file: Schedule_of_Requirement_Document_by_PE_Technical_TORs_for....pdf.txt, page: 6}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 3}
+  - {tender: T16, file: 39406-SUPPLY_DELIVERY_INSTALLATION_CONFIGURATION_AND_COMMISSIONING_OF_SPECIALIZED_ENGINEERING_DESIGN_AND_SIMULATION_SOFTWARES.pdf.txt,
+    page: 295}
+  - {tender: T18, file: Mandatory_Evaluation_Requirements_Technical_Specifications_for_Veeam_Backup_System_Support_and_Maintenance.pdf.txt,
+    page: 1}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 289}
+- key: SHORTLIST_FOLLOWUP_TRACKED
+  source: shortlist_followup_tracked
+  catalogue: false
+  question: Are we tracking CBK's shortlist / second-phase invitation (seconded staff and user numbers
+    shared then)?
+  stage: OTHER
+  level: FIRM
+  wording: Are we tracking CBK's shortlist / second-phase invitation (seconded staff and user numbers
+    shared then)?
+  deal_breaker: false
+  tenders: [T05]
+  citations:
+  - {tender: T05, file: 1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt, page: 2}
+- key: SIMILAR_PROJECTS_COMPLETED
+  source: similar_projects_completed
+  catalogue: true
+  question: Have we completed the number, value and kind of similar projects asked for, inside the period?
+  stage: TECHNICAL
+  stage_by_method: {EOI: MANDATORY}
+  level: FIRM
+  wording: Similar contracts completed, with LPO/LSO or contract and completion certificate
+  threshold: 2 to 5 projects in the last 5 years; World Bank tenders add a minimum value (KES 84M to 300M
+    each)
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T16, T17, T18, T19,
+    T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 67}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 76}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 43}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 24}
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 7}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 37}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 92}
+  - {tender: T08, file: Bidding_Form_Non-Financial_For..._37619_TECHNICAL_EV....xlsx.txt, sheet: Form}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 13}
+  - {tender: T14, file: Bidding_Form_Non-Financial_For..._39249_FORM_EXP-4_1....xlsx.txt, sheet: Form}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 92}
+- key: SINGLE_BUSINESS_PERMIT
+  source: single_business_permit_valid
+  catalogue: true
+  question: Do we hold a valid county single business permit for the current year?
+  stage: MANDATORY
+  level: FIRM
+  wording: Copy of valid single (unified) business permit from the county government
+  threshold: Current year; the county where the business is domiciled
+  deal_breaker: true
+  tenders: [T04, T08, T09, T10, T11, T12, T15, T16, T17, T19, T20, T21]
+  citations:
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 24}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 77}
+  - {tender: T09, file: 38536-TENDER_FOR_SUPPLY_DESIGN_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_SECRET_MANAGEMENT_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 90}
+  - {tender: T10, file: ONFIGURATION_INTEGRATION_TESTING_COMMISIONING_IMPLEMENTATION_AND_SUPPORT_OF_A_NETWORK_DETECTION_AND_RESPONSE_NDR_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 89}
+  - {tender: T11, file: 38719-TENDER_FOR_SUPPLY_DELIVERY_IMPLEMENTATION_SUPPORT_AND_MAINTENANCE_OF_DATABASE_ACTIVITY_MONITORING_DAM_SOLUTION_FOR_A_PERIOD_OF_ONE_YEAR.pdf.txt,
+    page: 90}
+  - {tender: T15, file: 39296-PROVISION_OF_PROFESSIONAL_DATA_RECOVERY_SOFTWARE.pdf.txt, page: 5}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 89}
+- key: SITE_VISIT_FORM_SIGNED
+  source: site_visit_form_signed
+  catalogue: false
+  question: Is the Site Visit Form signed and stamped by the County Assembly?
+  stage: OTHER
+  level: FIRM
+  tenders: [T21]
+  citations: []
+- key: SIZING_GUIDE_400_MAILBOXES
+  source: sizing_guide_400_mailboxes
+  catalogue: false
+  question: Have we prepared OEM-referenced sizing for 400 mailboxes in a primary/secondary model?
+  stage: OTHER
+  level: FIRM
+  tenders: [T07]
+  citations: []
+- key: SLA_COMMITMENT
+  source: sla_commitment
+  catalogue: false
+  question: Can we commit to the uptime and the response and resolution times by severity?
+  stage: TECHNICAL
+  stage_by_method: {DIRECT: MANDATORY, FRAMEWORK: OTHER}
+  level: FIRM
+  wording: Service level agreement
+  threshold: 99.5% to 99.9% uptime; severity 1 response 30 minutes to 2 hours
+  deal_breaker: true
+  tenders: [T06, T07, T08, T10, T12, T13, T14, T18, T20]
+  citations:
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 37}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 93}
+  - {tender: T08, file: Schedule_of_Requirement_Document_by_PE_Terms_of_Reference....pdf.txt, page: 12}
+  - {tender: T10, file: Schedule_of_Requirement_Document_by_PE_NDR_PROCUREMENT_EN....pdf.txt, page: 7}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 15}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 72}
+- key: SOFTWARE_LIST_IP
+  source: software_list_ip
+  catalogue: false
+  question: Is every software item listed as standard or custom, with its licence?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Software list and list of custom materials
+  threshold: Decides what vests in the buyer (GCC 15.4)
+  deal_breaker: false
+  tenders: [T02, T07, T09, T11, T16, T19, T20, T21]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 17}
+  - {tender: T07, file: Bidding_Form_Non-Financial_For..._34850_INTELLECTUAL....xlsx.txt, sheet: Form}
+  - {tender: T09, file: Bidding_Form_Non-Financial_For..._38536_INTELLECTUAL....xlsx.txt, sheet: Form}
+  - {tender: T11, file: Bidding_Form_Non-Financial_For..._38719_INTELLECTUAL....xlsx.txt, sheet: Form}
+  - {tender: T19, file: Bidding_Form_Non-Financial_For..._40087_INTELLECTUAL....xlsx.txt, sheet: Form}
+- key: SOURCE_CODE_ESCROW_READY
+  source: source_code_escrow_ready
+  catalogue: false
+  question: Can we deposit source code and build docs in escrow for proprietary/custom components?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Can we deposit source code and build docs in escrow for proprietary/custom components?
+  deal_breaker: false
+  tenders: [T01]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 349}
+- key: SOURCE_CODE_HANDOVER
+  source: source_code_handover
+  catalogue: false
+  question: Do we accept handing over the full source code and its ownership?
+  stage: OTHER
+  stage_by_method: {RFP: TECHNICAL}
+  level: FIRM
+  wording: Source code, scripts and documentation handed over
+  threshold: Every custom build except T08 and T21, where the text is silent or only the GCC applies
+  deal_breaker: false
+  tenders: [T02, T03, T04, T12, T21]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 153}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 184}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 67}
+  - {tender: T12, file: Bidding_Form_Non-Financial_For..._38724_TECHNICAL_TE....xlsx.txt, sheet: Form}
+  - {tender: T21, file: 40627-DESIGN_SUPPLY_INSTALLATION_TESTING_AND_COMMISSIONING_OF_INTEGRATED_ASSET_MANAGEMENT_SYSTEM.pdf.txt,
+    page: 193}
+- key: SSL_CA_PARTNER
+  source: ssl_ca_partner
+  catalogue: false
+  question: Can we supply EV/wildcard certificates from a browser-trusted CA with 3 years of reissue and
+    support?
+  stage: OTHER
+  level: FIRM
+  tenders: [T20]
+  citations: []
+- key: STABILISATION_120_DAYS
+  source: stabilisation_120_days
+  catalogue: false
+  question: Can we staff a 120-day post go-live stabilisation and two semi-annual health checks?
+  stage: OTHER
+  level: FIRM
+  tenders: [T10]
+  citations: []
+- key: STATUTORY_COMPLIANCE_PLAN
+  source: statutory_compliance_plan
+  catalogue: false
+  question: Have we written the Statutory Compliance Plan and legal compliance approach for the Marriage
+    Act 2014 and Customary Marriage Rules 2017?
+  stage: OTHER
+  level: FIRM
+  tenders: [T03]
+  citations: []
+- key: SUBMITTED_BEFORE_DEADLINE
+  source: submitted_before_deadline
+  catalogue: false
+  question: Is the bid submitted before the deadline, with time to spare?
+  stage: OTHER
+  stage_by_method: {EOI: MANDATORY}
+  level: FIRM
+  wording: Submission before the closing time
+  threshold: Aim for 24 hours early; late bids are rejected
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18,
+    T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 51}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 52}
+  - {tender: T03, file: 1794907510277-tender-notiice.pdf.txt, page: 1}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 22}
+  - {tender: T05, file: 1796733089957-addendum-no-1-cbkeoi0012026-2027.pdf.txt, page: 1}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 4}
+  - {tender: T07, file: Document_by_PE_INVITATION_TO_TENDER-EMAIL_COLLABORATION.pdf.txt, page: 1}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 59}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 56}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 25}
+  - {tender: T15, file: Document_by_PE_INVITATION_TO_TENDER_-_PROVISION_OF_PROFESSIONAL_DATA_RECOVERY_SOFTWARE_2.pdf.txt,
+    page: 1}
+  - {tender: T19, file: Document_by_PE_Invitation_To_Tender_-_Provision_of_Internal_Audit_Management_System_.pdf.txt,
+    page: 1}
+- key: SUPPORT_24X7
+  source: support_24x7
+  catalogue: false
+  question: Can we staff 24x7 support, on site in Kenya where asked?
+  stage: TECHNICAL
+  level: FIRM
+  wording: 24x7 support with on-site engineers
+  threshold: All KRA tenders
+  deal_breaker: true
+  tenders: [T09, T10, T11, T12, T13, T18]
+  citations:
+  - {tender: T09, file: Schedule_of_Requirement_Document_by_PE_TERMS_OF_REFERENCE....pdf.txt, page: 4}
+  - {tender: T10, file: Schedule_of_Requirement_Document_by_PE_NDR_PROCUREMENT_EN....pdf.txt, page: 7}
+  - {tender: T11, file: Schedule_of_Requirement_Document_by_PE_Technical_TORs_for....pdf.txt, page: 8}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 2}
+- key: TAX_COMPLIANCE
+  source: tax_compliance_valid
+  catalogue: true
+  question: Is our KRA tax compliance certificate valid on the closing and opening date?
+  stage: MANDATORY
+  level: FIRM
+  wording: Valid Tax Compliance Certificate issued by KRA
+  threshold: Valid at opening; exemption certificate accepted by most PPRA templates
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04, T05, T06, T07, T08, T09, T10, T11, T12, T13, T14, T15, T16, T17, T18,
+    T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 57}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 53}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 158}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 24}
+  - {tender: T05, file: 1796314626916-express-of-interest.pdf.txt, page: 7}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 28}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 107}
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 77}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 63}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 69}
+  - {tender: T15, file: 39296-PROVISION_OF_PROFESSIONAL_DATA_RECOVERY_SOFTWARE.pdf.txt, page: 21}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 89}
+- key: TECHNICAL_PASS_MARK_REACHABLE
+  source: technical_pass_mark_reachable
+  catalogue: false
+  question: Is our estimated technical score above the pass mark?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Technical pass mark
+  threshold: 70 to 80 out of 100
+  deal_breaker: true
+  tenders: [T01, T02, T04, T06, T07, T08, T09, T10, T11, T17, T19, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 51}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 55}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 23}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 40}
+  - {tender: T07, file: Schedule_of_Requirement_Document_by_PE_TOR_for_Email_coll....pdf.txt, page: 13}
+  - {tender: T08, file: Evaluation_and_Qualification_Mark_Score.xlsx.txt, sheet: TECHNICAL EVALUATION
+      CRITERIA -}
+  - {tender: T09, file: Evaluation_and_Qualification_Mark_Score.xlsx.txt, sheet: Sheet0}
+  - {tender: T19, file: Evaluation_and_Qualification_Mark_Score.xlsx.txt, sheet: 'TECHNICAL EVALUATION '}
+- key: TECHNICAL_RESPONSES_SUBSTANTIVE
+  source: technical_responses_substantive
+  catalogue: false
+  question: Is there a substantive answer with evidence for every technical requirement, clause by clause?
+  stage: TECHNICAL
+  stage_by_method: {RFQ: MANDATORY}
+  level: FIRM
+  wording: Clause-by-clause technical compliance response
+  threshold: One-word answers such as 'Comply' are rejected in T03, T06 and the KRA tenders
+  deal_breaker: true
+  tenders: [T01, T02, T03, T06, T07, T09, T10, T11, T12, T13, T15, T18, T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 232}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 114}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 159}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 30}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 88}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 74}
+  - {tender: T15, file: Schedule_of_Requirement_Document_by_PE_Specifications_for....pdf.txt, page: 4}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 21}
+- key: TECHNICAL_STACK_CAPABILITY
+  source: technical_stack_capability
+  catalogue: false
+  question: Can our team deliver in the stack or platform named?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Named technology
+  deal_breaker: false
+  tenders: [T04, T12, T20]
+  citations:
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 64}
+- key: TENDERER_INFORMATION_FORM
+  source: tenderer_information_form
+  catalogue: false
+  question: Have we completed the Tenderer Information Form with org chart, board list and beneficial
+    ownership?
+  stage: OTHER
+  level: FIRM
+  tenders: [T06]
+  citations: []
+- key: TENDER_SECURING_DECLARATION
+  source: tender_securing_declaration_signed
+  catalogue: true
+  question: Is the tender-securing declaration signed and stamped?
+  stage: MANDATORY
+  level: FIRM
+  wording: Duly filled, signed and stamped Tender-Securing Declaration
+  threshold: Replaces the tender security where the TDS says so
+  deal_breaker: true
+  tenders: [T07, T08, T14, T16, T19]
+  citations:
+  - {tender: T08, file: 37619-TENDER_FOR_PROVISION_OF_BULK_SMS_SERVICES_UNDER_FRAMEWORK_AGREEMENT_FOR_A_PERIOD_OF_TWO_YEARS.pdf.txt,
+    page: 56}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 72}
+  - {tender: T19, file: Document_by_PE_Invitation_To_Tender_-_Provision_of_Internal_Audit_Management_System_.pdf.txt,
+    page: 1}
+- key: TENDER_SECURITY
+  source: tender_security
+  catalogue: true
+  question: Can we get the tender security for the amount, form and validity asked?
+  stage: MANDATORY
+  level: FIRM
+  wording: Tender (bid, proposal) security
+  threshold: KES 8,000 (T20) to KES 12M (T01 Lot 1); valid 28 to 30 days beyond tender validity; bank
+    guarantee only under World Bank rules, insurer or bank under PPADA
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04, T06, T07, T09, T10, T11, T17, T18, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 50}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 51}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 42}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 24}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 28}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 72}
+- key: TENDER_SECURITY_ORIGINAL_DELIVERED
+  source: tender_security_original_delivered
+  catalogue: false
+  question: Did we deliver the original tender security to the County Assembly before the deadline?
+  stage: OTHER
+  level: FIRM
+  tenders: [T21]
+  citations: []
+- key: THIRD_PARTY_DEPENDENCIES_DISCLOSED
+  source: third_party_dependencies_disclosed
+  catalogue: false
+  question: Have we disclosed all subcontractors, proprietary/third-party components, recurring licences
+    and their costs?
+  stage: OTHER
+  level: FIRM
+  tenders: [T03]
+  citations: []
+- key: TIME_TO_DEADLINE_SUFFICIENT
+  source: time_to_deadline_sufficient
+  catalogue: false
+  question: Is there enough time to finish the bid, the MAF and the security?
+  stage: OTHER
+  level: FIRM
+  wording: Time left to the deadline
+  threshold: 8 to 14 days on e-GP, 5 to 8 weeks under World Bank rules
+  deal_breaker: true
+  tenders: [T14, T15, T16, T17, T19, T20, T21]
+  citations:
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 56}
+  - {tender: T15, file: Document_by_PE_INVITATION_TO_TENDER_-_PROVISION_OF_PROFESSIONAL_DATA_RECOVERY_SOFTWARE_2.pdf.txt,
+    page: 1}
+  - {tender: T16, file: E_INVITATION_TO_TENDER_FOR_SUPPLY_DELIVERY_INSTALLATION_CONFIGURATION_AND_COMMISSIONING_OF_SPECIALIZED_ENGINEERING_DESIGN_AND_SIMULATION_SOFTWARES.pdf.txt,
+    page: 1}
+  - {tender: T17, file: Document_by_PE_INVITATION_TO_TENDER_-_PROVISION_OF_ANNUAL_ORACLE_LICENSES.pdf.txt,
+    page: 1}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 75}
+  - {tender: T20, file: Document_by_PE_INVITATION_TO_TENDER_-_web_hosting_and_ssl.pdf.txt, page: 1}
+- key: TRAINING_PLAN
+  source: training_plan
+  catalogue: false
+  question: Is there a training plan with outline, duration, numbers and manuals?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Training and knowledge-transfer plan
+  threshold: 5 to 10 marks; OEM certificates for 5 staff in KRA tenders
+  deal_breaker: true
+  tenders: [T07, T08, T09, T10, T11, T12, T13, T14, T16, T18, T19, T21]
+  citations:
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 91}
+  - {tender: T08, file: Schedule_of_Requirement_Document_by_PE_Terms_of_Reference....pdf.txt, page: 8}
+  - {tender: T09, file: Mandatory_Evaluation_Requirements_Mandatory_Technical_Requirements_-_Secret.pdf.txt,
+    page: 6}
+  - {tender: T10, file: Schedule_of_Requirement_Document_by_PE_NDR_PROCUREMENT_EN....pdf.txt, page: 7}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 15}
+  - {tender: T14, file: Schedule_of_Requirement_Document_by_PE_1fN1crS3yKpQ71NqLn....pdf.txt, page: 1}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 93}
+- key: TURNOVER_AVG_3Y
+  source: annual_turnover_min
+  catalogue: true
+  question: Does our annual turnover reach the minimum?
+  stage: FINANCIAL
+  stage_by_method: {DIRECT: TECHNICAL, RFP: MANDATORY}
+  level: FIRM
+  wording: Minimum (average) annual turnover
+  threshold: KES 20M (T14) to KES 292M (T03); 2 x bid price (T21); many PPRA templates leave the amount
+    blank
+  deal_breaker: true
+  tenders: [T01, T02, T03, T14, T17, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 58}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 74}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 43}
+  - {tender: T14, file: Bidding_Form_Non-Financial_For..._39249_MANDATORY_TE....xlsx.txt, sheet: Form}
+  - {tender: T17, file: Bidding_Form_Non-Financial_For..._39571_TECHNICAL_EV....xlsx.txt, sheet: Form}
+  - {tender: T21, file: 40627-DESIGN_SUPPLY_INSTALLATION_TESTING_AND_COMMISSIONING_OF_INTEGRATED_ASSET_MANAGEMENT_SYSTEM.pdf.txt,
+    page: 100}
+- key: TWO_DC_DEPLOYMENT_ACCESS
+  source: two_dc_deployment_access
+  catalogue: false
+  question: Can our engineers work at both the Nairobi and Nakuru data centres?
+  stage: OTHER
+  level: FIRM
+  wording: Can our engineers work at both the Nairobi and Nakuru data centres?
+  deal_breaker: false
+  tenders: [T07, T09, T10]
+  citations:
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 94}
+  - {tender: T09, file: Schedule_of_Requirement_Document_by_PE_TERMS_OF_REFERENCE....pdf.txt, page: 1}
+  - {tender: T10, file: Schedule_of_Requirement_Document_by_PE_NDR_PROCUREMENT_EN....pdf.txt, page: 3}
+- key: WARRANTY_SUPPORT_PRICED
+  source: warranty_support_priced
+  catalogue: false
+  question: Does our price include the warranty, support and upgrades for the full period?
+  stage: OTHER
+  stage_by_method: {DIRECT: FINANCIAL, RFP: FINANCIAL, RFQ: TECHNICAL}
+  level: FIRM
+  wording: Warranty and support period
+  threshold: 36 months in the PPRA information-systems GCC unless the SCC changes it
+  deal_breaker: false
+  tenders: [T02, T03, T06, T07, T09, T10, T11, T14, T15, T16, T19, T20, T21]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 50}
+  - {tender: T03, file: 1794907510252-terms-of-reference.pdf.txt, page: 306}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 84}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 228}
+  - {tender: T14, file: Schedule_of_Requirement_Document_by_PE_1fN1crS3yKpQ71NqLn....pdf.txt, page: 1}
+  - {tender: T15, file: Schedule_of_Requirement_Document_by_PE_Specifications_for....pdf.txt, page: 4}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 216}
+- key: WCAG_ASSISTIVE_TESTING_CAPABILITY
+  source: wcag_assistive_testing_capability
+  catalogue: false
+  question: Can we test WCAG 2.1 AA with NVDA, VoiceOver and TalkBack and contract an independent accessibility
+    assessor?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Can we test WCAG 2.1 AA with NVDA, VoiceOver and TalkBack and contract an independent accessibility
+    assessor?
+  deal_breaker: false
+  tenders: [T02]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 156}
+- key: WIBA_EMPLOYER_LIABILITY_INSURANCE
+  source: wiba_employer_liability_insurance
+  catalogue: true
+  question: Do we have WIBA (work injury) cover?
+  stage: OTHER
+  stage_by_method: {RFP: POST_QUALIFICATION}
+  level: FIRM
+  wording: Employer's liability / WIBA insurance
+  deal_breaker: false
+  tenders: [T02, T04, T13, T21]
+  citations:
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 260}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 90}
+  - {tender: T13, file: 38825-TENDER_FOR_PROVISION_OF_MAINTENANCE_AMC_AND_SUPPORT_SERVICES_FOR_THE_INTEGRATED_CUSTOMS_MANAGEMENT_SYSTEM_ICMS_FOR_A_PERIOD_OF_TWO_2_YEARS.pdf.txt,
+    page: 176}
+- key: WORKPLAN
+  source: workplan
+  catalogue: false
+  question: Is there a dated work plan (Gantt) that fits the delivery period?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Work plan with milestones, resources and responsibilities
+  threshold: 5 to 20 marks
+  deal_breaker: false
+  tenders: [T01, T02, T04, T06, T07, T08, T09, T11, T12, T13, T14, T16, T17, T19, T20, T21]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 49}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 48}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 37}
+  - {tender: T06, file: 1796792169861-rfp.pdf.txt, page: 38}
+  - {tender: T07, file: 34850-SUPPLY_DELIVERY_CONFIGURATION_AND_DATA_MIGRATION_OF_AN_ENTERPRISE_EMAIL_SOLUTION_AND_COLLABORATION_TOOL.pdf.txt,
+    page: 66}
+  - {tender: T08, file: Bidding_Form_Non-Financial_For..._37619_TECHNICAL_EV....xlsx.txt, sheet: Form}
+  - {tender: T09, file: Bidding_Form_Non-Financial_For..._38536_TECHNICAL_EV....xlsx.txt, sheet: Form}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 16}
+  - {tender: T14, file: 39249-PROCUREMENT_OF_ACTIVE_LICENSES_SUPPORT_AND_MAINTENANCE_OF_ENTERPRISE_RISK_MANAGEMENT_AND_AUDIT_MANAGEMENT_SYSTEM_ON_FRAMEWORK_CONTRACT.pdf.txt,
+    page: 73}
+  - {tender: T19, file: 40087-PROVISION_OF_AUDIT_MANAGEMENT_SYSTEM.pdf.txt, page: 20}
+- key: WORK_SAMPLES_AVAILABLE
+  source: work_samples_available
+  catalogue: false
+  question: Do we have the samples or screenshots of past work asked for?
+  stage: OTHER
+  level: FIRM
+  tenders: [T06, T21]
+  citations: []
+- key: YEARS_IN_BUSINESS
+  source: firm_experience_years
+  catalogue: true
+  question: Have we been in this business for the minimum number of years?
+  stage: TECHNICAL
+  level: FIRM
+  wording: Years of general experience
+  threshold: 3 to 5 years minimum; 10 years for full marks (T04) or Lot 1 of T01
+  deal_breaker: true
+  tenders: [T01, T02, T03, T04, T13, T18]
+  citations:
+  - {tender: T01, file: 1794337574039-tender-document.pdf.txt, page: 67}
+  - {tender: T02, file: 1794338005949-tender-document.pdf.txt, page: 76}
+  - {tender: T04, file: 1796283886995-request-for-proposal-for-provision-for-the-upgrade-and-enhancement-of-the-integrated-p.pdf.txt,
+    page: 24}
+  - {tender: T13, file: Schedule_of_Requirement_Document_by_PE_TOR_ICMS_DETAILED_....pdf.txt, page: 13}

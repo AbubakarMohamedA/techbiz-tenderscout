@@ -6,6 +6,12 @@
 [extend]
 useDefault = true
 
+# The seed file of the Compliance Register and copies of it: the name alone is the finding (§12.3, §16).
+[[rules]]
+id = "compliance-status-file"
+description = "Our compliance status must never be in Git"
+path = '''(^|/)compliance_status[^/]*$'''
+
 [[allowlists]]
 description = "git-ignored, never committed"
 paths = [
@@ -28,3 +34,11 @@ regexes = [
   '''^\s*"item_key": "[a-z0-9_]+",?\s*$''',
   '''^\s*"[^"]+\.txt": "[0-9a-f]{64}",?\s*$''',
 ]
+
+[[allowlists]]
+description = "method checklists (FR-025): item names, the upper-case form of the source line below each"
+targetRules = ["generic-api-key"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^src/tenderscout/checklists/sample\.yaml$''']
+regexes = ['''^\s*- key: [A-Z][A-Z0-9]*(_[A-Z0-9]+)*\s*$''']

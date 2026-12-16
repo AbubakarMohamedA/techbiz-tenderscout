@@ -98,5 +98,7 @@ def test_the_beat_process_starts_with_our_schedule(tmp_path: Path) -> None:
     output, _ = beat.communicate(timeout=30)
     assert running, output
     assert "Traceback" not in output
+    # Celery beat writes this file with shelve; the test made it, so reading it is safe.
+    # nosemgrep: python.lang.security.deserialization.pickle.avoid-shelve
     with shelve.open(str(stored), flag="r") as saved:  # noqa: S301 - our own file
         assert set(saved["entries"]) == set(app.conf.beat_schedule)

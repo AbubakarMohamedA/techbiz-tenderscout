@@ -40,6 +40,10 @@ jobs:
         with: { fetch-depth: 0 }
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with: { python-version: '${{ env.PYTHON_VERSION }}' }
+      - name: LibreOffice and OCR programs of the document processor (FR-019, ADR 0014)
+        run: >
+          sudo apt-get update && sudo apt-get install --yes --no-install-recommends
+          libreoffice-writer libreoffice-calc tesseract-ocr tesseract-ocr-eng ghostscript
       - name: Chromium for the browser engine tests (FR-008, ADR 0030)
         run: make venv && .venv/bin/playwright install --with-deps chromium
       - name: make check (hashed install, Ruff, format, mypy strict, pytest with coverage >= 85%)
@@ -47,6 +51,8 @@ jobs:
           # The tender documents behind tests/golden are not in Git (ADR 0009). CI skips the citation
           # test and says so; developers run it with the source texts before every commit.
           GOLDEN_SOURCE_DIR: none
+          # The same for the real e-GP packs (ADR 0015); the made-up packs are tested here too.
+          EGP_PACK_DIR: none
         run: make check
       - run: tools/check-module-size.sh
       - run: tools/check-config-guards.sh
@@ -78,9 +84,7 @@ jobs:
           pipx run --spec semgrep==1.186.0 semgrep scan --metrics=off --config .semgrep/ --config p/python --config p/django
           --error --sarif --output build-semgrep.sarif
       - name: SCA (pip-audit on both lockfiles)
-        run: |
-          .venv/bin/pip-audit --strict --disable-pip --require-hashes -r requirements.txt
-          .venv/bin/pip-audit --strict --disable-pip --require-hashes -r requirements-dev.txt
+        run: tools/audit-deps.sh
       - name: OSV scan of the lockfiles
         run: docker run --rm -v "$PWD:/src" ghcr.io/google/osv-scanner:v2.7.1@sha256:a70ffffc2bfd33482953e5d6b64c6fcdb30239717a07b0f0d3ab2859ce3e4cde scan source --lockfile /src/requirements.txt --lockfile /src/requirements-dev.txt
       - name: Licences of runtime packages

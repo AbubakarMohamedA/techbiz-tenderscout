@@ -19,8 +19,26 @@ dependencies = [
   "pyyaml==6.0.5",                 # reads config/*.yaml (safe_load only)
   "boto3==1.45.0",                 # S3-compatible object storage client (blueprint §7, FR-003)
   "jsonschema==4.26.0",            # checks the golden fixtures against their schema (FR-075)
+  "anthropic==2.21.0",             # Claude API client, api_key mode (blueprint §5.4, FR-005)
+  "sentence-transformers==6.3.0",  # local embedding model, BAAI/bge-m3 (blueprint §5.3, FR-006)
+  "torch==2.15.0",                 # CPU-only build from the PyTorch index below (ADR 0013)
+  "pymupdf==1.28.2",               # PDF text and pages (blueprint §5.3, FR-019); not 2.x: ADR 0014
+  "ocrmypdf==17.15.1",             # OCR of scanned pages; needs tesseract and Ghostscript (FR-019)
+  "openpyxl==3.1.5",               # reads .xlsx sheets (blueprint §5.3, FR-019)
+  "defusedxml==0.7.1",             # openpyxl uses it to refuse XML entity attacks (FR-019)
+  "olefile==0.47",                 # tells old Word, old Excel and encrypted Office files apart (FR-019)
   "playwright==1.66.0",            # Chromium for the portals (blueprint §6.2.1, FR-008)
 ]
+
+# torch comes from PyTorch's CPU-only index: the PyPI build adds gigabytes of CUDA libraries the
+# VM has no use for. "explicit" keeps every other package on PyPI (ADR 0013).
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
 
 [dependency-groups]
 dev = [
@@ -37,6 +55,8 @@ dev = [
   "types-boto3[s3]==1.44.23",      # boto3 type stubs for mypy
   "celery-types==0.26.0",          # Celery type stubs for mypy (FR-007)
   "types-jsonschema==4.26.0.20261006",  # jsonschema type stubs for mypy
+  "types-openpyxl==3.1.5.20261204",     # openpyxl type stubs for mypy (FR-019)
+  "types-olefile==0.47.0.20260508",     # olefile type stubs for mypy (FR-019)
 ]
 
 [tool.ruff]
@@ -93,6 +113,11 @@ disallow_untyped_decorators = false
 
 [[tool.mypy.overrides]]
 module = ["gunicorn", "gunicorn.*"]  # ships no type information
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["pymupdf", "pymupdf.*"]  # only partly typed: its values are Any here
+follow_imports = "skip"
 ignore_missing_imports = true
 
 [[tool.mypy.overrides]]

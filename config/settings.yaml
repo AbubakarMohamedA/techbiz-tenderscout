@@ -15,9 +15,37 @@ schedule:
   history: "30 3 * * *"                # opening reports and contracts of closed tenders
   reminders: "0 7 * * *"               # §14.8
   weekly_digest: "0 8 * * 1"           # Monday 08:00
+  catalogue_refresh: "0 5 1 * *"      # monthly, Compliance Catalogue (§15.5)
   midday_check:                        # addenda and date changes on tracked tenders
     enabled: false
     cron: "0 13 * * *"
+
+# §18.4.1 Claude API prices in USD per million tokens, for the budget stop (API mode). Checked on
+# the Claude pricing page on 15 Dec 2026; check them again when a model or a price changes. Every
+# model named in LLM_MODEL_* needs an entry. cache_write is the 5-minute cache.
+llm:
+  prices_usd_per_million:
+    claude-haiku-5-5:
+      input: 0.10
+      output: 0.50
+      cache_write: 0.125
+      cache_hit: 0.01
+      long_prompt:                 # the whole request, when its prompt is larger than this
+        above_tokens: 100000
+        input: 0.50
+        output: 2.50
+        cache_write: 0.625
+        cache_hit: 0.05
+    claude-sonnet-5-5:
+      input: 2
+      output: 10
+      cache_write: 2.50
+      cache_hit: 0.10
+    claude-opus-5-5:
+      input: 4
+      output: 20
+      cache_write: 5
+      cache_hit: 0.20
 
 # §9.1 two-stage classifier.
 classifier:
@@ -87,6 +115,7 @@ reminders:
   event_days_before: [3, 1]       # clarification deadline, pre-bid meeting, site visit
   bid_validity_days_before: 14
   security_days_before: 14
+  register_days_before: [30, 14, 3]   # Compliance Register items that run out (§12.3)
 
 # §15.9 RFQ Target List and §15.11 Buyer Map ranking weights.
 rfq_targets:

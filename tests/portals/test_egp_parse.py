@@ -214,7 +214,10 @@ def test_the_labels_of_the_page_are_the_backup_for_the_json() -> None:
 
 def test_the_fixtures_name_no_person() -> None:
     # Two list pages and the category lookup (FR-013), besides the notices.
-    assert len(list(FIXTURES.glob("*.json"))) == len(NOTICES) + 3
+    recordings = [
+        p for p in FIXTURES.glob("*.json") if p.name != "packs.json"
+    ]  # FR-071
+    assert len(recordings) == len(NOTICES) + 3
     for path in FIXTURES.glob("*.json"):
         text = json.dumps(json.loads(path.read_text(encoding="utf-8")))
         assert "contactPerson" not in text

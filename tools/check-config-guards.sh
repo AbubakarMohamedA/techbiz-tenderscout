@@ -53,6 +53,8 @@ done
 for pattern in '.env' '.env.*' '!.env.example' '/build/' '.venv/' 'compliance_status.yaml'; do
   grep -qxF -- "$pattern" .gitignore || fail ".gitignore must hold $pattern"
 done
+# Our compliance status is never tracked, not even with `git add --force` (blueprint §12.3).
+[ -z "$(git ls-files '*compliance_status*')" ] || fail "a compliance status file is tracked by Git"
 
 # DEBUG is never switched on in settings; the environment is read only by the settings modules.
 if grep -rnE '^\s*DEBUG\s*=\s*True' src/config; then fail "DEBUG = True in settings"; fi
