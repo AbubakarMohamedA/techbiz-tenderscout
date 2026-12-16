@@ -34,6 +34,9 @@ check: $(STAMP)
 	$(BIN)/ruff check .
 	$(BIN)/ruff format --check .
 	$(BIN)/mypy
+	tools/check-module-size.sh
+	tools/check-config-guards.sh
+	shellcheck tools/*.sh
 	tools/dev-db.sh start
 	tools/dev-redis.sh start
 	$(BIN)/pytest $(PYTEST_COV) -m "not live and not quality"

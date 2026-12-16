@@ -8,8 +8,12 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 limit=250
-# Reviewed exceptions: "path|reason". None yet.
-ALLOW=()
+# Reviewed exceptions: "path|reason".
+ALLOW=(
+  "src/tenderscout/facts/store.py|one flow: save, choose, derive and copy a tender's facts; split when stage 3 next changes it"
+  "tests/facts/test_dates.py|many small date cases from real tender documents"
+  "tests/portals/test_ppip_adapter.py|many small cases from recorded PPIP pages"
+)
 
 bad=0
 count=0

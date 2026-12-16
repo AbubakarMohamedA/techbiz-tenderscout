@@ -15,7 +15,6 @@ for arg in "$@"; do
   esac
 done
 step() { echo; echo "== $*"; }
-V=.venv/bin
 
 step "1 make check: install from the hashed lockfile, Ruff, format, mypy, pytest with coverage"
 make --no-print-directory check
