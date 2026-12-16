@@ -115,6 +115,7 @@ reminders:
   event_days_before: [3, 1]       # clarification deadline, pre-bid meeting, site visit
   bid_validity_days_before: 14
   security_days_before: 14
+  register_days_before: [30, 14, 3]   # Compliance Register items that run out (§12.3)
 
 # §15.9 RFQ Target List and §15.11 Buyer Map ranking weights.
 rfq_targets:

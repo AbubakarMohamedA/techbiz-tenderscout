@@ -207,6 +207,15 @@ Never use production credentials on your machine.
    `config/settings.yaml`. Checklists with fewer than 5 tenders say they are provisional, and every one
    says who checked its tenders. To rebuild `src/tenderscout/checklists/sample.yaml` after the synthesis
    changes, run `.venv/bin/python tools/checklist_sample.py <path to the tender folder>`.
+   **Compliance Register (FR-026, ADR 0020).** `.venv/bin/python src/manage.py compliance_register show`
+   prints every item with its status and dates. `tenderscout.compliance.comply(text, actor="OWNER")`
+   carries out a `/comply` message and returns the reply; the Telegram bot (FR-043) will pass it the text.
+   To load the first values, write `compliance_status.yaml` **on the server only**, one line per item
+   with what follows the key in `/comply` (`TAX_COMPLIANCE: true 30/06/2027`), and run
+   `compliance_register import compliance_status.yaml --by OWNER`: it loads all lines or none, then
+   deletes the file. The register is not encrypted until FR-048, so enter no real values before that.
+   The 23:30 job leaves PENDING alerts `reminders.register_days_before` (30, 14, 3) days before a date,
+   a monthly prompt for items without a date, and an alert when a pursued tender closes after a date.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

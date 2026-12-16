@@ -950,7 +950,7 @@ Builds one checklist per method from learned tenders: Core (≥ 50%), Common (20
 ##### FR-026: Compliance Register (true/false, dates, figures) and /comply
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §12.3 · **Depends on:** FR-002, FR-004 · **Go-live check:** A23
+**Status:** DONE · **Release:** R1 · **Blueprint:** §12.3 · **Depends on:** FR-002, FR-004 · **Go-live check:** A23
 
 
 Status-only register: true/false/unknown, optional valid-until, figures; encrypted; never in Git; updated from Telegram/dashboard.
@@ -958,21 +958,21 @@ Status-only register: true/false/unknown, optional valid-until, figures; encrypt
 
 *Tests to write first (TDD):*
 
-- [ ] Test: `/comply TAX_COMPLIANCE true 30/06/2027` stores held=true and the date, with an audit row
-- [ ] Test: Unknown keys are created with held = null (unknown)
-- [ ] Test: Expiry alerts fire at 30/14/3 days; items without dates get the monthly prompt
-- [ ] Test: `compliance_status.yaml` is in `.gitignore` and the CI secret scan blocks it
-- [ ] Test: No file upload path exists for certificates (A23)
+- [x] Test: `/comply TAX_COMPLIANCE true 30/06/2027` stores held=true and the date, with an audit row
+- [x] Test: Unknown keys are created with held = null (unknown)
+- [x] Test: Expiry alerts fire at 30/14/3 days; items without dates get the monthly prompt
+- [x] Test: `compliance_status.yaml` is in `.gitignore` and the CI secret scan blocks it
+- [x] Test: No file upload path exists for certificates (A23)
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-026: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-026: <title>` with this FR's checklist ticked and status set to DONE
 
 ##### FR-027: Checklist answers and per-tender differences
 

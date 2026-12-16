@@ -237,6 +237,7 @@ class Reminders(Frozen):
     event_days_before: list[Days]
     bid_validity_days_before: Days
     security_days_before: Days
+    register_days_before: list[Days]
 
 
 class RfqTargets(Frozen):
