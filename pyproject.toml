@@ -27,6 +27,7 @@ dependencies = [
   "openpyxl==3.1.5",               # reads .xlsx sheets (blueprint §5.3, FR-019)
   "defusedxml==0.7.1",             # openpyxl uses it to refuse XML entity attacks (FR-019)
   "olefile==0.47",                 # tells old Word, old Excel and encrypted Office files apart (FR-019)
+  "playwright==1.66.0",            # Chromium for the portals (blueprint §6.2.1, FR-008)
 ]
 
 # torch comes from PyTorch's CPU-only index: the PyPI build adds gigabytes of CUDA libraries the

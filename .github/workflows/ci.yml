@@ -44,6 +44,8 @@ jobs:
         run: >
           sudo apt-get update && sudo apt-get install --yes --no-install-recommends
           libreoffice-writer libreoffice-calc tesseract-ocr tesseract-ocr-eng ghostscript
+      - name: Chromium for the browser engine tests (FR-008, ADR 0030)
+        run: make venv && .venv/bin/playwright install --with-deps chromium
       - name: make check (hashed install, Ruff, format, mypy strict, pytest with coverage >= 85%)
         env:
           # The tender documents behind tests/golden are not in Git (ADR 0009). CI skips the citation

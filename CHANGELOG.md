@@ -31,6 +31,33 @@ project started from is in git (commit 7ef918a) and is not repeated here.
   traversal, links and passwords refused. Celery task `process.document` on the new queue `process`.
   New dependencies `pymupdf`, `ocrmypdf`, `openpyxl`, `defusedxml`, `olefile`; the worker and CI need
   LibreOffice, Tesseract and Ghostscript. ADR 0014.
+- FR-080: e-GP manual intake, the fallback for when the adapter is off. `take_in()` records files a person
+  downloaded as a tender of portal `EGP` and source `manual`, each file once by hash, and refuses them
+  without a tender reference. `manage.py egp_intake <folder>` reads an upload folder. `manual_mark()` says
+  that a tender was added by hand and by whom (a role or short handle). `store_tender` keeps that mark
+  when the adapter later sees the tender. No migration, setting or dependency. ADR 0033.
+- FR-011: e-GP adapter (`tenderscout.portals.egp`), on by default, off with `EGP_ENABLED=false`. The main
+  run opens `/tender` in a visible Chromium and pages through the whole Active tab by clicking. For a
+  wanted tender it clicks to the notice, saves the page as PDF, stores the details, and downloads the
+  documents, each once per version of the notice. Closing, opening and clarification dates, category
+  and method become `tender_fact` rows that cite the saved notice. A notice with no closing date opens
+  a question and the tender is kept. Until FR-013 and FR-017 choose which tenders are wanted, none is.
+  The engine now refuses to open e-GP's hash addresses. ADR 0032.
+- FR-009: PPIP adapter (`tenderscout.portals.ppip`). The main run opens `/tenders` and fetches
+  `/api/active-tenders` from inside the page, 50 a page, newest first. It stops at the first page
+  that is older than the last successful run minus 2 days. Tenders become `TenderStub`s, with
+  `close_at` in Africa/Nairobi time. Wanted tenders get `tender` and `tender_source` rows (by ocid,
+  with no personal data), and their `documents[]` are downloaded, each once. Until FR-013 and FR-017
+  choose which tenders are wanted, none is. A changed page shape halts the run and alerts the owner;
+  an unreadable tender is skipped with a `portal_schema_drift` alert. In the test settings the
+  engine opens only 127.0.0.1. ADR 0031.
+- FR-008: browser engine for the portals (`tenderscout.portals`). `crawl()` gives an adapter one paced
+  Chromium context per portal and run: random 3–8 s waits, `/api/` JSON captured per page with the DOM
+  as fallback, downloads by click or address that are hashed, uploaded and never fetched twice, a HAR
+  file and screenshots per run under `runs/{run_id}/`. A 403, 429, 401, CAPTCHA or login page halts
+  the run and queues the owner's and System Admin's alerts; back-off 30 s → 2 min → 10 min and a
+  circuit breaker after 10 errors in a row. e-GP always gets a visible stock Chromium (Xvfb on the
+  server). New dependency `playwright` 1.66.0. ADR 0030.
 - FR-007: scheduler, run locks and run records. Celery with Redis; the Beat schedule comes from
   `config/settings.yaml` and `MAIN_RUN_CRON`, in Africa/Nairobi time. `portal_run()` allows one run per
   portal at a time (Redis lock, 30-minute TTL, renewed while the run works) and records start, finish,

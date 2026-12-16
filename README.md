@@ -157,7 +157,38 @@ Never use production credentials on your machine.
    [ScoringTable(...)])` with the pass mark inside the table, because **the `passmark` fact and
    `tender.passmark` are out of 100**. `pass_mark_text()` gives the pass mark in words, and `check_bid()`
    lists every minimum that a bid misses: total, lot, component and criterion.
-   Later FRs add their own setup steps here: `playwright install chromium` (crawler FRs).
+   State after FR-008: the browser engine `tenderscout.portals` drives Chromium through Playwright
+   (ADR 0030). Install the browser once with `.venv/bin/playwright install chromium`. The tests start it
+   against small pages on 127.0.0.1 and never open a portal. e-GP always runs in a visible window, so
+   its tests start their own Xvfb, and the crawl worker on a server runs under `xvfb-run`. A run's HAR
+   file and screenshots go to object storage under `runs/{run_id}/` only: they hold cookies, so never
+   save them in the repository.
+   State after FR-009: the scheduled main run reads PPIP's active tenders with
+   `tenderscout.portals.ppip` (ADR 0031). It reads back to the last successful run minus 2 days.
+   Until the category gate (FR-013) and the classifier (FR-017) exist, it only counts the tenders:
+   it records none and downloads nothing. Tests use the recorded answers in `tests/fixtures/ppip/`
+   (made by `tools/ppip_fixtures.py`, without personal data). The test settings set
+   `PORTALS_LOOPBACK_ONLY`, so no test can open a real portal.
+   State after FR-011: the main run also reads e-GP's whole Active tab with `tenderscout.portals.egp`
+   (ADR 0032), unless `EGP_ENABLED=false`. It needs a display: run the crawl worker under `xvfb-run`,
+   or the e-GP run is recorded as `FAILED`. As for PPIP, it only counts tenders until FR-013 and FR-017
+   exist. Tests click through a small copy of the pages (`tests/portals/egp_app.html`) that answers
+   from `tests/fixtures/egp/` (made by `tools/egp_fixtures.py`).
+   State after FR-080: e-GP tenders can also be given by hand, for when the adapter is off (ADR 0033).
+   Nothing in it opens e-GP. Make one folder per tender in an upload folder, with the downloaded files
+   and a text file `intake.txt`:
+   ```
+   reference: NIRA/913/0463/2026-27
+   supplied_by: bid-manager
+   egp_tender_id: 41495
+   title: Lining of a canal
+   ```
+   `reference` and `supplied_by` are required. `supplied_by` is a role or short handle, never a name or
+   contact details. Give the Tender ID when you can: two entities can use the same reference. When the
+   files are all copied, run `.venv/bin/python src/manage.py egp_intake <upload folder>` (needs the `S3_*`
+   settings). Each folder moves to `done/` or `refused/`, with a note beside it. Other code calls
+   `portals.egp.manual.take_in()`, and `portals.by_hand.manual_mark(tender_id)` for the mark.
+   Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).
 

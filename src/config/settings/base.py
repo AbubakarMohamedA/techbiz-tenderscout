@@ -135,6 +135,9 @@ CELERY_WORKER_PREFETCH_MULTIPLIER = 1
 # A job may wait for a long crawl; Redis must not hand it to a second worker meanwhile.
 CELERY_BROKER_TRANSPORT_OPTIONS = {"visibility_timeout": 12 * 60 * 60}
 
+# True in the test settings: the browser engine then opens 127.0.0.1 only (ADR 0031).
+PORTALS_LOOPBACK_ONLY = False
+
 STATIC_URL = "/static/"
 STATIC_ROOT = REPO_DIR / "build" / "static"
 

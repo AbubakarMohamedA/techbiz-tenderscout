@@ -63,10 +63,14 @@ def test_beat_sends_the_main_run_and_a_worker_records_it(redis_client: Redis) ->
         output, _ = worker.communicate(timeout=30)
 
     runs = CrawlRun.objects.order_by("id").values_list("portal", "mode", "status")
+    # Both main runs start their crawlers (FR-009, FR-011), which the test settings keep off
+    # the real portals (ADR 0031), so the runs are recorded as FAILED.
     assert list(runs) == [
-        ("PPIP", "MAIN", "SKIPPED"),
-        ("EGP", "MAIN", "SKIPPED"),
+        ("PPIP", "MAIN", "FAILED"),
+        ("EGP", "MAIN", "FAILED"),
     ], output
+    assert output.count("run.failed") == 2, output
+    assert "BrowserRefused" in output
     assert worker.returncode == 0, output
     # The worker's log lines are our JSON lines.
     events = [json.loads(x)["event"] for x in output.splitlines() if x.startswith("{")]

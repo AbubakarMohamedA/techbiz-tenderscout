@@ -1,0 +1,128 @@
+<!doctype html>
+<!-- A small copy of e-GP's tender pages for the tests (FR-011): the markup, class names, titles and
+     /api/ calls of the pages recorded on 15 December 2026, as far as the adapter uses them. -->
+<html lang="en">
+<title>e-GP</title>
+<body>
+<nav><a href="/login" class="nav-link">Login</a></nav>
+<div class="after-main-wrapper"></div>
+<script>
+const root = document.querySelector('.after-main-wrapper');
+const LIST = '/api/xcommon/get-ten-tab-tender-details';
+let page = 0;
+
+function make(tag, attributes = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+  node.append(...children);
+  return node;
+}
+
+function link(title, act) {
+  const node = make('a', {href: 'javascript:void(0)', title}, ` ${title} `);
+  node.addEventListener('click', act);
+  return node;
+}
+
+async function post(path, body) {
+  const answer = await fetch(path, {
+    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body),
+  });
+  if (!answer.ok) throw new Error(`HTTP ${answer.status}`);
+  return answer;
+}
+
+// --- the list ---------------------------------------------------------------------------------
+async function showList(wanted) {
+  const answer = await post(LIST, {
+    pageSize: 10, page: wanted, procuringEntity: '', procuringCategory: '', tenderRefNo: '', tab: '1',
+  });
+  const data = (await answer.json()).respData;
+  page = wanted;
+  root.replaceChildren(make('app-tender', {}, ...data.tenderDetails.map(row), pager(data.totalCount)));
+}
+
+function row(t, index) {
+  const actions = make('ul', {class: 'list-unstyled list-inline'},
+    make('li', {class: 'action-list-item'}, link('View Tender Notice', () => openNotice(t.tenderdetailid))));
+  if (t.biddingaccessid === 2) {
+    actions.append(make('li', {class: 'action-list-item'},
+      link('Download Document', () => download(`/api/tender/download-officer-tender-doc/${t.tenderdetailid}`,
+        `document-${t.tenderdetailid}_15-12-2026.zip`))));
+  }
+  const id = make('label', {class: 'me-3'}, 'Tender ID : ',
+    make('span', {class: 'label-info'}, String(t.tenderdetailid)));
+  const reference = make('label', {class: 'me-3'}, 'Tender Reference No. : ',
+    make('span', {class: 'label-info'}, t.tenderrefno));
+  return make('div', {class: 'card custom-card'},
+    make('div', {class: 'listing-content'},
+      make('div', {class: 'brief'}, ` ${page * 10 + index + 1}) `, t.tendertitle),
+      make('div', {class: 'index'}, id, reference)),
+    make('div', {class: 'cta-links'}, actions));
+}
+
+function pager(total) {
+  const last = Math.ceil(total / 10);
+  const input = make('input', {type: 'text', id: 'gotoPage', name: 'gotoPage'});
+  const go = make('button', {id: 'btnGoto', type: 'button', class: 'pager-btn'}, 'Go to page');
+  go.addEventListener('click', () => showList(Number(input.value) - 1));
+  const next = make('a', {'aria-label': 'Next', href: '', class: 'page-link'}, '»');
+  next.addEventListener('click', (event) => {
+    event.preventDefault();
+    if (page + 1 < last) showList(page + 1);
+  });
+  return make('div', {class: 'pagination-inner'}, input, go,
+    make('ul', {class: 'pagination'}, make('li', {class: 'page-item'}, next)));
+}
+
+// --- the notice -------------------------------------------------------------------------------
+function openNotice(id) {
+  const bytes = crypto.getRandomValues(new Uint8Array(32));
+  const hash = [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+  history.pushState({}, '', `/tender/before-view-tender-notice/${id}/5/${hash}?flag=5`);
+  return showNotice(id);
+}
+
+const shown = (iso) => iso && iso.replace(/^(\d+)-(\d+)-(\d+)T(\d+:\d+).*$/, '$3/$2/$1 $4');
+
+async function showNotice(id) {
+  const answer = await post(`/api/tender/get-tender-details/0/${id}/1/0`, {appItemData: []});
+  const n = (await answer.json()).respData || {};
+  const form = make('form');
+  const field = (label, value) => {
+    if (value === undefined || value === null || value === '') return;
+    form.append(make('div', {class: 'form-group col-md-12 mb-3'}, make('div', {class: 'row'},
+      make('label', {}, make('span', {}, `${label} `, make('span', {class: 'divider-comma'}, ':'))),
+      make('div', {class: 'col-md-4'}, make('div', {}, ` ${value} `)))));
+  };
+  const page_ = n.pageOnly || n;  // `pageOnly`: the page shows a notice its JSON does not give
+  field('Tender Title', page_.tenderTitle);
+  field('Procuring Entity', page_.procuringEntity);
+  field('Procurement Category', page_.procurementType);
+  field('Procurement Method', page_.procuringMethod);
+  field('Pre-Bid Clarification End Date & Time', shown(page_.preBidClariEndDate));
+  field('Tender Submission End Date & Time', shown(page_.bidSubmissionEndDateTime));
+  field('Tender Opening Date & Time', shown(page_.bidOpeningDateTime));
+  for (const name of n.attachments || []) {
+    form.append(link(`Download ${name}`, () => download(`/api/tender/attachment/${name}`, name)));
+  }
+  const back = make('a', {class: 'go-back-text ml-1'}, make('span', {class: 'go-back-text ml-1'}, 'Go Back'));
+  back.addEventListener('click', () => {
+    history.pushState({}, '', '/tender');
+    showList(0);
+  });
+  root.replaceChildren(make('app-view-tender-notice', {}, back, form));
+}
+
+async function download(path, name) {
+  const answer = await post(path, {});
+  const file = make('a', {download: name});
+  file.href = URL.createObjectURL(await answer.blob());
+  file.click();
+}
+
+const route = location.pathname.match(/before-view-tender-notice\/(\d+)/);
+if (route) showNotice(route[1]); else showList(0);
+</script>
+</body>
+</html>
