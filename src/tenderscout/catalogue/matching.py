@@ -27,6 +27,14 @@ def match(requirement_type: str | None, text: str) -> tuple[set[str], bool]:
     return {requirement_type}, True  # a type the catalogue does not have yet
 
 
+def ruled_out(requirement_type: str | None, text: str) -> set[str]:
+    """The items that a requirement is about, but does not ask for: "tender security: not
+    required". A person should see its words, as the wording rules can be wrong."""
+    rules = definitions().rules
+    about = {k for k, r in rules.items() if _asks(r, requirement_type, text)}
+    return {key for key in about if _found(rules[key].unless, text)}
+
+
 def _needs_wording(requirement_type: str) -> bool:
     return (
         requirement_type.startswith(UNDECIDED)

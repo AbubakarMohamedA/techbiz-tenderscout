@@ -223,6 +223,15 @@ Never use production credentials on your machine.
    them. Never type a name: who PM-1 is stays outside the bot. Like the register, the profiles are not
    encrypted until FR-048, so enter no real ones before that. `match_key_staff([KeyStaffNeed(...)])` gives,
    for each key position, the profiles in that role and what each one lacks.
+   **Checklist answers and differences (FR-027, ADR 0022).** `tenderscout.checklists.checklist("/checklist
+   RFQ")` gives the items with our ✅/❌/❓ and their buttons, and `press(button.data, actor="OWNER")` saves an
+   answer in the Compliance Register; the Telegram bot (FR-043) will show and call them.
+   `compare(tender_id)` compares a tender's saved requirements with the checklist of its method, stores
+   the New, Not required and Changed items in `tender_checklist_diff`, and returns the section for the
+   e-mail. **Call it after a tender's requirements are saved**, and again before showing it. On the
+   command line: `.venv/bin/python src/manage.py method_checklists answers RFQ` and `method_checklists
+   tender <tender id>` (both print private data). "Not required" only means that no requirement that was
+   read asks for the item, so a person still looks at the data sheet and the contract conditions.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

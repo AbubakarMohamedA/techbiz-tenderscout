@@ -57,10 +57,14 @@ def refuse_private(text: str) -> None:
         )
 
 
+def is_key(text: str) -> bool:
+    return _KEY.fullmatch(text) is not None
+
+
 def split_key(arguments: str) -> tuple[str, str]:
     """The item's key, and the rest of the line."""
     key, *rest = arguments.split(maxsplit=1)
-    if not _KEY.fullmatch(key.upper()):
+    if not is_key(key.upper()):
         raise NotClear("A key has only letters, digits and _, like TAX_COMPLIANCE.")
     return key.upper(), "".join(rest).strip()
 

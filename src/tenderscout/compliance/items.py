@@ -65,13 +65,14 @@ def item_of(key: str) -> Item:
     return ITEMS.get(key, _OTHER)
 
 
-def runs_out(row: ComplianceItem) -> date | None:
-    """The last day the item can be used, or None when no date is recorded."""
+def runs_out(row: ComplianceItem, fresh_months: int = FRESH_MONTHS) -> date | None:
+    """The last day the item can be used, or None when no date is recorded. `fresh_months` is how
+    old a tender lets an item be that is dated by its issue."""
     issued_on: date | None = row.issued_on
     valid_until: date | None = row.valid_until
     if not item_of(row.key).dated_by_issue:
         return valid_until
-    return _add_months(issued_on, FRESH_MONTHS) if issued_on else None
+    return _add_months(issued_on, fresh_months) if issued_on else None
 
 
 def _add_months(day: date, months: int) -> date:

@@ -29,6 +29,7 @@ class Entry:
     of: int
     threshold: str
     examples: list[str]
+    recorded: dict[str, Any]  # `usual_threshold`, for `usual.usual`
 
     @property
     def frequency(self) -> str:
@@ -135,6 +136,7 @@ class Checklist:
             of=item.sample_size,
             threshold=_threshold(item.usual_threshold or {}),
             examples=[_example(c) for c in (self._row.examples or {}).get(key, [])],
+            recorded=item.usual_threshold or {},
         )
 
     def as_text(self) -> str:
@@ -164,6 +166,18 @@ def latest(method: str) -> Checklist | None:
         .first()
     )
     return Checklist(row) if row else None
+
+
+def standard(method: str | None) -> tuple[Checklist | None, str | None]:
+    """The checklist that tenders of a method are compared with, and a note when it is not the
+    method's own: TWO_STAGE and RESTRICTED use the OPEN one until they have enough examples."""
+    own = latest(method) if method else None
+    if own or method not in IF_ENOUGH:
+        return own, None
+    note = (
+        f"Too few {method} tenders for a checklist of their own: this is the OPEN one."
+    )
+    return latest("OPEN"), note
 
 
 def every_latest() -> list[Checklist]:

@@ -69,6 +69,20 @@ def set_status(key: str, rest: str, *, actor: str) -> tuple[str, str]:
     return before, describe(row, today)
 
 
+@transaction.atomic
+def set_held(key: str, held: bool, *, actor: str) -> tuple[ComplianceItem, str]:
+    """Answer true or false with a button (FR-027). The same answer again only confirms it: a
+    button cannot give a date, so it must not empty the one that is recorded."""
+    row = ComplianceItem.objects.select_for_update().get(pk=key)
+    if row.held is held:
+        row.updated_by, row.updated_at = actor, timezone.now()
+        save_register_row(row, actor=actor)
+        return row, describe(row, timezone.localdate())
+    _, after = set_status(key, "true" if held else "false", actor=actor)
+    row.refresh_from_db()
+    return row, after
+
+
 def describe(row: ComplianceItem, today: date) -> str:
     """One line: ✅ held, ❌ not held or expired, ❓ unknown."""
     details = [row.text_value] if row.text_value else []

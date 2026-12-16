@@ -1,4 +1,5 @@
-"""`manage.py method_checklists`: load, rebuild, show and export the checklists (FR-025, README §3)."""
+"""`manage.py method_checklists`: load, rebuild, show and export the checklists (FR-025), and print
+our answers and one tender's differences (FR-027). README §3."""
 
 from __future__ import annotations
 
@@ -9,8 +10,17 @@ from typing import Any
 from django.core.management import BaseCommand, CommandError
 
 from common.app_config_models import METHOD_CODES
-from tenderscout.checklists import Checklist, every_latest, latest, load_sample, rebuild
+from tenderscout.checklists import (
+    Checklist,
+    checklist,
+    compare,
+    every_latest,
+    latest,
+    load_sample,
+    rebuild,
+)
 from tenderscout.checklists.xlsx import write_xlsx
+from tenderscout.db.models import Tender
 
 
 class Command(BaseCommand):
@@ -24,6 +34,14 @@ class Command(BaseCommand):
         show.add_argument("method", nargs="?", choices=METHOD_CODES)
         export = actions.add_parser("export", help="write Method_Checklists.xlsx")
         export.add_argument("file", type=Path)
+        answers = actions.add_parser(
+            "answers", help="print our answers to a checklist (private data)"
+        )
+        answers.add_argument("method")
+        tender = actions.add_parser(
+            "tender", help="compare a tender with its checklist (private data)"
+        )
+        tender.add_argument("tender_id", type=int)
 
     def handle(self, *args: Any, **options: Any) -> None:
         match options["action"]:
@@ -40,9 +58,22 @@ class Command(BaseCommand):
                 _newest(None)
                 write_xlsx(options["file"])
                 self.stdout.write(f"Written: {options['file']}")
+            case "answers":
+                self.stdout.write(
+                    checklist(f"/checklist {options['method']}").as_text()
+                )
+            case "tender":
+                self.stdout.write(_compared(options["tender_id"]))
 
     def _titles(self) -> None:
         self.stdout.write("\n".join(c.title for c in every_latest()))
+
+
+def _compared(tender_id: int) -> str:
+    try:
+        return compare(tender_id).as_text()
+    except Tender.DoesNotExist:
+        raise CommandError(f"no tender {tender_id}") from None
 
 
 def _newest(method: str | None) -> list[Checklist]:
