@@ -68,7 +68,7 @@ def test_the_main_run_lists_ppip_back_to_the_last_success_minus_2_days(
     assert asked == [["1"], ["2"]]
 
 
-def test_until_the_classifier_exists_the_night_records_tenders_but_downloads_nothing(
+def test_without_an_answer_from_claude_the_night_records_tenders_but_downloads_nothing(
     local_ppip: Site,
 ) -> None:
     crawl.main_run.apply(throw=True)

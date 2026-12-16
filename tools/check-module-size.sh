@@ -13,7 +13,6 @@ ALLOW=(
   "src/tenderscout/facts/store.py|one flow: save, choose, derive and copy a tender's facts; split when stage 3 next changes it"
   "tests/facts/test_dates.py|many small date cases from real tender documents"
   "tests/portals/test_ppip_adapter.py|many small cases from recorded PPIP pages"
-  "src/tenderscout/portals/ledger.py|one flow: fingerprint, compare and record what was read; split when FR-017 next changes it"
   "tests/portals/test_gate.py|many small category cases on both portals"
   "tests/portals/test_ledger.py|many small new, changed and cancelled cases on both portals"
 )

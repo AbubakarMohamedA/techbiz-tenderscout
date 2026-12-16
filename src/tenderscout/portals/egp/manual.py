@@ -22,7 +22,9 @@ from django.utils import timezone
 
 from common.storage import ObjectStore, sha256_hex
 from tenderscout import audit
+from tenderscout.classify.decisions import choose
 from tenderscout.db.models import Document, Tender, TenderSource
+from tenderscout.documents.handover import send_documents
 from tenderscout.portals import by_hand
 from tenderscout.portals.downloads import extension
 
@@ -82,7 +84,8 @@ def one_line(text: str) -> str:
 
 def take_in(intake: Intake, store: ObjectStore) -> IntakeResult:
     """Record the tender, or find it again, and store its files, each once. All or nothing in
-    the database."""
+    the database. Then the new files go to the processor, as after a download. Whoever supplied
+    them chose the tender, so no classifier is asked (ADR 0037)."""
     reference = _check(intake)
     with transaction.atomic():
         source, tender, created = _source(intake, reference)
@@ -102,7 +105,9 @@ def take_in(intake: Intake, store: ObjectStore) -> IntakeResult:
                 "new": created,
             },
         )
+        choose(tender, actor=intake.supplied_by, reason="files given by hand")
         kept = [_keep(tender, f, intake.supplied_by, store) for f in intake.files]
+    send_documents(tender.pk)
     return IntakeResult(tender.pk, created, sum(kept), len(kept) - sum(kept))
 
 

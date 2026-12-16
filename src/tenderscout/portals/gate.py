@@ -81,7 +81,7 @@ class Rules:
 
     def __init__(self, keywords: KeywordsConfig) -> None:
         self._registration = _any_of(keywords.registration_call)
-        self._software = _any_of(keywords.include)
+        self._software = _any_of([*keywords.include, *keywords.include_more])
         self._other = _any_of(keywords.exclude)
         self.version = _digest(keywords.model_dump())
 
@@ -100,14 +100,19 @@ class Rules:
             return self._by_words("Unknown category", text)
         return Judgement(Verdict.KEEP, "Services")
 
-    def _by_words(self, kind: str, text: str) -> Judgement:
+    def by_words(self, text: str) -> Judgement:
+        """By the include and exclude words alone, as the classifier does (§9.1 step 1)."""
+        text = _plain(text)
         # "system" in "water supply system" says nothing about software.
         if found := self._software.search(self._other.sub("|", text)):
-            return Judgement(Verdict.KEEP, f"{kind}, may be software: {found[0]!r}")
+            return Judgement(Verdict.KEEP, f"may be software: {found[0]!r}")
         if found := self._other.search(text):
-            reason = f"{kind}, clearly not software: {found[0]!r}"
-            return Judgement(Verdict.DROP, reason)
-        return Judgement(Verdict.UNCLEAR, f"{kind}, unclear")
+            return Judgement(Verdict.DROP, f"clearly not software: {found[0]!r}")
+        return Judgement(Verdict.UNCLEAR, "unclear")
+
+    def _by_words(self, kind: str, text: str) -> Judgement:
+        judged = self.by_words(text)
+        return replace(judged, reason=f"{kind}, {judged.reason}")
 
 
 class CategoryGate:

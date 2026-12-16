@@ -1,5 +1,6 @@
 """The category gate in the nightly run of both portals: real Chromium, pages from 127.0.0.1. What is
-kept is recorded; nothing is downloaded until the classifier (FR-017) chooses."""
+kept is recorded. The choice of tenders to download is switched off here, so that only the gate is
+tested; `test_choice_runs.py` tests both together."""
 
 from __future__ import annotations
 
@@ -24,6 +25,7 @@ from tenderscout.db.models import (
 from tenderscout.portals.egp import adapter as egp_adapter
 from tenderscout.portals.ppip import adapter as ppip_adapter
 from tenderscout.portals.ppip.adapter import ACTIVE_TENDERS, last_success
+from tenderscout.portals.wanted import nothing_yet
 from tenderscout.scheduling.runs import RunMode, portal_run
 from tests.portals.conftest import Clock, Crawler
 from tests.portals.egp_site import PACK, TYPES, EgpSite, notice
@@ -41,15 +43,18 @@ def store(crawler: Crawler) -> ObjectStore:
     return crawler.store
 
 
+def gate_only(store: ObjectStore, clock: Clock) -> dict[str, Any]:
+    """Nothing is chosen for download: only the gate is tested here."""
+    return {"wanted": nothing_yet, "store": store, "sleep": clock.sleep}
+
+
 @pytest.fixture
 def ppip_night(site: Site, store: ObjectStore, clock: Clock) -> Night:
     site.serve("/tenders", html("<div id=app></div>"))
 
     def night() -> CrawlRun:
         with portal_run("PPIP", RunMode.MAIN) as run:
-            ppip_adapter.read_active(
-                run, base_url=site.url, store=store, sleep=clock.sleep
-            )
+            ppip_adapter.read_active(run, base_url=site.url, **gate_only(store, clock))
         return CrawlRun.objects.get(pk=run.row.pk)
 
     return night
@@ -60,7 +65,7 @@ def egp_night(egp: EgpSite, store: ObjectStore, clock: Clock) -> Night:
     def night() -> CrawlRun:
         with portal_run("EGP", RunMode.MAIN) as run:
             egp_adapter.read_active(
-                run, base_url=egp.site.url, store=store, sleep=clock.sleep
+                run, base_url=egp.site.url, **gate_only(store, clock)
             )
         return CrawlRun.objects.get(pk=run.row.pk)
 

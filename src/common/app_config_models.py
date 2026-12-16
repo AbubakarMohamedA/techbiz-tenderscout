@@ -69,17 +69,18 @@ class Frozen(BaseModel):
 
 
 class KeywordsConfig(Frozen):
-    include: list[Text] = Field(min_length=1)
+    include: list[Text] = Field(min_length=1)  # Appendix C
+    include_more: list[Text] = Field(default_factory=list)  # ours (ADR 0037)
     registration_call: list[Text] = Field(min_length=1)
     exclude: list[Text] = Field(min_length=1)
 
     @model_validator(mode="after")
     def _distinct(self) -> KeywordsConfig:
-        for name in ("include", "registration_call", "exclude"):
+        for name in ("registration_call", "exclude"):
             _no_duplicates(getattr(self, name), name)
-        both = {i.casefold() for i in self.include} & {
-            e.casefold() for e in self.exclude
-        }
+        include = [*self.include, *self.include_more]
+        _no_duplicates(include, "include")
+        both = {i.casefold() for i in include} & {e.casefold() for e in self.exclude}
         if both:
             raise ValueError(f"in both include and exclude: {', '.join(sorted(both))}")
         return self
@@ -135,6 +136,7 @@ class Schedule(Frozen):
 class Classifier(Frozen):
     accept_confidence: Share
     possible_min_confidence: Share
+    wait_minutes: Annotated[int, Field(ge=0, le=120)]
 
     @model_validator(mode="after")
     def _ordered(self) -> Classifier:

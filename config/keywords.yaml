@@ -87,6 +87,52 @@ include:
   - design and development
   - implementation of
 
+# ... or one of these, added to Appendix C's list: names and plurals that real software tenders use
+# and that list does not have (FR-017, ADR 0037). New words that the owner finds go here.
+include_more:
+  - softwares
+  - applications
+  - apps
+  - portals
+  - websites
+  - web based
+  - databases
+  - platforms
+  - licences
+  - licenses
+  - licensing
+  - subscriptions
+  - solution
+  - solutions
+  - computer
+  - computers
+  - computerised
+  - computerized
+  - computerisation
+  - computerization
+  - digitalisation
+  - digitalization
+  - automated
+  - email
+  - e-mail
+  - SMS
+  - USSD
+  - antivirus
+  - virus protection
+  - firewall
+  - server
+  - servers
+  - SSL
+  - e-learning
+  - e-government
+  - information system
+  - information systems
+  - information security
+  - IFMIS
+  - data recovery
+  - data migration
+  - data protection
+
 # Supplier-registration and prequalification calls: checked in every category (§9.5).
 registration_call:
   - registration of suppliers

@@ -69,6 +69,7 @@ def store_tender(stub: TenderStub) -> tuple[int, bool]:
             _update(tender, fields, only_gaps=_first_portal(tender) != stub.portal)
         mark = {"manual_mark": "kept"} if by_hand.is_marked(source) else {}
         source.raw_json = by_hand.with_mark(source, _with_notice(source, stub))
+        source.portal_url = stub.url or source.portal_url
         source.last_seen_at = timezone.now()
         source.save()
         audit.record(

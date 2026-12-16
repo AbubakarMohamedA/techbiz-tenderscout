@@ -33,5 +33,9 @@ Correct `expected.json` where needed, then fill in `verified_by` (role or staff 
 `verified_on` (`YYYY-MM-DD`). Only the person who checked may fill these in. After a correction,
 `make evaluate` shows which entries of `numbers_to_check.json` to add or remove.
 
+The classifier's A2 set (FR-017, ADR 0037) is `classifier_titles.json` here, made by a person: the
+form of `tests/fixtures/classifier/titles.json`, at least 100 software and 100 other titles, and
+`labelled_by` a role. It does not exist yet.
+
 Every citation was found in its source. That proves the words are there. It does not prove that
 they support the requirement, or that the list is complete.

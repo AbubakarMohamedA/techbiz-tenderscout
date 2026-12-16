@@ -41,6 +41,7 @@ class TenderStub:
     registration_call: bool = False  # found by the category gate (§9.5)
     addenda: tuple[str, ...] = ()  # the portal's ids of its addenda (PPIP's list)
     addendum_documents: tuple[DocumentLink, ...] = ()  # the files of those addenda
+    url: str | None = None  # its own page, as the portal made the address (e-GP)
 
     @property
     def files(self) -> tuple[DocumentLink, ...]:

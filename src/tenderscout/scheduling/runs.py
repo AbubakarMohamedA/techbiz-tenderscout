@@ -34,6 +34,7 @@ class RunMode(StrEnum):
     CATCH_UP = "CATCH_UP"
     HISTORY = "HISTORY"
     MIDDAY = "MIDDAY"
+    ONE_TENDER = "ONE_TENDER"  # /promote (FR-017)
 
 
 class RunStatus(StrEnum):

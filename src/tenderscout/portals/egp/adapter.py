@@ -14,7 +14,8 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
+from dataclasses import replace
 from datetime import datetime
 from urllib.parse import urlsplit
 
@@ -24,12 +25,13 @@ from playwright.async_api import Locator
 
 from common.logging import log_event
 from common.storage import ObjectStore
+from tenderscout.classify.night import Classifier
 from tenderscout.db.models import Document
 from tenderscout.portals import alerts, ledger
 from tenderscout.portals.base import PageFailed, PortalStop, Sleep
 from tenderscout.portals.browser import PortalBrowser
 from tenderscout.portals.downloads import PortalFile
-from tenderscout.portals.egp.listing import NOTICE_PAGE, ActiveList
+from tenderscout.portals.egp.listing import NOTICE_PAGE, SHOWN_JS, ActiveList
 from tenderscout.portals.egp.parse import (
     DETAILS,
     PORTAL,
@@ -40,19 +42,14 @@ from tenderscout.portals.egp.parse import (
 from tenderscout.portals.egp.record import notice_version, store_notice, with_notice
 from tenderscout.portals.engine import Work, crawl
 from tenderscout.portals.gate import CategoryGate
+from tenderscout.portals.one import find
 from tenderscout.portals.records import store_tender
 from tenderscout.portals.types import TenderDetail, TenderStub
-from tenderscout.portals.wanted import Wanted, nothing_yet
+from tenderscout.portals.wanted import Chooser, Wanted, chooser
 from tenderscout.scheduling.runs import PortalRun, RunStatus
 
 EGP_URL = "https://egpkenya.go.ke"
 NOTICE_ROUTE = "/tender/before-view-tender-notice/"
-# Label and value of every field the notice page shows.
-SHOWN_JS = """groups => groups.map(group => {
-  const label = group.querySelector('label');
-  const value = label && label.nextElementSibling;
-  return value ? [label.innerText, value.innerText] : null;
-}).filter(Boolean)"""
 
 logger = logging.getLogger("tenderscout.portals")
 
@@ -71,7 +68,7 @@ class EgpAdapter:
 
     async def list_tenders(
         self, tab: str, since: datetime | None
-    ) -> AsyncIterator[TenderStub]:
+    ) -> AsyncGenerator[TenderStub]:
         """Every active tender. `since` is not used: the list does not say when a tender was
         published, so no page shows that the rest is old."""
         if tab != "active":
@@ -80,14 +77,14 @@ class EgpAdapter:
             yield stub
 
     async def read_notice(self, stub: TenderStub) -> TenderStub:
-        """The tender completed by its notice, for the category gate. Nothing is recorded or
-        downloaded. If the notice does not open, the tender as listed."""
+        """The tender completed by its notice, for the category gate and the classifier.
+        Nothing is recorded or downloaded. If the notice does not open, the tender as listed."""
         try:
             read, _ = await self._open_notice(stub)
         except PageFailed as exc:
             _log("notice.not_read", stub.portal_key, exc)
             return stub
-        return with_notice(stub, read)
+        return replace(with_notice(stub, read), url=self._browser.page.url)
 
     async def record(self, stub: TenderStub) -> tuple[int, bool]:
         """The tender's row id, and whether it is new."""
@@ -100,7 +97,7 @@ class EgpAdapter:
         """Open the notice from its row, record the tender and save the page as PDF. The
         browser stays on the notice."""
         read, shown = await self._open_notice(stub)
-        stub = with_notice(stub, read)
+        stub = replace(with_notice(stub, read), url=self._browser.page.url)
         tender_id, created = await self.record(stub)
         key = f"{stub.portal_key}:notice:{notice_version(stub)}"
         pdf = await self._browser.save_page(
@@ -196,40 +193,29 @@ def _log(event: str, item: str, exc: Exception) -> None:
 
 
 def active_work(
-    wanted: Wanted,
+    wanted: Wanted | Chooser,
     gate: CategoryGate | None = None,
-    pipeline: ledger.Pipeline = ledger.not_built,
+    pipeline: ledger.Pipeline = ledger.to_processor,
 ) -> Work:
     """Record what the gate admits, and read the notice of what is wanted. The read-once ledger
     says from the list row and the notice whether a tender is new or changed; only then are its
     files fetched, from the notice page (§8.4). After the list, those tenders go on to the
     `pipeline`, soonest closing first. Without a gate only wanted tenders are recorded."""
+    choice = chooser(wanted, record_others=gate is not None)
 
     async def work(browser: PortalBrowser) -> None:
         adapter = EgpAdapter(browser)
         await adapter.open()
         ready: list[ledger.Verdict] = []
+        read = adapter.read_notice
         async for stub in adapter.list_tenders("active", None):
-            admitted = await gate.admit(stub, adapter.read_notice) if gate else stub
-            if admitted is None:
-                continue
-            if not wanted(admitted):
-                if gate:
-                    await adapter.record(admitted)
-                continue
-            try:
-                detail = await adapter.fetch_detail(admitted)
-                verdict = await sync_to_async(ledger.check)(
-                    detail.tender_id, detail.stub
-                )
-                if verdict.needs_documents:
-                    await adapter.fetch_documents(detail)
-            except PageFailed as exc:  # still on the list tomorrow
-                _log("tender.not_read", stub.portal_key, exc)
-                continue
-            work = await sync_to_async(ledger.done)(verdict)
-            if work is not None:
-                ready.append(work)
+            admitted = await gate.admit(stub, read) if gate else stub
+            if admitted and await choice.choose(admitted, adapter.record, read):
+                ready += await _fetch(adapter, admitted)
+        if late := await choice.late(browser.run):
+            await adapter.open()  # the page may have stood still for half an hour
+            for stub in late:
+                ready += await _fetch(adapter, stub)
         await adapter.report()
         for work in ledger.soonest_first(ready):
             await sync_to_async(pipeline)(work)
@@ -237,20 +223,67 @@ def active_work(
     return work
 
 
+async def _fetch(adapter: EgpAdapter, stub: TenderStub) -> list[ledger.Verdict]:
+    """The notice, the files if it is new or changed, and the pipeline's work if any."""
+    try:
+        detail = await adapter.fetch_detail(stub)
+        verdict = await sync_to_async(ledger.check)(detail.tender_id, detail.stub)
+        if verdict.needs_documents:
+            await adapter.fetch_documents(detail)
+    except PageFailed as exc:  # still on the list tomorrow
+        _log("tender.not_read", stub.portal_key, exc)
+        return []
+    work = await sync_to_async(ledger.done)(verdict)
+    return [work] if work else []
+
+
+def one_work(key: str, pipeline: ledger.Pipeline = ledger.to_processor) -> Work:
+    """Find one tender in the list, and fetch it as a nightly run would."""
+
+    async def work(browser: PortalBrowser) -> None:
+        adapter = EgpAdapter(browser)
+        await adapter.open()
+        if stub := await find(adapter.list_tenders("active", None), key, browser.run):
+            for work in await _fetch(adapter, stub):
+                await sync_to_async(pipeline)(work)
+
+    return work
+
+
 def read_active(  # noqa: PLR0913  (all by name)
     run: PortalRun,
     *,
-    wanted: Wanted = nothing_yet,
-    pipeline: ledger.Pipeline = ledger.not_built,
+    wanted: Wanted | None = None,
+    pipeline: ledger.Pipeline = ledger.to_processor,
     base_url: str = EGP_URL,
     store: ObjectStore | None = None,
     sleep: Sleep = asyncio.sleep,
 ) -> bool:
-    """The daily e-GP discovery (§8.1). False when the adapter is switched off (§3.1.1) or a
-    stop condition halted the run."""
-    if not settings.TENDERSCOUT_ENV.crawl.egp_enabled:
-        run.finish(RunStatus.SKIPPED, "e-GP is switched off (EGP_ENABLED=false)")
+    """The daily e-GP discovery (§8.1). The classifier chooses, unless `wanted` is given.
+    False when the adapter is switched off (§3.1.1) or a stop condition halted the run."""
+    if _switched_off(run):
         return False
     gate = CategoryGate(settings.TENDERSCOUT_CONFIG.keywords, run.row.pk)
-    work = active_work(wanted, gate, pipeline)
+    work = active_work(wanted or Classifier(sleep), gate, pipeline)
     return crawl(run, base_url, work, store=store, sleep=sleep)
+
+
+def read_one(
+    run: PortalRun,
+    key: str,
+    *,
+    base_url: str = EGP_URL,
+    store: ObjectStore | None = None,
+    sleep: Sleep = asyncio.sleep,
+) -> bool:
+    """Fetch the tender with this Tender ID now, for /promote (§9.1)."""
+    if _switched_off(run):
+        return False
+    return crawl(run, base_url, one_work(key), store=store, sleep=sleep)
+
+
+def _switched_off(run: PortalRun) -> bool:
+    if settings.TENDERSCOUT_ENV.crawl.egp_enabled:
+        return False
+    run.finish(RunStatus.SKIPPED, "e-GP is switched off (EGP_ENABLED=false)")
+    return True

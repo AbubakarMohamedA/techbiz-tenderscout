@@ -8,21 +8,17 @@ Each night, for every tender the classifier wants:
         ...download its files (the ones already had are not asked for again, R8)...
     work = done(verdict)                    # ledger, audit log, UPDATED / CANCELLED messages
     if work is not None:
-        pipeline(work)                      # processing → extraction → ... (later FRs)
+        pipeline(work)                      # to_processor, then extraction → ... (later)
 
-The fingerprint is the sha256 of what the portal's list shows: the closing date, the portal's ids of
-the tender's files and addenda, and the status. e-GP's list shows no files, so its row stands in
-for them. The snapshot behind each fingerprint is kept in the audit log, per portal, so a change
-can say what changed ("closing date moved from 17 Dec to 23 Dec").
+The fingerprint is that of `snapshot.Snapshot`: what the portal's list shows. The snapshot behind
+each fingerprint is kept in the audit log, per portal, so a change can say what changed ("closing
+date moved from 17 Dec to 23 Dec").
 """
 
 from __future__ import annotations
 
-import hashlib
-import json
-import logging
-from collections.abc import Callable, Iterable, Mapping
-from dataclasses import asdict, dataclass, field, replace
+from collections.abc import Callable, Iterable
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from enum import StrEnum
 from typing import Any
@@ -30,19 +26,32 @@ from typing import Any
 from django.db import transaction
 from django.utils import timezone
 
-from common.logging import log_event
 from tenderscout import audit
 from tenderscout.db.models import AuditLog, Notification, ProcessingLedger, TenderSource
+from tenderscout.documents.handover import send_documents
 from tenderscout.portals import downloads
+from tenderscout.portals.snapshot import (
+    CANCELLED,
+    OPEN,
+    Snapshot,
+    changes,
+    combined,
+)
 from tenderscout.portals.types import TenderStub
 
+__all__ = [
+    "Seen",
+    "Snapshot",
+    "Verdict",
+    "check",
+    "done",
+    "soonest_first",
+    "to_processor",
+    "tracked",
+]
 ENTITY = "processing_ledger"
-OPEN, CANCELLED = "OPEN", "CANCELLED"
 UPDATED_MESSAGE, CANCELLED_MESSAGE = "UPDATED", "CANCELLED"
 QUEUED = "PENDING"  # as the system alerts: the senders send what is PENDING
-LIST_COUNTERS = frozenset({"totalCount"})  # e-GP repeats the tab's total in every row
-
-logger = logging.getLogger("tenderscout.portals")
 
 
 class Seen(StrEnum):
@@ -53,45 +62,6 @@ class Seen(StrEnum):
         "CANCELLED"  # one CANCELLED message if it was notified, then not tracked
     )
     JOINED = "JOINED"  # first seen on this portal, already evaluated from the other one
-
-
-@dataclass(frozen=True)
-class Snapshot:
-    """What one portal's list shows of a tender. `closing_at` is in UTC, ISO 8601."""
-
-    closing_at: str | None
-    status: str
-    documents: tuple[str, ...] = ()
-    addenda: tuple[str, ...] = ()
-    listing: str | None = None  # e-GP: digest of the list row
-
-    @classmethod
-    def of(cls, stub: TenderStub) -> Snapshot:
-        return cls(
-            closing_at=_utc(stub.close_at),
-            status=CANCELLED if stub.terminated else OPEN,
-            documents=tuple(sorted({d.portal_doc_id for d in stub.files})),
-            addenda=tuple(sorted(set(stub.addenda))),
-            listing=_listing(stub),
-        )
-
-    @classmethod
-    def from_dict(cls, data: Mapping[str, Any]) -> Snapshot:
-        return cls(
-            closing_at=data.get("closing_at"),
-            status=data["status"],
-            documents=tuple(data.get("documents", ())),
-            addenda=tuple(data.get("addenda", ())),
-            listing=data.get("listing"),
-        )
-
-    def as_dict(self) -> dict[str, Any]:
-        return {
-            k: list(v) if isinstance(v, tuple) else v for k, v in asdict(self).items()
-        }
-
-    def fingerprint(self) -> str:
-        return _digest(self.as_dict())
 
 
 @dataclass(frozen=True)
@@ -141,8 +111,8 @@ def check(tender_id: int, stub: TenderStub) -> Verdict:
         seen = Seen.CANCELLED
     else:
         seen = Seen.CHANGED
-    changes = _changes(before, snapshot) if before else ()
-    return Verdict(tender_id, stub.portal, seen, snapshot, stub.close_at, changes)
+    found = changes(before, snapshot) if before else ()
+    return Verdict(tender_id, stub.portal, seen, snapshot, stub.close_at, found)
 
 
 def done(verdict: Verdict) -> Verdict | None:
@@ -166,9 +136,9 @@ def done(verdict: Verdict) -> Verdict | None:
             if before == snapshot:  # a file still missing: nothing new to evaluate
                 return None
         snapshots[verdict.portal] = snapshot
-        changes = _changes(before, snapshot) if before else ()
-        verdict = replace(verdict, snapshot=snapshot, changes=changes)
-        entry = _write(entry, verdict, _combined(snapshots))
+        found = changes(before, snapshot) if before else ()
+        verdict = replace(verdict, snapshot=snapshot, changes=found)
+        entry = _write(entry, verdict, combined(snapshots))
         _queue_message(entry, verdict)
         audit.record(
             audit.Action.DECISION,
@@ -181,7 +151,7 @@ def done(verdict: Verdict) -> Verdict | None:
                 "seen": verdict.seen.value,
                 "fingerprint": snapshot.fingerprint(),
                 "snapshot": snapshot.as_dict(),
-                "changes": list(changes),
+                "changes": list(found),
                 "pack_version": entry.evaluations,
             },
         )
@@ -196,15 +166,10 @@ def soonest_first(verdicts: Iterable[Verdict]) -> list[Verdict]:
     return sorted(verdicts, key=lambda v: v.closing_at or latest)
 
 
-def not_built(verdict: Verdict) -> None:
-    """Until the per-tender pipeline exists (FR-019 onwards), its start is only logged."""
-    log_event(
-        logger,
-        "task.not_built",
-        code="FR-019",
-        tender_id=verdict.tender_id,
-        seen=verdict.seen.value,
-    )
+def to_processor(verdict: Verdict) -> None:
+    """The start of the per-tender pipeline: each new document of the tender is processed
+    (§6.3). Later FRs go on from there."""
+    send_documents(verdict.tender_id)
 
 
 # --- inside ---------------------------------------------------------------------------------------
@@ -277,56 +242,3 @@ def _obtained(portal: str, tender_id: int, snapshot: Snapshot) -> Snapshot:
         if downloads.known(portal, downloads.PortalFile(tender_id, doc_id))
     )
     return replace(snapshot, documents=have)
-
-
-def _changes(before: Snapshot, after: Snapshot) -> tuple[dict[str, Any], ...]:
-    found: list[dict[str, Any]] = []
-    if before.closing_at != after.closing_at:
-        found.append(
-            {
-                "what": "closing_at",
-                "before": before.closing_at,
-                "after": after.closing_at,
-            }
-        )
-    for name in ("addenda", "documents"):
-        old, new = getattr(before, name), getattr(after, name)
-        added = [i for i in new if i not in old]
-        removed = [i for i in old if i not in new]
-        if added or removed:
-            change: dict[str, Any] = {"what": name}
-            change |= {"added": added} if added else {}
-            change |= {"removed": removed} if removed else {}
-            found.append(change)
-    if before.status != after.status:
-        found.append({"what": "status", "before": before.status, "after": after.status})
-    if before.listing != after.listing:
-        found.append({"what": "listing"})
-    return tuple(found)
-
-
-def _combined(snapshots: Mapping[str, Snapshot]) -> str:
-    """The ledger's one fingerprint for a tender listed on one portal or both."""
-    if len(snapshots) == 1:
-        return next(iter(snapshots.values())).fingerprint()
-    return _digest({portal: s.fingerprint() for portal, s in snapshots.items()})
-
-
-def _listing(stub: TenderStub) -> str | None:
-    """e-GP shows no files in its list, and numbers neither notices nor files: its list row and
-    notice stand for them. None for PPIP, whose list names every file."""
-    if stub.portal != "EGP":
-        return None
-    row = {
-        k: v for k, v in (stub.raw.get("list") or {}).items() if k not in LIST_COUNTERS
-    }
-    return _digest({"list": row, "notice": stub.raw.get("notice")})
-
-
-def _digest(value: object) -> str:
-    text = json.dumps(value, sort_keys=True, separators=(",", ":"), default=str)
-    return hashlib.sha256(text.encode()).hexdigest()
-
-
-def _utc(moment: datetime | None) -> str | None:
-    return moment.astimezone(UTC).isoformat() if moment else None
