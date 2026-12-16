@@ -42,6 +42,21 @@ class Status:
     valid_until: date | None = None
 
 
+def straight_quotes(line: str) -> str:
+    """The line with the quotes that phones type made plain; every quote must be closed."""
+    line = line.translate(_CURLY)
+    if line.count('"') % 2:
+        raise NotClear("Close the quotes around the text.")
+    return line
+
+
+def refuse_private(text: str) -> None:
+    if _PRIVATE.search(text):
+        raise NotClear(
+            "The register keeps a status only: no contact details, ID or certificate numbers."
+        )
+
+
 def split_key(arguments: str) -> tuple[str, str]:
     """The item's key, and the rest of the line."""
     key, *rest = arguments.split(maxsplit=1)
@@ -79,9 +94,7 @@ def parse_status(key: str, item: Item, rest: str, today: date) -> Status:
 
 
 def _words_and_text(rest: str) -> tuple[list[str], str | None]:
-    line = rest.translate(_CURLY)
-    if line.count('"') % 2:
-        raise NotClear("Close the quotes around the text.")
+    line = straight_quotes(rest)
     words, texts = [], []
     for part in _PART.finditer(line):
         if part[2] is None:
@@ -93,10 +106,7 @@ def _words_and_text(rest: str) -> tuple[list[str], str | None]:
     text = texts[0] if texts else ""
     if len(text) > MAX_TEXT:
         raise NotClear(f"The text can have {MAX_TEXT} characters at most.")
-    if _PRIVATE.search(text):
-        raise NotClear(
-            "The register keeps a status only: no contact details, ID or certificate numbers."
-        )
+    refuse_private(text)
     return words, text or None
 
 
