@@ -139,9 +139,7 @@ def test_the_method_uses_the_bots_codes(by_tid: dict[str, Fixture]) -> None:
 def test_the_bid_manager_checked_four_fixtures(golden: tuple[Fixture, ...]) -> None:
     """The first real check (blueprint §8.3.3): the Bid Manager, on 16 December 2026, with
     tender/human-check/Tender-Analysis-Check.xlsx. Change this test with every new check."""
-    checked = {
-        f.tid: (f.verified_by, str(f.verified_on)) for f in golden if f.is_checked
-    }
+    checked = {f.tid: (f.verified_by, str(f.verified_on)) for f in golden if f.checked}
     assert checked == dict.fromkeys(
         ("T04", "T08", "T12", "T21"), ("Bid Manager", "2026-12-16")
     )
