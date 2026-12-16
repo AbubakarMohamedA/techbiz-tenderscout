@@ -11,6 +11,7 @@ from tenderscout.db.choices import (
     DIFF_TYPES,
     MANDATORY_STATUSES,
     MATCH_STATUSES,
+    METHOD_CODES,
     VERDICTS,
     check_in,
 )
@@ -101,11 +102,34 @@ class MethodChecklistItem(Row):
     usual_threshold = jsonb()
     frequency_count = integer()
     sample_size = integer()
-    example_citation_ids = bigint_array()
+    example_citation_ids = bigint_array()  # source_citation ids of the learned examples
 
     class Meta:
         db_table = "method_checklist_item"
         constraints = [check_in("method_checklist_item", "tier", CHECKLIST_TIERS)]
+
+
+class MethodChecklistVersion(Row):
+    """What one version of a method's checklist was counted from, and per item what
+    `method_checklist_item` has no column for (ADR 0019). Not in the blueprint."""
+
+    pk = models.CompositePrimaryKey("method", "version")
+    method = text(required=True)
+    version = integer(required=True)
+    created_at = timestamptz(required=True, now=True)
+    sample_count = integer(required=True)  # tenders of the 21-tender sample
+    sample_checked = integer(required=True)  # of these, checked by a person (§8.3.3)
+    learned_count = integer(required=True)
+    learned_checked = integer(required=True)
+    catalogue_version = integer()  # the Compliance Catalogue version of the same run
+    questions = jsonb()  # item key -> the true/false question about us (§15.10.2)
+    examples = (
+        jsonb()
+    )  # item key -> 2 to 3 of {"tender", "document", "page", "requirement_id"}
+
+    class Meta:
+        db_table = "method_checklist_version"
+        constraints = [check_in("method_checklist_version", "method", METHOD_CODES)]
 
 
 class TenderChecklistDiff(Row):

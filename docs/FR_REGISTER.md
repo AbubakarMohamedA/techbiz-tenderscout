@@ -920,7 +920,7 @@ Normalises requirements across learned tenders by stage, level and method, with 
 ##### FR-025: Method Checklists (build from training)
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §15.10.1 · **Depends on:** FR-024 · **Go-live check:** A34
+**Status:** DONE · **Release:** R1 · **Blueprint:** §15.10.1 · **Depends on:** FR-024 · **Go-live check:** A34
 
 
 Builds one checklist per method from learned tenders: Core (≥ 50%), Common (20–49%), with frequencies and example citations; versioned.
@@ -930,20 +930,22 @@ Builds one checklist per method from learned tenders: Core (≥ 50%), Common (20
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Fixture of 10 RFQs where an item appears in 6 → Core; in 3 → Common; in 1 → excluded
-- [ ] Test: Thresholds read from settings
-- [ ] Test: Joining/leaving items produce an announcement on rebuild
-- [ ] Test: `Method_Checklists.xlsx` has one sheet per method
+- [x] Test: Fixture of 10 RFQs where an item appears in 6 → Core; in 3 → Common; in 1 → excluded
+- [x] Test: Thresholds read from settings
+- [x] Test: Joining/leaving items produce an announcement on rebuild
+- [x] Test: `Method_Checklists.xlsx` has one sheet per method
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-025: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-025: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance (16 Dec 2026): A34 recorded as PENDING in `docs/ACCEPTANCE.md`: it also needs the answers and the per-tender difference view of FR-027 and 10 test tenders across 4 methods. Evidence: 24 FR-025 tests; new code 100% covered; full suite 1358 passed, 98.04%. Red was seen with stubs: every listed test failed on missing behaviour (NotImplementedError, empty result, unknown command), none on an import. Version 1 from the 21 analysed tenders with T06 counted as an RFP (portal check of 15 Dec 2026): OPEN 11 tenders, RFP 4, RFQ, EOI and FRAMEWORK 1 each, labelled provisional below 5. `sample.yaml` regenerated from the synthesis is byte-identical. No person has checked the 21 analyses; every checklist says so. DIRECT (3 tenders) gets no checklist: the blueprint lists none for it. Decisions: ADR 0019.*
 
 ##### FR-026: Compliance Register (true/false, dates, figures) and /comply
 

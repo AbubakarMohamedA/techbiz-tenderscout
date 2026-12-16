@@ -93,7 +93,7 @@ def _make(
         unmatched_count=sum(t.unmatched for t in learned),
     )
     columns = rows(tenders)
-    _add_to_register({c["compliance_key_id"] for c in columns} - {None})
+    add_to_register({c["compliance_key_id"] for c in columns} - {None})
     for values in columns:
         if values["key"] in filled_in:
             values["lead_time"], values["lead_time_by"] = filled_in[values["key"]]
@@ -103,7 +103,7 @@ def _make(
     return version
 
 
-def _add_to_register(keys: set[str]) -> None:
+def add_to_register(keys: set[str]) -> None:
     """New items get a register row, unknown until someone answers (§15.10.2)."""
     known = ComplianceItem.objects.filter(pk__in=keys).values_list("pk", flat=True)
     for key in sorted(keys - set(known)):

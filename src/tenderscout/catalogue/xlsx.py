@@ -28,11 +28,11 @@ def write_xlsx(catalogue: Catalogue, path: Path) -> None:
     assert isinstance(sheet, Worksheet)  # noqa: S101  (a new workbook has one sheet)
     sheet.title = "Catalogue"
     for line in (catalogue.title, *catalogue.notes):
-        _add(sheet, [line])
-    _add(sheet, list(COLUMNS), bold=True)
+        add_row(sheet, [line])
+    add_row(sheet, list(COLUMNS), bold=True)
     sheet.freeze_panes = f"A{sheet.max_row + 1}"  # `sheet.cell` would add a row
     for e in catalogue.entries():
-        _add(sheet, [
+        add_row(sheet, [
             e.stage, e.level, e.item, e.frequency, e.threshold, e.issuing_body, e.lead_time,
             e.status_text, e.priority, e.validity, e.by_method, e.entity_types,
             "\n".join(e.citations), e.key,
@@ -45,14 +45,14 @@ def write_xlsx(catalogue: Catalogue, path: Path) -> None:
 
 def _sample_sheet(sheet: Worksheet) -> None:
     """What T01 to T21 in the thresholds stand for."""
-    _add(sheet, ["Tender", "Reference", "Method", "Checked by a person"], bold=True)
+    add_row(sheet, ["Tender", "Reference", "Method", "Checked by a person"], bold=True)
     for tid, tender in definitions().tenders.items():
         checked = "yes" if tender.checked else "no"
-        _add(sheet, [tid, tender.reference, tender.method, checked])
+        add_row(sheet, [tid, tender.reference, tender.method, checked])
     sheet.column_dimensions["B"].width = 32
 
 
-def _add(
+def add_row(
     sheet: Worksheet, values: Sequence[str], *, bold: bool = False, wrap: bool = False
 ) -> None:
     """Every cell is text, so words of a tender that start with "=" are never a formula."""

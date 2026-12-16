@@ -115,13 +115,13 @@ def _row(item: Item, tenders: Sequence[CountedTender]) -> dict[str, Any]:
         "sample_size": len(tenders),
         "by_method": {method: [count[method], of[method]] for method in sorted(of)},
         "entity_types": dict(Counter(t.entity_type for t in asking if t.entity_type)),
-        "thresholds": _thresholds([t.asks[item.key] for t in asking]),
+        "thresholds": threshold_counts([t.asks[item.key] for t in asking]),
         "priority": "HIGH" if item.knockout or share >= HIGH_FROM else "NORMAL",
         "citations": cited[:EXAMPLES],
     }
 
 
-def _thresholds(asked: Iterable[Asked]) -> dict[str, Any]:
+def threshold_counts(asked: Iterable[Asked]) -> dict[str, Any]:
     """Per threshold: how many tenders state one, and how many state each value."""
     found: dict[str, list[set[str]]] = {}
     for one in asked:

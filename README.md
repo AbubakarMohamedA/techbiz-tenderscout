@@ -197,6 +197,16 @@ Never use production credentials on your machine.
    (`schedule.catalogue_refresh`). Every list says who checked the analyses it comes from. To rebuild
    `src/tenderscout/catalogue/sample.yaml` after the synthesis changes, run
    `.venv/bin/python tools/catalogue_sample.py <path to the tender folder>`.
+   **Method Checklists (FR-025, ADR 0019).** `.venv/bin/python src/manage.py method_checklists load` makes
+   version 1 of the OPEN, RFP, RFQ, EOI and FRAMEWORK checklists from the 21 analysed tenders (T06 counts
+   as an RFP, as the portal shows). Every Core or Common item becomes a Compliance Register key, unknown
+   until answered. `show [METHOD]` prints them, `export Method_Checklists.xlsx` writes one sheet per
+   method, and `rebuild` counts again with the learned tenders. The monthly `catalogue.refresh` job also
+   rebuilds them and leaves a PENDING `checklist_changes` notification when an item joins, leaves or
+   changes tier. The thresholds are `checklists.checklist_core_pct` and `checklist_common_pct` in
+   `config/settings.yaml`. Checklists with fewer than 5 tenders say they are provisional, and every one
+   says who checked its tenders. To rebuild `src/tenderscout/checklists/sample.yaml` after the synthesis
+   changes, run `.venv/bin/python tools/checklist_sample.py <path to the tender folder>`.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).
