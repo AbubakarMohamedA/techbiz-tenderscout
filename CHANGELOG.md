@@ -7,6 +7,14 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-072: facts with sources, conflicts and questions, `tenderscout.facts`. `save_facts` keeps every value
+  of a key fact with its source, state and citation in `tender_fact`; one is chosen by the order of
+  blueprint §7.1 or by a person (`confirm`), and an addendum replaces both. `deadlines` and
+  `alert_dates` give the earliest date while sources disagree; a tender without a closing date is
+  NEEDS_REVIEW and "date missing". Blanks, "N/A" and "as per contract" are states, never values. The end
+  of the bid validity is computed and shows its rule. Conflicts and gaps become questions in
+  `open_question` and in `email_section`; nothing is sent. `documents.quotes` checks that a quote is on
+  its page. ADR 0016.
 - FR-071: e-GP pack reader and known templates. A stored ZIP becomes one `document` row per file with
   `origin`, `doc_type`, `pack_path` and, for forms, `form_id` and `form_title` from cell B1; the task
   `process.document` does it and sends each file on. Sheets are read in full although they declare

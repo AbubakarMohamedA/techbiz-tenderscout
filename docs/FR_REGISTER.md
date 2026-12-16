@@ -696,28 +696,30 @@ Reads an e-GP zip into labelled documents and forms, and recognises template fil
 
 ##### FR-072: Facts with sources, conflicts and questions
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §7, §9.7.2, §10.4, §13.8 · **Depends on:** FR-002, FR-019 · **Go-live check:** A3, A13
+**Status:** DONE · **Release:** R1 · **Blueprint:** §7, §9.7.2, §10.4, §13.8 · **Depends on:** FR-002, FR-019 · **Go-live check:** A3, A13
 
 Stores every value of a key fact with its source, chooses one by a fixed order, and lists conflicts and gaps as questions.
 
 *Tests to write first (TDD):*
-- [ ] Test: T17 keeps both closing dates; the board and reminders use 17 December until a person confirms
-- [ ] Test: T05's addendum date replaces the original date and keeps the history
-- [ ] Test: A tender with no closing date in any source becomes NEEDS_REVIEW and is listed on the board as "date missing"
-- [ ] Test: `[INSERT POINTS]` gives `TEMPLATE_BLANK`; "N/A" gives `NOT_APPLICABLE`; "as per contract" gives `DEFERRED_TO_CONTRACT`
-- [ ] Test: A computed date (validity plus days) is marked `COMPUTED` and shows its rule
-- [ ] Test: T14 and T15 method conflicts appear with both citations
-- [ ] Test: A person's choice is kept when the tender is processed again, unless an addendum changes that fact
-- [ ] Test: Conflicts and gaps produce short, neutral questions in the email; nothing is sent to the entity
+- [x] Test: T17 keeps both closing dates; the board and reminders use 17 December until a person confirms
+- [x] Test: T05's addendum date replaces the original date and keeps the history
+- [x] Test: A tender with no closing date in any source becomes NEEDS_REVIEW and is listed on the board as "date missing"
+- [x] Test: `[INSERT POINTS]` gives `TEMPLATE_BLANK`; "N/A" gives `NOT_APPLICABLE`; "as per contract" gives `DEFERRED_TO_CONTRACT`
+- [x] Test: A computed date (validity plus days) is marked `COMPUTED` and shows its rule
+- [x] Test: T14 and T15 method conflicts appear with both citations
+- [x] Test: A person's choice is kept when the tender is processed again, unless an addendum changes that fact
+- [x] Test: Conflicts and gaps produce short, neutral questions in the email; nothing is sent to the entity
 
 *Definition of done:*
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-072: Facts with sources, conflicts and questions` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-072: Facts with sources, conflicts and questions` with this FR's checklist ticked and status set to DONE
+
+*Acceptance (16 Dec 2026): A3 and A13 PENDING, see `docs/ACCEPTANCE.md`. Evidence: 103 FR-072 tests, 99% coverage of `tenderscout.facts` and `documents.quotes`; the nine quotes of T05, T14, T15 and T17 used in them were found on the stated page of the real texts. The values in the tests were entered by hand: no reader feeds the facts yet (FR-009, FR-011, FR-020, FR-021). The board, reminders and e-mail are not built, so the tests check the functions they will call. Decisions: ADR 0016.*
 
 ##### FR-073: Evaluation structure and pass marks
 

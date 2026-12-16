@@ -146,6 +146,12 @@ Never use production credentials on your machine.
    `reviewed.json` is a JSON object with the requirements and form fields. Code that asks Claude about
    a document calls `documents.templates.reviewed_result()` first; `changes_from()` lists the lines in
    which a document differs from a reviewed template, with their PDF page.
+   State after FR-072: key facts (closing date, method, pass mark, ...) go through `tenderscout.facts`
+   (ADR 0016). Code that reads a portal or a document calls `save_facts(tender_id, [Observation(...)])`
+   with the value, the tender's own words and the quote, after the document was processed. **For the
+   board, reminders and alerts use `deadlines()` or `alert_dates()`, not `tender.closing_at`:** when
+   sources disagree they give the earliest date until a person confirms one with `confirm()`.
+   `email_section()` gives the conflicts and open questions for the e-mail.
    Later FRs add their own setup steps here: `playwright install chromium` (crawler FRs).
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

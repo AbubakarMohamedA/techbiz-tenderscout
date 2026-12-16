@@ -12,7 +12,7 @@ The result of each check in blueprint §19.2. Every check starts as **NOT RUN**.
 |---|---|---|---|---|---|---|
 | A1 | Both portals crawled successfully on 5 consecutive nights in staging | FR-009, FR-011, FR-049 | R1 | NOT RUN | | |
 | A2 | Software classifier recall / precision | FR-075, FR-017 | R1 | PENDING | 2026-12-15 | Harness built (FR-075, `make evaluate`). Waits for the classifier (FR-017), 200 labelled titles (§9.4) and a person's check of the 21 fixtures (0 of 21 done) |
-| A3 | Closing date captured correctly | FR-009, FR-011, FR-072 | R1 | NOT RUN | | |
+| A3 | Closing date captured correctly | FR-009, FR-011, FR-072 | R1 | PENDING | 2026-12-16 | Storing and choosing closing dates built (FR-072): the conflict of T17, the addendum of T05 and a tender without a date (`tests/facts/test_dates.py`). No date is captured by the bot itself yet. Waits for the dates of both portals (FR-009, FR-011) and of the documents (FR-020), to compare with the portals |
 | A4 | All listed documents downloaded for software tenders | FR-009, FR-011, FR-071 | R1 | PENDING | 2026-12-16 | Pack reader built (FR-071): all 649 files of the 15 sample packs get their labels (`tests/documents/test_real_packs.py`). Waits for the downloads of both portals (FR-009, FR-011) to compare with the portals' lists |
 | A5 | Mandatory requirement extraction recall | FR-075, FR-020 | R1 | PENDING | 2026-12-15 | Harness built (FR-075, `make evaluate`). Waits for the extractor (FR-020) and a person's check of the 21 fixtures (0 of 21 done) |
 | A6 | Eligibility verdict agrees with bid manager review | FR-029 | R1 | NOT RUN | | |
@@ -22,7 +22,7 @@ The result of each check in blueprint §19.2. Every check starts as **NOT RUN**.
 | A10 | Tenders published by 23:59 are notified by the end of the following night's run | FR-032 | R1 | NOT RUN | | |
 | A11 | Audit log complete for a sample of 10 tenders | FR-004 | R1 | PENDING | 2026-12-15 | Audit log built (FR-004): writer, register changes, history by tender. Waits for ten processed tenders, so for the FRs that crawl, download, extract, decide and send to record their actions (from FR-009 on) |
 | A12 | Backup restore tested | FR-049 | R1 | NOT RUN | | |
-| A13 | Citation coverage: every requirement and every number in the draft has a source | FR-075, FR-072, FR-020, FR-054 | R1/R2 | PENDING | 2026-12-15 | Harness built (FR-075) for extracted requirements. Waits for FR-020, FR-072, the draft (FR-054) and a person's check of the 21 fixtures (0 of 21 done) |
+| A13 | Citation coverage: every requirement and every number in the draft has a source | FR-075, FR-072, FR-020, FR-054 | R1/R2 | PENDING | 2026-12-16 | Harness built (FR-075) for extracted requirements. Facts from documents are refused without a quote, and each quote is checked against its page (FR-072). Waits for FR-020, the draft (FR-054) and a person's check of the 21 fixtures (0 of 21 done) |
 | A14 | Citation accuracy on a manual spot-check of 50 citations (right document, page and clause) | FR-054 | R2 | NOT RUN | | |
 | A15 | Pipeline completes end-to-end with GitHub **disconnected** | FR-050 | R2 | NOT RUN | | |
 | A16 | Per-tender email contains link, all notice fields, all portal documents (verified against portal list) and dra... | FR-031, FR-032 | R1 | NOT RUN | | |
