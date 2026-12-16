@@ -7,6 +7,13 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-011: e-GP adapter (`tenderscout.portals.egp`), on by default, off with `EGP_ENABLED=false`. The main
+  run opens `/tender` in a visible Chromium and pages through the whole Active tab by clicking. For a
+  wanted tender it clicks to the notice, saves the page as PDF, stores the details, and downloads the
+  documents, each once per version of the notice. Closing, opening and clarification dates, category
+  and method become `tender_fact` rows that cite the saved notice. A notice with no closing date opens
+  a question and the tender is kept. Until FR-013 and FR-017 choose which tenders are wanted, none is.
+  The engine now refuses to open e-GP's hash addresses. ADR 0032.
 - FR-009: PPIP adapter (`tenderscout.portals.ppip`). The main run opens `/tenders` and fetches
   `/api/active-tenders` from inside the page, 50 a page, newest first. It stops at the first page
   that is older than the last successful run minus 2 days. Tenders become `TenderStub`s, with

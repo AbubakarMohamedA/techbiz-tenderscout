@@ -41,6 +41,7 @@ class ApiResponse:
     method: str
     status: int
     body: object  # parsed JSON, unchecked: the parser validates its shape
+    sent: str | None = None  # the request's body: e-GP names the list page only there
 
     @property
     def path(self) -> str:
@@ -162,8 +163,12 @@ class Traffic:
                 route=urlsplit(response.url).path,
             )
             return
-        method = response.request.method
-        page.append(ApiResponse(response.url, method, response.status, body))
+        asked = response.request
+        page.append(
+            ApiResponse(
+                response.url, asked.method, response.status, body, asked.post_data
+            )
+        )
 
 
 def _is_main_document(request: Request) -> bool:

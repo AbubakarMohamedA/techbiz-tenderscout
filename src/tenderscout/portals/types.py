@@ -31,11 +31,12 @@ class TenderStub:
     category_id: int | None
     category: str | None
     method: str | None
-    published_at: datetime
-    close_at: datetime
+    published_at: datetime | None  # e-GP: on the notice page only
+    close_at: datetime | None
     terminated: bool
     documents: tuple[DocumentLink, ...]
     raw: Mapping[str, Any] = field(repr=False, compare=False)  # without personal data
+    opens_at: datetime | None = None  # submission start, where the list shows it (e-GP)
 
 
 @dataclass(frozen=True)

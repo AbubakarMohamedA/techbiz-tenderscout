@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncIterator
 from datetime import datetime, timedelta
 from urllib.parse import parse_qs, urlencode, urlsplit
 
@@ -36,6 +36,7 @@ from tenderscout.portals.ppip.parse import (
 )
 from tenderscout.portals.records import store_tender
 from tenderscout.portals.types import TenderDetail, TenderStub
+from tenderscout.portals.wanted import Wanted, nothing_yet
 from tenderscout.scheduling.runs import PortalRun, RunMode, RunStatus
 
 PPIP_URL = "https://tenders.go.ke"
@@ -50,8 +51,6 @@ FETCH_JSON_JS = """async (url) => {
   await answer.text();
   return answer.status;
 }"""
-
-Wanted = Callable[[TenderStub], bool]
 
 logger = logging.getLogger("tenderscout.portals")
 
@@ -89,7 +88,7 @@ class PpipAdapter:
         while True:
             page = await self._page(number)
             drift += [f"page {number}: {place}" for place in page.drift]
-            if cutoff is not None and all(s.published_at < cutoff for s in page.stubs):
+            if cutoff is not None and all(_older(s, cutoff) for s in page.stubs):
                 break
             await sync_to_async(self._browser.run.progress)(
                 tenders_seen=len(page.stubs)
@@ -151,15 +150,13 @@ class PpipAdapter:
         return parse_active_page(bodies[-1])
 
 
+def _older(stub: TenderStub, cutoff: datetime) -> bool:
+    return stub.published_at is not None and stub.published_at < cutoff
+
+
 def _page_number(url: str) -> int | None:
     value = parse_qs(urlsplit(url).query).get("page", [""])[0]
     return int(value) if value.isdigit() else None
-
-
-def nothing_yet(_stub: TenderStub) -> bool:
-    """Until the category gate (FR-013) and the classifier (FR-017) exist, no tender is
-    recorded and no document fetched: the night run reads the list only (ADR 0031)."""
-    return False
 
 
 def active_work(since: datetime | None, wanted: Wanted) -> Work:

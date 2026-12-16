@@ -34,6 +34,7 @@ from tenderscout.portals.base import (
     PageFailed,
     Sleep,
     StopReason,
+    check_typed_address,
     http_error,
 )
 from tenderscout.portals.downloads import PortalFile
@@ -89,6 +90,7 @@ class PortalBrowser:
     async def goto(self, address: str, *, expects: str | None = None) -> None:
         """Open an address of the portal. e-GP's inner pages are reached with click only."""
         url = self._own(address)
+        check_typed_address(url)
         await self.visit(lambda: self.page.goto(url), expects=expects)
 
     async def click(self, target: Locator, *, expects: str | None = None) -> None:
@@ -164,6 +166,20 @@ class PortalBrowser:
             )
             await sync_to_async(self._run.progress)(docs_downloaded=1)
             return document
+
+    async def save_page(self, file: PortalFile) -> Document:
+        """The page as it is now, as a PDF for the record. Opens nothing."""
+        portal = self._run.row.portal
+        document = await sync_to_async(downloads.known)(portal, file)
+        if document is not None:
+            return document
+        try:
+            data = await self.page.pdf(format="A4", print_background=True)
+        except PlaywrightError as exc:
+            raise PageFailed("the page could not be saved as PDF") from exc
+        return await sync_to_async(downloads.keep_page)(
+            self._tools.store, portal, file, data, self.page.url
+        )
 
     # --- rules -------------------------------------------------------------------------------
     async def _retrying[T](self, attempt: Callable[[], Awaitable[T]]) -> T:

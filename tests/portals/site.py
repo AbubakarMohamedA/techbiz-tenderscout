@@ -4,10 +4,11 @@ from __future__ import annotations
 
 import json
 import threading
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from typing import Any
 
 PDF = b"%PDF-1.7 tender document"
 
@@ -38,6 +39,9 @@ def attachment(data: bytes, name: str) -> Answer:
     return Answer(data, 200, "application/pdf", disposition)
 
 
+PostHandler = Callable[[str, Any], Answer]  # (path, JSON body)
+
+
 class Site:
     def __init__(self, port: int) -> None:
         self.port = port
@@ -45,16 +49,37 @@ class Site:
         self.hits: list[str] = []
         self.requests: list[str] = []  # with the query string
         self.user_agents: set[str] = set()
+        self.posts: list[tuple[str, Any]] = []
         self._answers: dict[str, list[Answer]] = {}
+        self._under: dict[str, Answer] = {}
+        self._on_post: dict[str, PostHandler] = {}
 
     def serve(self, path: str, *answers: Answer) -> None:
         """Give the answers one after the other; the last one stays."""
         self._answers[path] = list(answers)
 
+    def serve_under(self, prefix: str, answer: Answer) -> None:
+        """One answer for every path that starts so and has no answer of its own."""
+        self._under[prefix] = answer
+
+    def on_post(self, prefix: str, handler: PostHandler) -> None:
+        self._on_post[prefix] = handler
+
+    def answer_post(self, path: str, body: Any) -> Answer:
+        self.hits.append(path)
+        self.posts.append((path, body))
+        for prefix, handler in self._on_post.items():
+            if path.startswith(prefix):
+                return handler(path, body)
+        return Answer(b"not here", 404, "text/plain")
+
     def answer(self, path: str) -> Answer:
         self.hits.append(path)
         waiting = self._answers.get(path)
         if not waiting:
+            for prefix, answer in self._under.items():
+                if path.startswith(prefix):
+                    return answer
             return Answer(b"not here", 404, "text/plain")
         return waiting.pop(0) if len(waiting) > 1 else waiting[0]
 
@@ -72,7 +97,15 @@ def running_site() -> Iterator[Site]:
                 return
             site.user_agents.add(self.headers.get("User-Agent", ""))
             site.requests.append(self.path)
-            answer = site.answer(path)
+            self._send(site.answer(path))
+
+        def do_POST(self) -> None:
+            length = int(self.headers.get("Content-Length", 0))
+            body = json.loads(self.rfile.read(length))
+            path = self.path.partition("?")[0]
+            self._send(site.answer_post(path, body))
+
+        def _send(self, answer: Answer) -> None:
             self.send_response(answer.status)
             self.send_header("Content-Type", answer.content_type)
             self.send_header("Content-Length", str(len(answer.body)))

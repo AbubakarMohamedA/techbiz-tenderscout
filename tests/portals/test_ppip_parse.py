@@ -60,6 +60,7 @@ def test_every_recorded_tender_is_read(name: str, count: int) -> None:
     assert page.drift == ()
     assert len(page.stubs) == count
     for stub, record in zip(page.stubs, body["data"], strict=True):
+        assert stub.close_at is not None
         assert stub.close_at.tzinfo == NAIROBI
         assert stub.close_at.strftime("%Y-%m-%d %H:%M:%S") == record["close_at"]
         assert len(stub.documents) == len(record["documents"])

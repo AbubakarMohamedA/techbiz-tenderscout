@@ -3,10 +3,6 @@ window opens on a virtual display (Xvfb), as on the server."""
 
 from __future__ import annotations
 
-import os
-import shutil
-import subprocess
-from collections.abc import Iterator
 from typing import Any
 
 import pytest
@@ -18,40 +14,6 @@ from tests.portals.conftest import Crawler, use_crawl_settings
 from tests.portals.site import Site, html
 
 pytestmark = pytest.mark.fr("FR-008")
-
-
-@pytest.fixture
-def no_desktop(monkeypatch: pytest.MonkeyPatch) -> None:
-    """Never open a window on the developer's own screen."""
-    for name in ("DISPLAY", "WAYLAND_DISPLAY", "XDG_SESSION_TYPE"):
-        monkeypatch.delenv(name, raising=False)
-
-
-@pytest.fixture
-def virtual_display(
-    no_desktop: None, monkeypatch: pytest.MonkeyPatch
-) -> Iterator[None]:
-    program = shutil.which("Xvfb")
-    if program is None:
-        pytest.fail("Headed tests need Xvfb: install the xvfb package")
-    read_end, write_end = os.pipe()
-    command = [program, "-displayfd", str(write_end), "-screen", "0", "1400x900x24"]
-    server = subprocess.Popen(  # noqa: S603 - fixed program and arguments
-        command,
-        pass_fds=[write_end],
-        stdout=subprocess.DEVNULL,
-        stderr=subprocess.DEVNULL,
-    )
-    os.close(write_end)
-    try:
-        with os.fdopen(read_end) as reader:
-            number = reader.readline().strip()
-        assert number, "Xvfb did not start"
-        monkeypatch.setenv("DISPLAY", f":{number}")
-        yield
-    finally:
-        server.terminate()
-        server.wait(timeout=10)
 
 
 async def one_page(browser: PortalBrowser) -> None:

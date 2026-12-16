@@ -394,7 +394,7 @@ Streams OCDS files for FY 2025/26 and 2026/27 and the published-contracts list, 
 ##### FR-011: e-GP adapter: active list, notice and downloads
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §4.2, §6.2.3 · **Depends on:** FR-008 · **Go-live check:** A1, A3, A4
+**Status:** DONE · **Release:** R1 · **Blueprint:** §4.2, §6.2.3 · **Depends on:** FR-008 · **Go-live check:** A1, A3, A4
 
 
 Pages through the Active tab by clicking, captures `get-ten-tab-tender-details` and `get-tender-details`, saves the notice PDF, downloads documents via the browser download event.
@@ -405,24 +405,26 @@ Pages through the Active tab by clicking, captures `get-ten-tab-tender-details` 
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Recorded list response parses into stubs with Tender ID, reference, PE, category, method, start/end dates (`DD/MM/YYYY HH:MM:SS`)
-- [ ] Test: Notice detail fixture parses all fields in §4.2.3, including key dates
-- [ ] Test: Hash-token URLs are never built by hand (only reached by clicking)
-- [ ] Test: Notice saved as PDF; download handler stores each file once
-- [ ] Test: Closing, opening and clarification dates, category and method are stored with the notice page as their source; a notice with no closing date is flagged, never dropped
-- [ ] Test: The e-GP browser context is never headless (a headless setting is refused at start-up)
-- [ ] Test: Pages are reached only by clicking from the list, at 3–8 s pacing, with the stock Chromium user agent and no login
-- [ ] Test: The adapter is on by default (`EGP_ENABLED=true`), does not run when it is switched off, and stops the portal for the run on a block, CAPTCHA or login wall
+- [x] Test: Recorded list response parses into stubs with Tender ID, reference, PE, category, method, start/end dates (`DD/MM/YYYY HH:MM:SS`)
+- [x] Test: Notice detail fixture parses all fields in §4.2.3, including key dates
+- [x] Test: Hash-token URLs are never built by hand (only reached by clicking)
+- [x] Test: Notice saved as PDF; download handler stores each file once
+- [x] Test: Closing, opening and clarification dates, category and method are stored with the notice page as their source; a notice with no closing date is flagged, never dropped
+- [x] Test: The e-GP browser context is never headless (a headless setting is refused at start-up)
+- [x] Test: Pages are reached only by clicking from the list, at 3–8 s pacing, with the stock Chromium user agent and no login
+- [x] Test: The adapter is on by default (`EGP_ENABLED=true`), does not run when it is switched off, and stops the portal for the run on a block, CAPTCHA or login wall
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-011: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-011: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance (16 Dec 2026): A1, A3 and A4 are PENDING in `docs/ACCEPTANCE.md`, with what each waits for. No portal was opened: the tests use a visible Chromium (Xvfb) on a copy of the pages at 127.0.0.1. Decisions: ADR 0032.*
 
 ##### FR-012: e-GP closed, terminated, opening reports and contracts
 

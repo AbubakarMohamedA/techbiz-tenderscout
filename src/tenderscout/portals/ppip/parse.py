@@ -11,67 +11,53 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Annotated, Any
-from zoneinfo import ZoneInfo
 
-from pydantic import BaseModel, BeforeValidator, ConfigDict, ValidationError
+from pydantic import ValidationError
 
 from tenderscout.portals.base import PortalStop, StopReason
 from tenderscout.portals.ppip.privacy import scrub
+from tenderscout.portals.shapes import Model, local_time, place
 from tenderscout.portals.types import DocumentLink, TenderStub
 
 PORTAL = "PPIP"
 ACTIVE_TENDERS = "/api/active-tenders"
-NAIROBI = ZoneInfo("Africa/Nairobi")
 LOCAL_FORMAT = "%Y-%m-%d %H:%M:%S"  # §4.1.2: local time in Nairobi, no zone
 
 # PPIP's document type codes, as document.doc_type names them.
 DOC_TYPES = {"tenderNotice": "NOTICE", "tenderDocument": "TENDER_DOCUMENT"}
 
 
-def _nairobi(value: object) -> object:
-    if not isinstance(value, str):
-        return value  # left to the type check: null or a number is an error
-    try:
-        return datetime.strptime(value, LOCAL_FORMAT).replace(tzinfo=NAIROBI)
-    except ValueError:
-        raise ValueError("not a PPIP local time") from None
+LocalTime = Annotated[datetime, local_time(LOCAL_FORMAT)]
 
 
-LocalTime = Annotated[datetime, BeforeValidator(_nairobi)]
-
-
-class _Model(BaseModel):
-    model_config = ConfigDict(extra="ignore", frozen=True)
-
-
-class _Lookup(_Model):
+class _Lookup(Model):
     id: int
     title: str
 
 
-class _Entity(_Model):
+class _Entity(Model):
     id: int
     name: str
 
 
-class _DocCategory(_Model):
+class _DocCategory(Model):
     code: str | None = None
 
 
-class _DocType(_Model):
+class _DocType(Model):
     code: str | None = None
     description: str | None = None
     category: _DocCategory | None = None
 
 
-class _Document(_Model):
+class _Document(Model):
     id: int
     url: str
     description: str | None = None
     type: _DocType | None = None
 
 
-class _Tender(_Model):
+class _Tender(Model):
     id: int
     ocid: str
     title: str
@@ -85,7 +71,7 @@ class _Tender(_Model):
     documents: list[_Document]
 
 
-class _Page(_Model):
+class _Page(Model):
     current_page: int
     last_page: int
     per_page: int
@@ -108,14 +94,14 @@ def parse_active_page(body: object) -> ActivePage:
     try:
         page = _Page.model_validate(body)
     except ValidationError as exc:
-        raise _changed(_place(exc)) from None
+        raise _changed(place(exc)) from None
     stubs: list[TenderStub] = []
     drift: list[str] = []
     for index, record in enumerate(page.data):
         try:
             stubs.append(_stub(_Tender.model_validate(record), record))
         except ValidationError as exc:
-            drift.append(_place(exc, f"data[{index}]"))
+            drift.append(place(exc, f"data[{index}]"))
     if drift and not stubs:
         raise _changed(drift[0])
     return ActivePage(page.current_page, page.last_page, tuple(stubs), tuple(drift))
@@ -151,12 +137,5 @@ def _link(document: _Document) -> DocumentLink:
     )
 
 
-def _place(exc: ValidationError, prefix: str = "") -> str:
-    """The first error's place and kind, e.g. "data[1].close_at: missing"."""
-    error = exc.errors(include_input=False, include_url=False)[0]
-    steps = "".join(f"[{p}]" if isinstance(p, int) else f".{p}" for p in error["loc"])
-    return f"{(prefix + steps).lstrip('.') or 'body'}: {error['type']}"
-
-
-def _changed(place: str) -> PortalStop:
-    return PortalStop(StopReason.RESPONSE_SHAPE, f"{ACTIVE_TENDERS}: {place}")
+def _changed(where: str) -> PortalStop:
+    return PortalStop(StopReason.RESPONSE_SHAPE, f"{ACTIVE_TENDERS}: {where}")

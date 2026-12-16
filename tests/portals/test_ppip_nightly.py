@@ -12,8 +12,10 @@ import pytest
 
 from tenderscout.db.models import CrawlRun, Document, Tender
 from tenderscout.portals.base import BrowserRefused
+from tenderscout.portals.egp import adapter as egp
 from tenderscout.portals.ppip import adapter as ppip
 from tenderscout.portals.ppip.adapter import ACTIVE_TENDERS, PPIP_URL
+from tenderscout.scheduling.runs import PortalRun
 from tenderscout.tasks import crawl
 from tests.portals.conftest import Clock, Crawler
 from tests.portals.ppip_data import PAGE_1, PAGE_2, load
@@ -32,6 +34,11 @@ def local_ppip(
         ppip.read_active, base_url=site.url, store=crawler.store, sleep=clock.sleep
     )
     monkeypatch.setattr(ppip, "read_active", read)
+
+    def no_egp(_run: PortalRun) -> bool:
+        return True
+
+    monkeypatch.setattr(egp, "read_active", no_egp)  # its own tests: test_egp_*.py
     site.serve("/tenders", html("<div id=app></div>"))
     site.serve(ACTIVE_TENDERS, as_json(load(PAGE_1)), as_json(load(PAGE_2)))
     return site
@@ -58,8 +65,6 @@ def test_the_main_run_lists_ppip_back_to_the_last_success_minus_2_days(
         if r.startswith(ACTIVE_TENDERS)
     ]
     assert asked == [["1"], ["2"]]
-    egp = CrawlRun.objects.get(portal="EGP")
-    assert egp.status == "SKIPPED"
 
 
 def test_until_the_category_gate_exists_the_night_records_and_downloads_nothing(

@@ -24,6 +24,8 @@ Sleep = Callable[[float], Awaitable[None]]
 
 _LOGIN_PATH = re.compile(r"(^|/)(log-?in|sign-?in|sso)([/?.]|$)", re.IGNORECASE)
 _LOGIN_HOSTS = ("login", "sso", "accounts")
+# e-GP's pages whose address holds a hash made by the portal (§4.2.2).
+_HASH_ROUTE = re.compile(r"/before-(view-tender-notice|tender-opening-report)/")
 # A CAPTCHA a visitor would see. An invisible reCAPTCHA shows only a badge and asks nothing.
 CAPTCHA_SELECTOR = ", ".join(
     (
@@ -122,6 +124,12 @@ def login_page(url: str) -> str | None:
     return next(
         (p for p in (parts.path, parts.fragment) if _LOGIN_PATH.search(p)), None
     )
+
+
+def check_typed_address(url: str) -> None:
+    """Refuse an address no person could type."""
+    if _HASH_ROUTE.search(urlsplit(url).path):
+        raise ValueError("this page is reached with a click only")
 
 
 def http_error(status: int, url: str) -> PageFailed:

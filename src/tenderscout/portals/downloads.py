@@ -8,7 +8,8 @@ from pathlib import PurePosixPath
 from django.db import transaction
 from django.utils import timezone
 
-from common.storage import ObjectStore
+from common import storage_keys
+from common.storage import ObjectStore, StoredObject
 from tenderscout import audit
 from tenderscout.db.models import AuditLog, Document
 
@@ -65,11 +66,24 @@ def known(portal: str, file: PortalFile) -> Document | None:
 def keep(
     store: ObjectStore, portal: str, file: PortalFile, fetched: Fetched
 ) -> Document:
-    """Upload the file, then record it and its download together."""
+    """Upload a downloaded file and record it."""
     year = timezone.localtime().year
     stored = store.put_document(
         portal, year, file.tender_id, fetched.data, extension(fetched.name)
     )
+    return _record(portal, file, stored, fetched.url)
+
+
+def keep_page(
+    store: ObjectStore, portal: str, file: PortalFile, pdf: bytes, url: str
+) -> Document:
+    """Upload a page saved as PDF under notices/ (§7 layout) and record it."""
+    key = storage_keys.notice(portal, file.tender_id, timezone.now())
+    return _record(portal, file, store.put(key, pdf, "application/pdf"), url)
+
+
+def _record(portal: str, file: PortalFile, stored: StoredObject, url: str) -> Document:
+    """The document row and its audit row, together."""
     with transaction.atomic():
         document, _ = Document.objects.get_or_create(
             tender_id=file.tender_id,
@@ -79,7 +93,7 @@ def keep(
                 "portal_doc_id": file.portal_doc_id,
                 "doc_type": file.doc_type,
                 "title": file.title,
-                "source_url": fetched.url,
+                "source_url": url,
                 "storage_key": stored.key,
             },
         )
@@ -92,7 +106,7 @@ def keep(
             details={
                 "portal": portal,
                 "portal_doc_id": file.portal_doc_id,
-                "source_url": fetched.url,
+                "source_url": url,
                 "sha256": stored.sha256,
             },
         )

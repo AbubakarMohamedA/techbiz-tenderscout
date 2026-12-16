@@ -1,8 +1,7 @@
 """Scheduled crawls (§8.1): one run per portal, one portal after the other.
 
-PPIP's main run reads its active tenders (FR-009). A run with no crawler yet (e-GP until FR-011,
-PPIP's history and midday runs) is recorded as SKIPPED, so that nothing takes it for a night that
-was read.
+The main run reads the active tenders of PPIP (FR-009) and e-GP (FR-011). A run with no crawler yet
+(history and midday) is recorded as SKIPPED, so that nothing takes it for a night that was read.
 """
 
 from __future__ import annotations
@@ -13,6 +12,7 @@ from celery import shared_task
 from django.conf import settings
 
 from common.logging import log_event
+from tenderscout.portals.egp import adapter as egp
 from tenderscout.portals.ppip import adapter as ppip
 from tenderscout.scheduling.locks import PortalBusy
 from tenderscout.scheduling.runs import PortalRun, RunMode, RunStatus, portal_run
@@ -22,15 +22,17 @@ logger = logging.getLogger("tenderscout.tasks")
 
 def _portals() -> tuple[str, ...]:
     """PPIP first, then e-GP unless its adapter is switched off (§3.1.1)."""
-    egp = settings.TENDERSCOUT_ENV.crawl.egp_enabled
-    return ("PPIP", "EGP") if egp else ("PPIP",)
+    enabled = settings.TENDERSCOUT_ENV.crawl.egp_enabled
+    return ("PPIP", "EGP") if enabled else ("PPIP",)
 
 
 def _crawl(run: PortalRun) -> None:
-    if run.row.portal == "PPIP" and run.row.mode == RunMode.MAIN:
+    if run.row.mode != RunMode.MAIN:
+        run.finish(RunStatus.SKIPPED, "The crawler is not built yet (FR-010, FR-012)")
+    elif run.row.portal == "PPIP":
         ppip.read_active(run)
-        return
-    run.finish(RunStatus.SKIPPED, "The crawler is not built yet (FR-010, FR-011)")
+    else:
+        egp.read_active(run)
 
 
 def _run_portals(mode: RunMode) -> None:

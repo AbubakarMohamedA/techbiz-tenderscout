@@ -122,6 +122,11 @@ Never use production credentials on your machine.
    it records none and downloads nothing. Tests use the recorded answers in `tests/fixtures/ppip/`
    (made by `tools/ppip_fixtures.py`, without personal data). The test settings set
    `PORTALS_LOOPBACK_ONLY`, so no test can open a real portal.
+   State after FR-011: the main run also reads e-GP's whole Active tab with `tenderscout.portals.egp`
+   (ADR 0032), unless `EGP_ENABLED=false`. It needs a display: run the crawl worker under `xvfb-run`,
+   or the e-GP run is recorded as `FAILED`. As for PPIP, it only counts tenders until FR-013 and FR-017
+   exist. Tests click through a small copy of the pages (`tests/portals/egp_app.html`) that answers
+   from `tests/fixtures/egp/` (made by `tools/egp_fixtures.py`).
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).
