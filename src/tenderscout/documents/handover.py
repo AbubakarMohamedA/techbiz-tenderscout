@@ -10,13 +10,14 @@ from __future__ import annotations
 import logging
 
 from celery import current_app
-from django.db import connection, transaction
+from django.db import transaction
 from django.db.models import CharField, Exists, OuterRef, QuerySet
 from django.db.models.functions import Cast
 from kombu.exceptions import OperationalError
 
 from common.logging import log_event
 from tenderscout import audit
+from tenderscout.db.advisory import lock_for_transaction
 from tenderscout.db.models import AuditLog, Document
 
 TASK = "process.document"
@@ -60,11 +61,7 @@ def _unsent() -> QuerySet[Document]:
 
 def _send(document: Document) -> bool:
     with transaction.atomic():
-        with connection.cursor() as cursor:
-            cursor.execute(
-                "SELECT pg_advisory_xact_lock(%s, %s)",
-                [_LOCK_SPACE, document.pk % 2**31],
-            )
+        lock_for_transaction(_LOCK_SPACE, document.pk % 2**31)
         if was_sent(document.pk):  # by another process, a moment ago
             return False
         audit.record(

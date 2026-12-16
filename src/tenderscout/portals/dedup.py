@@ -18,9 +18,9 @@ from datetime import datetime, time, timedelta
 from difflib import SequenceMatcher
 from zoneinfo import ZoneInfo
 
-from django.db import connection
 from django.db.models import Exists, OuterRef
 
+from tenderscout.db.advisory import lock_for_transaction
 from tenderscout.db.models import Tender, TenderSource
 from tenderscout.portals.by_hand import normalise_ref as _normalise
 from tenderscout.portals.types import TenderStub
@@ -53,8 +53,7 @@ def find_twin(stub: TenderStub, pe_id: int) -> tuple[Tender, str] | None:
     Call inside the transaction that records the tender: it takes a lock per procuring entity,
     so two portals' runs cannot both record the same tender as new at the same time.
     """
-    with connection.cursor() as cursor:
-        cursor.execute("SELECT pg_advisory_xact_lock(%s, %s)", [_LOCK_SPACE, pe_id])
+    lock_for_transaction(_LOCK_SPACE, pe_id)
     here = TenderSource.objects.filter(tender=OuterRef("pk"), portal=stub.portal)
     elsewhere = TenderSource.objects.filter(tender=OuterRef("pk")).exclude(
         portal=stub.portal
