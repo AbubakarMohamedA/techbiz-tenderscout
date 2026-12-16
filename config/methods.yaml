@@ -2,7 +2,8 @@
 # on every email, Telegram topic and Deadline Board row, and how the bot handles the method.
 # portal_values: the procurement-method text the portals show (e-GP list and notice; PPIP
 # procurement_method.title), matched without regard to case or surrounding spaces. Starting values
-# from the method names in §7 and §9.7; FR-021 completes them from recorded portal fixtures.
+# from the method names in §7 and §9.7, completed by FR-021 with every value in the recorded portal
+# samples of 15 Dec 2026 (PPIP: "Framework Agreements", "Specially Permitted Method").
 # Where the notice and the documents disagree with the portal field, the documents win (§9.7.2).
 # act_now: rows marked ACT NOW on the Deadline Board (§14.7: single-source intent, EOI deadlines,
 # best-and-final-offer requests).
@@ -107,6 +108,7 @@ methods:
     act_now: false
     portal_values:
       - "Framework Agreement"
+      - "Framework Agreements"
   SINGLE_SOURCE_INTENT:
     label: "SINGLE-SOURCE INTENT"
     name: "Single-source selection, notice of intention"
@@ -168,3 +170,4 @@ methods:
       - "Low Value Procurement"
       - "Force Account"
       - "Specially Permitted Procurement"
+      - "Specially Permitted Method"

@@ -266,6 +266,17 @@ Never use production credentials on your machine.
    dev database and Redis): the answers are written to `tests/golden/recordings/`, which `make check`
    measures (A5). Name the tenders: a live run over all 21 is refused. Tune on build tenders only;
    measure held-back ones once, with the finished prompts.
+   **Method labels (FR-021, ADR 0024).** `tenderscout.methods.label_tender(tender_id)` reads the portal's
+   method field (`tender.method`) and the processed documents, and stores the label in
+   `tender.method_code` (and `is_invitation_only`). Call it after the documents are processed and again
+   when they change (the pipeline of FR-042 will). It needs no Claude: word rules find the method in
+   the invitation, data sheet, notice, addenda, e-GP cover and the first three pages of other parts,
+   never in template text. When the documents name another method than the portal, the documents win
+   and `MethodDecision.note` says so for the e-mail; the decision is also an audit row (`DECISION`,
+   entity `tender`, `details.decision` `method`). Label, ACT NOW and invitation-only come from
+   `config/methods.yaml`; a portal value that is not mapped there is named in the note, so add it to
+   `portal_values`. A new wording is a new rule in `methods/cues.py` and a case in
+   `tests/fixtures/methods/cases.json`.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

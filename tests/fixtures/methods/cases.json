@@ -1,0 +1,174 @@
+{
+ "about": "FR-021 method fixtures: the portal's method field and short passages in the wording of Kenyan notices (blueprint §9.7.2). Written for the tests; the entities are made up. `field` is what the portal shows (null: no portal field), `expected` the method code. Sources are `tender_fact.source_kind` values.",
+ "cases": [
+  {
+   "id": "open-field-only",
+   "field": "Open Tender",
+   "passages": [],
+   "expected": "OPEN"
+  },
+  {
+   "id": "open-documents-only",
+   "field": null,
+   "passages": [
+    {"source": "INVITATION", "page": 1, "text": "The Lakeside Water Board invites sealed tenders by open national tendering for the supply of a billing system."}
+   ],
+   "expected": "OPEN"
+  },
+  {
+   "id": "eoi-field",
+   "field": "Expression of Interest",
+   "passages": [
+    {"source": "INVITATION", "page": 1, "text": "The Board invites eligible consulting firms to indicate their interest in providing the services."}
+   ],
+   "expected": "EOI"
+  },
+  {
+   "id": "eoi-documents-over-open-field",
+   "field": "Open Tender",
+   "passages": [
+    {"source": "INVITATION", "page": 1, "text": "REQUEST FOR EXPRESSIONS OF INTEREST (CONSULTING SERVICES - FIRMS SELECTION) for the design of an integrated records system."}
+   ],
+   "expected": "EOI"
+  },
+  {
+   "id": "rfp-field",
+   "field": "Request for Proposals",
+   "passages": [
+    {"source": "TENDER_DOCUMENT", "page": 1, "text": "REQUEST FOR PROPOSAL FOR THE DEVELOPMENT OF A CASE MANAGEMENT SYSTEM"}
+   ],
+   "expected": "RFP"
+  },
+  {
+   "id": "rfp-shortlisted-after-eoi",
+   "field": null,
+   "passages": [
+    {"source": "INVITATION", "page": 2, "text": "Following the expression of interest, this Request for Proposals is issued to the shortlisted firms named below only."}
+   ],
+   "expected": "RFP"
+  },
+  {
+   "id": "rfq-field",
+   "field": "Request for Quotation",
+   "passages": [
+    {"source": "INVITATION", "page": 1, "text": "Tendering will be conducted under open competitive method (National) using a standard tender document."}
+   ],
+   "expected": "RFQ"
+  },
+  {
+   "id": "rfq-egp-cover",
+   "field": null,
+   "passages": [
+    {"source": "EGP_COVER", "page": 1, "text": "Procurement Method: Request for Quotation\nProcurement Category: Non-Consultancy Services"}
+   ],
+   "expected": "RFQ"
+  },
+  {
+   "id": "restricted-field-plural",
+   "field": "Restricted Tendering",
+   "passages": [],
+   "expected": "RESTRICTED"
+  },
+  {
+   "id": "restricted-documents",
+   "field": "Open Tender",
+   "passages": [
+    {"source": "TDS", "page": 2, "text": "This tender is restricted to prequalified tenderers under the Authority's prequalification of 2026."}
+   ],
+   "expected": "RESTRICTED"
+  },
+  {
+   "id": "registration-documents",
+   "field": null,
+   "passages": [
+    {"source": "INVITATION", "page": 1, "text": "PREQUALIFICATION OF SUPPLIERS FOR THE FINANCIAL YEARS 2027/2028 AND 2028/2029: ICT services and software support."}
+   ],
+   "expected": "REGISTRATION"
+  },
+  {
+   "id": "two-stage-documents",
+   "field": null,
+   "passages": [
+    {"source": "INVITATION", "page": 1, "text": "The procurement will follow two-stage tendering. In the first stage tenderers submit technical proposals without prices."}
+   ],
+   "expected": "TWO_STAGE"
+  },
+  {
+   "id": "framework-field-ppip-plural",
+   "field": "Framework Agreements",
+   "passages": [],
+   "expected": "FRAMEWORK"
+  },
+  {
+   "id": "framework-documents",
+   "field": "Open Tender",
+   "passages": [
+    {"source": "INVITATION", "page": 1, "text": "Tender for a framework agreement for a period of three years for the provision of software support services."}
+   ],
+   "expected": "FRAMEWORK"
+  },
+  {
+   "id": "framework-mini-competition",
+   "field": null,
+   "passages": [
+    {"source": "INVITATION", "page": 1, "text": "Mini-competition among framework members for the upgrade of the payroll system."}
+   ],
+   "expected": "FRAMEWORK"
+  },
+  {
+   "id": "single-source-intent",
+   "field": null,
+   "passages": [
+    {"source": "PORTAL_NOTICE", "page": 1, "text": "NOTICE OF INTENTION TO USE SINGLE-SOURCE SELECTION for the continued maintenance of the land information system by its original developer."}
+   ],
+   "expected": "SINGLE_SOURCE_INTENT"
+  },
+  {
+   "id": "direct-egp-cover",
+   "field": "Direct Procurement",
+   "passages": [
+    {"source": "EGP_COVER", "page": 1, "text": "Procurement Method: Direct Procurement"},
+    {"source": "TENDER_DOCUMENT", "page": 2, "text": "The schedule below follows the request for proposal format."}
+   ],
+   "expected": "DIRECT"
+  },
+  {
+   "id": "negotiation-documents",
+   "field": null,
+   "passages": [
+    {"source": "TENDER_DOCUMENT", "page": 1, "text": "Invitation to competitive negotiations: submit your best and final offer within seven days."}
+   ],
+   "expected": "NEGOTIATION"
+  },
+  {
+   "id": "e-auction-documents",
+   "field": null,
+   "passages": [
+    {"source": "INVITATION", "page": 1, "text": "The award will be made through an electronic reverse auction on the date below."}
+   ],
+   "expected": "E_AUCTION"
+  },
+  {
+   "id": "design-documents",
+   "field": "Open Tender",
+   "passages": [
+    {"source": "INVITATION", "page": 1, "text": "Design competition for the user interface of the citizen services portal."}
+   ],
+   "expected": "DESIGN"
+  },
+  {
+   "id": "specially-permitted-field-ppip",
+   "field": "Specially Permitted Method",
+   "passages": [],
+   "expected": "OTHER"
+  },
+  {
+   "id": "template-text-is-not-read",
+   "field": "Open Tender",
+   "passages": [
+    {"source": "TEMPLATE", "page": 1, "text": "Where two-stage tendering is used, the procuring entity shall invite shortlisted firms."}
+   ],
+   "expected": "OPEN"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 """The live source of `make evaluate LIVE=1` (FR-020): the bot's own extractor reads a golden
-tender's source texts, through the Claude queue, and the answer is recorded.
+tender's source texts, through the Claude queue, and the answer is recorded with the method label
+that the documents give (FR-021).
 
 Each tender becomes a `tender` row (`tender_ref` GOLDEN-<TID>) with one `document` per source text
 and chunks cut as for a processed document (FR-019). The rows stay, so a second run sends the same
@@ -32,6 +33,7 @@ from tenderscout.evaluation.answers import (
 from tenderscout.extract import advance
 from tenderscout.llm import runner
 from tenderscout.llm.queue import Priority
+from tenderscout.methods import label_tender
 
 _MARK = re.compile(r"^=== (PAGE (\d+)(?: \(OCR\))?|SHEET (.*)) ===$", re.MULTILINE)
 PAUSE_S = 30
@@ -116,6 +118,9 @@ class LiveAnswers:
             return RecordedAnswers(self._recordings).answer(tid)
         tender_id = golden_tender(tid, self._sources)
         self._extract(tid, tender_id)
+        label_tender(
+            tender_id
+        )  # FR-021: from the documents; a fixture has no portal field
         data = recording(tid, tender_id)
         self._recordings.mkdir(parents=True, exist_ok=True)
         path = self._recordings / f"{tid}.json"
@@ -141,7 +146,7 @@ def recording(tid: str, tender_id: int) -> dict[str, Any]:
     )
     return {
         "tid": tid,
-        "method_code": None,  # FR-021
+        "method_code": Tender.objects.get(pk=tender_id).method_code,
         "is_software": None,  # FR-017
         "requirements": [_item(row) for row in rows.order_by("id")],
     }
