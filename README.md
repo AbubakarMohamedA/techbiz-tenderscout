@@ -253,6 +253,19 @@ Never use production credentials on your machine.
    command line: `.venv/bin/python src/manage.py method_checklists answers RFQ` and `method_checklists
    tender <tender id>` (both print private data). "Not required" only means that no requirement that was
    read asks for the item, so a person still looks at the data sheet and the contract conditions.
+   **Requirement extraction (FR-020, ADR 0023).** `tenderscout.extract.advance(tender_id)` puts the
+   extraction and the missed-items check on the Claude queue and, once both are answered, saves the
+   tender's requirements with a `source_citation` each. It returns WAITING, FAILED or DONE: call it after
+   the documents are processed and again after the LLM worker ran (the pipeline of FR-042 will).
+   Answered inputs are not asked again; a FAILED pass is asked again only with `retry=True`.
+   `extract.is_verified(requirement)` is false when the snippet was not found on its page: show it as
+   **[UNVERIFIED SOURCE — CHECK]**. A requirement with confidence below 0.6 needs a person's check;
+   figures the snippet does not state are listed in `normalised["unconfirmed"]`. The LLM worker
+   registers both passes. To measure the extractor on the golden fixtures with Claude, export
+   `CLAUDE_CODE_OAUTH_TOKEN_FILE` and run `make evaluate LIVE=1 TENDERS=T04,T08` (subscription mode,
+   dev database and Redis): the answers are written to `tests/golden/recordings/`, which `make check`
+   measures (A5). Name the tenders: a live run over all 21 is refused. Tune on build tenders only;
+   measure held-back ones once, with the finished prompts.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

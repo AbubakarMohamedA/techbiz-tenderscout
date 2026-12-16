@@ -9,6 +9,9 @@ from celery import shared_task
 from celery.signals import worker_ready
 
 from tenderscout import classify
+
+# Registers the EXTRACT and MISSED_ITEMS kinds.
+from tenderscout.extract import prompts as prompts
 from tenderscout.llm import queue, runner
 
 QUEUE = "llm"

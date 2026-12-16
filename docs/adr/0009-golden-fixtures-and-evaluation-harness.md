@@ -42,8 +42,8 @@ extractor (FR-020) and the Claude client (FR-005) do not exist yet.
    missing threshold counts as wrong. Wrong thresholds are reported apart and are not recall.
 10. **Held-back tenders.** `split.json` lists T03, T05, T10, T12, T14, T18 and T21. Loaders refuse them
     unless `include_held_back=True` is given, the report does not print their wording, and a
-    `.ignore` file keeps them out of ripgrep searches. A5 needs 90% on all tenders **and** on the
-    held-back ones.
+    `.ignore` file keeps them out of ripgrep searches. A5 needs 80% on all tenders **and** on the
+    held-back ones (90% until the owner's decision of 16 December 2026).
 11. **Go-live checks.** A check passes only if the target is met and nothing blocks it. Blockers are
     any fixture not checked by a person, a tender without an answer, and missing source texts. A2
     also needs the 200 labelled titles of §9.4, A31 at least 8 methods, and A13 the draft (FR-054).

@@ -71,6 +71,27 @@ def enqueue(
         ]
 
 
+def lookup(
+    kind: str,
+    *,
+    tender_id: int | None = None,
+    chunks: Sequence[int] = (),
+    params: Mapping[str, Any] | None = None,
+) -> list[LlmTask] | None:
+    """The rows `enqueue` would return for this input, without saving or retrying anything.
+    None when one of them is not there yet."""
+    task_kind = get_kind(kind)
+    values = dict(params or {})
+    pieces = load_pieces(task_kind, [{"id": number} for number in chunks])
+    digests = [
+        fingerprint(task_kind, tender_id, ref, build_user(task_kind, group, values))
+        for group in _groups(task_kind, pieces, values)
+        for ref in [{"chunks": [piece.ref for piece in group], "params": values}]
+    ]
+    found = LlmTask.objects.in_bulk(digests, field_name="input_hash")
+    return [found[d] for d in digests] if len(found) == len(set(digests)) else None
+
+
 def _groups(
     kind: TaskKind, pieces: list[Piece], params: Mapping[str, Any]
 ) -> list[list[Piece]]:
@@ -87,7 +108,7 @@ def _save(
     pieces: list[Piece],
     params: dict[str, Any],
 ) -> LlmTask:
-    ref = {"chunks": [piece.ref for piece in pieces], "params": params}
+    ref = {"chunks": [piece.ref for piece in pieces], "params": params}  # as in lookup
     digest = fingerprint(kind, tender_id, ref, build_user(kind, pieces, params))
     task, created = LlmTask.objects.get_or_create(
         input_hash=digest,

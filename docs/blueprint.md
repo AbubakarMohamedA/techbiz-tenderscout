@@ -2636,7 +2636,7 @@ Appendix G holds a preliminary manual catalogue from tenders that were live on 8
 | Submission Methods Report delivered | 18 Dec (v1), 30 Dec (v2) |
 | Method Checklists delivered and answered (no ❓ left on Core items) | v1 18 Dec; all Core items answered by 30 Dec |
 | RFQ Target List v1 delivered | 18 Dec (§15.9) |
-| Extractor accuracy on the verified sample (mandatory recall) | ≥ 90% (A5) |
+| Extractor accuracy on the verified sample (mandatory recall) | ≥ 80% (A5) |
 | Compliance Catalogue v1 / v2 delivered | 18 Dec / 30 Dec |
 | Light history loaded (OCDS + e-GP lists/contracts, metadata only) | Everything published from 1 July 2025 on both portals (§8.3.0) |
 | Awards linked to software tenders in light history | ≥ 70% of those with an award |
@@ -3033,7 +3033,7 @@ The pilot (21–30 Dec) measures real token usage. The estimate above is updated
 | A2 | Software classifier recall / precision | ≥ 95% / ≥ 80% |
 | A3 | Closing date captured correctly | 100% on test set |
 | A4 | All listed documents downloaded for software tenders | ≥ 98% |
-| A5 | Mandatory requirement extraction recall | ≥ 90%, every item with page reference |
+| A5 | Mandatory requirement extraction recall | ≥ 80%, every item with page reference (90% until 16 Dec 2026) |
 | A6 | Eligibility verdict agrees with bid manager review | ≥ 85% on 20 live tenders |
 | A7 | Alerts with attachment delivered on Telegram and email (WhatsApp if approved by then) | Yes |
 | A8 | Telegram commands working; bot answers only the owner | All commands in §14.3 |
@@ -3071,7 +3071,7 @@ The pilot (21–30 Dec) measures real token usage. The estimate above is updated
 | A40 | Drafts use approved library sections where they fit and cite the library version | R2 |
 | A41 | Simulated usage limit in the middle of a 20-tender run: tasks marked WAITING_LIMIT, owner told the resume time, work **resumes automatically** after the reset from the interrupted task; no task repeated, no duplicate email, nothing lost. Same after a worker crash | Yes |
 | A42 | Every Claude call is a fresh session (no `--continue`/`--resume`, new empty temp directory, no prior conversation); task inputs contain only the chunks needed | Verified from task logs on a full night |
-| A43 | Light mode: mandatory recall ≥ 90% and Claude tokens per tender ≥ 70% lower than full mode on the evaluation set | Yes |
+| A43 | Light mode: mandatory recall ≥ 80% and Claude tokens per tender ≥ 70% lower than full mode on the evaluation set | Yes |
 | A44 | With Claude off (or paused), every tender email is still sent as "Partial analysis" listing what wasn't checked; an UPDATED email follows when Claude returns | Yes |
 | A45 | Buyer Map v1 delivered 18 Dec: all entities with software tenders since 1 July 2025, methods, registration-needed flag, fees with sources (or "No fee stated"), ranking; website checks done for the top 50 | Yes |
 
@@ -3567,6 +3567,7 @@ water supply system, irrigation system, sewerage system, drainage system, solar 
 | 3.5 | 15 Dec 2026 | e-GP: no letter needed; e-GP's recording of the call is the evidence of acceptance for our organisation; adapter switched on once our call note is filed |
 | 3.6 | 15 Dec 2026 | e-GP adapter on by default (owner's decision); `EGP_ENABLED` is the off switch; no call note needed first |
 | 3.7 | 16 Dec 2026 | Owner's decision: PPIP is read every hour, e-GP at 00:00, 08:00, 12:00 and 16:00, instead of one nightly run (§8.1, Appendix B, ADR 0051) |
+| 3.8 | 16 Dec 2026 | Owner's decision: go-live check A5 needs 80% mandatory recall instead of 90% (FR-020), and so does light mode's A43 (FR-042) |
 
 ### Appendix J — Functional Requirements Register (TDD)
 
@@ -4491,13 +4492,14 @@ Extracts Mandatory / Technical / Financial / Post-qualification requirements wit
 
 
 *Scope change approved 15 December 2026 (blueprint v3.0): now builds on the pack reader, sourced facts and evaluation structure.*
+*Scope change approved 16 December 2026 by the owner: the A5 target is 80% mandatory recall (was 90%).*
 
 *Tests to write first (TDD):*
 
 - [ ] Test: Every extracted item has `source_document`, `source_page` and `source_snippet`
 - [ ] Test: Snippet not found on the page (fuzzy < 0.9) → item kept and marked UNVERIFIED
 - [ ] Test: Numbers (KES amounts, years, pass marks) are normalised and match the snippet
-- [ ] Test: Mandatory recall ≥ 90% on the verified sample (A5)
+- [ ] Test: Mandatory recall ≥ 80% on the verified sample (A5)
 - [ ] Test: Text in a document that tries to instruct the model is treated as data (prompt-injection fixture)
 
 *Definition of done:*
@@ -5099,6 +5101,7 @@ Profiles every procuring entity with software tenders since 1 July 2025: methods
 
 **Status:** TODO · **Release:** R1 · **Blueprint:** §5.4.2 · **Depends on:** FR-024, FR-025, FR-038, FR-017, FR-020 · **Go-live check:** A43, A44
 
+*Scope change approved 16 December 2026 by the owner: light mode needs 80% mandatory recall (was 90%), as A5.*
 
 After training, rules and stored knowledge handle routine work: local software classifier, requirement pattern library from the catalogue, rule-based reading of common scoring tables. Claude is called only for unmatched text, unreadable scoring tables, drafts for Pursue tenders and questions. Without Claude, a 'partial analysis' is still delivered.
 
@@ -5110,7 +5113,7 @@ After training, rules and stored knowledge handle routine work: local software c
 - [ ] Test: Text not matched by any pattern is sent to Claude as a small task (unmatched paragraphs only)
 - [ ] Test: A common scoring-table layout is parsed by rules; an unusual layout falls back to Claude
 - [ ] Test: With `LLM_PRODUCTION_MODE=off` (or during a usage-limit pause) every tender email is still sent, marked 'partial analysis', listing what was not checked
-- [ ] Test: In light mode, Claude tokens per tender are at least 70% lower than full mode on the evaluation set, with mandatory recall still ≥ 90%
+- [ ] Test: In light mode, Claude tokens per tender are at least 70% lower than full mode on the evaluation set, with mandatory recall still ≥ 80%
 - [ ] Test: New wording confirmed by Claude or by a correction is added to the pattern library (patterns grow over time)
 
 *Definition of done:*

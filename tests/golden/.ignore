@@ -8,3 +8,11 @@
 /T18/
 /T21/
 /numbers_to_check.json
+# The bot's recorded answers for them quote their documents too (FR-020, ADR 0023).
+/recordings/T03.json
+/recordings/T05.json
+/recordings/T10.json
+/recordings/T12.json
+/recordings/T14.json
+/recordings/T18.json
+/recordings/T21.json

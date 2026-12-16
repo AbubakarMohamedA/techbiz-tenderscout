@@ -158,8 +158,11 @@ def test_evaluate_measures_recorded_answers(
     assert "A5: CANNOT PASS" in output
 
 
-def test_evaluate_live_needs_the_extractor(
+@pytest.mark.fr("FR-020")
+def test_evaluate_live_refuses_a_tender_that_is_not_a_fixture(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    assert main([*_report_args(tmp_path, tmp_path), "--live"]) == 2
-    assert "FR-020" in capsys.readouterr().err
+    """The live source itself is tested in test_live.py; nothing is asked here."""
+    args = [*_report_args(tmp_path, tmp_path), "--live", "--tenders", "T08,T99"]
+    assert main(args) == 2
+    assert "not a golden fixture: T99" in capsys.readouterr().err

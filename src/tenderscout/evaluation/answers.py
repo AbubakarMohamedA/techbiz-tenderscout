@@ -5,6 +5,9 @@ FR-020 (`source_document`, `source_page`, `source_snippet`, and `source_sheet` f
 plus the method code and the software label:
 
     {"tid": "T15", "method_code": "RFQ", "is_software": false, "requirements": [{...}]}
+
+A source that does not give a method or a label (the extractor alone, FR-020) records null: the
+check counts it as a wrong answer.
 """
 
 from __future__ import annotations
@@ -33,8 +36,8 @@ class NoAnswerError(AnswerError):
 @dataclass(frozen=True)
 class Answer:
     tid: str
-    method_code: str
-    is_software: bool
+    method_code: str | None  # None: this source does not say
+    is_software: bool | None
     requirements: tuple[Requirement, ...]
 
 
@@ -89,14 +92,14 @@ class _Recording(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     tid: str
-    method_code: str
-    is_software: bool
+    method_code: str | None
+    is_software: bool | None
     requirements: list[_Item]
 
     @field_validator("method_code")
     @classmethod
-    def _known_method(cls, value: str) -> str:
-        if value not in METHOD_CODES:
+    def _known_method(cls, value: str | None) -> str | None:
+        if value is not None and value not in METHOD_CODES:
             raise ValueError("not a method code of blueprint §9.7")
         return value
 
@@ -143,5 +146,7 @@ def open_answers(
     if not live:
         return RecordedAnswers(folder)
     if live_source is None:
-        raise AnswerError("no live extractor yet: it comes with FR-005 and FR-020")
+        raise AnswerError(
+            "no live source given: the FR-020 extractor is connected in __main__"
+        )
     return live_source()

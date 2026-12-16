@@ -27,6 +27,10 @@ VENV := .venv
 BIN := $(VENV)/bin
 STAMP := $(VENV)/.installed
 PYTEST_COV := --cov=src --cov-report=term-missing --cov-fail-under=85
+# The tests use the fake Claude: a credential exported for `make evaluate LIVE=1` or `make live` is
+# kept out of them, so no test holds a real token (ADR 0023).
+NO_CLAUDE := env -u CLAUDE_CODE_OAUTH_TOKEN -u CLAUDE_CODE_OAUTH_TOKEN_FILE \
+	-u ANTHROPIC_API_KEY -u ANTHROPIC_API_KEY_FILE
 
 .PHONY: check quality evaluate golden-import live verify venv db redis
 
@@ -39,15 +43,23 @@ check: $(STAMP)
 	shellcheck tools/*.sh
 	tools/dev-db.sh start
 	tools/dev-redis.sh start
-	$(BIN)/pytest $(PYTEST_COV) -m "not live and not quality"
+	$(NO_CLAUDE) $(BIN)/pytest $(PYTEST_COV) -m "not live and not quality"
 
 # Exit code 5 means "no tests collected": until the evaluation set and live checks exist, that is a pass.
 quality: $(STAMP)
 	$(BIN)/pytest -m quality || test $$? -eq 5
 
 # Exit code 1 until every fixture is checked by a person and the go-live targets are met.
+# Answers are read from tests/golden/recordings. LIVE=1 TENDERS=T04,T08 asks the bot's extractor
+# (FR-020) for those tenders through the Claude queue, in subscription mode, and records the answers;
+# it needs CLAUDE_CODE_OAUTH_TOKEN_FILE. A live run over all 21 tenders is refused: name them.
+RECORDINGS := tests/golden/recordings
+LIVE_ENV := DJANGO_SETTINGS_MODULE=config.settings.dev LLM_PRODUCTION_MODE=full LLM_AUTH_MODE=subscription
 evaluate: $(STAMP)
-	PYTHONPATH=src $(BIN)/python -m tenderscout.evaluation report --sources "$(GOLDEN_SOURCE_DIR)" $(if $(LIVE),--live)
+	$(if $(LIVE),$(if $(TENDERS),,$(error LIVE=1 needs TENDERS=T04,T08: name the tenders to ask)))
+	$(if $(LIVE),tools/dev-db.sh start && tools/dev-redis.sh start)
+	$(if $(LIVE),$(LIVE_ENV)) PYTHONPATH=src $(BIN)/python -m tenderscout.evaluation report \
+		--sources "$(GOLDEN_SOURCE_DIR)" --recordings $(RECORDINGS) $(if $(LIVE),--live --tenders $(TENDERS))
 
 # Make the fixtures again from the analyses: make golden-import ANALYSES=/path/to/tender/analysis
 golden-import: $(STAMP)

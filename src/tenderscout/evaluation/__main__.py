@@ -1,10 +1,12 @@
 """`make evaluate`: check the golden fixtures and measure the bot's answers against them.
 
-    python -m tenderscout.evaluation report [--live]
+    python -m tenderscout.evaluation report [--live [--tenders T04,T08]]
     python -m tenderscout.evaluation import --analyses <folder with T*/analysis.json>
 
 Exit code of `report`: 0 when the fixtures are sound and every go-live check passes, 1 when
-not, 2 when it could not run.
+not, 2 when it could not run. `--live` asks the bot's extractor through the Claude queue (FR-020),
+which needs the database, Redis and Claude settings; `--tenders` limits it to those tenders and
+reads the others from the recordings, where every live answer is written.
 """
 
 from __future__ import annotations
@@ -14,7 +16,8 @@ import sys
 from collections.abc import Sequence
 from pathlib import Path
 
-from tenderscout.evaluation.answers import AnswerError, open_answers
+from common.env_reader import ConfigError
+from tenderscout.evaluation.answers import AnswerError, AnswerSource, open_answers
 from tenderscout.evaluation.fixtures import load_fixtures
 from tenderscout.evaluation.harness import evaluate
 from tenderscout.evaluation.importer import ImportRefused, import_analyses
@@ -33,7 +36,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     try:
         return _import(args) if args.command == "import" else _report(args)
-    except (AnswerError, FixtureError, ImportRefused, SourcesMissing) as error:
+    except (
+        AnswerError,
+        ConfigError,
+        FixtureError,
+        ImportRefused,
+        SourcesMissing,
+    ) as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 2
 
@@ -51,6 +60,11 @@ def _parser() -> argparse.ArgumentParser:
     report.add_argument(
         "--live", action="store_true", help="ask Claude instead of reading recordings"
     )
+    report.add_argument(
+        "--tenders",
+        type=lambda text: [t.strip() for t in text.split(",") if t.strip()],
+        help="with --live: ask only these (T04,T08); read the others from the recordings",
+    )
     importing = commands.add_parser("import", parents=[folders])
     importing.add_argument("--analyses", type=Path, required=True)
     return parser
@@ -63,8 +77,14 @@ def _import(args: argparse.Namespace) -> int:
 
 
 def _report(args: argparse.Namespace) -> int:
-    answers = open_answers(args.recordings, live=args.live)
     fixtures = load_fixtures(args.golden, include_held_back=True)
+    known = {fixture.tid for fixture in fixtures}
+    unknown = sorted(set(args.tenders or ()) - known)
+    if unknown:
+        raise AnswerError(f"not a golden fixture: {', '.join(unknown)}")
+    answers = open_answers(
+        args.recordings, live=args.live, live_source=lambda: _live_source(args)
+    )
     sources, notice = _open_sources(args.sources)
     problems = _fixture_problems(fixtures, sources, args.golden)
     report = evaluate(fixtures, answers, sources)
@@ -76,6 +96,17 @@ def _report(args: argparse.Namespace) -> int:
         print(line)
     sound = not problems and not notice
     return 0 if sound and all(check.passed for check in go_live(report)) else 1
+
+
+def _live_source(args: argparse.Namespace) -> AnswerSource:
+    """The extractor needs Django; it is started only for a live run, with the settings that
+    DJANGO_SETTINGS_MODULE names (`make evaluate LIVE=1` sets the dev settings)."""
+    import django
+
+    django.setup()
+    from tenderscout.evaluation.live import LiveAnswers
+
+    return LiveAnswers(args.sources, args.recordings, tenders=args.tenders)
 
 
 def _open_sources(folder: Path) -> tuple[SourceFolder | None, list[str]]:

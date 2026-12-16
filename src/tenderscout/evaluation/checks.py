@@ -12,7 +12,7 @@ from tenderscout.evaluation.harness import Report, share
 from tenderscout.evaluation.sources import NOT_CHECKED
 
 SOFTWARE_RECALL, SOFTWARE_PRECISION = 0.95, 0.80  # A2
-MANDATORY_RECALL = 0.90  # A5
+MANDATORY_RECALL = 0.80  # A5: owner's decision of 16 Dec 2026 (was 0.90)
 METHOD_LABELS = 0.95  # A31
 LABELLED_TITLES = 200  # blueprint §9.4
 METHODS_NEEDED = 8  # A31
@@ -62,7 +62,7 @@ def _software(report: Report) -> CheckResult:
     pairs = [(r.fixture.is_software, r.answer.is_software) for r in report.results]
     hits = pairs.count((True, True))
     recall = share(hits, sum(expected for expected, _ in pairs))
-    precision = share(hits, sum(answered for _, answered in pairs))
+    precision = share(hits, sum(bool(answered) for _, answered in pairs))
     return CheckResult(
         "A2",
         f"recall {percent(recall)}, precision {percent(precision)}",
@@ -86,7 +86,7 @@ def _mandatory(report: Report) -> CheckResult:
         "A5",
         f"recall {percent(total)}, on the held-back tenders {percent(held_back)},"
         f" every item cited: {'yes' if cited and report.results else 'no'}",
-        "≥ 90%, every item with page reference",
+        "≥ 80%, every item with page reference",
         _reaches(total, MANDATORY_RECALL)
         and _reaches(held_back, MANDATORY_RECALL)
         and cited,

@@ -13,6 +13,7 @@
 | `schema.json` | Its schema: the analysis schema plus `verified_by` and `verified_on` |
 | `split.json` | Which tenders are held back |
 | `sources.json` | SHA-256 of every cited source text. The texts are third-party documents and are **not in Git** |
+| `recordings/<TID>.json` | The bot's answers, written by `make evaluate LIVE=1 TENDERS=...` (FR-020, ADR 0023) and measured by `make check`. Those of held-back tenders are for measuring only |
 | `numbers_to_check.json` | Numbers in `normalised` that the quoted words do not state. `PAGE`: they are elsewhere on the cited page. `NOT_FOUND`: calculated, or wrong |
 
 ## Checking a fixture (blueprint §8.3.3)

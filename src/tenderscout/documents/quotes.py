@@ -19,6 +19,8 @@ NEAR_RATIO = 0.9
 _THOUSANDS = re.compile(r"(?<=\d),(?=\d{3}(?!\d))")
 _NOT_WORDS = re.compile(r"[\W_]+")
 _DIGITS = re.compile(r"\d+")
+# One word of `_normal`, read on the original text: a number keeps its thousands commas.
+_WORD = re.compile(r"\d+(?:,\d{3})+(?!\d)|[^\W_]+")
 _CONTENTS_ENTRY = re.compile(r"(?:[.…·_]\s?){4,}\s*\d+\s*$")
 
 
@@ -29,7 +31,23 @@ def match_quote(text: str, snippet: str) -> Match:
     # Not as a piece of a longer number: 7 in 17, 5000 in 5000000.
     if re.search(rf"(?<!\d){re.escape(words)}(?!\d)", page):
         return "EXACT"
-    return "NEAR" if _is_near(page.split(), words) else "NOT_FOUND"
+    return "NEAR" if _near_window(page.split(), words) else "NOT_FOUND"
+
+
+def document_words(document_id: int, snippet: str, *, page: int) -> str | None:
+    """The page's own words for a snippet found there (EXACT or NEAR), as they stand in the text,
+    with their case, punctuation and joined letters; only spacing is made single. None when
+    nothing on the page is near enough, or when a character makes the words hard to count."""
+    plain = "\n".join(t or "" for t in _page_chunks(document_id, page))
+    words = [(m.start(), m.end()) for m in _WORD.finditer(plain)]
+    tokens = [_normal(plain[a:b]) for a, b in words]
+    if tokens != _normal(plain).split():  # the two readings must agree word for word
+        return None
+    window = _near_window(tokens, _normal(snippet), best=True)
+    if window is None:
+        return None
+    start, size = window
+    return " ".join(plain[words[start][0] : words[start + size - 1][1]].split())
 
 
 def find_quote(
@@ -37,13 +55,21 @@ def find_quote(
 ) -> Match:
     """Looks in the stored chunks that touch this page, or that belong to this sheet. The document
     must have been processed (FR-019): without chunks nothing is found."""
-    chunks = DocChunk.objects.filter(document_id=document_id)
     if page is not None:
-        chunks = chunks.filter(page_from__lte=page, page_to__gte=page)
-    elif sheet is not None:
-        chunks = chunks.filter(section=sheet)
-    texts = chunks.order_by("id").values_list("text", flat=True)
+        texts = _page_chunks(document_id, page)
+    else:
+        chunks = DocChunk.objects.filter(document_id=document_id)
+        if sheet is not None:
+            chunks = chunks.filter(section=sheet)
+        texts = list(chunks.order_by("id").values_list("text", flat=True))
     return match_quote("\n".join(text or "" for text in texts), snippet)
+
+
+def _page_chunks(document_id: int, page: int) -> list[str | None]:
+    chunks = DocChunk.objects.filter(
+        document_id=document_id, page_from__lte=page, page_to__gte=page
+    )
+    return list(chunks.order_by("id").values_list("text", flat=True))
 
 
 def is_contents_entry(document_id: int, snippet: str, page: int) -> bool:
@@ -65,12 +91,17 @@ def _normal(text: str) -> str:
     return _NOT_WORDS.sub(" ", plain).casefold().strip()
 
 
-def _is_near(page: list[str], snippet: str) -> bool:
-    """Compares every run of words as long as the snippet, or one word shorter or longer."""
+def _near_window(
+    page: list[str], snippet: str, *, best: bool = False
+) -> tuple[int, int] | None:
+    """(first word, number of words) of a run of words as long as the snippet, or one word
+    shorter or longer, that is nearly equal to it: the first one found, or with `best` the most
+    nearly equal (the first of those)."""
     count, digits = len(snippet.split()), _DIGITS.findall(snippet)
     matcher = SequenceMatcher(None, autojunk=False)
     matcher.set_seq2(snippet)
-    for size in {max(count - 1, 1), count, count + 1}:
+    found: tuple[float, int, int] | None = None
+    for size in sorted({max(count - 1, 1), count, count + 1}):
         for start in range(len(page) - size + 1):
             window = " ".join(page[start : start + size])
             if _DIGITS.findall(window) != digits:
@@ -79,7 +110,10 @@ def _is_near(page: list[str], snippet: str) -> bool:
             if (
                 matcher.real_quick_ratio() >= NEAR_RATIO
                 and matcher.quick_ratio() >= NEAR_RATIO
-                and matcher.ratio() >= NEAR_RATIO
+                and (ratio := matcher.ratio()) >= NEAR_RATIO
             ):
-                return True
-    return False
+                if not best:
+                    return start, size
+                if found is None or ratio > found[0]:
+                    found = (ratio, start, size)
+    return None if found is None else found[1:]
