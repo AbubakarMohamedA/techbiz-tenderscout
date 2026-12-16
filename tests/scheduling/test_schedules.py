@@ -44,6 +44,7 @@ def _schedule(*, midday: bool = False) -> dict[str, dict[str, Any]]:
         ("reminders", datetime(2027, 1, 1, 4, 0, tzinfo=UTC)),  # 07:00
         ("midday-check", datetime(2027, 1, 1, 10, 0, tzinfo=UTC)),  # 13:00
         ("weekly-digest", datetime(2027, 1, 4, 5, 0, tzinfo=UTC)),  # Monday 08:00
+        ("catalogue", datetime(2027, 1, 1, 2, 0, tzinfo=UTC)),  # 05:00, monthly
     ],
 )
 def test_each_job_starts_at_the_right_utc_time(job: str, utc: datetime) -> None:
@@ -55,6 +56,7 @@ def test_the_schedule_holds_these_jobs_and_no_others() -> None:
     daily = {
         "portfolio-reindex", "main-run", "catch-up-1", "catch-up-2", "history",
         "reminders", "weekly-digest",
+        "catalogue",  # monthly (FR-024)
         "llm-queue",  # every minute (FR-005)
     }  # fmt: skip
     assert set(_schedule()) == daily  # the midday check is off by default

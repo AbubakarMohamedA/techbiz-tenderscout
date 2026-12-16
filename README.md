@@ -188,6 +188,15 @@ Never use production credentials on your machine.
    files are all copied, run `.venv/bin/python src/manage.py egp_intake <upload folder>` (needs the `S3_*`
    settings). Each folder moves to `done/` or `refused/`, with a note beside it. Other code calls
    `portals.egp.manual.take_in()`, and `portals.by_hand.manual_mark(tender_id)` for the mark.
+   **Compliance Catalogue (FR-024, ADR 0018).** `.venv/bin/python src/manage.py compliance_catalogue load`
+   makes version 1 from the 21 analysed tenders. It needs no census, and it adds the missing Compliance
+   Register rows as unknown. `show [--method RFQ] [--level FIRM|INDIVIDUAL]` prints it, `export <file.xlsx>`
+   writes the file for management (it shows our status, so keep it private), and
+   `lead-time <KEY> "<text>" --by COMPLIANCE_OFFICER` fills in a usual lead time (a role, never a name).
+   `refresh` counts again with the learned tenders; the beat job `catalogue.refresh` does it monthly
+   (`schedule.catalogue_refresh`). Every list says who checked the analyses it comes from. To rebuild
+   `src/tenderscout/catalogue/sample.yaml` after the synthesis changes, run
+   `.venv/bin/python tools/catalogue_sample.py <path to the tender folder>`.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

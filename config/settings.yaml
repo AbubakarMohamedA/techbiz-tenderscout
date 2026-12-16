@@ -15,6 +15,7 @@ schedule:
   history: "30 3 * * *"                # opening reports and contracts of closed tenders
   reminders: "0 7 * * *"               # §14.8
   weekly_digest: "0 8 * * 1"           # Monday 08:00
+  catalogue_refresh: "0 5 1 * *"      # monthly, Compliance Catalogue (§15.5)
   midday_check:                        # addenda and date changes on tracked tenders
     enabled: false
     cron: "0 13 * * *"

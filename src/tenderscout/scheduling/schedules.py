@@ -64,6 +64,7 @@ def beat_schedule(main_run_cron: str, schedule: Schedule) -> dict[str, dict[str,
         ("history", "crawl.history", schedule.history),
         ("reminders", "notify.reminders", schedule.reminders),
         ("weekly-digest", "notify.weekly_digest", schedule.weekly_digest),
+        ("catalogue", "catalogue.refresh", schedule.catalogue_refresh),
     ]
     jobs += [
         (f"catch-up-{number}", "crawl.catch_up", cron)

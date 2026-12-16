@@ -18,6 +18,7 @@ from tenderscout.db.models.assessment import (
     TenderDecision,
     TenderScore,
 )
+from tenderscout.db.models.catalogue import CatalogueItem, CatalogueVersion
 from tenderscout.db.models.entities import PeRegistration, PeRegistrationInfo, PeWebsite
 from tenderscout.db.models.evidence import (
     Capability,
@@ -78,8 +79,8 @@ class User(AbstractUser):
 
 
 __all__ = [
-    "AuditLog", "Award", "Capability", "Citation", "ComplianceItem", "Correction",
-    "CrawlRun", "DocChunk", "Document", "EligibilityAssessment", "EvaluationCriterion",
+    "AuditLog", "Award", "Capability", "CatalogueItem", "CatalogueVersion", "Citation",
+    "ComplianceItem", "Correction", "CrawlRun", "DocChunk", "Document", "EligibilityAssessment", "EvaluationCriterion",
     "EvaluationTable", "KnownTemplate", "LibrarySection", "LlmTask", "MethodChecklistItem",
     "Notification", "OpenQuestion", "OpeningBid", "OpeningRecord", "OurBidOutcome",
     "PeRegistration", "PeRegistrationInfo", "PeWebsite", "PortfolioAsset",

@@ -889,7 +889,7 @@ Newest-first queue; each tender fully processed before the next; per-tender stat
 ##### FR-024: Compliance Catalogue
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §15.5 · **Depends on:** FR-075 · **Go-live check:** —
+**Status:** DONE · **Release:** R1 · **Blueprint:** §15.5 · **Depends on:** FR-075 · **Go-live check:** —
 
 
 Normalises requirements across learned tenders by stage, level and method, with counts, thresholds, sources and our status.
@@ -899,21 +899,23 @@ Normalises requirements across learned tenders by stage, level and method, with 
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Two wordings of tax compliance merge into one `TAX_COMPLIANCE` item
-- [ ] Test: Counts shown as "n of N" until 50+ tenders, then %
-- [ ] Test: Items are split by method and by firm/staff level
-- [ ] Test: Version 1 loads from the 21-tender synthesis (`compliance-catalogue.yaml`), is labelled "sample of 21 tenders", and needs no census
-- [ ] Test: Learned tenders refresh the counts later without losing people's answers
+- [x] Test: Two wordings of tax compliance merge into one `TAX_COMPLIANCE` item
+- [x] Test: Counts shown as "n of N" until 50+ tenders, then %
+- [x] Test: Items are split by method and by firm/staff level
+- [x] Test: Version 1 loads from the 21-tender synthesis (`compliance-catalogue.yaml`), is labelled "sample of 21 tenders", and needs no census
+- [x] Test: Learned tenders refresh the counts later without losing people's answers
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-024: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-024: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance (16 Dec 2026): n/a, no go-live check. Evidence: 58 FR-024 tests; coverage of new code 97% to 100%; full suite 1334 passed, 98.38%. Red was confirmed by removing each tested behaviour in turn (wording rules, the switch to %, the method and level filters, the label and the "no person has checked" note, the carried-over answers, the learned tenders), each time getting assertion failures in its listed tests. `sample.yaml` regenerated from the synthesis is byte-identical. No person has checked the 21 analyses or the 14 golden tenders the rules were written from; every list says so. Decisions: ADR 0018.*
 
 ##### FR-025: Method Checklists (build from training)
 

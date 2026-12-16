@@ -128,6 +128,7 @@ class Schedule(Frozen):
     history: Cron
     reminders: Cron
     weekly_digest: Cron
+    catalogue_refresh: Cron
     midday_check: MiddayCheck
 
 

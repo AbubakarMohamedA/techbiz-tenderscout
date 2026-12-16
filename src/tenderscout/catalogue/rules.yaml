@@ -1,0 +1,270 @@
+# How a tender's requirement finds its item in the Compliance Catalogue (blueprint §15.5 step 4).
+# Written by hand from 14 of the 21 analysed tenders; the other seven are held back (§8.3.3), so do
+# not tune these rules on them. The items' facts are in sample.yaml.
+#
+#   sample   the item's key in the synthesis of the 21 tenders
+#   types    requirement types (§10.3) that always mean this item
+#   wording  regular expressions, any case, for the text of requirements that have no type, an
+#            OTHER_ type, or one of `also` (types too broad to decide alone)
+#   unless   wording that rules the item out, whatever the type
+#   role     the staff profile's role that answers it, and one certificate of `certificates` if given
+items:
+  CERT_OF_INCORPORATION:
+    sample: certificate_of_incorporation
+    types: [REGISTRATION_CERT]
+    wording: ['certificate of (incorporation|registration of (the )?(company|business))', 'incorporation certificate', 'business registration certificate']
+  TAX_COMPLIANCE:
+    sample: tax_compliance_valid
+    types: [TAX_COMPLIANCE]
+    wording: ['tax[- ]compliance', 'tax[- ]clearance', 'compliance certificate.{0,20}\b(kra|kenya revenue)', '\bTCC\b']
+  FORM_OF_TENDER_SIGNED:
+    sample: form_of_tender_signed
+    types: [FORM_OF_TENDER_SIGNED]
+    wording: ['(form|letter) of (tender|bid|proposal|quotation)\b']
+  SELF_DECLARATION_NOT_DEBARRED:
+    sample: self_declaration_not_debarred
+    types: [SELF_DECLARATION_NOT_DEBARRED]
+    wording: ['\bSD ?1\b', 'declaration.{0,60}\bnot (been )?debarred']
+  SELF_DECLARATION_NO_CORRUPTION:
+    sample: self_declaration_no_corruption
+    types: [SELF_DECLARATION_NO_CORRUPTION]
+    wording: ['\bSD ?2\b', 'declaration.{0,60}\b(corrupt|fraud)']
+  SIMILAR_PROJECTS_COMPLETED:
+    sample: similar_projects_completed
+    types: [SIMILAR_PROJECTS]
+    wording: ['similar (contracts|projects|assignments|works)\b']
+  PERFORMANCE_SECURITY:
+    sample: performance_security
+    types: [PERFORMANCE_SECURITY]
+    wording: ['performance (security|bond|guarantee)']
+  BENEFICIAL_OWNERSHIP_REGISTER:
+    sample: beneficial_ownership_disclosure
+    types: [BENEFICIAL_OWNERSHIP, BENEFICIAL_OWNERSHIP_DISCLOSURE]
+    wording: ['beneficial owner']
+  POWER_OF_ATTORNEY:
+    sample: power_of_attorney
+    types: [POWER_OF_ATTORNEY]
+    wording: ['power of attorney']
+  CONFIDENTIAL_BUSINESS_QUESTIONNAIRE:
+    sample: confidential_business_questionnaire
+    types: [CONFIDENTIAL_BUSINESS_QUESTIONNAIRE]
+    wording: ['confidential business questionnaire']
+  AUDITED_ACCOUNTS_YEARS:
+    sample: audited_accounts
+    types: [AUDITED_ACCOUNTS]
+    also: [FINANCIAL_CAPACITY]
+    wording: ['audited (financial |annual )?(accounts|statements|balance sheets?)']
+  CR12:
+    sample: cr12_recent
+    types: [CR12_DIRECTORS]
+    wording: ['\bCR ?-?1[23]\b']
+  LITIGATION_REGISTER:
+    sample: litigation_history_clean
+    types: [LITIGATION_HISTORY, CONTRACT_NON_PERFORMANCE_HISTORY]
+    wording: ['litigation', 'non-?performance of a contract', 'arbitral awards?']
+  EGP_SUPPLIER_REG:
+    sample: egp_account_ready
+    wording: ['regist(ration|ered).{0,40}\be-?GP\b', '\be-?GP\b.{0,40}\bregist(ration|ered)']
+  CLIENT_REFERENCES:
+    sample: client_references
+    types: [CLIENT_REFERENCES]
+    also: [SIMILAR_PROJECTS]
+    wording: ['(recommendation|reference) letters?', '(client|customer) references?', 'letters? of recommendation']
+  CONFLICT_OF_INTEREST_DECLARATION:
+    sample: conflict_of_interest_declaration
+    types: [CONFLICT_OF_INTEREST_DECLARATION]
+    also: [SELF_DECLARATION_ETHICS, ELIGIBILITY_CONFLICT]
+    wording: ['conflicts? of interest', 'disclosure of interest']
+  OEM_AUTHORISATIONS:
+    sample: oem_authorisation
+    types: [MANUFACTURER_AUTHORISATION]
+    also: [OEM_PARTNER_CERTIFICATE]
+    wording: ["manufacturer'?s? authori[sz]ation", '\bMAF\b']
+  CERT_INDEPENDENT_TENDER_DETERMINATION:
+    sample: cert_independent_tender_determination
+    types: [CERT_INDEPENDENT_TENDER_DETERMINATION]
+    wording: ['independent (tender|proposal|bid|price) determination']
+  TENDER_SECURITY:
+    sample: tender_security
+    types: [TENDER_SECURITY]
+    wording: ['(tender|bid|proposal) (security|bond)\b']
+    unless: ['tender[- ]securing declaration', 'securing declaration', 'security (shall )?(is )?not (be )?required']
+  SINGLE_BUSINESS_PERMIT:
+    sample: single_business_permit_valid
+    types: [SINGLE_BUSINESS_PERMIT]
+    wording: ['business permit', 'trad(e|ing) licen[cs]e']
+  LIQUID_ASSETS_OR_CREDIT:
+    sample: financial_resources_credit
+    types: [LINE_OF_CREDIT]
+    also: [FINANCIAL_CAPACITY, BANK_STATEMENTS]
+    wording: ['liquid assets', '(line|lines) of credit', 'credit lines?', 'financial resources', 'overdraft']
+    unless: ['on credit terms']
+  CODE_OF_ETHICS_DECLARATION:
+    sample: code_of_ethics_declaration
+    also: [SELF_DECLARATION_ETHICS]
+    wording: ['code of ethic']
+  INSURANCE_THIRD_PARTY:
+    sample: insurance_third_party
+    also: [PROFESSIONAL_INDEMNITY_INSURANCE]
+    wording: ['third[- ]party (liability|insurance)', 'all[- ]risks insurance']
+  KEY_STAFF_CVS:
+    sample: key_staff_cvs
+    also: [KEY_STAFF]
+    wording: ['\bCVs?\b', 'curriculum vitae', '\bPER-?2\b', '\bTECH-?6']
+  KEY_STAFF_PROJECT_MANAGER:
+    sample: key_staff_project_manager
+    also: [KEY_STAFF]
+    wording: ['(project|programme) manager', '(project )?team lead', '\bPRINCE ?2\b', '\bPMP\b']
+    role: '(project|programme) manager|team lead'
+    certificates: [PMP, PRINCE2]
+  KEY_STAFF_SOLUTION_ARCHITECT:
+    sample: key_staff_solution_architect
+    also: [KEY_STAFF]
+    wording: ['(solutions?|enterprise|systems?)\W+(\w+\W+){0,2}architect', '\bTOGAF\b']
+    role: 'architect'
+  KEY_STAFF_QA:
+    sample: key_staff_qa
+    also: [KEY_STAFF]
+    wording: ['quality assurance', '\bQA\b', 'test (lead|engineer|manager)', '\bISTQB\b']
+    role: 'quality assurance|\bQA\b|\btest'
+  KEY_STAFF_DEVOPS:
+    sample: key_staff_devops
+    also: [KEY_STAFF]
+    wording: ['devops', 'infrastructure (lead|engineer|specialist)', '(implementation|platform) (& support )?engineer']
+    role: 'devops|infrastructure|platform engineer'
+  KEY_STAFF_SECURITY:
+    sample: key_staff_security
+    also: [KEY_STAFF]
+    wording: ['(cyber ?|information )security\W+(\w+\W+){0,2}(expert|specialist|officer|engineer)', '\bCISSP\b', '\bCISM\b']
+    role: 'security'
+  OEM_CERTIFIED_STAFF:
+    sample: oem_certified_staff
+    also: [KEY_STAFF]
+    wording: ['\b(OEM|manufacturer|vendor|product)[- ](\w+ )?certifi']
+  OEM_PARTNER_TIERS:
+    sample: oem_partner_tier
+    types: [OEM_PARTNER_CERTIFICATE]
+    also: [MANUFACTURER_AUTHORISATION]
+    wording: ['partnership', 'partner (certificate|level|tier|status)', '(gold|platinum|silver) partner']
+  TURNOVER_AVG_3Y:
+    sample: annual_turnover_min
+    also: [FINANCIAL_CAPACITY]
+    wording: ['turnover']
+  COMPLETION_CERTIFICATES:
+    sample: completion_certificates
+    also: [SIMILAR_PROJECTS, CLIENT_REFERENCES]
+    wording: ['completion certificates?', 'certificates? of completion', 'operational acceptance certificate']
+  YEARS_IN_BUSINESS:
+    sample: firm_experience_years
+    also: [SIMILAR_PROJECTS]
+    wording: ['general experience', 'in existence (for )?(at least )?', 'years (of|in) (general )?(experience|business|operation|software)']
+  ICTA_ACCREDITATION:
+    sample: icta_accreditation
+    types: [ICTA_ACCREDITATION]
+    wording: ['(ICTA|ICT authority)\b.{0,40}\b(accredit|certificat)', 'accredit\w+.{0,40}\b(ICTA|ICT authority)\b']
+  LOCAL_OFFICE:
+    sample: local_presence_kenya
+    types: [LOCAL_REPRESENTATIVE]
+    wording: ['local (presence|office|agent|representative)', 'physical office']
+  TENDER_SECURING_DECLARATION:
+    sample: tender_securing_declaration_signed
+    types: [TENDER_SECURING_DECLARATION]
+    also: [TENDER_SECURITY]
+    wording: ['(tender|bid|proposal)[- ]securing declaration']
+    unless: ['declaration (shall )?(is )?not', 'suspen', 'not under']
+  ODPC_REGISTRATION:
+    sample: odpc_registration_valid
+    types: [DATA_PROTECTION_REGISTRATION]
+    wording: ['\bODPC\b', 'data protection commissioner', 'data (controller|processor).{0,30}regist']
+  PROFESSIONAL_LIABILITY_INSURANCE:
+    sample: professional_liability_insurance
+    types: [PROFESSIONAL_INDEMNITY_INSURANCE]
+    wording: ['professional (liability|indemnity)']
+  WIBA_EMPLOYER_LIABILITY_INSURANCE:
+    sample: wiba_employer_liability_insurance
+    also: [PROFESSIONAL_INDEMNITY_INSURANCE]
+    wording: ['\bWIBA\b', "employer'?s'? liability", "work(men'?s)? injury"]
+  AGPO_CERT:
+    sample: agpo_certificate
+    types: [AGPO_CERT]
+    wording: ['\bAGPO\b']
+  BANK_REFERENCE:
+    sample: bank_account_letter
+    types: [BANK_REFERENCE_LETTER]
+    also: [BANK_STATEMENTS]
+    wording: ['letter from (the |a |your )?bank.{0,60}account', 'bank reference']
+  ES_CODE_OF_CONDUCT:
+    sample: es_code_of_conduct
+    types: [CODE_OF_CONDUCT_ES, ES_MANAGEMENT_PLAN]
+    wording: ["code of conduct for (the )?(supplier|contractor)'?s'? personnel", '\bMSIP\b', 'management strategies and implementation plans']
+  ISO_27001:
+    sample: iso_27001_certified
+    also: [CERTIFICATION_ISO]
+    wording: ['\bISO\b.{0,12}\b27001']
+    unless: ['\bOEM holds']
+  ISO_9001:
+    sample: iso_9001_certified
+    also: [CERTIFICATION_ISO]
+    wording: ['\bISO\b.{0,12}\b9001']
+  CA_LICENCE:
+    sample: ca_licence
+    types: [CA_LICENCE]
+    wording: ['communications authority.{0,60}licen[cs]e']
+  ETIMS_REGISTERED:
+    sample: etims_registered
+    also: [TAX_COMPLIANCE, REGISTRATION_CERT]
+    wording: ['\be-?TIMS\b']
+  SEA_SH_NOT_DISQUALIFIED:
+    sample: sea_sh_not_disqualified
+    types: [SEA_SH_DECLARATION]
+    wording: ['\bSEA\b.{0,10}\bSH\b', 'sexual exploitation.{0,60}(declaration|disqualif)']
+  COMPANY_PROFILE:
+    sample: company_profile_current
+    types: [COMPANY_PROFILE]
+    wording: ['(company|firm) profile']
+  KENYAN_CITIZEN_OWNED:
+    sample: kenyan_citizen_owned
+    wording: ['citizen contractor', 'kenyan[- ](citizen[- ])?owned']
+  LIQUIDITY_RATIO:
+    sample: liquidity_ratio
+    also: [FINANCIAL_CAPACITY]
+    wording: ['liquidity ratio', 'current ratio']
+
+# Types about the product, the offer or the procedure: nothing the firm or its staff can hold, so they
+# are no catalogue items, as in the synthesis. The Method Checklists (§15.10) ask about them.
+not_in_catalogue:
+  - FUNCTIONAL_REQUIREMENT
+  - NON_FUNCTIONAL_REQUIREMENT
+  - TECH_SPEC_COMPLIANCE
+  - HARDWARE_SPEC
+  - SOFTWARE_LIST_IP
+  - PRODUCT_LITERATURE
+  - DATA_MIGRATION
+  - DPIA_OUTLINE
+  - WORK_SAMPLES
+  - METHODOLOGY_WORKPLAN
+  - DEMO_PRESENTATION
+  - SUPPORT_SLA
+  - TRAINING
+  - PRICE_SCHEDULE
+  - PRICE_BREAKDOWN
+  - RECURRENT_COST_PRICING
+  - PAYMENT_TERMS
+  - CURRENCY_TAX
+  - AWARD_METHOD
+  - BID_VALIDITY
+  - PAGINATION_SERIALISATION
+  - ORIGINAL_DOCS
+  - DUE_DILIGENCE
+  - SITE_VISIT_OFFICE
+  - TENDERER_INFORMATION_FORM
+  - KEY_EXPERT_EXCLUSIVITY
+# Broad types: a requirement of one of these that matches no wording is counted as not recognised,
+# it does not become an item of its own. So are the OTHER_ types.
+broad:
+  - KEY_STAFF
+  - FINANCIAL_CAPACITY
+  - BANK_STATEMENTS
+  - CERTIFICATION_ISO
+  - SELF_DECLARATION_ETHICS
+  - ELIGIBILITY_CONFLICT
