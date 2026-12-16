@@ -103,8 +103,10 @@ def test_egp_is_read_by_default_every_night(local_egp: EgpSite) -> None:
 
     row = CrawlRun.objects.get(portal="EGP")
     assert (row.status, row.tenders_seen) == ("SUCCEEDED", 20)
-    # Until FR-013 and FR-017 choose tenders, the night only reads the list.
-    assert Tender.objects.count() == Document.objects.count() == 0
+    # The category gate (FR-013) drops 3 Works, the stationery and the furniture. Until FR-017
+    # chooses among the rest, no document is fetched.
+    assert Tender.objects.count() == 15
+    assert Document.objects.count() == 0
 
 
 def test_switched_off_egp_is_not_run(local_egp: EgpSite, settings: Any) -> None:

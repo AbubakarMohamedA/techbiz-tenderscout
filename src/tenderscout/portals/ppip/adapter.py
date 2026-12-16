@@ -6,8 +6,8 @@
 The app's page is opened first; then `/api/active-tenders` is fetched from inside it, 50 a page,
 newest first, until a page holds only tenders published before the last successful run minus two
 days. The list JSON already has every field of §4.1.2, documents included, so there is no detail
-page to open (ADR 0031). Which tenders are recorded and get their documents is decided by
-`wanted`: the category gate (FR-013) and the classifier (FR-017) plug in there.
+page to open (ADR 0031). The category gate decides which tenders are recorded (ADR 0034), and
+`wanted`, for the classifier (FR-017), which of those get their documents.
 """
 
 from __future__ import annotations
@@ -19,6 +19,7 @@ from datetime import datetime, timedelta
 from urllib.parse import parse_qs, urlencode, urlsplit
 
 from asgiref.sync import sync_to_async
+from django.conf import settings
 
 from common.logging import log_event
 from common.storage import ObjectStore
@@ -28,6 +29,7 @@ from tenderscout.portals.base import PageFailed, PortalStop, Sleep, StopReason
 from tenderscout.portals.browser import PortalBrowser
 from tenderscout.portals.downloads import PortalFile
 from tenderscout.portals.engine import Work, crawl
+from tenderscout.portals.gate import CategoryGate
 from tenderscout.portals.ppip.parse import (
     ACTIVE_TENDERS,
     PORTAL,
@@ -159,22 +161,37 @@ def _page_number(url: str) -> int | None:
     return int(value) if value.isdigit() else None
 
 
-def active_work(since: datetime | None, wanted: Wanted) -> Work:
+def active_work(
+    since: datetime | None, wanted: Wanted, gate: CategoryGate | None = None
+) -> Work:
+    """Record what the gate admits, and fetch the documents of what is wanted. Without a gate
+    only wanted tenders are recorded."""
+
     async def work(browser: PortalBrowser) -> None:
         adapter = PpipAdapter(browser)
         await adapter.open()
         async for stub in adapter.list_tenders("active", since):
-            if wanted(stub):
-                await adapter.fetch_documents(await adapter.fetch_detail(stub))
+            admitted = await gate.admit(stub) if gate else stub
+            if admitted is None:
+                continue
+            if wanted(admitted):
+                await adapter.fetch_documents(await adapter.fetch_detail(admitted))
+            elif gate:
+                await adapter.fetch_detail(admitted)
 
     return work
 
 
 def last_success(portal: str) -> datetime | None:
-    """When the newest successful listing run of the portal started (§8.5 high-water mark)."""
+    """When the newest successful run that recorded new tenders started (§8.5 high-water mark).
+    Runs from before the category gate only read the list, so what they saw may never have been
+    recorded (ADR 0034)."""
     return (
         CrawlRun.objects.filter(
-            portal=portal, status=RunStatus.SUCCEEDED, mode__in=LISTING_MODES
+            portal=portal,
+            status=RunStatus.SUCCEEDED,
+            mode__in=LISTING_MODES,
+            tenders_new__gt=0,
         )
         .order_by("-started_at")
         .values_list("started_at", flat=True)
@@ -191,5 +208,6 @@ def read_active(
     sleep: Sleep = asyncio.sleep,
 ) -> bool:
     """The daily PPIP discovery (§8.1). False when a stop condition halted the run."""
-    work = active_work(last_success(PORTAL), wanted)
+    gate = CategoryGate(settings.TENDERSCOUT_CONFIG.keywords, run.row.pk)
+    work = active_work(last_success(PORTAL), wanted, gate)
     return crawl(run, base_url, work, store=store, sleep=sleep)

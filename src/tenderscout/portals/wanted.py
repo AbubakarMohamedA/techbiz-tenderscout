@@ -1,5 +1,5 @@
-"""Which listed tenders are recorded and get their documents. The category gate (FR-013) and the
-classifier (FR-017) plug in here, for both portals."""
+"""Which recorded tenders get their documents. The classifier (FR-017) plugs in here, for both
+portals, after the category gate (tenderscout.portals.gate)."""
 
 from __future__ import annotations
 
@@ -11,6 +11,6 @@ Wanted = Callable[[TenderStub], bool]
 
 
 def nothing_yet(_stub: TenderStub) -> bool:
-    """Until the category gate (FR-013) and the classifier (FR-017) exist, no tender is
-    recorded and no document fetched: the night run reads the list only (ADR 0031)."""
+    """Until the classifier (FR-017) exists, no document is fetched: the night run records
+    what the category gate keeps (ADR 0034)."""
     return False

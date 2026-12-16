@@ -62,6 +62,7 @@ class _Tender(Model):
     ocid: str
     title: str
     tender_ref: str | None = None
+    description: str | None = None
     published_at: LocalTime
     close_at: LocalTime
     terminated: bool = False
@@ -124,6 +125,7 @@ def _stub(tender: _Tender, record: dict[str, Any]) -> TenderStub:
         terminated=tender.terminated,
         documents=tuple(_link(d) for d in tender.documents),
         raw=scrub(record),
+        description=tender.description,
     )
 
 

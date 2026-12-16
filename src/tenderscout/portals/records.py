@@ -8,6 +8,9 @@ later.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+from typing import Any
+
 from django.db import transaction
 from django.utils import timezone
 
@@ -16,10 +19,12 @@ from tenderscout.db.models import ProcuringEntity, Tender, TenderSource
 from tenderscout.portals import by_hand
 from tenderscout.portals.types import TenderStub
 
+NOTICE = "notice"  # in an e-GP record, next to "list"
+
 
 def store_tender(stub: TenderStub) -> tuple[int, bool]:
     """The tender's row id, and whether the row is new."""
-    fields = {
+    fields: dict[str, Any] = {
         "title": stub.title,
         "tender_ref": stub.tender_ref,
         "pe": _entity(stub),
@@ -28,6 +33,12 @@ def store_tender(stub: TenderStub) -> tuple[int, bool]:
         "published_at": stub.published_at,
         "closing_at": stub.close_at,
     }
+    # e-GP's list may not give these dates; a notice read earlier may have.
+    for name in ("published_at", "closing_at"):
+        if fields[name] is None:
+            del fields[name]
+    if stub.registration_call:
+        fields["is_registration_call"] = True
     if stub.terminated:
         fields["status"] = "CANCELLED"
     with transaction.atomic():
@@ -49,7 +60,7 @@ def store_tender(stub: TenderStub) -> tuple[int, bool]:
                 setattr(tender, name, value)
             tender.save(update_fields=list(fields))
         mark = {"manual_mark": "kept"} if by_hand.is_marked(source) else {}
-        source.raw_json = by_hand.with_mark(source, stub.raw)
+        source.raw_json = by_hand.with_mark(source, _with_notice(source, stub))
         source.last_seen_at = timezone.now()
         source.save()
         audit.record(
@@ -66,6 +77,14 @@ def store_tender(stub: TenderStub) -> tuple[int, bool]:
             },
         )
     return tender.pk, created
+
+
+def _with_notice(source: TenderSource, stub: TenderStub) -> Mapping[str, Any]:
+    """The new record. When it comes from e-GP's list, the notice read earlier stays."""
+    notice = (source.raw_json or {}).get(NOTICE)
+    if notice is None or NOTICE in stub.raw:
+        return stub.raw
+    return {**stub.raw, NOTICE: notice}
 
 
 def _tender_of(source: TenderSource) -> Tender:

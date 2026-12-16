@@ -7,6 +7,13 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-013: category gate (`tenderscout.portals.gate`) for both portals, before any download. Services are
+  kept. Goods are kept when their title, description or e-GP notice looks like software or is unclear.
+  Works are dropped. Supplier-registration calls are kept in every category and marked
+  `is_registration_call`. Categories are matched by each portal's own ID (3 and 4 are swapped between
+  them). Every drop is an audit row with category and reason. The main run now records the kept
+  tenders, without documents until FR-017, and its first such run reads every page. Golden fixtures:
+  the nine "goods-type" tenders now have the portal's real category, and T06 its method (RFP). ADR 0034.
 - FR-080: e-GP manual intake, the fallback for when the adapter is off. `take_in()` records files a person
   downloaded as a tender of portal `EGP` and source `manual`, each file once by hash, and refuses them
   without a tender reference. `manage.py egp_intake <folder>` reads an upload folder. `manual_mark()` says

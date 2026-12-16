@@ -141,6 +141,12 @@ Never use production credentials on your machine.
    files are all copied, run `.venv/bin/python src/manage.py egp_intake <upload folder>` (needs the `S3_*`
    settings). Each folder moves to `done/` or `refused/`, with a note beside it. Other code calls
    `portals.egp.manual.take_in()`, and `portals.by_hand.manual_mark(tender_id)` for the mark.
+   State after FR-013: the main run records every tender the category gate keeps, on both portals, and
+   still downloads nothing until FR-017 (ADR 0034). This replaces "only counts" in the FR-009 and FR-011
+   notes above. The gate uses the words in `config/keywords.yaml`; after changing them, restart the
+   workers. Dropped tenders are in the audit log: action `DECISION`, entity `listed_tender`, with
+   category and reason. The first run that records tenders reads every page of PPIP's list, and on e-GP
+   opens the notice of each unclear Goods tender, so expect it to take much longer than later nights.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

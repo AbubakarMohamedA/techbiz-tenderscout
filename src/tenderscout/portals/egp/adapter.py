@@ -39,6 +39,7 @@ from tenderscout.portals.egp.parse import (
 )
 from tenderscout.portals.egp.record import notice_version, store_notice, with_notice
 from tenderscout.portals.engine import Work, crawl
+from tenderscout.portals.gate import CategoryGate
 from tenderscout.portals.records import store_tender
 from tenderscout.portals.types import TenderDetail, TenderStub
 from tenderscout.portals.wanted import Wanted, nothing_yet
@@ -78,19 +79,29 @@ class EgpAdapter:
         async for stub in self._list.tenders():
             yield stub
 
-    async def fetch_detail(self, stub: TenderStub) -> TenderDetail:
-        """Open the notice from its row, record the tender and save the page as PDF. The
-        browser stays on the notice."""
-        row = await self._list.row(stub)
-        self._list.left()
-        path = f"{DETAILS}/0/{stub.portal_key}/"
-        await self._browser.click(row.get_by_title("View Tender Notice"), expects=path)
-        shown = await self._shown_fields()
-        read = await self._read_notice(stub, path, shown)
-        stub = with_notice(stub, read)
+    async def read_notice(self, stub: TenderStub) -> TenderStub:
+        """The tender completed by its notice, for the category gate. Nothing is recorded or
+        downloaded. If the notice does not open, the tender as listed."""
+        try:
+            read, _ = await self._open_notice(stub)
+        except PageFailed as exc:
+            _log("notice.not_read", stub.portal_key, exc)
+            return stub
+        return with_notice(stub, read)
+
+    async def record(self, stub: TenderStub) -> tuple[int, bool]:
+        """The tender's row id, and whether it is new."""
         tender_id, created = await sync_to_async(store_tender)(stub)
         if created:
             await sync_to_async(self._browser.run.progress)(tenders_new=1)
+        return tender_id, created
+
+    async def fetch_detail(self, stub: TenderStub) -> TenderDetail:
+        """Open the notice from its row, record the tender and save the page as PDF. The
+        browser stays on the notice."""
+        read, shown = await self._open_notice(stub)
+        stub = with_notice(stub, read)
+        tender_id, created = await self.record(stub)
         key = f"{stub.portal_key}:notice:{notice_version(stub)}"
         pdf = await self._browser.save_page(
             PortalFile(tender_id, key, "Tender notice", "NOTICE")
@@ -129,6 +140,15 @@ class EgpAdapter:
             await sync_to_async(alerts.schema_drift)(self._browser.run, drift)
 
     # --- the notice --------------------------------------------------------------------------
+    async def _open_notice(self, stub: TenderStub) -> tuple[NoticeRead, dict[str, str]]:
+        """Click to the notice from the tender's row: what it says, and the fields it shows."""
+        row = await self._list.row(stub)
+        self._list.left()
+        path = f"{DETAILS}/0/{stub.portal_key}/"
+        await self._browser.click(row.get_by_title("View Tender Notice"), expects=path)
+        shown = await self._shown_fields()
+        return await self._read_notice(stub, path, shown), shown
+
     def _on_notice(self) -> bool:
         return urlsplit(self._browser.page.url).path.startswith(NOTICE_ROUTE)
 
@@ -175,15 +195,23 @@ def _log(event: str, item: str, exc: Exception) -> None:
     )
 
 
-def active_work(wanted: Wanted) -> Work:
+def active_work(wanted: Wanted, gate: CategoryGate | None = None) -> Work:
+    """Record what the gate admits, and read the notice and documents of what is wanted.
+    Without a gate only wanted tenders are recorded."""
+
     async def work(browser: PortalBrowser) -> None:
         adapter = EgpAdapter(browser)
         await adapter.open()
         async for stub in adapter.list_tenders("active", None):
-            if not wanted(stub):
+            admitted = await gate.admit(stub, adapter.read_notice) if gate else stub
+            if admitted is None:
+                continue
+            if not wanted(admitted):
+                if gate:
+                    await adapter.record(admitted)
                 continue
             try:
-                await adapter.fetch_documents(await adapter.fetch_detail(stub))
+                await adapter.fetch_documents(await adapter.fetch_detail(admitted))
             except PageFailed as exc:  # still on the list tomorrow
                 _log("tender.not_read", stub.portal_key, exc)
         await adapter.report()
@@ -204,4 +232,5 @@ def read_active(
     if not settings.TENDERSCOUT_ENV.crawl.egp_enabled:
         run.finish(RunStatus.SKIPPED, "e-GP is switched off (EGP_ENABLED=false)")
         return False
-    return crawl(run, base_url, active_work(wanted), store=store, sleep=sleep)
+    gate = CategoryGate(settings.TENDERSCOUT_CONFIG.keywords, run.row.pk)
+    return crawl(run, base_url, active_work(wanted, gate), store=store, sleep=sleep)

@@ -376,6 +376,7 @@ def test_the_last_success_is_the_newest_succeeded_listing_of_the_portal() -> Non
             mode=mode,
             status=status,
             started_at=datetime(2026, 12, day, 0, 0, tzinfo=NAIROBI),
+            tenders_new=1,  # a run that recorded nothing does not count (FR-013)
         )
 
     assert last_success("PPIP") is None

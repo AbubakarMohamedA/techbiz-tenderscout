@@ -23,6 +23,12 @@ Order: T21, T12, T08, T04, then T01, T02, T03, then the rest. Compare with the t
 is a mandatory item missing, is a threshold wrong, is the pass mark right? Look at the tender's
 entries in `numbers_to_check.json` as well.
 
+`portal_category` is the category on the portal's list, never that of the document template. On 15
+December 2026 it was looked up on the live portals for T06, T07, T09, T10, T11, T15, T16, T19 and T21:
+none is Goods, as the analyses had guessed, and T06 is a request for proposals. Source:
+`portal-samples/category-check/RESULTS.md`, next to the analyses (not in Git). FR-013 corrected these
+fields; they must be corrected again after a new `make golden-import` (a test checks them).
+
 Correct `expected.json` where needed, then fill in `verified_by` (role or staff ID, not a name) and
 `verified_on` (`YYYY-MM-DD`). Only the person who checked may fill these in. After a correction,
 `make evaluate` shows which entries of `numbers_to_check.json` to add or remove.

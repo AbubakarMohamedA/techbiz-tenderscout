@@ -1,0 +1,34 @@
+[
+ {
+  "procurementTypeId": 1,
+  "procurementType": "Goods",
+  "createdOn": "2023-05-24T04:53:30",
+  "isStdProcurementType": false,
+  "createdBy": 1,
+  "isActive": true
+ },
+ {
+  "procurementTypeId": 2,
+  "procurementType": "Works",
+  "createdOn": "2023-05-24T04:53:42",
+  "isStdProcurementType": false,
+  "createdBy": 1,
+  "isActive": true
+ },
+ {
+  "procurementTypeId": 3,
+  "procurementType": "Consultancy Services",
+  "createdOn": "2023-05-24T04:53:57",
+  "isStdProcurementType": false,
+  "createdBy": 1,
+  "isActive": true
+ },
+ {
+  "procurementTypeId": 4,
+  "procurementType": "Non Consultancy Services",
+  "createdOn": "2023-05-24T04:54:23",
+  "isStdProcurementType": false,
+  "createdBy": 1,
+  "isActive": true
+ }
+]

@@ -42,7 +42,7 @@
   "procurement_rules": "PPADA_2015_REGS_2020",
   "method": "DIRECT",
   "method_detail": "Direct procurement (national) on e-GP with the PPRA information systems supply-and-install document; no prequalification; one tender with technical and financial forms; scored technical stage with a 70-mark minimum, then lowest evaluated price",
-  "portal_category": "GOODS",
+  "portal_category": "NON_CONSULTANCY",
   "market": "NATIONAL",
   "reserved_group": "NONE",
   "lots_count": 1,

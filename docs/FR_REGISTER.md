@@ -488,7 +488,7 @@ A person's downloaded e-GP files and the tender reference come in by an upload f
 ##### FR-013: Category gate with registration-call exception
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §9.0, §9.5 (detection) · **Depends on:** FR-009, FR-011 · **Go-live check:** —
+**Status:** DONE · **Release:** R1 · **Blueprint:** §9.0, §9.5 (detection) · **Depends on:** FR-009, FR-011 · **Go-live check:** —
 
 
 Keeps Consultancy / Non-Consultancy tenders, and Goods tenders whose title, item description or notice text is software or unclear. Works tenders are dropped. Supplier-registration/prequalification calls are checked in every category.
@@ -498,21 +498,23 @@ Keeps Consultancy / Non-Consultancy tenders, and Goods tenders whose title, item
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Goods notices are checked from list and notice text before any download; software or unclear ones are kept, clearly non-software ones are dropped
-- [ ] Test: Works tenders are dropped before any download unless they are registration calls
-- [ ] Test: Every dropped tender is logged with its category and reason
-- [ ] Test: A registration call filed under Goods is kept
-- [ ] Test: Category matched by ID from the lookup, not by text
+- [x] Test: Goods notices are checked from list and notice text before any download; software or unclear ones are kept, clearly non-software ones are dropped
+- [x] Test: Works tenders are dropped before any download unless they are registration calls
+- [x] Test: Every dropped tender is logged with its category and reason
+- [x] Test: A registration call filed under Goods is kept
+- [x] Test: Category matched by ID from the lookup, not by text
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-013: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-013: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance: n/a (no go-live check listed for FR-013; A4's note in `docs/ACCEPTANCE.md` updated). Red: against the code before FR-013, `test_gate.py` failed on the missing lookup parser and all 9 run tests failed on the missing behaviour. Tests: 85 tagged FR-013 (`tests/portals/test_gate*.py`, `tests/evaluation/test_portal_category.py`); Goods examples are made up. Golden fixtures of T06, T07, T09, T10, T11, T15, T16, T19 and T21 corrected from `portal-samples/category-check/RESULTS.md`. Decisions: ADR 0034.*
 
 ##### FR-014: Cross-portal de-duplication
 

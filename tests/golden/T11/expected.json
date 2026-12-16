@@ -41,7 +41,7 @@
   "procurement_rules": "PPADA_2015_REGS_2020",
   "method": "OPEN",
   "method_detail": "Open national tender on e-GP Kenya ('Procurement Method: Open Tender'), single stage, no prequalification (TDS 17.2 'HAS NOT'); PPRA standard tender document for supply and installation of information systems (ITT, TDS, Section III, Section IV forms, GCC, SCC) with KRA's ToR as the Schedule of Requirement. Stages: preliminary mandatory (9 documents, pass/fail) -> technical mandatory Table 1 (61 clauses, narrative, pass/fail) -> technical scoring (7 criteria, 50 marks = 100 score, minimum 80 and per-criterion minimums) -> financial (lowest evaluated responsive bidder) -> post-qualification (ITT 44, PPADA s.83). Digital tender security KES 1,000,000 via e-GP.",
-  "portal_category": "GOODS",
+  "portal_category": "NON_CONSULTANCY",
   "market": "NATIONAL",
   "reserved_group": "NONE",
   "lots_count": 1,

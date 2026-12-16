@@ -29,16 +29,20 @@ NOTICES = {
     "223-tender-get-tender-details-0-41447-1-0.json": "notice-41447.json",
     "227-tender-get-tender-details-0-41410-1-0.json": "notice-41410.json",
 }
+TYPES = {
+    "111-xcommon-get-master-procurementtype.json": "procurement-types.json",
+}
 LEFT_OVER = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|\+?254[ -]?\d{9}|\b0[17]\d{8}\b")
 
 
 def main(samples: Path) -> None:
     out = ROOT / "tests" / "fixtures" / "egp"
     out.mkdir(parents=True, exist_ok=True)
-    for source, target in (LISTS | NOTICES).items():
+    for source, target in (LISTS | NOTICES | TYPES).items():
         recorded = json.loads((samples / source).read_text(encoding="utf-8"))
         body = json.loads(recorded["body"])
-        body["respData"] = without_people(body["respData"])
+        if isinstance(body, dict):  # the procurement types are a bare list
+            body["respData"] = without_people(body["respData"])
         text = json.dumps(body, ensure_ascii=False, indent=1) + "\n"
         found = LEFT_OVER.findall(text)
         if found:

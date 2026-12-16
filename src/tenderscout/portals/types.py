@@ -37,6 +37,8 @@ class TenderStub:
     documents: tuple[DocumentLink, ...]
     raw: Mapping[str, Any] = field(repr=False, compare=False)  # without personal data
     opens_at: datetime | None = None  # submission start, where the list shows it (e-GP)
+    description: str | None = None  # what is bought: PPIP's list, e-GP's notice
+    registration_call: bool = False  # found by the category gate (§9.5)
 
 
 @dataclass(frozen=True)
