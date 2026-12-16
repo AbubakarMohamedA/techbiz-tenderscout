@@ -22,6 +22,7 @@ MAX_FILES = 500
 MAX_BYTES = 200 * 1024 * 1024  # unpacked, all files together
 _BLOCK = 1024 * 1024
 _ENCRYPTED = 0x1
+_UTF8 = 0x800
 _DAMAGED = (
     zipfile.BadZipFile,
     zlib.error,
@@ -34,7 +35,7 @@ _DAMAGED = (
 
 @dataclass(frozen=True)
 class Member:
-    name: str  # the path inside the archive, as written there: for display only
+    name: str  # the path inside the archive, as written there: never used as a path
     path: Path
     size: int
 
@@ -49,9 +50,9 @@ def unpack(archive: Path, folder: Path) -> list[Member]:
             room = MAX_BYTES
             for number, info in enumerate(files, start=1):
                 target = folder / f"{number:04d}"
-                written.append(Member(info.filename, target, 0))
+                written.append(Member(_name(info), target, 0))
                 size = _write(source, info, target, room)
-                written[-1] = Member(info.filename, target, size)
+                written[-1] = Member(_name(info), target, size)
                 room -= size
     except BaseException as error:
         for member in written:
@@ -62,12 +63,12 @@ def unpack(archive: Path, folder: Path) -> list[Member]:
     return written
 
 
-def check_size(archive: Path) -> None:
+def check_size(archive: Path, limit: int | None = None) -> None:
     """Refuse an Office file (a ZIP too) that would unpack to more than the limit."""
     try:
         with zipfile.ZipFile(archive) as source:
             # Python never unpacks more of a member than the size declared here.
-            _check_total(sum(info.file_size for info in source.infolist()))
+            _check_total(sum(info.file_size for info in source.infolist()), limit)
     except _DAMAGED as error:
         raise ArchiveRefused("the file is damaged or cannot be read") from error
 
@@ -77,7 +78,7 @@ def _check(files: list[zipfile.ZipInfo]) -> None:
         raise ArchiveRefused(f"{len(files)} files, more than {MAX_FILES}")
     _check_total(sum(info.file_size for info in files))
     for info in files:
-        if _leads_outside(info.filename):
+        if _leads_outside(_name(info)):
             raise ArchiveRefused("a file name leads outside the archive's folder")
         if stat.S_ISLNK(info.external_attr >> 16):
             raise ArchiveRefused("the archive holds a symbolic link")
@@ -85,9 +86,20 @@ def _check(files: list[zipfile.ZipInfo]) -> None:
             raise ArchiveRefused("the archive needs a password")
 
 
-def _check_total(size: int) -> None:
-    if size > MAX_BYTES:
-        raise ArchiveRefused(f"larger than {MAX_BYTES} bytes when unpacked")
+def _check_total(size: int, limit: int | None = None) -> None:
+    most = MAX_BYTES if limit is None else limit
+    if size > most:
+        raise ArchiveRefused(f"larger than {most} bytes when unpacked")
+
+
+def _name(info: zipfile.ZipInfo) -> str:
+    """Without the UTF-8 flag Python reads a name as cp437, but many programs wrote UTF-8."""
+    if not info.flag_bits & _UTF8:
+        try:
+            return info.filename.encode("cp437").decode("utf-8")
+        except UnicodeError:
+            pass
+    return info.filename
 
 
 def _leads_outside(name: str) -> bool:

@@ -8,7 +8,8 @@ import logging
 from celery import shared_task
 
 from common.logging import log_event
-from tenderscout.documents.errors import DocumentError
+from tenderscout.documents.errors import ArchiveFound, DocumentError
+from tenderscout.documents.pack_rows import store_pack
 from tenderscout.documents.process import process_document
 
 logger = logging.getLogger("tenderscout.tasks")
@@ -16,9 +17,14 @@ logger = logging.getLogger("tenderscout.tasks")
 
 @shared_task(name="process.document")
 def document(document_id: int) -> None:
-    """Text, OCR, sections, chunks and embeddings of one `document` row (FR-019)."""
+    """Text, OCR, sections, chunks and embeddings of one `document` row (FR-019). A ZIP becomes a
+    row per file, each with a task of its own (FR-071)."""
     try:
-        process_document(document_id)
+        try:
+            process_document(document_id)
+        except ArchiveFound:
+            for file_id in store_pack(document_id):
+                document.delay(file_id)
     except DocumentError as error:
         # The file's own fault, already in the audit log: trying again would not help.
         code = type(error).__name__

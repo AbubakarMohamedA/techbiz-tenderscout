@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import Any
 
 from django.db import transaction
 
@@ -11,27 +12,43 @@ from common.storage import object_store_from_settings
 from tenderscout.audit import SYSTEM, Action, record
 from tenderscout.db.models import DocChunk, Document
 from tenderscout.documents.chunks import ChunkText, make_chunks
-from tenderscout.documents.errors import DocumentError
+from tenderscout.documents.errors import ArchiveFound, DocumentError
+from tenderscout.documents.filetype import FileType, detect
+from tenderscout.documents.forms import read_forms
+from tenderscout.documents.packs import Origin
 from tenderscout.documents.sections import find_sections
-from tenderscout.documents.text import Content, read_document
+from tenderscout.documents.text import Content, Page, read_document
 from tenderscout.embeddings import embed_pending_chunks
+
+
+def read_stored(document: Any) -> Content:
+    """The text of the stored file. In e-GP's own forms the answers it filled in are left out."""
+    data = object_store_from_settings().get(document.storage_key)
+    with TemporaryDirectory(prefix="tenderscout-doc-") as folder:
+        path = Path(folder) / "document"
+        path.write_bytes(data)
+        if document.origin == Origin.EGP_GENERATED and detect(path) is FileType.XLSX:
+            forms = enumerate(read_forms(path), start=1)
+            pages = [
+                Page(number, form.text, title=form.sheet) for number, form in forms
+            ]
+            return Content(FileType.XLSX, pages)
+        return read_document(path, Path(folder))
 
 
 def process_document(document_id: int) -> int:
     """Read the document, replace its chunks, embed them; return how many there are.
 
     A file that cannot be read raises a DocumentError: that is audited, and the chunks of an
-    earlier reading stay."""
+    earlier reading stay. A ZIP raises ArchiveFound."""
     document = Document.objects.get(pk=document_id)
-    data = object_store_from_settings().get(document.storage_key)
-    with TemporaryDirectory(prefix="tenderscout-doc-") as folder:
-        path = Path(folder) / "document"
-        path.write_bytes(data)
-        try:
-            content = read_document(path, Path(folder))
-        except DocumentError as error:
-            _audit(document, outcome=type(error).__name__, reason=str(error))
-            raise
+    try:
+        content = read_stored(document)
+    except ArchiveFound:
+        raise  # no failure: `pack_rows.store_pack` reads it
+    except DocumentError as error:
+        audit_reading(document, outcome=type(error).__name__, reason=str(error))
+        raise
     chunks = make_chunks(find_sections(content.pages))
     _store(document, content, chunks)
     # After the commit: without the model the text is kept, and embedded on the next call.
@@ -58,7 +75,7 @@ def _store(document: Document, content: Content, chunks: list[ChunkText]) -> Non
         document.pages = len(content.pages)
         document.ocr_used = content.ocr_used
         document.save(update_fields=["mime_type", "pages", "ocr_used"])
-        _audit(
+        audit_reading(
             document,
             outcome="READ",
             type=content.file_type.name,
@@ -68,7 +85,8 @@ def _store(document: Document, content: Content, chunks: list[ChunkText]) -> Non
         )
 
 
-def _audit(document: Document, **details: object) -> None:
+def audit_reading(document: Document, **details: object) -> None:
+    """One audit row per reading of a file or pack. Never put its text in `details`."""
     record(
         Action.EXTRACTION,
         actor=SYSTEM,

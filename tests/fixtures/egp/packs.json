@@ -1,0 +1,34 @@
+{
+  "about": "Counted in the 15 e-GP zips of 10 December 2026 with a ZIP listing and a search of the sheets' XML, not with the pack reader. last_rows: the highest row number in the sheet's XML. Families and scoring workbooks: tender/synthesis/BOT-REQUIREMENTS-DELTA.md 3.1 and 5.3.",
+  "sheets": 216,
+  "defaults": {"YES": 362, "PRIME CONTRACTOR": 18, "PUBLIC": 15},
+  "last_rows": {
+    "34850": {
+      "FORM CON-1 TENDERER’S ELIGIBILITY & CONFIDENTIAL BUSINESS QUESTIONNAIRE FORM": 127,
+      "FORM OF TENDER": 91,
+      "FORM EXP – 2 SPECIFIC EXPERIENCE": 37,
+      "COUNTRY OF ORIGIN CODE TABLE": 16
+    },
+    "37619": {
+      "FORM EQU- EQUIPMENT": 26,
+      "FORM CON – 2- HISTORICAL CONTRACT NON-PERFORMANCE, PENDING LITIGATION AND LITIGATION HISTORY": 66
+    }
+  },
+  "packs": {
+    "34850": {"files": 55, "workbooks": 17, "family": "PPRA_IS", "scored": true},
+    "37619": {"files": 29, "workbooks": 11, "family": "PPRA_NONCONSULT", "scored": true},
+    "38536": {"files": 56, "workbooks": 17, "family": "PPRA_IS", "scored": true},
+    "38714": {"files": 56, "workbooks": 17, "family": "PPRA_IS", "scored": true},
+    "38719": {"files": 56, "workbooks": 17, "family": "PPRA_IS", "scored": true},
+    "38724": {"files": 24, "workbooks": 5, "family": "PPRA_RFQ", "scored": false},
+    "38825": {"files": 31, "workbooks": 13, "family": "PPRA_NONCONSULT", "scored": false},
+    "39249": {"files": 31, "workbooks": 13, "family": "PPRA_NONCONSULT", "scored": false},
+    "39296": {"files": 25, "workbooks": 5, "family": "PPRA_RFQ", "scored": false},
+    "39406": {"files": 55, "workbooks": 16, "family": "PPRA_IS", "scored": false},
+    "39571": {"files": 31, "workbooks": 14, "family": "PPRA_NONCONSULT", "scored": true},
+    "39584": {"files": 31, "workbooks": 13, "family": "PPRA_NONCONSULT", "scored": false},
+    "40087": {"files": 55, "workbooks": 17, "family": "PPRA_IS", "scored": true},
+    "40134": {"files": 54, "workbooks": 16, "family": "PPRA_IS", "scored": false},
+    "40627": {"files": 60, "workbooks": 17, "family": "PPRA_IS", "scored": true}
+  }
+}

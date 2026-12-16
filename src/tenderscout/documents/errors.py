@@ -11,6 +11,10 @@ class UnsupportedDocument(DocumentError):
     """The file is of a type the bot does not read, or needs a password."""
 
 
+class ArchiveFound(UnsupportedDocument):
+    """The document is a ZIP: its files are the documents."""
+
+
 class ConversionFailed(DocumentError):
     """LibreOffice or the OCR program gave no result."""
 

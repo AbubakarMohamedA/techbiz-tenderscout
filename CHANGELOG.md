@@ -7,6 +7,14 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-071: e-GP pack reader and known templates. A stored ZIP becomes one `document` row per file with
+  `origin`, `doc_type`, `pack_path` and, for forms, `form_id` and `form_title` from cell B1; the task
+  `process.document` does it and sends each file on. Sheets are read in full although they declare
+  `A1`; answers that e-GP filled in never reach the text; a pack without Mark & Score workbook is
+  recorded as such; `tender.doc_family` is set from the main document. `manage.py approve_template`
+  records a person's review of a template: exact copies are recognised by SHA-256, and for other files
+  the differing lines are found with their page. ZIP names without the UTF-8 flag are repaired.
+  `EGP_PACK_DIR` names the real packs for the tests. ADR 0015.
 - FR-019: document processor, `tenderscout.documents`. The type comes from the file's bytes; `.doc`,
   `.rtf` and `.docx` become PDF and `.xls` becomes `.xlsx` with headless LibreOffice; text per page
   (workbooks: per sheet); OCR of pages with fewer than 50 characters, recorded in `document.ocr_used`;

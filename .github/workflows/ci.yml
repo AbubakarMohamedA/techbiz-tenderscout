@@ -49,6 +49,8 @@ jobs:
           # The tender documents behind tests/golden are not in Git (ADR 0009). CI skips the citation
           # test and says so; developers run it with the source texts before every commit.
           GOLDEN_SOURCE_DIR: none
+          # The same for the real e-GP packs (ADR 0015); the made-up packs are tested here too.
+          EGP_PACK_DIR: none
         run: make check
       - run: tools/check-module-size.sh
       - run: tools/check-config-guards.sh

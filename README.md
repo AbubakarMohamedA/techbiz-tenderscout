@@ -133,8 +133,19 @@ Never use production credentials on your machine.
    worker is `.venv/bin/celery --workdir src -A config worker -Q process -c 2`. It needs LibreOffice
    (Writer and Calc), Tesseract 5 with English, and Ghostscript in `/usr/bin`; on Ubuntu: `apt-get
    install --no-install-recommends libreoffice-writer libreoffice-calc tesseract-ocr ghostscript`.
-   The tests use them too and fail without them. ZIP files are only unpacked
-   (`documents.archive.unpack`); giving their files `document` rows is FR-071.
+   The tests use them too and fail without them. State after FR-071: send a stored ZIP to the same task, and every file in it gets a labelled
+   `document` row and a task of its own (ADR 0015). The tests read the 15 real e-GP packs, which are
+   not in Git: `echo 'EGP_PACK_DIR ?= /path/to/tender/egp' >> local.mk` (the folder holds
+   `<e-GP id>_<date>.zip`; the default is `data/egp-packs`). Without them `make check` fails;
+   `EGP_PACK_DIR=none` skips those tests on purpose (CI). After reading a PPRA file that comes back in
+   many packs, a person approves it once, and its exact copies need no Claude call:
+   ```bash
+   .venv/bin/python src/manage.py approve_template <document id> --name "SD1 and SD2 forms" \
+       --reviewed-by "Bid Manager" --family PPRA_IS --result reviewed.json   # give a role, not a name
+   ```
+   `reviewed.json` is a JSON object with the requirements and form fields. Code that asks Claude about
+   a document calls `documents.templates.reviewed_result()` first; `changes_from()` lists the lines in
+   which a document differs from a reviewed template, with their PDF page.
    Later FRs add their own setup steps here: `playwright install chromium` (crawler FRs).
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

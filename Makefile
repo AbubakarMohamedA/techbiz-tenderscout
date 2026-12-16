@@ -17,6 +17,11 @@
 GOLDEN_SOURCE_DIR ?= data/golden-sources
 export GOLDEN_SOURCE_DIR
 
+# The 15 real e-GP packs (<e-GP id>_<date>.zip) the pack reader is tested on (FR-071). Third-party
+# documents, never in Git; "none" says on purpose that this machine has no copy (CI).
+EGP_PACK_DIR ?= data/egp-packs
+export EGP_PACK_DIR
+
 PYTHON ?= python3.14
 VENV := .venv
 BIN := $(VENV)/bin

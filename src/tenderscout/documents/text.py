@@ -21,7 +21,11 @@ import pymupdf
 
 from tenderscout.documents import programs
 from tenderscout.documents.archive import check_size
-from tenderscout.documents.errors import DocumentError, UnsupportedDocument
+from tenderscout.documents.errors import (
+    ArchiveFound,
+    DocumentError,
+    UnsupportedDocument,
+)
 from tenderscout.documents.filetype import FileType, detect
 
 MIN_PAGE_CHARS = 50
@@ -53,7 +57,7 @@ def read_document(path: Path, workdir: Path) -> Content:
     """Read one file. Temporary files go into a folder of their own below `workdir`."""
     file_type = detect(path)
     if file_type is FileType.ZIP:
-        raise UnsupportedDocument("an archive: unpack it and read its files")
+        raise ArchiveFound("an archive: unpack it and read its files")
     if file_type in (FileType.DOCX, FileType.XLSX):
         check_size(path)
     with TemporaryDirectory(dir=workdir) as name:
@@ -70,7 +74,7 @@ def read_document(path: Path, workdir: Path) -> Content:
         return Content(file_type, _read_pdf(source, work))
 
 
-def _clean(text: str) -> str:
+def clean(text: str) -> str:
     """Text PostgreSQL can store, without empty lines; wide gaps (columns) become two spaces."""
     lines = (
         _GAP.sub("  ", _CONTROL.sub("", line)).strip() for line in text.split("\n")
@@ -99,7 +103,7 @@ def _sheet_text(sheet: Any) -> str:
     for row in sheet.iter_rows(values_only=True):
         cells = [" ".join(str(value).split()) for value in row if value is not None]
         rows.append(CELL_SEPARATOR.join(cell for cell in cells if cell))
-    return _clean("\n".join(rows))
+    return clean("\n".join(rows))
 
 
 @contextmanager
@@ -116,9 +120,16 @@ def _open_pdf(path: Path) -> Iterator[Any]:
         yield pdf
 
 
+def first_pages(path: Path, count: int) -> str:
+    """The text layer of the first pages of a PDF, to see what kind of document it is."""
+    with _open_pdf(path) as pdf:
+        pages = range(min(count, pdf.page_count))
+        return "\n".join(_page_texts([pdf[number] for number in pages]))
+
+
 def _page_texts(pdf: Any) -> list[str]:
     try:
-        return [_clean(page.get_text("text", sort=True)) for page in pdf]
+        return [clean(page.get_text("text", sort=True)) for page in pdf]
     except _PDF_ERRORS as error:
         raise DocumentError("the PDF is damaged") from error
 
