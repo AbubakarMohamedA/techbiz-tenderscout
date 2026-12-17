@@ -13,7 +13,7 @@ from tenderscout.facts.display import place
 
 MAX_WORDS = 300  # characters of the tender's own text in a line
 # Requirement types (§10.3) that the sample's checklists hold under another key.
-_SAME_ITEM = {
+SAME_ITEM = {
     "JV_LETTER_OF_INTENT": "JV_LETTER_OF_INTENT_SIGNED",
     "LOCAL_CONTENT_40PCT": "FOREIGN_LOCAL_CONTENT_40PCT",
     "NO_PUBLIC_OFFICIALS": "NOT_PUBLIC_OFFICER_RELATIVE",
@@ -89,14 +89,14 @@ def asked_by(tender: Tender, standard: Collection[str]) -> Asked:
         mention = Mention(
             _shortened(requirement.text),
             stated(requirement.normalised),
-            _source(requirement),
+            source_of(requirement),
         )
         # A type the extractor made up becomes an item only if it can be a key of the register.
         if not recognised or not all(is_key(key) for key in keys):
             asked.unrecognised.append(mention)
             continue
         for key in sorted(keys):
-            item = key if key in standard else _SAME_ITEM.get(key, key)
+            item = key if key in standard else SAME_ITEM.get(key, key)
             asked.items.setdefault(item, []).append(mention)
         for key in ruled_out(requirement.requirement_type, requirement.text):
             asked.ruled_out.setdefault(key, mention)
@@ -121,7 +121,7 @@ def _on_portal(tender: Tender) -> dict[str, str]:
     return found
 
 
-def _source(requirement: Requirement) -> Source:
+def source_of(requirement: Requirement) -> Source:
     rows = sorted(
         requirement.sourcecitation_set.all(),
         key=lambda row: (row.match == "NOT_FOUND", row.pk),

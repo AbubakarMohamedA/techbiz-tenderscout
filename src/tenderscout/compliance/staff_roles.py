@@ -34,13 +34,19 @@ _OR = re.compile(r"/|\bor\b", re.IGNORECASE)
 def same_role(ours: str, asked: str) -> bool:
     if _words(ours) == _words(asked):
         return True
-    held = _jobs(ours)
-    alternatives = [_jobs(part) for part in _OR.split(_IN_BRACKETS.sub(" ", asked))]
+    held = jobs_in(ours)
+    alternatives = [jobs_in(part) for part in _OR.split(_IN_BRACKETS.sub(" ", asked))]
     return any(jobs and jobs <= held for jobs in alternatives)
 
 
-def _jobs(role: str) -> set[str]:
+def jobs_in(role: str) -> set[str]:
     return {job for job, pattern in _JOBS.items() if pattern.search(role)}
+
+
+def only_job_in(text: str) -> str | None:
+    """The words of the one job that a sentence names; None when it names none, or several."""
+    found = [m.group() for p in _JOBS.values() if (m := p.search(text))]
+    return found[0] if len(found) == 1 else None
 
 
 def _words(role: str) -> list[str]:

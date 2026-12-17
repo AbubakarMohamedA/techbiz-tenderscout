@@ -27,7 +27,7 @@ HELD, NOT_HELD, UNKNOWN = "✅", "❌", "❓"
 _COMMAND = re.compile(r"\s*/checklist(@\w+)?(\s+(?P<method>.*))?", re.DOTALL)
 _BUTTON = re.compile(r"c(?P<held>[01]):(?P<key>.+)")  # at most 64 bytes for Telegram
 # The threshold that a figure of the register is held against.
-_NEEDED = {
+NEEDED = {
     "AUDITED_ACCOUNTS_YEARS": ("count", "within_years"),
     "TURNOVER_AVG_3Y": ("min_value_kes",),
     "YEARS_IN_BUSINESS": ("min_years",),
@@ -188,7 +188,7 @@ def _answered(row: ComplianceItem) -> bool:
 
 
 def _figure(key: str, ours: float, asks: Values) -> Status:
-    names = [name for name in _NEEDED.get(key, ()) if name in asks]
+    names = [name for name in NEEDED.get(key, ()) if name in asks]
     needed = [v for name in names for v in asks[name] if isinstance(v, float)]
     if not needed:
         return Status(HELD, f"{number(ours)}: compare it with what the tender asks for")

@@ -38,5 +38,9 @@ The classifier's A2 set (FR-017, ADR 0037) is `classifier_titles.json` here, mad
 form of `tests/fixtures/classifier/titles.json`, at least 100 software and 100 other titles, and
 `labelled_by` a role. It does not exist yet.
 
+The verdict check A6 (FR-029, ADR 0027) is `verdicts.json` here, made by the Bid Manager: at least 20
+live tenders, each with the verdict the bot gave and the one the Bid Manager gives. The form is in
+`tests/eligibility/agreement.py`. It does not exist yet.
+
 Every citation was found in its source. That proves the words are there. It does not prove that
 they support the requirement, or that the list is complete.

@@ -294,6 +294,17 @@ Never use production credentials on your machine.
    of the email's "How to submit" box, with a warning when the entity usually submits another way
    (3+ earlier tenders, a majority). No Claude: a new wording is a new rule in
    `submission/rules.py` and a test in `tests/submission/`.
+   **Eligibility and verdicts (FR-029, ADR 0027).** `tenderscout.eligibility.assess(tender_id)` runs after
+   the triage, and again when the requirements, the register, the staff profiles or the closing date
+   change. It holds every requirement against the Compliance Register, the staff profiles and the
+   portfolio, and stores an `eligibility_assessment` (verdict, cited reasons in `summary`) with one
+   `requirement_match` per requirement. Items nobody has answered are added to the register and make the
+   tender NEEDS_REVIEW until someone answers (`/comply`). `notice_for(verdict)` says how the alert is
+   marked and whether a draft goes with it. The confidence limit is
+   `verdict.needs_review_below_confidence` in `config/settings.yaml`; lead times come from the
+   Compliance Catalogue, so write them with the time first ("3 weeks"). No Claude. **A6 needs a
+   person:** the Bid Manager gives a verdict on 20 live tenders in `tests/golden/verdicts.json` (its
+   form is in `tests/eligibility/agreement.py`), and `make quality` compares them with the bot's.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).
