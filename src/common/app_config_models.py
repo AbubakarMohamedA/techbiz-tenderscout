@@ -260,6 +260,15 @@ class RoleRecipients(Frozen):
     deadline_board: bool
     emails: list[Email]
 
+    @property
+    def hears_of_tenders(self) -> bool:
+        return bool(self.verdicts) or self.deadline_board
+
+
+class Monitoring(Frozen):
+    run_missed_hours: Annotated[int, Field(ge=1, le=24 * 14)]
+    extraction_failure_pct: Pct
+
 
 class Recipients(Frozen):
     roles: dict[Role, RoleRecipients]
@@ -305,4 +314,5 @@ class SettingsConfig(Frozen):
     reminders: Reminders
     rfq_targets: RfqTargets
     buyer_map: BuyerMap
+    monitoring: Monitoring
     recipients: Recipients

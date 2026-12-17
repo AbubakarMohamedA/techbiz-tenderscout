@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Any
-
 from celery import current_app
 from django.conf import settings
 from django.db.models import Count, Sum
@@ -16,27 +14,26 @@ from tenderscout.facts.display import board_text
 from tenderscout.llm.limits import limited_until
 from tenderscout.notify.receivers import is_on
 from tenderscout.notify.subject import about, one_line
-from tenderscout.scheduling.locks import queue_redis
+from tenderscout.scheduling.portals import PORTAL_NAMES
+from tenderscout.scheduling.queues import queue_sizes
 from tenderscout.scheduling.runs import RunStatus
 from tenderscout.telegram.messages import Message, say
 
-PORTALS = {"PPIP": "PPIP", "EGP": "e-GP"}
-QUEUES = ("crawl", "process", "llm", "celery")
 NO_QUEUE = "The job queue does not answer: nothing was started."
 RERUN = "/rerun ppip or /rerun egp: read that portal now."
 
 
 def status(_: str) -> list[Message]:
-    lines = ["Last runs", *(_run(portal) for portal in PORTALS), "", _queues()]
+    lines = ["Last runs", *(_run(portal) for portal in PORTAL_NAMES), "", _queues()]
     return say("\n".join([*lines, "", *_claude(), "", _messages()]))
 
 
 def rerun(arguments: str) -> list[Message]:
     """The portal's main run, which reads a tender once (§8.4). Its lock refuses a second one."""
     portal = arguments.upper().replace("-", "")
-    if portal not in PORTALS:
+    if portal not in PORTAL_NAMES:
         return say(RERUN)
-    name = PORTALS[portal]
+    name = PORTAL_NAMES[portal]
     if portal == "EGP" and not settings.TENDERSCOUT_ENV.crawl.egp_enabled:
         return say("e-GP is switched off. Give its files by hand: /intake")
     if CrawlRun.objects.filter(portal=portal, status=RunStatus.RUNNING).exists():
@@ -66,7 +63,7 @@ def _start(task: str, argument: object) -> bool:
 
 
 def _run(portal: str) -> str:
-    name = PORTALS[portal]
+    name = PORTAL_NAMES[portal]
     off = portal == "EGP" and not settings.TENDERSCOUT_ENV.crawl.egp_enabled
     runs = CrawlRun.objects.filter(portal=portal)
     last = runs.order_by("-id").first()
@@ -82,9 +79,8 @@ def _run(portal: str) -> str:
 
 
 def _queues() -> str:
-    client: Any = queue_redis()
     try:
-        sizes = [f"{name} {client.llen(name)}" for name in QUEUES]
+        sizes = [f"{name} {size}" for name, size in queue_sizes().items()]
     except RedisError:
         return "Jobs waiting: the job queue does not answer"
     return f"Jobs waiting: {', '.join(sizes)}"

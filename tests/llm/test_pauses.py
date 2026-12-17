@@ -175,14 +175,14 @@ def test_alerts_wait_in_the_notification_table(
     _queue_up(1)
     fake_llm.script = [_usage_limit()]
     drain()
-    row = Notification.objects.get()
-    assert (row.template, row.status, row.channel) == (
-        "llm_paused",
-        "PENDING",
-        "telegram",
-    )
-    assert row.sent_at is None
-    assert row.recipient is None  # the sender knows the owner; no contact data here
+    rows = Notification.objects.order_by("id")
+    assert [(row.template, row.status, row.channel) for row in rows] == [
+        ("llm_paused", "PENDING", "telegram"),
+        ("llm_paused", "PENDING", "email"),  # FR-047
+    ]
+    assert [row.sent_at for row in rows] == [None, None]
+    # The senders know the people; no contact data here.
+    assert [row.recipient for row in rows] == ["OWNER", "SYSTEM_ADMIN"]
 
 
 def test_a_refused_credential_is_told_and_fails_no_task(

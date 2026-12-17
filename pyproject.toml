@@ -30,6 +30,8 @@ dependencies = [
   "playwright==1.66.0",            # Chromium for the portals (blueprint §6.2.1, FR-008)
   "holidays==0.111",               # Kenyan public holidays (blueprint §14.7, FR-044)
   "icalendar==7.3.3",              # the .ics file of the Deadline Board (blueprint §5.3, FR-044)
+  "prometheus-client==0.27.0",     # writes the metrics page (blueprint §17.1, FR-047)
+  "sentry-sdk==3.1.0",             # error tracking, only with SENTRY_DSN (blueprint §5.3, FR-047)
 ]
 
 # torch comes from PyTorch's CPU-only index: the PyPI build adds gigabytes of CUDA libraries the

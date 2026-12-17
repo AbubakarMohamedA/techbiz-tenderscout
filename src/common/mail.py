@@ -39,9 +39,10 @@ def check_receivers(env: EnvSettings, config: AppConfig) -> None:
     roles = config.settings.recipients.roles.values()
     if "email" not in notify.channels or notify.email.alert_emails:
         return
-    if not any(role.emails for role in roles):
+    if not any(role.emails for role in roles if role.hears_of_tenders):
         raise ConfigError(
             [
-                "ALERT_EMAILS is required: e-mail is on and no role in settings.yaml has an address"
+                "ALERT_EMAILS is required: e-mail is on and no role in settings.yaml that hears of"
+                " tenders has an address"
             ]
         )

@@ -104,7 +104,8 @@ Never use production credentials on your machine.
    its database 15 and empty it; `TEST_REDIS_URL` points them elsewhere. To run the jobs locally:
    ```bash
    export DJANGO_SETTINGS_MODULE=config.settings.dev; mkdir -p build
-   .venv/bin/celery --workdir src -A config worker -Q crawl,celery -c 1
+   .venv/bin/celery --workdir src -A config worker -Q crawl -c 1
+   .venv/bin/celery --workdir src -A config worker -Q celery -c 1
    .venv/bin/celery --workdir src -A config beat -s "$PWD/build/celerybeat-schedule"   # one only
    ```
    Crawling code runs inside `scheduling.runs.portal_run()` and calls `run.progress()` after every
@@ -354,6 +355,20 @@ Never use production credentials on your machine.
    roles with `deadline_board: true` in `config/settings.yaml`; while none has an address, `ALERT_EMAILS`
    gets it. `/deadlines` shows it at any time. **Holidays gazetted at short notice, and Eid al-Adha, are not
    in the `holidays` package: add them to `deadline_board.extra_holidays` in `config/settings.yaml`.**
+   **Monitoring and system alerts (FR-047, ADR 0041).** Beat starts `monitoring.check` every 5 minutes. It tells the
+   owner (Telegram) and the System Admin (email) about a missed run, a working day without new tenders, unreadable
+   documents, messages that fail and the Claude budget; halted or changed portals and Claude's limits are told where
+   they happen. Give the System Admin's mailbox in `recipients.roles.SYSTEM_ADMIN.emails` on the server; without one
+   `ALERT_EMAILS` gets the alerts. The limits are under `monitoring` in `config/settings.yaml`.
+   **Run the default queue in a worker of its own,** not together with `crawl`, or the checks wait for a long crawl:
+   ```bash
+   .venv/bin/celery --workdir src -A config worker -Q crawl -c 1
+   .venv/bin/celery --workdir src -A config worker -Q celery -c 1
+   ```
+   `.venv/bin/python src/manage.py metrics` serves the metrics for Prometheus on http://127.0.0.1:9464/metrics
+   (`--port` for another port; never another address). Errors go to Sentry only when `SENTRY_DSN_FILE` is set; what
+   is sent is listed in `common/error_tracking.py`. Any part of the bot raises an alert with
+   `tenderscout.monitoring.alerts.raise_alert(...)`. FR-079's self-test calls `topics_failed()` there.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

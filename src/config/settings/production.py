@@ -10,6 +10,7 @@ trusted proxy that strips the header from client requests (TENDERSCOUT_TLS_MODE=
 
 from django.core.exceptions import ImproperlyConfigured
 
+from common.error_tracking import start as start_error_tracking
 from config.settings.base import *  # noqa: F403
 from config.settings.base import TENDERSCOUT_ENV
 
@@ -17,6 +18,8 @@ if not TENDERSCOUT_ENV.deployed:
     raise ImproperlyConfigured(
         "config.settings.production needs APP_ENV staging or production"
     )
+
+start_error_tracking(TENDERSCOUT_ENV)  # off without SENTRY_DSN
 
 SECURE_HSTS_SECONDS = 31_536_000
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True

@@ -11,7 +11,6 @@ from collections.abc import Callable
 from functools import partial
 
 from celery import shared_task
-from django.conf import settings
 
 from common.logging import log_event
 from tenderscout.db.models import TenderSource
@@ -19,15 +18,10 @@ from tenderscout.documents.handover import send_documents
 from tenderscout.portals.egp import adapter as egp
 from tenderscout.portals.ppip import adapter as ppip
 from tenderscout.scheduling.locks import PortalBusy
+from tenderscout.scheduling.portals import enabled_portals
 from tenderscout.scheduling.runs import PortalRun, RunMode, RunStatus, portal_run
 
 logger = logging.getLogger("tenderscout.tasks")
-
-
-def _portals() -> tuple[str, ...]:
-    """PPIP first, then e-GP unless its adapter is switched off (§3.1.1)."""
-    enabled = settings.TENDERSCOUT_ENV.crawl.egp_enabled
-    return ("PPIP", "EGP") if enabled else ("PPIP",)
 
 
 def _crawl(run: PortalRun) -> None:
@@ -41,7 +35,7 @@ def _crawl(run: PortalRun) -> None:
 
 def _run_portals(mode: RunMode, only: str | None = None) -> None:
     """A portal that is busy or fails does not keep the other from being read."""
-    for portal in _portals():
+    for portal in enabled_portals():
         if only not in (None, portal):
             continue
         _run_portal(portal, mode, _crawl)
@@ -77,7 +71,7 @@ def fetch_tender(tender_id: int) -> None:
     run fetches it."""
     sources = TenderSource.objects.filter(tender_id=tender_id)
     keys = dict(sources.values_list("portal", "portal_key"))
-    for portal in _portals():
+    for portal in enabled_portals():
         if portal in keys:
             _run_portal(portal, RunMode.ONE_TENDER, partial(_read_one, keys[portal]))
 

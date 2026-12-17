@@ -21,10 +21,9 @@ from tenderscout.notify.delivery import (
 )
 from tenderscout.notify.tender_email import receivers_of
 from tenderscout.packs.bundle import pack_version
+from tenderscout.scheduling.portals import PORTAL_NAMES, enabled_portals
 from tenderscout.scheduling.runs import RunMode, RunStatus
 from tenderscout.telegram.alert import ALERT
-
-PORTALS = {"PPIP": "PPIP", "EGP": "e-GP"}
 
 
 class Progress(StrEnum):
@@ -44,22 +43,22 @@ def is_past_cutoff(now: dt.datetime) -> bool:
 
 def portals_are_read(night: dt.date) -> bool:
     """Each one at least once since midnight, and none is being read now."""
-    done = [_statuses(portal, night) for portal in _portals()]
+    done = [_statuses(portal, night) for portal in enabled_portals()]
     return all(RunStatus.SUCCEEDED in s and RunStatus.RUNNING not in s for s in done)
 
 
 def unread_portals(night: dt.date) -> list[str]:
     """What the board says in red about the portals that nobody could read (§8.5)."""
     lines = []
-    for portal in _portals():
+    for portal in enabled_portals():
         statuses = _statuses(portal, night)
         if RunStatus.SUCCEEDED in statuses:
             continue
         if RunStatus.RUNNING in statuses:
-            lines.append(f"{PORTALS[portal]} is still being read.")
+            lines.append(f"{PORTAL_NAMES[portal]} is still being read.")
         else:
             lines.append(
-                f"{PORTALS[portal]} could not be read tonight: check the portal yourself."
+                f"{PORTAL_NAMES[portal]} could not be read tonight: check the portal yourself."
             )
     return lines
 
@@ -99,14 +98,6 @@ def _channel(
     if not all(is_over(key) for key in keys):
         return Progress.PROCESSING
     return Progress.DONE if all(is_settled(key) for key in keys) else Progress.FAILED
-
-
-def _portals() -> list[str]:
-    return [
-        portal
-        for portal in PORTALS
-        if portal != "EGP" or settings.TENDERSCOUT_ENV.crawl.egp_enabled
-    ]
 
 
 def _statuses(portal: str, night: dt.date) -> set[str | None]:

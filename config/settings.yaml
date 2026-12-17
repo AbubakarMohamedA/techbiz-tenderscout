@@ -129,6 +129,11 @@ buyer_map:
   register_now_top: 20
   website_check_top_entities: 50
 
+# §17.2 system alerts.
+monitoring:
+  run_missed_hours: 26            # no successful run of a portal for longer than this
+  extraction_failure_pct: 10      # more of a day's documents than this could not be read
+
 # §2.3 roles and open decision D1 (§22): which verdicts each role's e-mail list receives.
 # Addresses are organisation mailboxes set on the server, never personal addresses in Git.
 recipients:
@@ -146,4 +151,8 @@ recipients:
         - ELIGIBLE
         - ELIGIBLE_WITH_GAPS
       deadline_board: true
+      emails: []
+    SYSTEM_ADMIN:                 # system alerts (§17.2); without an address ALERT_EMAILS gets them
+      verdicts: []
+      deadline_board: false
       emails: []

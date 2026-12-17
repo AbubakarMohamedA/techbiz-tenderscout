@@ -101,4 +101,5 @@ def statuses() -> list[str | None]:
 def alerts() -> list[str]:
     """The messages waiting for the owner, oldest first."""
     rows = Notification.objects.filter(template__startswith="llm_").order_by("id")
-    return [str(row.payload["text"]) for row in rows]
+    # The System Admin gets a copy of each by e-mail (FR-047).
+    return [str(row.payload["text"]) for row in rows.filter(channel="telegram")]

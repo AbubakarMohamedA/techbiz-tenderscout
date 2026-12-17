@@ -7,6 +7,14 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-047: monitoring and system alerts (`tenderscout.monitoring`, task `monitoring.check`, Beat job `monitoring`
+  every 5 minutes). New alerts: run missed (26 hours), no new tenders after a working day, over 10% of a day's
+  documents unreadable, messages that failed twice, and the Claude budget also when no task waits. Every system
+  alert now also goes by email to the role `SYSTEM_ADMIN` (else `ALERT_EMAILS`), and a halted or changed portal is
+  told once in 24 hours instead of every run. `manage.py metrics` serves the Prometheus metrics of §17.1 on
+  127.0.0.1:9464. Sentry with `SENTRY_DSN` only, without messages or data. The Telegram topics alert waits for
+  FR-079's self-test. New settings `monitoring.*` and the role `SYSTEM_ADMIN` in `config/settings.yaml`. New
+  dependencies: `prometheus-client`, `sentry-sdk`. No migration. ADR 0041.
 - FR-044: Deadline Board (`tenderscout.board`, task `notify.deadline_board`, Beat job `deadline-board`). Once a
   night, when every tender is told or at the cut-off: open tenders by closing date, "Best chances",
   registration calls, submitted bids, compliance warnings and holiday/weekend warnings, by email with

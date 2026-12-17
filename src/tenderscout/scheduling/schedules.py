@@ -35,6 +35,13 @@ DEADLINE_BOARD: dict[str, Any] = {
     "options": {"expires": 5 * 60},
 }
 
+# Looks for missed runs and other silent failures, and mails the System Admin's alerts (§17.2).
+MONITORING: dict[str, Any] = {
+    "task": "monitoring.check",
+    "schedule": crontab(minute="*/5"),
+    "options": {"expires": 5 * 60},
+}
+
 
 def _values(field: str, low: int, high: int) -> str | list[int]:
     """The numbers a cron field stands for; `*` stays as it is."""
@@ -104,4 +111,8 @@ def beat_schedule(
             "args": ("PPIP",),
             "options": {"expires": PPIP_EXPIRES_S},
         }
-    return entries | {"llm-queue": LLM_QUEUE, "deadline-board": DEADLINE_BOARD}
+    return entries | {
+        "llm-queue": LLM_QUEUE,
+        "deadline-board": DEADLINE_BOARD,
+        "monitoring": MONITORING,
+    }

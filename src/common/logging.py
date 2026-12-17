@@ -53,6 +53,7 @@ ALLOWED_FIELDS = frozenset(
         "version",
         "problems",
         "portal",
+        "count",
         "mode",
         "task",
         "model",

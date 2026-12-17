@@ -10,7 +10,7 @@ from django.conf import settings
 
 from common.app_config_models import RoleRecipients
 
-BID_MANAGER = "BID_MANAGER"
+BID_MANAGER, SYSTEM_ADMIN = "BID_MANAGER", "SYSTEM_ADMIN"
 
 
 def is_on() -> bool:
@@ -44,11 +44,24 @@ def reply_to() -> list[str]:
     return _once(role.emails) if role else []
 
 
-def _roles() -> Mapping[Any, RoleRecipients]:
+def system_admins() -> list[str]:
+    """Who gets the system alerts (§17.2): the role SYSTEM_ADMIN, else ALERT_EMAILS, else the team."""
+    role = _all_roles().get(SYSTEM_ADMIN)
+    own = role.emails if role else []
+    alert_emails = settings.TENDERSCOUT_ENV.notify.email.alert_emails
+    return _once(own or alert_emails or everyone())
+
+
+def _all_roles() -> Mapping[Any, RoleRecipients]:
     roles: Mapping[Any, RoleRecipients] = (
         settings.TENDERSCOUT_CONFIG.settings.recipients.roles
     )
     return roles
+
+
+def _roles() -> Mapping[Any, RoleRecipients]:
+    """The roles that hear of tenders. The System Admin's address is no mailbox of the team."""
+    return {name: r for name, r in _all_roles().items() if r.hears_of_tenders}
 
 
 def _any_role() -> bool:

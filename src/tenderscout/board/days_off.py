@@ -28,6 +28,10 @@ def day_off_warning(day: date) -> str | None:
     return f"{WARNING} ({', '.join(dict.fromkeys(names))})"
 
 
+def is_working_day(day: date) -> bool:
+    return _day_off(day) is None
+
+
 def _day_off(day: date) -> str | None:
     """Why offices are closed; None on a working day."""
     board = settings.TENDERSCOUT_CONFIG.settings.deadline_board

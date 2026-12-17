@@ -1,8 +1,8 @@
-"""What the owner is told about pauses (§5.4.1, §17.2): once when work stops, once when it goes on.
+"""What people are told about pauses (§5.4.1, §17.2): once when work stops, once when it goes on.
 
-The messages are rows in `notification` with status PENDING. The Telegram bot (FR-043) and the
-alert e-mail (FR-047) send them; until then they wait there. The last row also tells whether the
-owner knows about the current pause, so several workers and later looks do not repeat it.
+The messages are system alerts (`monitoring.alerts`), for the owner and the System Admin. The last row
+also tells whether they know about the current pause, so several workers and later looks do not
+repeat it.
 """
 
 from __future__ import annotations
@@ -19,9 +19,10 @@ from tenderscout.db.models import Notification
 from tenderscout.llm.errors import PauseReason
 from tenderscout.llm.limits import Pause
 from tenderscout.llm.queue import unfinished
+from tenderscout.monitoring.alerts import LLM_PAUSED, LLM_RESUMED, raise_alert
 from tenderscout.scheduling.locks import queue_redis
 
-PAUSED, RESUMED = "llm_paused", "llm_resumed"
+PAUSED, RESUMED = LLM_PAUSED, LLM_RESUMED
 MUCH_LATER = timedelta(hours=1)
 LONG_PAUSE = timedelta(days=1)
 
@@ -81,12 +82,7 @@ def _one_at_a_time() -> Iterator[None]:
 
 
 def _write(template: str, text: str, **payload: Any) -> None:
-    Notification.objects.create(
-        channel="telegram",
-        template=template,
-        payload={"text": text} | payload,
-        status="PENDING",
-    )
+    raise_alert(template, {"text": text} | payload)
 
 
 def _paused_text(pause: Pause) -> str:

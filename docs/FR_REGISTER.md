@@ -1531,7 +1531,7 @@ Final email of the night after all tenders are done (or 06:30 cut-off), earliest
 ##### FR-047: Monitoring and system alerts
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §17.1–17.2 · **Depends on:** FR-007, FR-005 · **Go-live check:** —
+**Status:** DONE · **Release:** R1 · **Blueprint:** §17.1–17.2 · **Depends on:** FR-007, FR-005 · **Go-live check:** —
 
 
 Prometheus metrics, Sentry, structured logs; alerts for halted portals, drift, zero tenders, missed runs, budget, usage limits, topic failures.
@@ -1539,18 +1539,20 @@ Prometheus metrics, Sentry, structured logs; alerts for halted portals, drift, z
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Each alert condition in §17.2 fires once with the right message
-- [ ] Test: Metrics `llm_tokens_total` and `llm_cost_usd_total` increase with fake LLM calls
+- [x] Test: Each alert condition in §17.2 fires once with the right message
+- [x] Test: Metrics `llm_tokens_total` and `llm_cost_usd_total` increase with fake LLM calls
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-047: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-047: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance: n/a (no go-live check listed for FR-047). Evidence (17 Dec 2026): 78 tests tagged FR-047 (`tests/monitoring/`); before the code, the two listed tests failed on the missing alerts and metrics. New modules 99 to 100% covered. The Telegram topics alert is built and tested, but the nightly self-test that raises it is FR-079's. Not tried: a real Sentry project, a real Prometheus server and a real mailbox. Decisions: ADR 0041.*
 
 ##### FR-048: Security and private-data controls
 
