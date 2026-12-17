@@ -285,6 +285,15 @@ Never use production credentials on your machine.
    their reason and any low-priority "Confirm the method" note; `in_main_queue(tender)` is false for
    them, so they get no draft. Nothing is deleted: they stay searchable. No Claude: a new wording is
    a new rule in `triage/worktype.py` (or `supplier.py`) and a test in `tests/triage/`.
+   **How to submit (FR-022, ADR 0026).** `tenderscout.submission.record_submission(tender_id)` runs
+   after the documents are processed. It stores `tender.submission_method` (EGP, PHYSICAL, EMAIL or
+   MIXED) and `submission_venue`, and the whole record with citations in a DECISION audit row (and
+   `training_record.submission`). e-GP envelope and form names come from the pack; delivery venue,
+   copies, envelope and label rules, soft copy and opening venue come from the documents' own
+   sentences, and PPRA template text is never read. `how_to_submit_box(tender_id)` gives the lines
+   of the email's "How to submit" box, with a warning when the entity usually submits another way
+   (3+ earlier tenders, a majority). No Claude: a new wording is a new rule in
+   `submission/rules.py` and a test in `tests/submission/`.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).
