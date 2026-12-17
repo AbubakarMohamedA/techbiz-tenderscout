@@ -53,7 +53,7 @@ class Line:
 
 def requirement_lines(tender: Tender, register: Register) -> list[Line]:
     """By stage, then in the order they were read."""
-    matches = _matches(tender)
+    matches = newest_matches(tender)
     rows = tender.requirement_set.prefetch_related("sourcecitation_set__document")
     by_stage = sorted(
         rows.order_by("pk"), key=lambda r: REQUIREMENT_STAGES.index(r.stage)
@@ -96,7 +96,7 @@ def _line(row: Requirement, match: RequirementMatch | None, register: Register) 
     )
 
 
-def _matches(tender: Tender) -> dict[int, RequirementMatch]:
+def newest_matches(tender: Tender) -> dict[int, RequirementMatch]:
     """By requirement, from the newest assessment."""
     newest = EligibilityAssessment.objects.filter(tender=tender).order_by("-id").first()
     if newest is None:

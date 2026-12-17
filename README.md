@@ -230,7 +230,7 @@ Never use production credentials on your machine.
    changes, run `.venv/bin/python tools/checklist_sample.py <path to the tender folder>`.
    **Compliance Register (FR-026, ADR 0020).** `.venv/bin/python src/manage.py compliance_register show`
    prints every item with its status and dates. `tenderscout.compliance.comply(text, actor="OWNER")`
-   carries out a `/comply` message and returns the reply; the Telegram bot (FR-043) will pass it the text.
+   carries out a `/comply` message and returns the reply; the Telegram bot passes it the text.
    To load the first values, write `compliance_status.yaml` **on the server only**, one line per item
    with what follows the key in `/comply` (`TAX_COMPLIANCE: true 30/06/2027`), and run
    `compliance_register import compliance_status.yaml --by OWNER`: it loads all lines or none, then
@@ -238,7 +238,7 @@ Never use production credentials on your machine.
    The 23:30 job leaves PENDING alerts `reminders.register_days_before` (30, 14, 3) days before a date,
    a monthly prompt for items without a date, and an alert when a pursued tender closes after a date.
    **Staff role profiles (FR-028, ADR 0021).** `tenderscout.compliance.staff(text, actor="OWNER")` carries
-   out a `/staff` message and returns the reply; the Telegram bot (FR-043) will pass it the text.
+   out a `/staff` message and returns the reply; the Telegram bot passes it the text.
    `/staff PM-1 "Project Manager" bachelors 12 PMP=true PRINCE2=false available=true` makes or updates a
    profile, `/staff PM-1 available=false` changes only that, `active=false` retires it, and `/staff` lists
    them. Never type a name: who PM-1 is stays outside the bot. Like the register, the profiles are not
@@ -246,7 +246,7 @@ Never use production credentials on your machine.
    for each key position, the profiles in that role and what each one lacks.
    **Checklist answers and differences (FR-027, ADR 0022).** `tenderscout.checklists.checklist("/checklist
    RFQ")` gives the items with our ✅/❌/❓ and their buttons, and `press(button.data, actor="OWNER")` saves an
-   answer in the Compliance Register; the Telegram bot (FR-043) will show and call them.
+   answer in the Compliance Register; the Telegram bot shows and calls them.
    `compare(tender_id)` compares a tender's saved requirements with the checklist of its method, stores
    the New, Not required and Changed items in `tender_checklist_diff`, and returns the section for the
    e-mail. **Call it after a tender's requirements are saved**, and again before showing it. On the
@@ -334,6 +334,19 @@ Never use production credentials on your machine.
    emails are kept in memory only. With it running, `.venv/bin/pytest tests/notify -m live` sends through it.
    An email that was interrupted is marked `UNKNOWN` in `notification` and never sent again: the owner is
    told, and a person looks whether it arrived.
+   **Telegram bot (FR-043, ADR 0039).** The owner's private bot. Put `telegram` in `NOTIFY_CHANNELS` and set
+   `TELEGRAM_BOT_TOKEN_FILE`, `TELEGRAM_OWNER_USER_ID` and `TELEGRAM_WEBHOOK_SECRET_FILE` (required, but not
+   used while the bot polls). `.venv/bin/python src/manage.py telegram_bot --find-owner` prints the user ID.
+   Then run `.venv/bin/python src/manage.py telegram_bot`: **one process per token**, and restart it after an
+   update of the code. It needs the database, Redis and, for `/pack` and `/intake`, the `S3_*` settings.
+   `/help` lists the commands that work; the others name the FR that brings them. Whoever builds one moves
+   it from `LATER` to `commands()` in `telegram/commands.py`.
+   To give e-GP files by hand, send `/intake <reference> id:<Tender ID>` and then the files, as files, up to
+   20 MB each; `/intake done` ends it.
+   The Celery task `notify.tender_telegram` with a tender's id posts its alert: the card with buttons and the
+   portal-documents ZIP. Queue it beside `notify.tender_email` (FR-042 will); asking twice is safe. Other
+   code leaves a `notification` row (`channel` `telegram`, `status` `PENDING`, `payload.text`) and the
+   bot sends it. What was interrupted is marked `UNKNOWN` and not sent again.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).
@@ -513,7 +526,7 @@ TenderScout build progress
 - **Per release:** use the R1 line to check the 1 January target.
 - A **WARNING** line appears if an FR is marked DONE with unticked items. Fix it immediately.
 
-The same report goes to the bot owner on Telegram every evening during the build (`/buildprogress`, from FR-043 onward). Until then, paste it into the team chat daily.
+The same report goes to the bot owner on Telegram every evening at 18:00 during the build, while the bot is running, and whenever they ask with `/buildprogress`.
 
 ### `progress.py` commands
 

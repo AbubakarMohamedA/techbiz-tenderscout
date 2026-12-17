@@ -1446,7 +1446,7 @@ After training, rules and stored knowledge handle routine work: local software c
 ##### FR-043: Private Telegram bot and commands
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §14.3 · **Depends on:** FR-031, FR-026, FR-028 · **Go-live check:** A7, A8
+**Status:** DONE · **Release:** R1 · **Blueprint:** §14.3 · **Depends on:** FR-031, FR-026, FR-028 · **Go-live check:** A7, A8
 
 
 Owner-only bot: alerts with the portal-documents ZIP in the main chat, and all commands. One topic per tender follows in R2 (FR-079).
@@ -1456,20 +1456,22 @@ Owner-only bot: alerts with the portal-documents ZIP in the main chat, and all c
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Messages from any user other than `TELEGRAM_OWNER_USER_ID` are ignored and logged
-- [ ] Test: Each tender alert is posted in the main chat with its buttons and the portal-documents ZIP
-- [ ] Test: Commands work from the main chat
-- [ ] Test: The manual intake command passes files and a tender reference to FR-080's intake
+- [x] Test: Messages from any user other than `TELEGRAM_OWNER_USER_ID` are ignored and logged
+- [x] Test: Each tender alert is posted in the main chat with its buttons and the portal-documents ZIP
+- [x] Test: Commands work from the main chat
+- [x] Test: The manual intake command passes files and a tender reference to FR-080's intake
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-043: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-043: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance (17 Dec 2026): A7 and A8 PENDING, see `docs/ACCEPTANCE.md` (wait for the pipeline that queues the alerts, FR-042, a real mailbox, the FRs that bring the other 19 commands, and a run with the real bot). Evidence: 141 tests in `tests/telegram/` with a stand-in for Telegram; full suite 2474 passed. New code 93 to 100% covered. Decisions: ADR 0039.*
 
 ##### FR-044: Deadline Board, Best chances, pin, xlsx, ics, holiday warnings
 

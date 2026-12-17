@@ -1,4 +1,4 @@
-"""What a person was already e-mailed about a tender, and what has changed since (§14.5)."""
+"""What a person was already told about a tender, and what has changed since (§14.5)."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from tenderscout.db.models import Notification
 from tenderscout.eligibility import notice_for
 from tenderscout.facts.deadlines import DATE_MISSING
 from tenderscout.facts.display import board_text
-from tenderscout.notify.delivery import CHANNEL, SENT, TENDER
+from tenderscout.notify.delivery import SENT, TENDER
 from tenderscout.packs.register import Entry, Register
 from tenderscout.portals.ledger import UPDATED_MESSAGE
 
@@ -26,10 +26,12 @@ class History:
     score: str | None = None
 
 
-def histories(tender_id: int, addresses: Iterable[str]) -> dict[History, list[str]]:
-    """Who had what."""
+def histories(
+    tender_id: int, addresses: Iterable[str], template: str = TENDER
+) -> dict[History, list[str]]:
+    """Who had what. Each channel has templates of its own."""
     rows = Notification.objects.filter(
-        tender_id=tender_id, channel=CHANNEL, template=TENDER, status=SENT
+        tender_id=tender_id, template=template, status=SENT
     )
     sent: dict[str, list[dict[str, Any]]] = {}
     for recipient, payload in rows.order_by("id").values_list("recipient", "payload"):
@@ -42,9 +44,9 @@ def histories(tender_id: int, addresses: Iterable[str]) -> dict[History, list[st
 
 
 def told(tender_id: int, template: str = TENDER) -> set[str]:
-    """Who had an e-mail about this tender."""
+    """Who had a message about this tender."""
     rows = Notification.objects.filter(
-        tender_id=tender_id, channel=CHANNEL, template=template, status=SENT
+        tender_id=tender_id, template=template, status=SENT
     )
     return {str(a).casefold() for a in rows.values_list("recipient", flat=True)}
 

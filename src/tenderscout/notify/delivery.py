@@ -1,22 +1,24 @@
-"""Sends e-mails once (§14.4). One `notification` row per (tender, pack version, channel, recipient,
-template) is claimed before the first byte goes out and settled after the last:
+"""Sends e-mails and Telegram alerts once (§14.4). One `notification` row per (tender, pack
+version, channel, recipient, template) is claimed before the first byte goes out and settled
+after the last:
 
     SENDING   a worker is at it
-    SENT      the mail server took every part
+    SENT      the mail server, or Telegram, took every part
     PENDING   it failed and is tried again
     FAILED    it failed `MAX_ATTEMPTS` times; the owner is told
-    UNKNOWN   the worker died while sending: it may have arrived, so it is never sent again
+    UNKNOWN   it was cut off while sending: it may have arrived, so it is never sent again
 
-Every e-mail is sent outside a transaction: a rollback would forget that it went.
+Everything is sent outside a transaction: a rollback would forget that it went.
 """
 
 from __future__ import annotations
 
 import smtplib
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from enum import StrEnum
+from functools import partial
 from typing import Any
 
 from django.core.mail import EmailMessage
@@ -25,14 +27,17 @@ from django.utils import timezone
 
 from tenderscout import audit
 from tenderscout.db.models import Notification, Tender
+from tenderscout.telegram.api import TelegramError
 
 CHANNEL = "email"
+TELEGRAM, OWNER = "telegram", "OWNER"
 TENDER, CANCELLED, DIGEST = (
     "TENDER_EMAIL",
     "TENDER_CANCELLED_EMAIL",
     "NOTHING_TO_BUILD_DIGEST",
 )
-FAILURE = "EMAIL_FAILED"  # what the owner is told on Telegram
+# What the owner is told on Telegram when a channel fails.
+FAILURES = {CHANNEL: "EMAIL_FAILED", TELEGRAM: "TELEGRAM_FAILED"}
 PENDING, SENDING, SENT, FAILED, UNKNOWN = (
     "PENDING",
     "SENDING",
@@ -42,6 +47,10 @@ PENDING, SENDING, SENT, FAILED, UNKNOWN = (
 )
 MAX_ATTEMPTS = 4  # the first and three retries
 LEASE = timedelta(minutes=15)  # longer than one part can take
+
+# Sends one part and returns the provider's message ID. It is given the ID of the first part, or
+# None when it is the first itself.
+type Send = Callable[[str | None], str]
 
 
 class Sent(StrEnum):
@@ -62,14 +71,21 @@ class Key:
     tenders: tuple[tuple[int, int], ...]  # id and pack version
     template: str
     recipient: str
+    channel: str = CHANNEL
 
     @classmethod
     def of(cls, tender_id: int, version: int, template: str, recipient: str) -> Key:
         return cls(((tender_id, version),), template, recipient)
 
+    @classmethod
+    def for_owner(cls, tender_id: int, version: int, template: str) -> Key:
+        """On Telegram, which has one receiver."""
+        return cls(((tender_id, version),), template, OWNER, TELEGRAM)
+
 
 @dataclass
 class Tally:
+    channel: str = CHANNEL
     sent: int = 0
     again: int = 0
     failed: int = 0
@@ -91,8 +107,11 @@ class Tally:
         ):
             if count:
                 people = "1 person" if count == 1 else f"{count} people"
+                what = "The alert on Telegram"
+                if self.channel == CHANNEL:
+                    what = f"The e-mail to {people}"
                 for tender_id in sorted(self.tenders):
-                    alert(tender_id, f"The e-mail to {people} {said}.")
+                    alert(tender_id, f"{what} {said}.", self.channel)
 
 
 def is_settled(key: Key) -> bool:
@@ -109,34 +128,58 @@ def deliver(
     plan: list[list[str]] | None = None,
     **facts: Any,
 ) -> None:
+    """Send the parts of an e-mail in order."""
+    sends = [partial(_mail, message, key.recipient) for message in messages]
+    send_parts(key, sends, tally, plan=plan, **facts)
+
+
+def _mail(message: EmailMessage, recipient: str, first: str | None) -> str:
+    """The parts name the first one in their headers already."""
+    message.to = [recipient]
+    message.send(using="default")
+    return str(message.extra_headers["Message-ID"])
+
+
+def send_parts(
+    key: Key,
+    sends: Sequence[Send],
+    tally: Tally,
+    *,
+    plan: list[list[str]] | None = None,
+    **facts: Any,
+) -> None:
     """Send the parts in order. `plan` names what each part carries: a retry goes on after the last
     part that went, unless the plan is another one now. `facts` are kept in the payload."""
-    facts |= {"parts": len(messages), "plan": plan or []}
+    facts |= {"parts": len(sends), "plan": plan or []}
     rows = _claim(key, facts, tally)
     if not rows:
         return
     done = rows[0].payload["parts_sent"]
+    first = rows[0].payload.get("first_id") if done else None
     try:
-        for message in messages[done:]:
-            message.to = [key.recipient]
-            message.send(using="default")
+        for send in sends[done:]:
+            sent_id = send(first)
+            first = first or sent_id
             done += 1
-            _save(rows, parts_sent=done, claimed_at=timezone.now().isoformat())
-    except (smtplib.SMTPException, OSError) as error:
-        _failed(rows, error, tally)
+            now = timezone.now().isoformat()
+            _save(rows, parts_sent=done, first_id=first, claimed_at=now)
+    except (smtplib.SMTPException, OSError, TelegramError) as error:
+        if isinstance(error, TelegramError) and error.unsure:
+            _cut_off(rows, tally)
+        else:
+            _failed(rows, error, tally)
         return
-    message_id = messages[0].extra_headers["Message-ID"]
-    _arrived(rows, message_id)
+    _arrived(rows, str(first))
     tally.sent += 1
 
 
-def alert(tender_id: int, text: str) -> None:
+def alert(tender_id: int, text: str, channel: str = CHANNEL) -> None:
     """For the owner's bot (FR-043). Without addresses: the row of each e-mail has them."""
     Notification.objects.create(
         tender_id=tender_id,
-        channel="telegram",
-        recipient="OWNER",
-        template=FAILURE,
+        channel=TELEGRAM,
+        recipient=OWNER,
+        template=FAILURES[channel],
         status=PENDING,
         payload={"text": text},
     )
@@ -153,9 +196,7 @@ def _claim(key: Key, facts: dict[str, Any], tally: Tally) -> list[Notification]:
         claimed = [row for row in rows if row.status == SENDING]
         if claimed:
             if all(_is_stale(row) for row in claimed):
-                _settle(claimed, UNKNOWN, error="interrupted while sending")
-                tally.unknown += 1
-                tally.tenders.update(row.tender_id for row in claimed if row.tender_id)
+                _cut_off(claimed, tally)
             return []
         for row in rows:
             same = row.payload.get("plan") == facts["plan"]
@@ -172,7 +213,7 @@ def _claim(key: Key, facts: dict[str, Any], tally: Tally) -> list[Notification]:
 def _row(key: Key, tender_id: int, version: int) -> Notification | None:
     return Notification.objects.filter(
         tender_id=tender_id,
-        channel=CHANNEL,
+        channel=key.channel,
         recipient__iexact=key.recipient,
         template=key.template,
         payload__pack_version=version,
@@ -182,7 +223,7 @@ def _row(key: Key, tender_id: int, version: int) -> Notification | None:
 def _new(key: Key, tender_id: int, version: int) -> Notification:
     return Notification(
         tender_id=tender_id,
-        channel=CHANNEL,
+        channel=key.channel,
         recipient=key.recipient,
         template=key.template,
         status=PENDING,
@@ -195,10 +236,14 @@ def _is_stale(row: Notification) -> bool:
     return timezone.now() - claimed > LEASE
 
 
+def _cut_off(rows: list[Notification], tally: Tally) -> None:
+    _settle(rows, UNKNOWN, error="interrupted while sending")
+    tally.unknown += 1
+    tally.tenders.update(row.tender_id for row in rows if row.tender_id)
+
+
 def _failed(rows: list[Notification], error: Exception, tally: Tally) -> None:
-    """The server's words may hold the address, so only their kind is kept."""
-    code = getattr(error, "smtp_code", None)
-    words = type(error).__name__ + (f" {code}" if code else "")
+    words = kind_of(error)
     attempts = rows[0].payload.get("attempts", 0) + 1
     _save(rows, attempts=attempts)
     if attempts < MAX_ATTEMPTS:
@@ -208,6 +253,12 @@ def _failed(rows: list[Notification], error: Exception, tally: Tally) -> None:
     _settle(rows, FAILED, error=words)
     tally.failed += 1
     tally.tenders.update(row.tender_id for row in rows if row.tender_id)
+
+
+def kind_of(error: Exception) -> str:
+    """The server's words may hold the address, so only their kind and code are kept."""
+    code = getattr(error, "smtp_code", None) or getattr(error, "status", None)
+    return type(error).__name__ + (f" {code}" if code else "")
 
 
 def _arrived(rows: list[Notification], message_id: str) -> None:
@@ -224,7 +275,7 @@ def _arrived(rows: list[Notification], message_id: str) -> None:
                 entity_id=row.pk,
                 tender_id=row.tender_id,
                 details={
-                    "channel": CHANNEL,
+                    "channel": row.channel,
                     "template": row.template,
                     "pack_version": row.payload["pack_version"],
                     "parts": row.payload["parts"],

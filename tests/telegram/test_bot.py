@@ -12,42 +12,21 @@ import pytest
 from django.core.management import CommandError, call_command
 
 from tenderscout.db.management.commands import telegram_bot as command
-from tenderscout.telegram.api import TelegramApi, TelegramError
+from tenderscout.db.models import Notification, TenderDecision
+from tenderscout.telegram.api import TelegramError
 from tenderscout.telegram.bot import HELP, UNKNOWN, Bot, find_owner
 from tenderscout.telegram.progress import read_registers, summary
+from tests.db.factories import make_tender
+from tests.telegram.fake_api import (
+    OWNER,
+    STRANGER,
+    FakeApi,
+    gave,
+    pressed,
+    said,
+)
 
-pytestmark = pytest.mark.fr("FR-043")
-OWNER, STRANGER = 4242, 999
-
-
-class FakeApi(TelegramApi):
-    def __init__(self, *rounds: list[dict[str, Any]]) -> None:
-        self.rounds = list(rounds)
-        self.sent: list[tuple[int, str]] = []
-        self.left: list[int] = []
-        self.offsets: list[int] = []
-
-    def updates(self, offset: int) -> list[dict[str, Any]]:
-        self.offsets.append(offset)
-        return self.rounds.pop(0) if self.rounds else []
-
-    def username(self) -> str:
-        return "x_bot"
-
-    def send(self, chat_id: int, text: str) -> None:
-        self.sent.append((chat_id, text))
-
-    def leave(self, chat_id: int) -> None:
-        self.left.append(chat_id)
-
-    def show_commands(self, commands: dict[str, str]) -> None:
-        pass
-
-
-def said(text: str, sender: int = OWNER, kind: str = "private") -> dict[str, Any]:
-    chat = {"id": sender, "type": kind}
-    message = {"from": {"id": sender}, "chat": chat, "text": text}
-    return {"update_id": 10, "message": message}
+pytestmark = [pytest.mark.fr("FR-043"), pytest.mark.django_db]
 
 
 def register(folder: Path, name: str, *states: str) -> Path:
@@ -83,7 +62,7 @@ def test_the_real_register_can_be_read() -> None:
 
 @pytest.mark.parametrize(
     ("text", "answer"),
-    [("/start", HELP), ("/HELP@x_bot", HELP), ("/open", UNKNOWN), ("", UNKNOWN)],
+    [("/start", HELP), ("/HELP@x_bot", HELP), ("/nothing", UNKNOWN), ("", UNKNOWN)],
 )
 def test_the_owner_gets_an_answer(path: Path, text: str, answer: str) -> None:
     api = FakeApi([said(text)])
@@ -186,3 +165,68 @@ def test_the_command(monkeypatch: pytest.MonkeyPatch, settings: Any) -> None:
     monkeypatch.setattr(Bot, "run", refused)
     with pytest.raises(CommandError, match="401"):
         call_command("telegram_bot")
+
+
+# --- the listed test: the owner only ------------------------------------------------------------
+@pytest.mark.parametrize("kind", ["command", "button", "file"])
+def test_messages_from_anyone_but_the_owner_are_ignored_and_logged(
+    path: Path, caplog: pytest.LogCaptureFixture, kind: str
+) -> None:
+    tender = make_tender()
+    update = {
+        "command": said(f"/pursue {tender.pk} secret words", STRANGER),
+        "button": pressed(f"pursue:{tender.pk}", STRANGER),
+        "file": gave("secret words.pdf", "/intake A/1", STRANGER),
+    }[kind]
+    api = FakeApi([update])
+    with caplog.at_level(logging.INFO, logger="tenderscout.telegram"):
+        Bot(api, OWNER, [path]).step()
+    assert (api.sent, api.files, api.answered) == ([], [], [])
+    assert not TenderDecision.objects.exists()
+    assert "telegram.stranger_ignored" in caplog.text
+    assert str(STRANGER) not in caplog.text
+    assert "secret words" not in caplog.text
+
+
+def test_a_button_in_a_group_does_nothing(path: Path) -> None:
+    tender = make_tender()
+    api = FakeApi([pressed(f"pursue:{tender.pk}", OWNER, "supergroup")])
+    Bot(api, OWNER, [path]).step()
+    assert (api.sent, api.left) == ([], [OWNER])
+    assert not TenderDecision.objects.exists()
+
+
+@pytest.mark.parametrize(("status", "left"), [("member", [-7]), ("left", [])])
+def test_the_bot_leaves_a_group_as_soon_as_it_is_added(
+    path: Path, status: str, left: list[int]
+) -> None:
+    joined = {
+        "chat": {"id": -7, "type": "group"},
+        "from": {"id": OWNER},
+        "new_chat_member": {"status": status},
+    }
+    api = FakeApi([{"update_id": 5, "my_chat_member": joined}])
+    Bot(api, OWNER, [path]).step()
+    assert (api.sent, api.left) == ([], left)
+
+
+def test_waiting_messages_go_out_with_each_round(path: Path) -> None:
+    Notification.objects.create(
+        channel="telegram", status="PENDING", payload={"text": "Claude is paused."}
+    )
+    api = FakeApi()
+    Bot(api, OWNER, [path]).step()
+    assert api.texts == ["Claude is paused."]
+
+
+def test_an_old_button_still_works_when_its_spinner_cannot_be_stopped(
+    path: Path,
+) -> None:
+    tender = make_tender()
+    api = FakeApi([pressed(f"watch:{tender.pk}")])
+    api.refuse = lambda method, what: (
+        TelegramError(400) if method == "answer_button" else None
+    )
+    Bot(api, OWNER, [path]).step()
+    assert TenderDecision.objects.get().decision == "WATCH"
+    assert len(api.sent) == 1

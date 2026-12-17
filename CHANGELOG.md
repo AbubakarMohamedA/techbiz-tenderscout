@@ -7,6 +7,13 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-043: private Telegram bot (`tenderscout.telegram`, `manage.py telegram_bot`, task
+  `notify.tender_telegram`). Answers only the owner and leaves groups. Tender alerts with buttons and the
+  portal-documents ZIP; `/today`, `/open`, `/top`, `/tender`, `/gaps`, `/pack`, `/pursue`, `/skip`, `/watch`,
+  `/email`, `/promote`, `/intake`, `/comply`, `/staff`, `/checklist`, `/stats`, `/status`, `/rerun`; the other
+  commands name the FR that brings them. Sends the waiting Telegram rows of `notification`, and the build
+  progress every evening. Long polling, no public address. Alerts are not queued by anything until FR-042.
+  No migration or Python dependency. ADR 0039.
 - FR-032: per-tender email (`tenderscout.notify`, task `notify.tender_email`). Verdict, score, How to submit,
   checklist, every notice field, document register, cited requirements and gaps, with the portal's files in
   parts of at most `EMAIL_MAX_MB`. A new version replies in the same thread with "What changed"; nobody gets

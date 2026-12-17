@@ -89,7 +89,7 @@ def read_content(
         method=_method(tender),
         reasons=reasons[:TOP_GAPS],
         more_reasons=len(reasons[TOP_GAPS:]),
-        by_hand=_by_hand(tender.pk),
+        by_hand=by_hand_text(tender.pk),
         box=_box(tender, bundle.register),
         checklist=compare(tender.pk),
         scores=[Scored(e.as_text(), how_to_raise(e), e.greyed) for e in estimates],
@@ -113,7 +113,7 @@ def _method(tender: Tender) -> str:
     return f"{method.label}: {method.name}" if method else "not known"
 
 
-def _by_hand(tender_id: int) -> str | None:
+def by_hand_text(tender_id: int) -> str | None:
     mark = manual_mark(tender_id)
     if mark is None:
         return None

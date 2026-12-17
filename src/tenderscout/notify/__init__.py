@@ -9,7 +9,7 @@ that could not be made.
 
 from __future__ import annotations
 
-from tenderscout.notify.delivery import MAX_ATTEMPTS, Sent, alert
+from tenderscout.notify.delivery import CHANNEL, MAX_ATTEMPTS, Sent, alert
 from tenderscout.notify.digest import send_digest
 from tenderscout.notify.tender_email import send_tender_email
 
@@ -22,7 +22,9 @@ __all__ = [
 ]
 
 
-def could_not_prepare(tender_id: int, error: Exception) -> None:
+def could_not_prepare(tender_id: int, error: Exception, channel: str = CHANNEL) -> None:
     """The kind of error only: its words may quote a document."""
     kind = type(error).__name__
-    alert(tender_id, f"The e-mail about tender {tender_id} could not be made ({kind}).")
+    what = "e-mail" if channel == CHANNEL else "alert on Telegram"
+    text = f"The {what} about tender {tender_id} could not be made ({kind})."
+    alert(tender_id, text, channel)

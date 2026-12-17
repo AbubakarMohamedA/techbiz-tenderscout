@@ -79,6 +79,12 @@ def split(
     return parts
 
 
+def room(size: int) -> int:
+    """What `first` and `later` of `split` are for a channel that takes files of this many bytes
+    and does not encode them."""
+    return _encoded(size)
+
+
 def zip_of(documents: Sequence[Document]) -> bytes:
     """Stored without compression, as in the bundle (ADR 0029)."""
     out = io.BytesIO()

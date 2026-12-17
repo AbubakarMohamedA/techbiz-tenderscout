@@ -55,7 +55,7 @@ def send_tender_email(tender_id: int, store: ObjectStore | None = None) -> Sent:
     if not is_on():
         return Sent.OFF
     tender = Tender.objects.select_related("pe").get(pk=tender_id)
-    if _is_cancelled(tender_id):
+    if is_cancelled(tender_id):
         return _send_cancelled(tender)
     if not in_main_queue(tender):
         return Sent.DIGEST
@@ -119,7 +119,7 @@ def _compose(  # noqa: PLR0913, PLR0917  (one call, right above)
     tender, version = content.tender, content.version
     ref = ref_part(tender.tender_ref, tender.pk)
     subject = tender_subject(tender, content.verdict, estimates)
-    documents = _documents(bundle, store)
+    documents = portal_documents(bundle, store)
     if history.version is None:
         return tender_messages(
             content=content,
@@ -145,7 +145,7 @@ def _compose(  # noqa: PLR0913, PLR0917  (one call, right above)
     )
 
 
-def _documents(bundle: Bundle, store: ObjectStore) -> list[Document]:
+def portal_documents(bundle: Bundle, store: ObjectStore) -> list[Document]:
     """The portal's files as they are in its ZIP: in the order of the register."""
     if not bundle.row.portal_docs_zip_key:
         return []
@@ -201,7 +201,7 @@ def _root(tender_id: int) -> str | None:
 
 
 # --- cancelled ----------------------------------------------------------------------------------
-def _is_cancelled(tender_id: int) -> bool:
+def is_cancelled(tender_id: int) -> bool:
     """The last thing the read-once ledger said (ADR 0036)."""
     said = Notification.objects.filter(
         tender_id=tender_id, template__in=[UPDATED_MESSAGE, CANCELLED_MESSAGE]

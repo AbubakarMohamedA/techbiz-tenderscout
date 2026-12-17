@@ -9,7 +9,12 @@ from typing import Any
 import pytest
 import urllib3
 
-from tenderscout.telegram.api import MAX_TEXT, TelegramApi, TelegramError
+from tenderscout.telegram.api import (
+    MAX_TEXT,
+    Button,
+    TelegramApi,
+    TelegramError,
+)
 
 pytestmark = pytest.mark.fr("FR-043")
 TOKEN = "123:not-a-real-token"
@@ -76,3 +81,117 @@ def test_a_failure_never_shows_the_token(pool: Any, status: int) -> None:
         TelegramApi(TOKEN, pool).updates(0)
     assert caught.value.status == status
     assert TOKEN not in "".join(traceback.format_exception(caught.value))
+
+
+class Script:
+    """Gives these answers in turn, and keeps what was asked."""
+
+    def __init__(self, *answers: tuple[int, Any]) -> None:
+        self.answers = list(answers)
+        self.calls: list[tuple[str, str, dict[str, Any]]] = []
+
+    def request(self, method: str, url: str, **options: Any) -> urllib3.HTTPResponse:
+        self.calls.append((method, url, options))
+        status, body = self.answers.pop(0)
+        data = body if isinstance(body, bytes) else json.dumps(body).encode()
+        return urllib3.HTTPResponse(body=data, status=status)
+
+
+SENT = (200, {"ok": True, "result": {"message_id": 31}})
+
+
+def test_a_text_with_buttons_as_a_reply() -> None:
+    pool = Script(SENT)
+    rows = [[Button("Pursue", "pursue:1"), Button("Open", url="https://x.invalid")]]
+    assert TelegramApi(TOKEN, pool).send(1, "Card", rows, reply_to=30) == 31
+    body = pool.calls[0][2]["json"]
+    assert "parse_mode" not in body  # the portal's words are never read as markup
+    assert body["reply_parameters"] == {
+        "message_id": 30,
+        "allow_sending_without_reply": True,
+    }
+    assert body["reply_markup"] == {
+        "inline_keyboard": [
+            [
+                {"text": "Pursue", "callback_data": "pursue:1"},
+                {"text": "Open", "url": "https://x.invalid"},
+            ]
+        ]
+    }
+
+
+def test_a_file_is_uploaded_with_its_name() -> None:
+    pool = Script(SENT)
+    assert TelegramApi(TOKEN, pool).send_file(1, "A 1.zip", b"PK", reply_to=30) == 31
+    method, url, options = pool.calls[0]
+    assert (method, url.rsplit("/", 1)[1]) == ("POST", "sendDocument")
+    fields = options["fields"]
+    assert fields["document"] == ("A 1.zip", b"PK", "application/octet-stream")
+    assert fields["chat_id"] == "1"
+    assert json.loads(fields["reply_parameters"])["message_id"] == 30
+
+
+def test_a_file_is_fetched_by_its_id() -> None:
+    path = {"ok": True, "result": {"file_path": "documents/a b.pdf", "file_size": 4}}
+    pool = Script((200, path), (200, b"%PDF"))
+    assert TelegramApi(TOKEN, pool).download("F1") == b"%PDF"
+    method, url, _ = pool.calls[1]
+    assert method == "GET"
+    assert url == f"https://api.telegram.org/file/bot{TOKEN}/documents/a%20b.pdf"
+    with pytest.raises(TelegramError) as caught:
+        TelegramApi(TOKEN, Script((200, path), (404, b""))).download("F1")
+    assert caught.value.status == 404
+
+
+def test_buttons_and_groups_are_asked_for_too() -> None:
+    pool = Script((200, {"ok": True, "result": []}), (200, {"ok": True}))
+    api = TelegramApi(TOKEN, pool)
+    api.updates(0)
+    api.answer_button("Q1")
+    assert pool.calls[0][2]["json"]["allowed_updates"] == [
+        "message",
+        "callback_query",
+        "my_chat_member",
+    ]
+    assert pool.calls[1][2]["json"] == {"callback_query_id": "Q1"}
+
+
+def test_it_waits_when_telegram_says_so(monkeypatch: pytest.MonkeyPatch) -> None:
+    waits: list[float] = []
+    monkeypatch.setattr("time.sleep", waits.append)
+    busy = (429, {"ok": False, "parameters": {"retry_after": 7}})
+    assert TelegramApi(TOKEN, Script(busy, SENT)).send(1, "x") == 31
+    with pytest.raises(TelegramError) as caught:
+        TelegramApi(TOKEN, Script(busy, busy, busy, busy)).send(1, "x")
+    assert (caught.value.status, caught.value.unsure) == (429, False)
+    assert waits == [7] * 4
+
+
+@pytest.mark.parametrize(
+    ("error", "unsure"),
+    [
+        (urllib3.exceptions.ConnectTimeoutError(), False),
+        (urllib3.exceptions.SSLError(), False),
+        (urllib3.exceptions.ReadTimeoutError(None, "", ""), True),  # type: ignore[arg-type]
+        (urllib3.exceptions.ProtocolError(), True),
+    ],
+)
+def test_it_knows_whether_a_message_may_have_arrived(
+    error: Exception, unsure: bool
+) -> None:
+    class Cut:
+        def request(self, *args: object, **options: object) -> None:
+            raise error
+
+    with pytest.raises(TelegramError) as caught:
+        TelegramApi(TOKEN, Cut()).send(1, "x")
+    assert caught.value.unsure is unsure
+
+
+@pytest.mark.parametrize(
+    ("status", "unsure"), [(400, False), (403, False), (502, True), (504, True)]
+)
+def test_a_gateway_error_leaves_it_open(status: int, unsure: bool) -> None:
+    with pytest.raises(TelegramError) as caught:
+        TelegramApi(TOKEN, Script((status, b"<html>"))).send(1, "x")
+    assert (caught.value.status, caught.value.unsure) == (status, unsure)

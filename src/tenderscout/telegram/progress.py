@@ -16,6 +16,8 @@ _HEAD = re.compile(r"^##### (FR-\d{3}): (.+)$", re.M)
 _META = re.compile(
     r"\*\*Status:\*\* (TODO|IN PROGRESS|DONE|BLOCKED) · \*\*Release:\*\* (R\d)"
 )
+_NEEDS = re.compile(r"\*\*Depends on:\*\* ([^·\n]+)")
+_BOX = re.compile(r"^- \[([ x])\]", re.M)
 
 
 @dataclass(frozen=True)
@@ -24,17 +26,31 @@ class Requirement:
     title: str
     status: str
     release: str
+    needs: tuple[str, ...] = ()
+    ticked: int = 0  # boxes of its checklist
+    boxes: int = 0
 
 
 def _parse(text: str) -> dict[str, Requirement]:
     found = {}
     heads = list(_HEAD.finditer(text))
-    ends = [head.start() for head in heads[1:]] + [len(text)]
+    ends = [head.start() for head in heads[1:]] + [len(text)][: len(heads)]
     for head, end in zip(heads, ends, strict=True):
         meta = _META.search(text, head.end(), end)
         if meta:
             code, title = head.groups()
-            found[code] = Requirement(code, title, meta[1], meta[2])
+            body = text[head.end() : end]
+            needs = _NEEDS.search(body)
+            boxes = _BOX.findall(body)
+            found[code] = Requirement(
+                code,
+                title,
+                meta[1],
+                meta[2],
+                tuple(re.findall(r"FR-\d{3}", needs[1])) if needs else (),
+                boxes.count("x"),
+                len(boxes),
+            )
     return found
 
 
@@ -52,8 +68,29 @@ def done(items: dict[str, Requirement]) -> set[str]:
     return {code for code, item in items.items() if item.status == "DONE"}
 
 
+def _next(items: dict[str, Requirement]) -> Requirement | None:
+    """The first one that can start: all it depends on is done."""
+    ready = done(items)
+    return next(
+        (
+            item
+            for item in items.values()
+            if item.status == "TODO" and ready.issuperset(item.needs)
+        ),
+        None,
+    )
+
+
+def _line(item: Requirement) -> str:
+    count = f" ({item.ticked} of {item.boxes})" if item.boxes else ""
+    return f"• {item.code} {item.title}{count}"
+
+
 def summary(items: dict[str, Requirement]) -> str:
     lines = ["🛠 TenderScout build progress", ""]
+    if boxes := sum(item.boxes for item in items.values()):
+        ticked = sum(item.ticked for item in items.values())
+        lines.append(f"Overall: {100 * ticked // boxes}% of the checklist")
     for release in sorted({item.release for item in items.values()}):
         group = [item for item in items.values() if item.release == release]
         ready = sum(item.status == "DONE" for item in group)
@@ -63,5 +100,7 @@ def summary(items: dict[str, Requirement]) -> str:
         group = [item for item in items.values() if item.status == status]
         if group:
             lines += ["", f"{title}:"]
-            lines += [f"• {item.code} {item.title}" for item in group]
+            lines += [_line(item) for item in group]
+    if following := _next(items):
+        lines += ["", "Next:", f"• {following.code} {following.title}"]
     return "\n".join(lines)
