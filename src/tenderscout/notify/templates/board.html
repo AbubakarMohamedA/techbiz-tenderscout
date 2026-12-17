@@ -1,0 +1,66 @@
+{% autoescape on %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+<style>
+body { font-family: sans-serif; font-size: 16px; line-height: 1.4; margin: 0 auto; max-width: 50em; padding: 12px; overflow-wrap: anywhere; }
+h1 { font-size: 1.25em; }
+h2 { font-size: 1.15em; margin: 1.6em 0 .4em; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border-top: 1px solid #ccc; padding: .5em .5em .5em 0; text-align: left; vertical-align: top; }
+td:first-child { white-space: nowrap; }
+.unread { border: 1px solid #b3261e; border-left-width: 6px; color: #b3261e; font-weight: bold; padding: .6em .9em; }
+.band { border-left: 6px solid #595959; padding-left: .5em; }
+.red { border-left-color: #b3261e; color: #b3261e; }
+.amber { border-left-color: #b26a00; color: #8a5200; }
+.blue { border-left-color: #0b5cad; color: #0b5cad; }
+.mark { background: #e8eaed; border-radius: 3px; font-size: .8em; font-weight: bold; padding: .1em .4em; }
+.warning { color: #8a5200; }
+.small { color: #595959; font-size: .85em; }
+li { margin-bottom: .5em; }
+</style>
+</head>
+<body>
+<h1>{{ title }}</h1>
+{% for line in b.unread %}<p class="unread">{{ line }}</p>
+{% endfor %}<p>{{ b.tonight }}</p>
+{% if b.calls %}<h2>{{ calls_heading }}</h2>
+<table>
+{% for row in b.calls %}{% include row_page %}{% endfor %}</table>
+{% endif %}
+<h2>Open tenders, the first to close on top</h2>
+{% if b.rows %}<table>
+{% for row in b.rows %}{% ifchanged row.band %}<tr><th colspan="2" class="band {{ row.tone }}">{{ row.band }}</th></tr>
+{% endifchanged %}{% include row_page %}{% endfor %}</table>
+{% else %}<p>None.</p>
+{% endif %}{% if b.chances %}<h2>Best chances</h2>
+<p class="small">The same tenders by estimated score, the highest first. The score is an estimate: the evaluators decide.</p>
+<table>
+{% for one in b.chances %}<tr><td><strong>{{ one.score }}</strong></td><td>{{ one.row.ref }} · {{ one.row.title }}<br><span class="small">Closes {{ one.row.closes }} · {{ one.row.method }} · {{ one.row.decision }}</span></td></tr>
+{% endfor %}</table>
+{% endif %}{% if b.submitted %}<h2>Submitted bids</h2>
+<ul>
+{% for row in b.submitted %}<li>{{ row.ref }} · {{ row.title }} · {{ row.entity }}<br><span class="small">Closing: {{ row.closes }}. Waiting for the opening or the award.</span></li>
+{% endfor %}</ul>
+{% endif %}{% if b.gone %}<h2>Closed or cancelled since the last board</h2>
+<ul>
+{% for one in b.gone %}<li>{{ one.about }}<br><span class="small">{{ one.reason }}</span></li>
+{% endfor %}</ul>
+{% endif %}{% if b.compliance %}<h2>Compliance warnings</h2>
+<ul>
+{% for line in b.compliance %}<li class="warning">{{ line }}</li>
+{% endfor %}</ul>
+{% endif %}{% if b.possible %}<h2>{{ possible_heading }}</h2>
+<ul>
+{% for one in b.possible %}<li>{{ one.title }}<br><span class="small">{{ one.reference|default:"no reference" }} · {{ one.entity|default:"entity not given" }}{% if one.closing_at %} · closes {{ one.closing_at|date:"D d M Y H:i" }}{% endif %} · ID {{ one.tender_id }}</span><br>{{ one.reason }}</li>
+{% endfor %}</ul>
+{% endif %}{% if b.skipped %}<h2>Skipped</h2>
+<ul class="small">
+{% for row in b.skipped %}<li>{{ row.ref }} · {{ row.title }} · closes {{ row.closes }}</li>
+{% endfor %}</ul>
+{% endif %}{% if nothing_to_build %}<p class="small">{{ nothing_to_build }}</p>
+{% endif %}<p class="small">All times are Kenyan time (EAT). The workbook has the same table to sort; the calendar file adds the deadlines to Outlook or Google Calendar.</p>
+</body>
+</html>{% endautoescape %}

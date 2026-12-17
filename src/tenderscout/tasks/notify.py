@@ -10,6 +10,7 @@ from typing import Any
 from celery import shared_task
 
 from common.logging import log_event
+from tenderscout.board import send_board
 from tenderscout.notify import (
     MAX_ATTEMPTS,
     Sent,
@@ -48,6 +49,13 @@ def _send(task: Any, tender_id: int, send: Callable[[int], Sent], channel: str) 
         raise task.retry(exc=error, countdown=wait) from error
     if result is Sent.AGAIN:
         raise task.retry(countdown=wait)
+
+
+@shared_task(name="notify.deadline_board")
+def deadline_board() -> None:
+    """Beat sends this every five minutes; the board goes once a night (§14.7). What failed is
+    tried again at the next look."""
+    send_board()
 
 
 @shared_task(name="notify.reminders")

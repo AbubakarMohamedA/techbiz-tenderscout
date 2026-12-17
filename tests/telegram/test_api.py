@@ -67,6 +67,19 @@ def test_leave_and_commands() -> None:
     }
 
 
+@pytest.mark.fr("FR-044")
+def test_pin_without_a_sound_and_unpin() -> None:
+    pool = Pool(body={"ok": True, "result": True})
+    api = TelegramApi(TOKEN, pool)
+    api.pin(1, 7)
+    api.unpin(1, 6)
+    (pin, pinned), (unpin, unpinned) = pool.calls
+    assert pin.endswith("/pinChatMessage")
+    assert pinned == {"chat_id": 1, "message_id": 7, "disable_notification": True}
+    assert unpin.endswith("/unpinChatMessage")
+    assert unpinned == {"chat_id": 1, "message_id": 6}
+
+
 @pytest.mark.parametrize(
     ("pool", "status"),
     [

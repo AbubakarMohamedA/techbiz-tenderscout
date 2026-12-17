@@ -347,6 +347,13 @@ Never use production credentials on your machine.
    portal-documents ZIP. Queue it beside `notify.tender_email` (FR-042 will); asking twice is safe. Other
    code leaves a `notification` row (`channel` `telegram`, `status` `PENDING`, `payload.text`) and the
    bot sends it. What was interrupted is marked `UNKNOWN` and not sent again.
+   **Deadline Board (FR-044, ADR 0040).** The last message of the night: every open tender, the first to close on
+   top, by email with a workbook and a calendar file, and pinned in Telegram. It needs Celery Beat and a
+   worker. Beat looks every 5 minutes; the board goes once a night, when the portals are read and every
+   tender is told, or at `DEADLINE_BOARD_CUTOFF` (06:30) with "STILL PROCESSING" rows. Receivers are the
+   roles with `deadline_board: true` in `config/settings.yaml`; while none has an address, `ALERT_EMAILS`
+   gets it. `/deadlines` shows it at any time. **Holidays gazetted at short notice, and Eid al-Adha, are not
+   in the `holidays` package: add them to `deadline_board.extra_holidays` in `config/settings.yaml`.**
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

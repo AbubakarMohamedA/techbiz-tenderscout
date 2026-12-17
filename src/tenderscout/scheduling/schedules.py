@@ -27,6 +27,14 @@ LLM_QUEUE: dict[str, Any] = {
     "options": {"expires": 60},
 }
 
+# The board goes out when the last tender of the night was told (§14.7). Nothing tells when that is,
+# so this job looks, and sends it once a night (ADR 0040).
+DEADLINE_BOARD: dict[str, Any] = {
+    "task": "notify.deadline_board",
+    "schedule": crontab(minute="*/5"),
+    "options": {"expires": 5 * 60},
+}
+
 
 def _values(field: str, low: int, high: int) -> str | list[int]:
     """The numbers a cron field stands for; `*` stays as it is."""
@@ -96,4 +104,4 @@ def beat_schedule(
             "args": ("PPIP",),
             "options": {"expires": PPIP_EXPIRES_S},
         }
-    return entries | {"llm-queue": LLM_QUEUE}
+    return entries | {"llm-queue": LLM_QUEUE, "deadline-board": DEADLINE_BOARD}

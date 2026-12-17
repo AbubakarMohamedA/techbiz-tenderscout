@@ -74,11 +74,15 @@ def send_tender_email(tender_id: int, store: ObjectStore | None = None) -> Sent:
     return tally.result
 
 
-def _waiting(tender_id: int, version: int, verdict: str) -> list[str]:
+def receivers_of(tender_id: int, verdict: str) -> list[str]:
     """Those who receive this verdict, and those who were told of the tender before: they may be
     working on it, so they must hear that the verdict fell."""
     now, before = receivers(verdict), told(tender_id)
-    to = now + [a for a in everyone() if a.casefold() in before and a not in now]
+    return now + [a for a in everyone() if a.casefold() in before and a not in now]
+
+
+def _waiting(tender_id: int, version: int, verdict: str) -> list[str]:
+    to = receivers_of(tender_id, verdict)
     return [a for a in to if not is_settled(Key.of(tender_id, version, TENDER, a))]
 
 

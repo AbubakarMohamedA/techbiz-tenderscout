@@ -6,6 +6,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 
+from tenderscout.board.text import deadlines
 from tenderscout.checklists import press as press_answer
 from tenderscout.classify import promote
 from tenderscout.compliance import comply, staff
@@ -18,7 +19,6 @@ OLD_BUTTON = "Nothing was changed: this button is out of date."
 
 # Command -> the FR that builds it.
 LATER = {
-    "deadlines": "FR-044",
     "outcome": "FR-066",
     "registrations": "FR-056",
     "registered": "FR-056",
@@ -38,7 +38,6 @@ LATER = {
     "buyers": "FR-041",
     "link": "FR-060",
 }
-INSTEAD = {"deadlines": " Until then /open lists the tenders by closing date."}
 
 _DECISIONS = {"pursue": "PURSUE", "skip": "SKIP", "watch": "WATCH"}
 
@@ -55,6 +54,7 @@ def commands(build_progress: Callable[[], str], intake: Run) -> dict[str, Comman
     return {
         "today": Command("Software tenders found today", lists.today),
         "open": Command("Open software tenders by closing date", lists.open_tenders),
+        "deadlines": Command("The Deadline Board as it is now", deadlines),
         "top": Command("Open tenders by estimated score", lists.top),
         "tender": Command(
             "One tender: card, requirements, checklist",
@@ -126,9 +126,7 @@ def help_text(known: dict[str, Command]) -> str:
 
 
 def later(name: str) -> str:
-    return (
-        f"/{name} is not built yet: it comes with {LATER[name]}.{INSTEAD.get(name, '')}"
-    )
+    return f"/{name} is not built yet: it comes with {LATER[name]}."
 
 
 def press(data: str) -> list[Message]:

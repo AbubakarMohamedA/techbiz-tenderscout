@@ -1,0 +1,12 @@
+<tr><td>{% if row.number %}<strong>{{ row.number }}</strong>{% endif %}</td><td><strong>{{ row.closes }}</strong>{% if row.left %} · {{ row.left }}{% endif %}{% for mark in row.marks %} <span class="mark">{{ mark }}</span>{% endfor %}<br>
+{% if row.was %}Closing date: {{ row.was }} → {{ row.closes }}<br>
+{% endif %}{% if row.conflict %}<span class="warning">The sources disagree about the closing date: this is the earliest.</span><br>
+{% endif %}{{ row.ref }} · {% if row.pursued %}<strong>{{ row.title }}</strong>{% else %}{{ row.title }}{% endif %}<br>
+{{ row.entity }} · {{ row.method }}{% if row.registration %} (our registration: {{ row.registration }}){% endif %}<br>
+<strong>{{ row.verdict }}</strong> · Score: {{ row.score }} · Decision: {% if row.pursued %}<strong>PURSUE</strong>{% else %}{{ row.decision }}{% endif %}<br>
+{% for lot in row.lots %}{{ lot }}<br>
+{% endfor %}{% for line in row.warnings %}<span class="warning">{{ line }}</span><br>
+{% endfor %}{% if row.event %}<strong>{{ row.event }}</strong><br>
+{% endif %}<span class="small">Clarification deadline: {{ row.clarification }} · Tender security: {{ row.security }} · Submit: {{ row.submission }}</span><br>
+{% if row.by_hand %}<span class="small">{{ row.by_hand }}</span><br>
+{% endif %}<span class="small">{% for link in row.links %}<a href="{{ link.url }}">Portal</a> ({{ link.how }}) · {% endfor %}Telegram: /tender {{ row.tender_id }}</span></td></tr>

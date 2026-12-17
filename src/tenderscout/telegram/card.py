@@ -86,7 +86,10 @@ def score_line(tender_id: int) -> str:
 def decision_text(tender_id: int) -> str:
     """The newest one. An automatic Watch says so (§11.8)."""
     rows = TenderDecision.objects.filter(tender_id=tender_id)
-    last = rows.order_by("decided_at", "id").last()
+    return decision_words(rows.order_by("decided_at", "id").last())
+
+
+def decision_words(last: TenderDecision | None) -> str:
     if last is None or not last.decision:
         return UNDECIDED
     auto = " (auto)" if last.decided_by == "AUTO" else ""

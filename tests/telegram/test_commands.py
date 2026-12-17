@@ -46,7 +46,7 @@ def test_every_command_answers_in_the_main_chat(
 def test_commands_of_other_parts_are_named_as_not_built_yet() -> None:
     """When one of these FRs is built, its command leaves the list."""
     assert set(LATER) < set(BLUEPRINT)
-    assert len(LATER) == 19
+    assert len(LATER) == 18
 
 
 def test_an_unknown_command_and_a_failing_one(

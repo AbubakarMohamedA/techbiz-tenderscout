@@ -144,6 +144,18 @@ class TelegramApi:
         )
         return int(result.get("message_id", 0))
 
+    def pin(self, chat_id: int, message_id: int) -> None:
+        """Without a sound: the message itself has just made one."""
+        self._call(
+            "pinChatMessage",
+            chat_id=chat_id,
+            message_id=message_id,
+            disable_notification=True,
+        )
+
+    def unpin(self, chat_id: int, message_id: int) -> None:
+        self._call("unpinChatMessage", chat_id=chat_id, message_id=message_id)
+
     def answer_button(self, button_id: str) -> None:
         """Stops the button's spinner."""
         self._call("answerCallbackQuery", callback_query_id=button_id)

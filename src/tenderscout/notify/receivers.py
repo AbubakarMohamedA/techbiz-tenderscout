@@ -31,6 +31,13 @@ def everyone() -> list[str]:
     return _once(a for role in _roles().values() for a in role.emails)
 
 
+def board_receivers() -> list[str]:
+    """Who gets the Deadline Board (§14.7)."""
+    if not _any_role():
+        return everyone()
+    return _once(a for r in _roles().values() if r.deadline_board for a in r.emails)
+
+
 def reply_to() -> list[str]:
     """Replies go to the Bid Manager (§14.1)."""
     role = _roles().get(BID_MANAGER)

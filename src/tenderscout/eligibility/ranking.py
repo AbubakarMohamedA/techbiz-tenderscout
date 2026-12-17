@@ -48,7 +48,7 @@ def best_chances() -> list[Chance]:
     closing = alert_dates(tenders)
     open_ids = [pk for pk in tenders if pk not in closing or closing[pk] > now]
     best: dict[int, TenderScore] = {}
-    for row in _newest(open_ids):
+    for row in newest_scores(open_ids):
         if not _is_a_chance(row, closing.get(row.tender_id)):
             continue
         other = best.get(row.tender_id)
@@ -74,7 +74,7 @@ def best_chances() -> list[Chance]:
     )
 
 
-def _newest(tender_ids: Iterable[int]) -> Iterable[TenderScore]:
+def newest_scores(tender_ids: Iterable[int]) -> Iterable[TenderScore]:
     """The rows of each tender's last run, one per lot."""
     last = TenderScore.objects.filter(tender_id=OuterRef("tender_id"))
     moment = last.order_by("-computed_at").values("computed_at")[:1]

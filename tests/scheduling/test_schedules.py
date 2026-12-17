@@ -61,6 +61,7 @@ def test_the_schedule_holds_these_jobs_and_no_others() -> None:
         "reminders", "weekly-digest",
         "catalogue",  # monthly (FR-024)
         "llm-queue",  # every minute (FR-005)
+        "deadline-board",  # every five minutes (FR-044)
     }  # fmt: skip
     assert set(_schedule()) == daily  # the midday check is off by default
     assert set(_schedule(midday=True)) == daily | {"midday-check"}

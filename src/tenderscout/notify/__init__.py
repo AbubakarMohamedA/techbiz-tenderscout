@@ -12,6 +12,7 @@ from __future__ import annotations
 from tenderscout.notify.delivery import CHANNEL, MAX_ATTEMPTS, Sent, alert
 from tenderscout.notify.digest import send_digest
 from tenderscout.notify.tender_email import send_tender_email
+from tenderscout.packs.bundle import pack_version
 
 __all__ = [
     "MAX_ATTEMPTS",
@@ -27,4 +28,4 @@ def could_not_prepare(tender_id: int, error: Exception, channel: str = CHANNEL) 
     kind = type(error).__name__
     what = "e-mail" if channel == CHANNEL else "alert on Telegram"
     text = f"The {what} about tender {tender_id} could not be made ({kind})."
-    alert(tender_id, text, channel)
+    alert(tender_id, text, channel, pack_version=pack_version(tender_id))

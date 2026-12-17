@@ -1476,7 +1476,7 @@ Owner-only bot: alerts with the portal-documents ZIP in the main chat, and all c
 ##### FR-044: Deadline Board, Best chances, pin, xlsx, ics, holiday warnings
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §14.7 · **Depends on:** FR-032, FR-043, FR-030 · **Go-live check:** A18, A38
+**Status:** DONE · **Release:** R1 · **Blueprint:** §14.7 · **Depends on:** FR-032, FR-043, FR-030 · **Go-live check:** A18, A38
 
 
 Final email of the night after all tenders are done (or 06:30 cut-off), earliest closing first, plus Best chances, registration calls, compliance warnings, holiday/weekend warnings; xlsx + ics; pinned in Telegram.
@@ -1484,22 +1484,24 @@ Final email of the night after all tenders are done (or 06:30 cut-off), earliest
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Sent only after the run's group completes, or at the cut-off with "still processing" rows
-- [ ] Test: Rows sorted by current closing date ascending
-- [ ] Test: Closing on or right after a Kenyan public holiday/weekend shows the warning
-- [ ] Test: ics contains one event per closing and per clarification deadline
-- [ ] Test: Sent every night even with no new tenders
-- [ ] Test: A tender that came by manual intake (FR-080) is shown as added by hand
+- [x] Test: Sent only after the run's group completes, or at the cut-off with "still processing" rows
+- [x] Test: Rows sorted by current closing date ascending
+- [x] Test: Closing on or right after a Kenyan public holiday/weekend shows the warning
+- [x] Test: ics contains one event per closing and per clarification deadline
+- [x] Test: Sent every night even with no new tenders
+- [x] Test: A tender that came by manual intake (FR-080) is shown as added by hand
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-044: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-044: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance (17 Dec 2026): A38 PASSED; A18 PENDING, see `docs/ACCEPTANCE.md` (waits for the pipeline that queues the tender emails, FR-042, and a night with real tenders to a real mailbox). Evidence: 77 tests tagged FR-044 (`tests/board/`, `tests/telegram/test_api.py`), with Django's test mailbox and a stand-in for Telegram; before the code, 67 of the first 74 failed on the missing behaviour and 7 were guards. New code 89 to 100% covered. The HTML was not looked at in a mail program. Decisions: ADR 0040.*
 
 ##### FR-045: Closing reminders
 

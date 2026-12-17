@@ -7,6 +7,12 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-044: Deadline Board (`tenderscout.board`, task `notify.deadline_board`, Beat job `deadline-board`). Once a
+  night, when every tender is told or at the cut-off: open tenders by closing date, "Best chances",
+  registration calls, submitted bids, compliance warnings and holiday/weekend warnings, by email with
+  `Deadline_Board_<date>.xlsx` and `TenderScout_Deadlines.ics`, and pinned in Telegram. `/deadlines` works.
+  A tender with "still processing" stays so until FR-042 queues its messages. New dependencies: `holidays`,
+  `icalendar`. No migration. ADR 0040.
 - FR-043: private Telegram bot (`tenderscout.telegram`, `manage.py telegram_bot`, task
   `notify.tender_telegram`). Answers only the owner and leaves groups. Tender alerts with buttons and the
   portal-documents ZIP; `/today`, `/open`, `/top`, `/tender`, `/gaps`, `/pack`, `/pursue`, `/skip`, `/watch`,

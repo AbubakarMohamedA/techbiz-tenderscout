@@ -1,6 +1,6 @@
 """Sends e-mails and Telegram alerts once (§14.4). One `notification` row per (tender, pack
 version, channel, recipient, template) is claimed before the first byte goes out and settled
-after the last:
+after the last. The Deadline Board has a row of no tender, one per night:
 
     SENDING   a worker is at it
     SENT      the mail server, or Telegram, took every part
@@ -16,7 +16,7 @@ from __future__ import annotations
 import smtplib
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from enum import StrEnum
 from functools import partial
 from typing import Any
@@ -26,7 +26,9 @@ from django.db import transaction
 from django.utils import timezone
 
 from tenderscout import audit
+from tenderscout.db.advisory import lock_for_transaction
 from tenderscout.db.models import Notification, Tender
+from tenderscout.notify.stored import find, new, save, settle
 from tenderscout.telegram.api import TelegramError
 
 CHANNEL = "email"
@@ -47,6 +49,9 @@ PENDING, SENDING, SENT, FAILED, UNKNOWN = (
 )
 MAX_ATTEMPTS = 4  # the first and three retries
 LEASE = timedelta(minutes=15)  # longer than one part can take
+_LOCK_SPACE = 1404  # of the advisory locks: §14.4
+
+_AUDITED = ("pack_version", "night", "parts")  # of the payload
 
 # Sends one part and returns the provider's message ID. It is given the ID of the first part, or
 # None when it is the first itself.
@@ -68,10 +73,11 @@ class Sent(StrEnum):
 class Key:
     """The idempotency key of §14.4, for one or more tenders told in the same e-mail."""
 
-    tenders: tuple[tuple[int, int], ...]  # id and pack version
+    tenders: tuple[tuple[int | None, int], ...]  # id and pack version
     template: str
     recipient: str
     channel: str = CHANNEL
+    night: date | None = None  # of a Deadline Board, which is about no one tender
 
     @classmethod
     def of(cls, tender_id: int, version: int, template: str, recipient: str) -> Key:
@@ -82,6 +88,16 @@ class Key:
         """On Telegram, which has one receiver."""
         return cls(((tender_id, version),), template, OWNER, TELEGRAM)
 
+    @classmethod
+    def of_night(cls, night: date, template: str, recipient: str, channel: str) -> Key:
+        return cls(((None, 0),), template, recipient, channel, night)
+
+    def marks(self, version: int) -> dict[str, Any]:
+        """What tells the rows of one tender, or of the board, apart. Kept in the payload."""
+        if self.night:
+            return {"night": self.night.isoformat()}
+        return {"pack_version": version}
+
 
 @dataclass
 class Tally:
@@ -90,7 +106,7 @@ class Tally:
     again: int = 0
     failed: int = 0
     unknown: int = 0
-    tenders: set[int] = field(default_factory=set)
+    tenders: set[int | None] = field(default_factory=set)  # None: the Deadline Board
 
     @property
     def result(self) -> Sent:
@@ -110,14 +126,26 @@ class Tally:
                 what = "The alert on Telegram"
                 if self.channel == CHANNEL:
                     what = f"The e-mail to {people}"
-                for tender_id in sorted(self.tenders):
-                    alert(tender_id, f"{what} {said}.", self.channel)
+                for tender_id in sorted(self.tenders, key=lambda pk: pk or 0):
+                    text = f"{what} {said}."
+                    if tender_id is None:
+                        text = f"Deadline Board: {text[0].lower()}{text[1:]}"
+                    alert(tender_id, text, self.channel)
 
 
 def is_settled(key: Key) -> bool:
     """Whether there is nothing left to do, without claiming it."""
-    rows = [_row(key, *one) for one in key.tenders]
-    return all(row and row.status in (SENT, UNKNOWN) for row in rows)
+    return _all_are(key, SENT, UNKNOWN)
+
+
+def is_over(key: Key) -> bool:
+    """Whether nobody will try it again: it went, or it failed for good."""
+    return _all_are(key, SENT, UNKNOWN, FAILED)
+
+
+def _all_are(key: Key, *statuses: str) -> bool:
+    rows = [find(key, *one) for one in key.tenders]
+    return all(row and row.status in statuses for row in rows)
 
 
 def deliver(
@@ -162,7 +190,7 @@ def send_parts(
             first = first or sent_id
             done += 1
             now = timezone.now().isoformat()
-            _save(rows, parts_sent=done, first_id=first, claimed_at=now)
+            save(rows, parts_sent=done, first_id=first, claimed_at=now)
     except (smtplib.SMTPException, OSError, TelegramError) as error:
         if isinstance(error, TelegramError) and error.unsure:
             _cut_off(rows, tally)
@@ -173,7 +201,9 @@ def send_parts(
     tally.sent += 1
 
 
-def alert(tender_id: int, text: str, channel: str = CHANNEL) -> None:
+def alert(
+    tender_id: int | None, text: str, channel: str = CHANNEL, **facts: Any
+) -> None:
     """For the owner's bot (FR-043). Without addresses: the row of each e-mail has them."""
     Notification.objects.create(
         tender_id=tender_id,
@@ -181,16 +211,18 @@ def alert(tender_id: int, text: str, channel: str = CHANNEL) -> None:
         recipient=OWNER,
         template=FAILURES[channel],
         status=PENDING,
-        payload={"text": text},
+        payload={"text": text} | facts,
     )
 
 
 def _claim(key: Key, facts: dict[str, Any], tally: Tally) -> list[Notification]:
     """The rows, now SENDING; none when there is nothing to send, or another worker has them."""
     with transaction.atomic():
-        ids = sorted(tender_id for tender_id, _ in key.tenders)
+        if key.night:
+            lock_for_transaction(_LOCK_SPACE, key.night.toordinal())
+        ids = sorted(tender_id for tender_id, _ in key.tenders if tender_id)
         list(Tender.objects.select_for_update().filter(pk__in=ids).order_by("pk"))
-        rows = [_row(key, *one) or _new(key, *one) for one in key.tenders]
+        rows = [find(key, *one) or new(key, *one) for one in key.tenders]
         if any(row.status in (SENT, UNKNOWN) for row in rows):
             return []
         claimed = [row for row in rows if row.status == SENDING]
@@ -210,49 +242,28 @@ def _claim(key: Key, facts: dict[str, Any], tally: Tally) -> list[Notification]:
         return rows
 
 
-def _row(key: Key, tender_id: int, version: int) -> Notification | None:
-    return Notification.objects.filter(
-        tender_id=tender_id,
-        channel=key.channel,
-        recipient__iexact=key.recipient,
-        template=key.template,
-        payload__pack_version=version,
-    ).first()
-
-
-def _new(key: Key, tender_id: int, version: int) -> Notification:
-    return Notification(
-        tender_id=tender_id,
-        channel=key.channel,
-        recipient=key.recipient,
-        template=key.template,
-        status=PENDING,
-        payload={"pack_version": version, "attempts": 0},
-    )
-
-
 def _is_stale(row: Notification) -> bool:
     claimed = datetime.fromisoformat(row.payload["claimed_at"])
     return timezone.now() - claimed > LEASE
 
 
 def _cut_off(rows: list[Notification], tally: Tally) -> None:
-    _settle(rows, UNKNOWN, error="interrupted while sending")
+    settle(rows, UNKNOWN, error="interrupted while sending")
     tally.unknown += 1
-    tally.tenders.update(row.tender_id for row in rows if row.tender_id)
+    tally.tenders.update(row.tender_id for row in rows)
 
 
 def _failed(rows: list[Notification], error: Exception, tally: Tally) -> None:
     words = kind_of(error)
     attempts = rows[0].payload.get("attempts", 0) + 1
-    _save(rows, attempts=attempts)
+    save(rows, attempts=attempts)
     if attempts < MAX_ATTEMPTS:
-        _settle(rows, PENDING, error=words)
+        settle(rows, PENDING, error=words)
         tally.again += 1
         return
-    _settle(rows, FAILED, error=words)
+    settle(rows, FAILED, error=words)
     tally.failed += 1
-    tally.tenders.update(row.tender_id for row in rows if row.tender_id)
+    tally.tenders.update(row.tender_id for row in rows)
 
 
 def kind_of(error: Exception) -> str:
@@ -266,7 +277,7 @@ def _arrived(rows: list[Notification], message_id: str) -> None:
         for row in rows:
             row.provider_message_id = message_id
             row.sent_at = timezone.now()
-        _settle(rows, SENT, error=None)
+        settle(rows, SENT, error=None)
         for row in rows:
             audit.record(
                 audit.Action.MESSAGE,
@@ -274,22 +285,6 @@ def _arrived(rows: list[Notification], message_id: str) -> None:
                 entity="notification",
                 entity_id=row.pk,
                 tender_id=row.tender_id,
-                details={
-                    "channel": row.channel,
-                    "template": row.template,
-                    "pack_version": row.payload["pack_version"],
-                    "parts": row.payload["parts"],
-                },
+                details={"channel": row.channel, "template": row.template}
+                | {k: row.payload[k] for k in _AUDITED if k in row.payload},
             )
-
-
-def _settle(rows: list[Notification], status: str, *, error: str | None) -> None:
-    for row in rows:
-        row.status, row.error = status, error
-        row.save()
-
-
-def _save(rows: list[Notification], **values: Any) -> None:
-    for row in rows:
-        row.payload |= values
-        row.save(update_fields=["payload"])

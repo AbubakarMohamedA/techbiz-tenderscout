@@ -27,6 +27,8 @@ class FakeApi(TelegramApi):
         self.left: list[int] = []
         self.offsets: list[int] = []
         self.answered: list[str] = []
+        self.pinned: list[int] = []
+        self.unpinned: list[int] = []
         self.uploads: dict[str, bytes] = {}
         # (method, text or file name) -> the error of that call
         self.refuse: Refuse = lambda method, what: None
@@ -65,6 +67,14 @@ class FakeApi(TelegramApi):
     def answer_button(self, button_id: str) -> None:
         self._try("answer_button", button_id)
         self.answered.append(button_id)
+
+    def pin(self, chat_id: int, message_id: int) -> None:
+        self._try("pin", str(message_id))
+        self.pinned.append(message_id)
+
+    def unpin(self, chat_id: int, message_id: int) -> None:
+        self._try("unpin", str(message_id))
+        self.unpinned.append(message_id)
 
     def download(self, file_id: str) -> bytes:
         self._try("download", file_id)
