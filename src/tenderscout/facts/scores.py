@@ -76,7 +76,7 @@ def update_tables(tender_id: int) -> None:
 def _update(table: Any, facts: dict[str, Any]) -> None:
     """Writes only what changes."""
     new: dict[str, Any] = {key: _number(facts[key], 1) for key in WEIGHTS}
-    new["score_role"] = _role(facts[METHOD], new["weight_technical"])
+    new["score_role"] = score_role(facts[METHOD], new["weight_technical"])
     passes = _number(facts[PASS_MARK], 100)
     if passes and table.pass_basis != Basis.ALL_ITEMS and passes != percent(table):
         new["pass_value"] = passes * table.score_total / 100
@@ -95,7 +95,7 @@ def _number(value: Any, limit: int) -> Decimal | None:
     return Decimal(str(value)) if 0 <= value <= limit else None
 
 
-def _role(method: Any, weight: Decimal | None) -> str | None:
+def score_role(method: Any, weight: Decimal | None) -> str | None:
     """A technical weight means that the score counts in the award, whatever the method's name."""
     if weight:
         return RANKS

@@ -31,11 +31,7 @@ def match_projects(
     if value and _never_reached(value) and "min_value_kes" not in asks.unconfirmed:
         text = f"No project of ours reached KES {value:,.0f}."
         return Outcome(Status.NOT_MET, text, hard=True)
-    fitting = _fitting(asks, days, value)
-    if reference:
-        fitting = fitting.filter(has_reference=True)
-    if certificate:
-        fitting = fitting.filter(has_completion_cert=True)
+    fitting = _fitting(asks, days, value, reference=reference, certificate=certificate)
     best = _most_similar(fitting, asks.text, count)
     names = "; ".join(project.name or f"project {project.pk}" for project in best)
     first = best[0].pk if best else None
@@ -46,9 +42,28 @@ def match_projects(
     return Outcome(Status.PARTIAL, f"{text}. {NO_EVIDENCE}", project_id=first)
 
 
-def _fitting(asks: Asks, days: Days, value: float | None) -> QuerySet[PortfolioProject]:
-    """Completed before the tender closes, in the period and of the value it asks for."""
+def count_fitting(
+    asks: Asks, days: Days, *, reference: bool, certificate: bool
+) -> int | None:
+    """How many projects count, for a tender that gives points for each. None: no portfolio yet."""
+    if not PortfolioProject.objects.exists():
+        return None
+    value = asks.largest("min_value_kes")
+    return _fitting(
+        asks, days, value, reference=reference, certificate=certificate
+    ).count()
+
+
+def _fitting(
+    asks: Asks, days: Days, value: float | None, *, reference: bool, certificate: bool
+) -> QuerySet[PortfolioProject]:
+    """Completed before the tender closes, in the period, of the value and with the papers it
+    asks for."""
     found = PortfolioProject.objects.filter(end_date__lte=days.closing)
+    if reference:
+        found = found.filter(has_reference=True)
+    if certificate:
+        found = found.filter(has_completion_cert=True)
     if years := asks.largest("within_years"):
         found = found.filter(end_date__gte=_years_before(days.closing, int(years)))
     return found.filter(contract_value_kes__gte=value) if value else found

@@ -66,9 +66,9 @@ def _cannot_tell(case: Case) -> Decision | None:
 def _not_eligible(case: Case) -> Decision | None:
     """A gap that cannot be closed in the days left, or an AGPO reservation not satisfied."""
     days_left = case.days_left or 0
-    blocking = [m for m in case.mandatory if _blocks(m.outcome, days_left)]
+    blocking = [m for m in case.mandatory if blocks(m.outcome, days_left)]
     if blocking and _for_every_lot(blocking, case.lots):
-        return Decision(Verdict.NOT_ELIGIBLE, _cited(blocking))
+        return Decision(Verdict.NOT_ELIGIBLE, cited(blocking))
     if case.reservation and case.reservation.status is Status.NOT_MET:
         return Decision(Verdict.NOT_ELIGIBLE, (case.reservation.text,))
     return None
@@ -78,13 +78,13 @@ def _open_questions(case: Case) -> Decision | None:
     """Something mandatory that nobody has answered in the register (§15.10.3)."""
     reserved = _reserved(case, lambda one: one.unanswered)
     asked = [m for m in case.mandatory if m.outcome.unanswered]
-    reasons = (*reserved, *_cited(asked))
+    reasons = (*reserved, *cited(asked))
     return Decision(Verdict.NEEDS_REVIEW, reasons) if reasons else None
 
 
 def _gaps(case: Case) -> Decision | None:
     reserved = _reserved(case, lambda one: one.status is Status.PARTIAL)
-    reasons = (*reserved, *_cited(m for m in case.matches if _is_gap(m)))
+    reasons = (*reserved, *cited(m for m in case.matches if _is_gap(m)))
     return Decision(Verdict.ELIGIBLE_WITH_GAPS, reasons) if reasons else None
 
 
@@ -99,7 +99,7 @@ def _unsure(case: Case) -> Decision | None:
     )
 
 
-def _blocks(outcome: Outcome, days_left: int) -> bool:
+def blocks(outcome: Outcome, days_left: int) -> bool:
     if outcome.status is not Status.NOT_MET:
         return False
     return outcome.hard or (outcome.lead_days or 0) > days_left
@@ -122,7 +122,7 @@ def _reserved(case: Case, applies: Callable[[Outcome], bool]) -> tuple[str, ...]
     return (one.text,) if one and applies(one) else ()
 
 
-def _cited(matches: Iterable[Matched]) -> tuple[str, ...]:
+def cited(matches: Iterable[Matched]) -> tuple[str, ...]:
     return tuple(
         f"{m.outcome.text} [{source_of(m.requirement).as_text()}]" for m in matches
     )

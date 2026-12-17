@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from dataclasses import dataclass
 from datetime import timedelta
 from typing import Any
 
@@ -31,10 +32,24 @@ from tenderscout.facts import alert_dates
 RULES = "rule:eligibility-1"  # `model_version`: no model decides
 
 
-@transaction.atomic
+@dataclass(frozen=True)
+class Examined:
+    """A stored assessment, and what it rests on: the Estimated Score needs both (FR-030)."""
+
+    tender: Tender
+    assessment: EligibilityAssessment
+    case: Case
+    recorded: Recorded
+
+
 def assess(tender_id: int) -> EligibilityAssessment:
     """Call after the triage (FR-074), and again when the requirements, the register, the staff
     profiles or the closing date have changed. The same answer again stores nothing."""
+    return examine(tender_id).assessment
+
+
+@transaction.atomic
+def examine(tender_id: int) -> Examined:
     tender = Tender.objects.select_for_update().get(pk=tender_id)
     closing = alert_dates([tender_id]).get(tender_id)
     today = timezone.localdate()
@@ -52,7 +67,7 @@ def assess(tender_id: int) -> EligibilityAssessment:
         lots=_lots(tender, matches),
         min_confidence=rules.needs_review_below_confidence,
     )
-    return _stored(tender, matches, decide(case))
+    return Examined(tender, _stored(tender, matches, decide(case)), case, recorded)
 
 
 def _requirements(tender: Tender) -> Any:

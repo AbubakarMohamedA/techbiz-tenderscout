@@ -305,6 +305,14 @@ Never use production credentials on your machine.
    Compliance Catalogue, so write them with the time first ("3 weeks"). No Claude. **A6 needs a
    person:** the Bid Manager gives a verdict on 20 live tenders in `tests/golden/verdicts.json` (its
    form is in `tests/eligibility/agreement.py`), and `make quality` compares them with the bot's.
+   **Estimated Score and "Best chances" (FR-030, ADR 0028).** `tenderscout.eligibility.estimate(tender_id)`
+   makes the verdict too, so call it in place of `assess`, and again when the scoring table or the
+   portfolio changes. It marks us out of 100 with the tender's own points and stores one `tender_score`
+   per lot: certain, assumed and waiting points, the pass marks, and each criterion with its citation.
+   `as_text()` gives it in words. `set_assumed_share(tender_id, pct, by="BID_MANAGER")` changes the
+   assumed share for one tender; the default and the star are `estimated_score` in
+   `config/settings.yaml`. `best_chances()` ranks the open tenders. Points the bot cannot read wait for a
+   person, so scores are low until the register, staff profiles and portfolio are filled in. No Claude.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

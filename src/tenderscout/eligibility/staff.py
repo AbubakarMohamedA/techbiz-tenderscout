@@ -7,6 +7,7 @@ certificates are in the requirement's words, and are read from them here by rule
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 
 from tenderscout.compliance import (
     Criterion,
@@ -30,6 +31,10 @@ _CERTIFICATE = re.compile(
     r"\b(PMP|PRINCE ?2|TOGAF|CISSP|CISM|CISA|CEH|ISTQB|CKAD?|ITIL|CSM|OSCP)\b",
     re.IGNORECASE,
 )
+_CERTIFIED = re.compile(
+    r"\bcertifications?\b|\bcertified\b|\bprofessional (qualification|certificate)",
+    re.IGNORECASE,
+)
 _ALL_OF = re.compile(r"\band\b|;", re.IGNORECASE)
 _DEGREES = (  # the lowest that is named is enough
     (Degree.DIPLOMA, re.compile(r"\bdiploma\b", re.IGNORECASE)),
@@ -37,7 +42,10 @@ _DEGREES = (  # the lowest that is named is enough
         Degree.BACHELORS,
         re.compile(r"\bbachelor|\bB\.?Sc\b|\bundergraduate\b", re.IGNORECASE),
     ),
-    (Degree.MASTERS, re.compile(r"\bmaster'?s\b|\bM\.?Sc\b", re.IGNORECASE)),
+    (
+        Degree.MASTERS,
+        re.compile(r"\bmaster'?s\b|\bM\.?Sc\b|\badvanced degree\b", re.IGNORECASE),
+    ),
     (Degree.PHD, re.compile(r"\bPh\.?D\b|\bdoctorate\b", re.IGNORECASE)),
 )
 _ANY_DEGREE = re.compile(r"\bdegree\b", re.IGNORECASE)
@@ -70,6 +78,45 @@ def match_staff(asks: Asks) -> Outcome:
         codes = ", ".join(found.suitable)
         return Outcome(Status.MET, f"{role}: {codes}. {_NOT_CHECKED}")
     return _short(need, found.fits, doubtful="min_years" in asks.unconfirmed)
+
+
+@dataclass(frozen=True)
+class MostYears:
+    """The profile in a role with the most years; None: nobody has recorded them."""
+
+    years: int | None
+    text: str
+
+
+def most_years(asks: Asks) -> MostYears | None:
+    """For a tender that gives points by the years of one person. None: the words do not name one
+    role, or ask for several people."""
+    role = role_of(_NOT_ASKED.sub(" ", asks.text))
+    if role is None or (asks.largest("count", "quantity") or 1) > 1:
+        return None
+    if not StaffProfile.objects.filter(active=True).exists():
+        return MostYears(None, f"{role}: there are no staff profiles yet (/staff).")
+    [found] = match_key_staff([KeyStaffNeed(role=role)])
+    codes = [fit.code for fit in found.fits]
+    if not codes:
+        return MostYears(0, f"{role}: no profile in that role.")
+    rows = StaffProfile.objects.filter(code__in=codes, years_experience__isnull=False)
+    best = rows.order_by("-years_experience", "code").first()
+    if best is None:
+        return MostYears(
+            None, f"{role}: the years of {', '.join(codes)} are not recorded."
+        )
+    return MostYears(best.years_experience, f"{role}: {best.code}. {_NOT_CHECKED}")
+
+
+def states_a_threshold(asks: Asks) -> bool:
+    """A degree, years or a certificate, and not only a role. Not when it also asks for a
+    certification that the rules cannot name: nobody has checked that one."""
+    text = _NOT_ASKED.sub(" ", asks.text)
+    if _CERTIFIED.search(text) and not _certificates(text):
+        return False
+    years = asks.largest("min_years") is not None
+    return years or bool(_degree(text) or _certificates(text))
 
 
 def role_of(text: str) -> str | None:
