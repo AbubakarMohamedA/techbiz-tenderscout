@@ -71,7 +71,7 @@ def keep(
     stored = store.put_document(
         portal, year, file.tender_id, fetched.data, extension(fetched.name)
     )
-    return _record(portal, file, stored, fetched.url)
+    return _record(portal, file, stored, fetched.url, name=fetched.name)
 
 
 def keep_page(
@@ -82,8 +82,15 @@ def keep_page(
     return _record(portal, file, store.put(key, pdf, "application/pdf"), url)
 
 
-def _record(portal: str, file: PortalFile, stored: StoredObject, url: str) -> Document:
-    """The document row and its audit row, together."""
+def _record(
+    portal: str,
+    file: PortalFile,
+    stored: StoredObject,
+    url: str,
+    name: str | None = None,
+) -> Document:
+    """The document row and its audit row, together. `name`: the file name the portal gave, for
+    the tender bundle (ADR 0029)."""
     with transaction.atomic():
         document, _ = Document.objects.get_or_create(
             tender_id=file.tender_id,
@@ -108,6 +115,7 @@ def _record(portal: str, file: PortalFile, stored: StoredObject, url: str) -> Do
                 "portal_doc_id": file.portal_doc_id,
                 "source_url": url,
                 "sha256": stored.sha256,
+                **({"name": name} if name else {}),
             },
         )
     return document

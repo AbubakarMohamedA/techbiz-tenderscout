@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+</head>
+<body>
+<h1>{{ title }}</h1>
+<p>Made by TenderScout from the data captured on {{ notice.portal }} ({{ notice.portal_key }}). This is not a page of the portal.</p>
+<table border="1" cellpadding="4" cellspacing="0" width="100%">
+{% for label, value in notice.fields %}<tr><td width="35%">{{ label }}</td><td>{{ value }}</td></tr>
+{% endfor %}</table>
+</body>
+</html>

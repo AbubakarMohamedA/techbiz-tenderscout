@@ -217,6 +217,7 @@ def _keep(tender: Tender, file: IntakeFile, actor: str, store: ObjectStore) -> b
             "portal": by_hand.PORTAL,
             "source": by_hand.SOURCE,
             "sha256": sha256,
+            "name": name,
         },
     )
     return True

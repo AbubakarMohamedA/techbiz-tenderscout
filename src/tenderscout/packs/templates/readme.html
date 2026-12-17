@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ tender.title }}</title>
+<style>
+body { font-family: sans-serif; margin: 1.5em; max-width: 75em; }
+table { border-collapse: collapse; margin-bottom: 1.5em; }
+td, th { border: 1px solid #bbb; padding: .3em .6em; text-align: left; vertical-align: top; }
+.long, .hash { overflow-wrap: anywhere; }
+.short, .register td:first-child { white-space: nowrap; }
+.hash { font-family: monospace; font-size: .8em; }
+</style>
+</head>
+<body>
+<h1>{{ tender.title }}</h1>
+<p>Tender bundle, version {{ version }}. Prepared automatically by TenderScout for internal use. A person must check it against the tender documents.</p>
+
+<h2>Open on the portal</h2>
+<ul>
+{% for link in links %}<li><a href="{{ link.url }}">{{ link.url }}</a>: {{ link.how }}</li>
+{% empty %}<li>No portal link is recorded.</li>
+{% endfor %}</ul>
+
+<h2>Verdict</h2>
+<p><strong>{{ verdict }}</strong></p>
+{% if summary %}<p>{{ summary|linebreaksbr }}</p>{% endif %}
+
+<h2>Key dates</h2>
+<table>
+{% for label, value in dates %}<tr><td>{{ label }}</td><td class="long">{{ value }}</td></tr>
+{% endfor %}</table>
+
+<h2>The tender</h2>
+<table>
+{% for label, value in fields %}<tr><td>{{ label }}</td><td class="long">{{ value }}</td></tr>
+{% endfor %}</table>
+
+<h2>Document register</h2>
+<table class="register">
+<tr><th>ID</th><th>File name on the portal</th><th>Type</th><th>Pages</th><th>Size</th><th>Downloaded</th><th>Portal</th><th>SHA-256</th></tr>
+{% for entry in register.entries %}{% include row %}{% endfor %}{% for entry in register.notices %}{% include row %}{% endfor %}</table>
+{% if register.missing %}<h3>Listed on the portal, but not in this bundle</h3>
+<p>These files could not be downloaded yet. Get them from the portal.</p>
+<ul>
+{% for name in register.missing %}<li>{{ name }}</li>
+{% endfor %}</ul>
+{% endif %}{% if register.replaced %}<h3>No longer on the portal</h3>
+<p>Earlier versions or withdrawn files. They are kept in storage and are not in this bundle.</p>
+<table>
+{% for entry in register.replaced %}{% include row %}{% endfor %}</table>
+{% endif %}
+{% for notice in notices %}{% if notice.record %}<h2>Everything captured from {{ notice.portal }}</h2>
+<p>The complete record is in 02_Portal_Notice/Notice_{{ notice.portal }}.json.</p>
+<table>
+{% for label, value in notice.fields %}<tr><td>{{ label }}</td><td class="long">{{ value }}</td></tr>
+{% endfor %}</table>
+{% endif %}{% endfor %}</body>
+</html>

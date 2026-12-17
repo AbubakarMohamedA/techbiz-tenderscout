@@ -313,6 +313,15 @@ Never use production credentials on your machine.
    assumed share for one tender; the default and the star are `estimated_score` in
    `config/settings.yaml`. `best_chances()` ranks the open tenders. Points the bot cannot read wait for a
    person, so scores are low until the register, staff profiles and portfolio are filled in. No Claude.
+   **Tender bundle (FR-031, ADR 0029).** `tenderscout.packs.build_bundle(tender_id)` makes the two ZIPs of
+   §13.6 and `requirements_<ref>.xlsx`, stores them and records them in `tender_bundle`. Call it after the
+   verdict, and again when anything of the tender changes: the same pack version is replaced.
+   `<ref>_Portal_Documents.zip` holds the files the portal shows now, byte for byte, with their original
+   names. `bundle.register.label(document.sha256)` gives the TD-ID for a citation, and
+   `bundle.register.missing` the files that PPIP lists but the bot does not have. It needs the `S3_*`
+   settings, and LibreOffice for PPIP's notice PDF. The bundle shows our verdict: for the team only. Code
+   that stores a downloaded file outside `portals.downloads` must put its original name in the DOWNLOAD
+   audit row (`details.name`).
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

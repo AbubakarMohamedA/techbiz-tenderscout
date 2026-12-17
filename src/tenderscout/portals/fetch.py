@@ -6,7 +6,7 @@ from __future__ import annotations
 import asyncio
 from pathlib import Path, PurePosixPath
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from playwright.async_api import Download, Locator, Page
 
@@ -64,7 +64,7 @@ async def fetch(
 
 
 async def _from_address(page: Page, traffic: Traffic, url: str) -> None:
-    name = PurePosixPath(urlsplit(url).path).name
+    name = unquote(PurePosixPath(urlsplit(url).path).name)
     status, final_url = await page.evaluate(FETCH_FILE_JS, [url, name])
     traffic.judge(status, urlsplit(url).path)
     traffic.check_login(final_url)

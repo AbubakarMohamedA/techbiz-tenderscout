@@ -1,0 +1,3 @@
+<tr>
+<td>{{ entry.label|default:"" }}</td><td class="long">{{ entry.name }}{% if entry.note %}<br>{{ entry.note }}{% endif %}</td><td>{{ entry.document.doc_type|default:"" }}</td><td>{{ entry.document.pages|default:"" }}</td><td class="short">{% if entry.size is not None %}{{ entry.size|filesizeformat }}{% endif %}</td><td>{{ entry.document.downloaded_at|date:"j M Y H:i" }}</td><td class="long">{{ entry.portal }}{% if entry.url %}<br>{{ entry.url }}{% endif %}</td><td class="hash">{{ entry.sha256 }}</td>
+</tr>

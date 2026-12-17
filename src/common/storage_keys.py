@@ -98,6 +98,12 @@ def tender_bundle_zip(tender_id: int, version: int, ref: str) -> str:
     return f"{folder}/{safe_part('ref', ref)}_TenderBundle.zip"
 
 
+def requirements_xlsx(tender_id: int, version: int, ref: str) -> str:
+    """Next to the bundle it is also a part of: §7 names no place for it (ADR 0029)."""
+    folder = _versioned("bundles", tender_id, version)
+    return f"{folder}/requirements_{safe_part('ref', ref)}.xlsx"
+
+
 def clarification_letter(tender_id: int, ref: str) -> str:
     return (
         f"letters/{_positive('tender_id', tender_id)}/"

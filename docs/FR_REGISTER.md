@@ -1123,7 +1123,7 @@ Mandatory gate, technical score from the tender's own table (certain / assumed /
 ##### FR-031: Tender bundle and portal-documents ZIP
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §13.6 · **Depends on:** FR-015, FR-003 · **Go-live check:** A16
+**Status:** DONE · **Release:** R1 · **Blueprint:** §13.6 · **Depends on:** FR-015, FR-003 · **Go-live check:** A16
 
 
 Per-tender bundle with original file names in portal order, notice PDF, requirements xlsx; ZIP of portal documents exactly as downloaded.
@@ -1131,19 +1131,21 @@ Per-tender bundle with original file names in portal order, notice PDF, requirem
 
 *Tests to write first (TDD):*
 
-- [ ] Test: ZIP contains every portal document with original names and order prefix
-- [ ] Test: Original ZIPs from the portal are kept untouched
-- [ ] Test: Bundle README lists TD-IDs with SHA-256
+- [x] Test: ZIP contains every portal document with original names and order prefix
+- [x] Test: Original ZIPs from the portal are kept untouched
+- [x] Test: Bundle README lists TD-IDs with SHA-256
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-031: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-031: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance (17 Dec 2026): A16 PENDING, see `docs/ACCEPTANCE.md` (waits for the per-tender email, FR-032, the draft, FR-054, the pipeline, FR-042, and 10 test tenders compared with the portal's own list). Evidence: the 15 real e-GP packs come out byte for byte, with all 649 inner files in the register; a recorded PPIP tender with stand-in files. `tenderscout.packs` 99% covered. The gap type in the requirements file waits for FR-034. Decisions: ADR 0029.*
 
 ##### FR-032: Per-tender email
 

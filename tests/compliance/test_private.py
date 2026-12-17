@@ -101,7 +101,7 @@ def test_no_file_upload_path_exists_for_certificates(client: Client) -> None:
     }
     assert kinds == {
         "safe_part", "document", "notice", "portfolio", "pack", "portal_documents_zip",
-        "tender_bundle_zip", "clarification_letter", "deadline_board_xlsx",
+        "tender_bundle_zip", "requirements_xlsx", "clarification_letter", "deadline_board_xlsx",
         "deadline_board_ics", "run_file", "ocds",
     }  # fmt: skip
     # The web side: the register is not in the admin, and the API reads JSON only.
