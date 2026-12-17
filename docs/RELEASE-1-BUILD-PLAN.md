@@ -13,6 +13,8 @@ Written 15 December 2026, for blueprint v3.0. The specification is `blueprint.md
 
 Go-live check A1 needs five good staging nights in a row, and A18 needs the board on five nights. The last five nights before the 31 December deployment start at 00:00 on 27, 28, 29, 30 and 31 December. So **the whole nightly path must run on staging by the evening of 26 December**. There is no spare night: if one fails, A1 and A18 cannot be met by go-live.
 
+*Owner's decision, 17 Dec 2026: the five staging nights are waived (A1 waived; A18's five-night part waived). Stage 5 starts with its FRs straight away. The portal readers have not yet run against the live sites.*
+
 These dates are targets worked back from that limit, not estimates. Nobody has measured how long one of these FRs takes. Compare the plan with reality after stage 1 and re-plan then.
 
 | Stage | Done by | FRs, in order | Result |
@@ -21,7 +23,7 @@ These dates are targets worked back from that limit, not estimates. Nobody has m
 | 2. Two tracks | 20 Dec | **Documents:** FR-005, FR-006, FR-019, FR-071, FR-072, FR-073. **Portals:** FR-008, FR-009, FR-011 (e-GP adapter: visible Chromium, human-like browsing, blueprint §3.1.1), FR-080 (e-GP manual intake, fallback), FR-013, FR-014, FR-015, FR-017 | Reads real packs; finds tenders on both portals |
 | 3. Understanding | 23 Dec | FR-020, FR-021, FR-074, FR-022, FR-024, FR-025, FR-026, FR-028, FR-029 | Requirements, method, work type, how to submit, verdict |
 | 4. Output | 26 Dec | FR-027, FR-030, FR-031, FR-032, FR-043, FR-044, FR-047, FR-048, FR-049 | Email, board, Telegram alerts, staging server |
-| 5. Pilot | 27–31 Dec | Five staging nights; then, in order: FR-016, FR-045, FR-034, FR-035, FR-033 | Fixes, catch-up runs, reminders, first-night mode |
+| 5. Pilot | 27–31 Dec | In order: FR-016, FR-045, FR-034, FR-035, FR-033 (the five staging nights were waived by the owner on 17 Dec 2026) | Fixes, catch-up runs, reminders, first-night mode |
 | 6. Deploy | 31 Dec | Production deployment and smoke test | First run at 00:00 |
 | 7. After the pilot path | When people are free | FR-010, FR-012, FR-018, FR-023, then FR-036 to FR-042 | Census and learning, reports, website checks, light mode |
 

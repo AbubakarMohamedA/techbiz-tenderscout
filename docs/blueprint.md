@@ -3570,6 +3570,7 @@ water supply system, irrigation system, sewerage system, drainage system, solar 
 | 3.8 | 16 Dec 2026 | Owner's decision: go-live check A5 needs 80% mandatory recall instead of 90% (FR-020), and so does light mode's A43 (FR-042) |
 | 3.9 | 17 Dec 2026 | Owner's standing approval: FR-029's A6 verdict-agreement measurement (≥ 85% on 20 tenders) moves to the stage 5 pilot; A6 stays a go-live check |
 | 3.10 | 17 Dec 2026 | Owner's decision: go-live check A6 (verdict agreement ≥ 85% on 20 tenders) is waived; it no longer blocks go-live |
+| 3.11 | 17 Dec 2026 | Owner's decision: the five consecutive staging nights are waived: A1 is waived, and A18 no longer needs five nights. Stage 5 goes straight to its FRs |
 
 ### Appendix J — Functional Requirements Register (TDD)
 
