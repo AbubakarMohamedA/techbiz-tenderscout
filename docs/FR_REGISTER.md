@@ -1060,6 +1060,7 @@ Pseudonymous role profiles (code, role, degree, years, certifications true/false
 
 Matches requirements to register, staff and figures; produces ELIGIBLE / WITH GAPS / NOT ELIGIBLE / NEEDS REVIEW per rules in §11.2.
 *Scope change approved 17 December 2026 by the owner (standing approval of the build recommendations): the A6 agreement measurement moves from this FR to the stage 5 pilot, because it needs 20 live tenders processed by the bot and the Bid Manager's verdict on each. A6 stays a go-live check.*
+*Scope change approved 17 December 2026 by the owner: go-live check A6 (≥ 85% verdict agreement on 20 tenders) is waived. It is not measured in the pilot and does not block go-live. The owner is satisfied with the Bid Manager's check of the requirement lists (four golden tenders, 16 Dec); verdict agreement itself was never measured.*
 
 
 *Tests to write first (TDD):*
@@ -1068,7 +1069,7 @@ Matches requirements to register, staff and figures; produces ELIGIBLE / WITH GA
 - [x] Test: Held item with no date → MET with "expiry date not recorded"
 - [x] Test: Mandatory HARD gap → NOT ELIGIBLE; obtainable compliance gap → WITH GAPS
 - [x] Test: Average mandatory confidence < 0.75 → NEEDS REVIEW
-- [x] Test: Verdict agreement with the Bid Manager is scored by `make quality` from `tests/golden/verdicts.json`; ≥ 85% on 20 live tenders (A6) is measured during the stage 5 pilot, before go-live
+- [x] Test: Verdict agreement with the Bid Manager can be scored by `make quality` from `tests/golden/verdicts.json` (optional; A6 waived by the owner)
 
 *Definition of done:*
 

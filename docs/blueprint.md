@@ -3569,6 +3569,7 @@ water supply system, irrigation system, sewerage system, drainage system, solar 
 | 3.7 | 16 Dec 2026 | Owner's decision: PPIP is read every hour, e-GP at 00:00, 08:00, 12:00 and 16:00, instead of one nightly run (§8.1, Appendix B, ADR 0051) |
 | 3.8 | 16 Dec 2026 | Owner's decision: go-live check A5 needs 80% mandatory recall instead of 90% (FR-020), and so does light mode's A43 (FR-042) |
 | 3.9 | 17 Dec 2026 | Owner's standing approval: FR-029's A6 verdict-agreement measurement (≥ 85% on 20 tenders) moves to the stage 5 pilot; A6 stays a go-live check |
+| 3.10 | 17 Dec 2026 | Owner's decision: go-live check A6 (verdict agreement ≥ 85% on 20 tenders) is waived; it no longer blocks go-live |
 
 ### Appendix J — Functional Requirements Register (TDD)
 
@@ -4757,6 +4758,7 @@ Pseudonymous role profiles (code, role, degree, years, certifications true/false
 
 Matches requirements to register, staff and figures; produces ELIGIBLE / WITH GAPS / NOT ELIGIBLE / NEEDS REVIEW per rules in §11.2.
 *Scope change approved 17 December 2026 by the owner (standing approval of the build recommendations): the A6 agreement measurement moves from this FR to the stage 5 pilot, because it needs 20 live tenders processed by the bot and the Bid Manager's verdict on each. A6 stays a go-live check.*
+*Scope change approved 17 December 2026 by the owner: go-live check A6 (≥ 85% verdict agreement on 20 tenders) is waived. It is not measured in the pilot and does not block go-live. The owner is satisfied with the Bid Manager's check of the requirement lists (four golden tenders, 16 Dec); verdict agreement itself was never measured.*
 
 
 *Tests to write first (TDD):*
@@ -4765,7 +4767,7 @@ Matches requirements to register, staff and figures; produces ELIGIBLE / WITH GA
 - [ ] Test: Held item with no date → MET with "expiry date not recorded"
 - [ ] Test: Mandatory HARD gap → NOT ELIGIBLE; obtainable compliance gap → WITH GAPS
 - [ ] Test: Average mandatory confidence < 0.75 → NEEDS REVIEW
-- [ ] Test: Verdict agreement with the Bid Manager is scored by `make quality` from `tests/golden/verdicts.json`; ≥ 85% on 20 live tenders (A6) is measured during the stage 5 pilot, before go-live
+- [ ] Test: Verdict agreement with the Bid Manager can be scored by `make quality` from `tests/golden/verdicts.json` (optional; A6 waived by the owner)
 
 *Definition of done:*
 
