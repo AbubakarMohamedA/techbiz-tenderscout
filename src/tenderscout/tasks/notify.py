@@ -1,14 +1,40 @@
-"""Scheduled messages to the team (§8.1). Placeholders: later FRs build the messages."""
+"""Messages to the team: the e-mail about each tender (§14.5) and the scheduled ones (§8.1). The
+reminders are a placeholder: later FRs build them."""
 
 from __future__ import annotations
 
 import logging
+from typing import Any
 
 from celery import shared_task
 
 from common.logging import log_event
+from tenderscout.notify import (
+    MAX_ATTEMPTS,
+    Sent,
+    could_not_prepare,
+    send_digest,
+    send_tender_email,
+)
 
 logger = logging.getLogger("tenderscout.tasks")
+BACK_OFF_S = (60, 5 * 60, 30 * 60)  # before each of the three retries (§14.4)
+
+
+@shared_task(name="notify.tender_email", bind=True, max_retries=MAX_ATTEMPTS - 1)
+def tender_email(self: Any, tender_id: int) -> None:
+    """Send it when the tender's pipeline has finished (FR-042 asks for it)."""
+    tries = self.request.retries
+    wait = BACK_OFF_S[min(tries, len(BACK_OFF_S) - 1)]
+    try:
+        result = send_tender_email(tender_id)
+    except Exception as error:
+        if tries >= self.max_retries:
+            could_not_prepare(tender_id, error)
+            raise
+        raise self.retry(exc=error, countdown=wait) from error
+    if result is Sent.AGAIN:
+        raise self.retry(countdown=wait)
 
 
 @shared_task(name="notify.reminders")
@@ -19,5 +45,6 @@ def reminders() -> None:
 
 @shared_task(name="notify.weekly_digest")
 def weekly_digest() -> None:
-    """Weekly digest: pipeline, deadlines, market statistics."""
-    log_event(logger, "task.not_built", code="weekly digest")
+    """Weekly digest: the tenders with nothing to build. Pipeline, deadlines and market statistics
+    (§8.1) have no FR yet. What fails is in the next one."""
+    send_digest()

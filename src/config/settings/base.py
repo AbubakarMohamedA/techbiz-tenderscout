@@ -21,6 +21,7 @@ from common.config_types import EnvSettings
 from common.database_url import parse_database_url
 from common.env import load_env_settings
 from common.llm_prices import check_llm_prices
+from common.mail import check_receivers, mailers
 from tenderscout.scheduling.schedules import beat_schedule
 
 SRC_DIR = Path(__file__).resolve().parents[2]
@@ -30,7 +31,12 @@ TENDERSCOUT_CONFIG: AppConfig = load_app_config(
     Path(os.environ.get("TENDERSCOUT_CONFIG_DIR") or REPO_DIR / "config")
 )
 check_llm_prices(TENDERSCOUT_ENV, TENDERSCOUT_CONFIG)
+check_receivers(TENDERSCOUT_ENV, TENDERSCOUT_CONFIG)
 _env = TENDERSCOUT_ENV
+
+# E-mail (FR-032, ADR 0038): the server of SMTP_*. Django's tests keep every e-mail in memory.
+MAILERS = mailers(_env.notify.email)
+DEFAULT_FROM_EMAIL = _env.notify.email.sender or "tenderscout@localhost"
 
 SECRET_KEY = _env.web.secret_key
 DEBUG = False

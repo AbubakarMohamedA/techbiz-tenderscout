@@ -50,18 +50,18 @@ def readme(
         "readme.html",
         tender=tender,
         version=version,
-        links=[_link(tender, notice) for notice in notices],
+        links=[portal_link(tender, notice) for notice in notices],
         verdict=words(verdict) if verdict else "Not assessed yet",
         summary=assessment.summary if assessment else None,
-        dates=_dates(tender),
-        fields=_tender_fields(tender),
+        dates=key_dates(tender),
+        fields=tender_fields(tender),
         register=register,
         row=template("register_row.html"),
         notices=notices,
     )
 
 
-def _link(tender: Tender, notice: Notice) -> Link:
+def portal_link(tender: Tender, notice: Notice) -> Link:
     """An e-GP address holds a token and may not open later (§14.5), and PPIP gives none, so
     each link comes with the way to find the tender."""
     if notice.portal == "PPIP":
@@ -73,7 +73,7 @@ def _link(tender: Tender, notice: Notice) -> Link:
     return Link(url or EGP_LIST, f"Tenders → Active → search by {how}")
 
 
-def _dates(tender: Tender) -> list[Field]:
+def key_dates(tender: Tender) -> list[Field]:
     """Closing as the board and the alerts give it: the earliest until a person confirms."""
     [closing] = deadlines([tender.pk])
     text = closing.text
@@ -87,7 +87,7 @@ def _dates(tender: Tender) -> list[Field]:
     return found
 
 
-def _tender_fields(tender: Tender) -> list[Field]:
+def tender_fields(tender: Tender) -> list[Field]:
     values = {label: getattr(tender, name) for label, name in _FIELDS.items()}
     values["Procuring entity"] = tender.pe.name if tender.pe else None
     return [(k, str(v)) for k, v in values.items() if v not in (None, "")]

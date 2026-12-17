@@ -1150,7 +1150,7 @@ Per-tender bundle with original file names in portal order, notice PDF, requirem
 ##### FR-032: Per-tender email
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §14.5, §8.3.4 · **Depends on:** FR-031, FR-030, FR-027, FR-022, FR-021, FR-074 · **Go-live check:** A7, A10, A16, A33
+**Status:** DONE · **Release:** R1 · **Blueprint:** §14.5, §8.3.4 · **Depends on:** FR-031, FR-030, FR-027, FR-022, FR-021, FR-074 · **Go-live check:** A7, A10, A16, A33
 
 
 One email per tender when it finishes: verdict + score, How to submit, Checklist, all notice fields, document register, requirements with citations, gaps; attachments; size splitting; threading of updates.
@@ -1160,24 +1160,26 @@ One email per tender when it finishes: verdict + score, How to submit, Checklist
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Subject format includes verdict, score, ref, title, closing date
-- [ ] Test: Body contains every captured notice field (no field dropped)
-- [ ] Test: Attachments over `EMAIL_MAX_MB` are split into "Part n of m" emails in the same thread
-- [ ] Test: Update emails reply in the original thread with a "What changed" box
-- [ ] Test: Idempotency: same tender/version/recipient is never sent twice
-- [ ] Test: Conflicting values are shown with both sources, and open questions are listed
-- [ ] Test: Tenders with nothing to build go to the digest with their reason, not to a full email
-- [ ] Test: A tender that came by manual intake (FR-080) is shown as added by hand
+- [x] Test: Subject format includes verdict, score, ref, title, closing date
+- [x] Test: Body contains every captured notice field (no field dropped)
+- [x] Test: Attachments over `EMAIL_MAX_MB` are split into "Part n of m" emails in the same thread
+- [x] Test: Update emails reply in the original thread with a "What changed" box
+- [x] Test: Idempotency: same tender/version/recipient is never sent twice
+- [x] Test: Conflicting values are shown with both sources, and open questions are listed
+- [x] Test: Tenders with nothing to build go to the digest with their reason, not to a full email
+- [x] Test: A tender that came by manual intake (FR-080) is shown as added by hand
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-032: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-032: <title>` with this FR's checklist ticked and status set to DONE
+
+*Acceptance (17 Dec 2026): A7, A10, A16 and A33 PENDING, see `docs/ACCEPTANCE.md` (wait for the pipeline that queues the email, FR-042, Telegram, FR-043, the draft, FR-054, a real mailbox, and test tenders checked by a person). Evidence: 59 tests in `tests/notify/`, and one over real SMTP to the local Mailpit: a split email and its update in one thread, files byte for byte. New code 95 to 100% covered. Decisions: ADR 0038.*
 
 ##### FR-033: First-night mode
 

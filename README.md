@@ -322,6 +322,18 @@ Never use production credentials on your machine.
    settings, and LibreOffice for PPIP's notice PDF. The bundle shows our verdict: for the team only. Code
    that stores a downloaded file outside `portals.downloads` must put its original name in the DOWNLOAD
    audit row (`details.name`).
+   **Per-tender email (FR-032, ADR 0038).** The Celery task `notify.tender_email` with a tender's id sends its
+   email: verdict and score, How to submit, checklist, every notice field, document register, requirements
+   with citations and gaps, with the portal's files attached in parts of at most `EMAIL_MAX_MB`. Queue it
+   when the tender's pipeline has finished, and when the ledger reports a cancellation (FR-042 will); asking
+   twice is safe. A new version is a reply in the same thread with "What changed". Tenders with nothing to
+   build go to the weekly digest instead. It is on when `NOTIFY_CHANNELS` has `email`. Receivers are the roles
+   in `config/settings.yaml`; while none has an address, `ALERT_EMAILS` gets everything.
+   To read emails without sending any, run `make mail` (Mailpit in podman, http://127.0.0.1:8025; staging
+   points at it) and set `SMTP_HOST=127.0.0.1` and `SMTP_PORT=1025`. `tools/dev-mail.sh stop` stops it. The
+   emails are kept in memory only. With it running, `.venv/bin/pytest tests/notify -m live` sends through it.
+   An email that was interrupted is marked `UNKNOWN` in `notification` and never sent again: the owner is
+   told, and a person looks whether it arrived.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

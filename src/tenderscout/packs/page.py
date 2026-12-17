@@ -1,5 +1,5 @@
-"""HTML pages from the templates next to this file. Django escapes every value: they hold the
-portals' and the tenders' own words."""
+"""HTML pages from template files. Django escapes every value: they hold the portals' and the
+tenders' own words."""
 
 from __future__ import annotations
 
@@ -13,9 +13,9 @@ _FOLDER = Path(__file__).with_name("templates")
 
 
 @cache
-def template(name: str) -> Template:
-    return Template((_FOLDER / name).read_text(encoding="utf-8"), name=name)
+def template(name: str, folder: Path = _FOLDER) -> Template:
+    return Template((folder / name).read_text(encoding="utf-8"), name=name)
 
 
-def render(name: str, **values: Any) -> str:
-    return str(template(name).render(Context(values)))
+def render(name: str, *, folder: Path = _FOLDER, **values: Any) -> str:
+    return str(template(name, folder).render(Context(values)))

@@ -94,7 +94,7 @@ def test_catch_up_starts_no_run_until_fr_016_decides_which_portal_needs_one() ->
 def test_jobs_of_later_frs_only_write_a_log_line(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
-    tasks = (process.portfolio_reindex, notify.reminders, notify.weekly_digest)
+    tasks = (process.portfolio_reindex, notify.reminders)
     for task in tasks:
         task.apply(throw=True)
     events = [r for r in caplog.records if r.msg == "task.not_built"]

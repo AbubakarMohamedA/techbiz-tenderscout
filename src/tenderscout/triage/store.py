@@ -84,6 +84,11 @@ def digest() -> list[DigestLine]:
     return lines
 
 
+def triage_notes(tender_id: int) -> tuple[str, ...]:
+    """What a person should check, such as "Confirm the method: ...", for the e-mail (FR-032)."""
+    return tuple((_last_details(tender_id) or {}).get("notes", ()))
+
+
 def _input(tender: Tender) -> TriageInput:
     lots = TenderLot.objects.filter(tender=tender).order_by("lot_no")
     return TriageInput(

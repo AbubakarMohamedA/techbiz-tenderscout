@@ -18,6 +18,7 @@ LIMITS = (
     "This is an estimate. Evaluators decide, and what they judge is assumed. It rests on our own"
     " true/false answers, and covers the mandatory and technical stages only."
 )
+MOST_TO_RAISE = 3
 _MAX_WORDS = 120
 _GATES = {
     Mandatory.PASS: "PASS",
@@ -34,6 +35,17 @@ def as_text(one: Estimate) -> str:
         lines += [_parts(one), *_listed(one)]
     lines += [one.price, *one.notes, LIMITS]
     return "\n".join(lines)
+
+
+def how_to_raise(one: Estimate) -> list[str]:
+    """The most points first: what to answer, and which gap to close."""
+    open_marks = [m for m in one.marks if m.kind is not Kind.ASSUMED and m.missed > 0]
+    lines = []
+    for mark in _largest(open_marks)[:MOST_TO_RAISE]:
+        start = "Answer what is open on" if mark.kind is Kind.WAITING else "Improve"
+        points = _plain(mark.missed * 100 / one.table.total)
+        lines.append(f"{start} {_words(mark)}: up to +{points}")
+    return lines
 
 
 def shown(score: Decimal, pass_mark: Decimal | None = None) -> str:

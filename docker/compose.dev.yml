@@ -28,5 +28,13 @@ services:
     command: ["redis-server", "--save", "", "--appendonly", "no"]
     ports:
       - "127.0.0.1:6390:6379"
+  # Catches every e-mail of staging on the laptop and delivers none (FR-032, ADR 0038); read them at
+  # http://127.0.0.1:8025. tools/dev-mail.sh starts the same one with podman.
+  mailpit:
+    image: ghcr.io/axllent/mailpit:v1.35.1
+    container_name: tenderscout-mailpit
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
 volumes:
   tenderscout-pg-data:

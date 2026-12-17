@@ -7,6 +7,11 @@ project started from is in git (commit 7ef918a) and is not repeated here.
 ## [Unreleased]
 
 ### Added
+- FR-032: per-tender email (`tenderscout.notify`, task `notify.tender_email`). Verdict, score, How to submit,
+  checklist, every notice field, document register, cited requirements and gaps, with the portal's files in
+  parts of at most `EMAIL_MAX_MB`. A new version replies in the same thread with "What changed"; nobody gets
+  the same version twice. Tenders with nothing to build go to the weekly digest. Staging sends to a local
+  Mailpit (`make mail`). Not queued by anything until FR-042. No migration or Python dependency. ADR 0038.
 - FR-017: software classifier (`tenderscout.classify`). The keyword rules (Appendix C, plus our own
   `include_more` words in `config/keywords.yaml`) send likely tenders to Claude (`CLASSIFY`, Haiku), with
   the notice on e-GP. Accepted at ≥ 0.6; 0.4 to 0.6 is listed under "Possible software tenders"

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}</title>
+</head>
+<body style="font-family: sans-serif; overflow-wrap: anywhere">
+<h2>{{ title }}</h2>
+<p>{{ tender.title }}<br>{{ tender.tender_ref|default:"No reference" }}</p>
+<p>In this e-mail:</p>
+<ul>
+{% for name in names %}<li>{{ name }}</li>
+{% endfor %}</ul>
+<p>A name that ends in .zip.001, .zip.002 and so on is one piece of a file that is too large for an e-mail. Save all its pieces in one folder and open the first with 7-Zip.</p>
+</body>
+</html>

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -35,6 +36,31 @@ COLUMNS = {
 }  # fmt: skip
 
 
+@dataclass(frozen=True)
+class Line:
+    """One requirement as the sheet and the e-mail (FR-032) show it."""
+
+    stage: str
+    lot: str
+    code: str
+    text: str
+    citation: str
+    quote: str  # the source's exact words
+    status: str
+    gap: str  # its gap type; empty: no gap
+    explanation: str  # why we have that status
+
+
+def requirement_lines(tender: Tender, register: Register) -> list[Line]:
+    """By stage, then in the order they were read."""
+    matches = _matches(tender)
+    rows = tender.requirement_set.prefetch_related("sourcecitation_set__document")
+    by_stage = sorted(
+        rows.order_by("pk"), key=lambda r: REQUIREMENT_STAGES.index(r.stage)
+    )
+    return [_line(row, matches.get(row.pk), register) for row in by_stage]
+
+
 def write_requirements(tender: Tender, register: Register, path: Path) -> None:
     book = Workbook()
     sheet = book.active
@@ -42,32 +68,41 @@ def write_requirements(tender: Tender, register: Register, path: Path) -> None:
     sheet.title = "Requirements"
     add_row(sheet, list(COLUMNS), bold=True)
     sheet.freeze_panes = "A2"
-    statuses = _statuses(tender)
-    rows = tender.requirement_set.prefetch_related("sourcecitation_set__document")
-    by_stage = sorted(
-        rows.order_by("pk"), key=lambda r: REQUIREMENT_STAGES.index(r.stage)
-    )
-    for row in by_stage:
-        status = statuses.get(row.pk)
-        citation = next(iter(row.sourcecitation_set.all()), None)
+    lines = requirement_lines(tender, register)
+    for one in lines:
         add_row(sheet, [
-            words(row.stage), row.lot_no or "", row.code or "", row.text,
-            _citation(row, citation, register), citation.snippet if citation else "",
-            words(status) if status else NOT_ASSESSED,
-            NOT_CLASSIFIED if status in GAPS else "",
+            one.stage, one.lot, one.code, one.text, one.citation, one.quote, one.status,
+            one.gap,
         ], wrap=True)  # fmt: skip
-    if not by_stage:
+    if not lines:
         add_row(sheet, [NOTHING_READ])
     for number, width in enumerate(COLUMNS.values(), start=1):
         sheet.column_dimensions[get_column_letter(number)].width = width
     book.save(path)
 
 
-def _statuses(tender: Tender) -> dict[int, str]:
+def _line(row: Requirement, match: RequirementMatch | None, register: Register) -> Line:
+    citation = next(iter(row.sourcecitation_set.all()), None)
+    return Line(
+        stage=words(row.stage),
+        lot=row.lot_no or "",
+        code=row.code or "",
+        text=row.text,
+        citation=_citation(row, citation, register),
+        quote=(citation.snippet or "") if citation else "",
+        status=words(match.status) if match and match.status else NOT_ASSESSED,
+        gap=NOT_CLASSIFIED if match and match.status in GAPS else "",
+        explanation=(match.explanation or "") if match else "",
+    )
+
+
+def _matches(tender: Tender) -> dict[int, RequirementMatch]:
     """By requirement, from the newest assessment."""
     newest = EligibilityAssessment.objects.filter(tender=tender).order_by("-id").first()
-    matches = RequirementMatch.objects.filter(assessment=newest) if newest else None
-    return dict(matches.values_list("requirement_id", "status")) if matches else {}
+    if newest is None:
+        return {}
+    matches = RequirementMatch.objects.filter(assessment=newest)
+    return {match.requirement_id: match for match in matches if match.requirement_id}
 
 
 def _citation(

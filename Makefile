@@ -6,6 +6,7 @@
 #   make verify    every local gate: check plus the deploy check, config guards and pip-audit
 #   make db        start the local PostgreSQL 16 with pgvector for dev and tests (tools/dev-db.sh)
 #   make redis     start the local Redis for the job queue and run locks (tools/dev-redis.sh)
+#   make mail      start the local catch-all mail server, http://127.0.0.1:8025 (tools/dev-mail.sh)
 # The first target run creates .venv with Python 3.14 (PYTHON overrides the interpreter) and installs
 # the hashed dev lockfile; it reinstalls whenever requirements-dev.txt changes.
 
@@ -32,7 +33,7 @@ PYTEST_COV := --cov=src --cov-report=term-missing --cov-fail-under=85
 NO_CLAUDE := env -u CLAUDE_CODE_OAUTH_TOKEN -u CLAUDE_CODE_OAUTH_TOKEN_FILE \
 	-u ANTHROPIC_API_KEY -u ANTHROPIC_API_KEY_FILE
 
-.PHONY: check quality evaluate golden-import live verify venv db redis
+.PHONY: check quality evaluate golden-import live verify venv db redis mail
 
 check: $(STAMP)
 	$(BIN)/ruff check .
@@ -78,6 +79,9 @@ db:
 
 redis:
 	tools/dev-redis.sh start
+
+mail:
+	tools/dev-mail.sh start
 
 $(STAMP): requirements-dev.txt
 	test -x $(BIN)/python || $(PYTHON) -m venv $(VENV)

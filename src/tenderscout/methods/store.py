@@ -53,6 +53,12 @@ def tender_passages(tender_id: int) -> Iterator[Passage]:
         )
 
 
+def method_note(tender_id: int) -> str | None:
+    """Why the label is not simply the portal's, for the e-mail (FR-032)."""
+    note = (_last_details(tender_id) or {}).get("note")
+    return str(note) if note else None
+
+
 def _details(decision: MethodDecision) -> dict[str, Any]:
     cue = decision.cue
     quote = cue and {

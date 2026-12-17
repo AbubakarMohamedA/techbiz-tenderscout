@@ -49,7 +49,7 @@ def build_bundle(tender_id: int, store: ObjectStore | None = None) -> Bundle:
     A file that is lost or damaged in storage raises a StorageError, and nothing is recorded."""
     store = store or object_store_from_settings()
     tender = Tender.objects.select_related("pe").get(pk=tender_id)
-    version = _version(tender_id)
+    version = pack_version(tender_id)
     ref = ref_part(tender.tender_ref, tender_id)
     keys = {
         "portal_docs_zip_key": storage_keys.portal_documents_zip(
@@ -98,7 +98,7 @@ def build_bundle(tender_id: int, store: ObjectStore | None = None) -> Bundle:
     return Bundle(row, register)
 
 
-def _version(tender_id: int) -> int:
+def pack_version(tender_id: int) -> int:
     """The pack version of the read-once ledger (ADR 0036): +1 for each change."""
     entry = ProcessingLedger.objects.filter(tender_id=tender_id).first()
     return entry.evaluations if entry else 1

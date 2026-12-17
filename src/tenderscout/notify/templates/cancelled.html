@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ tender.title }}</title>
+</head>
+<body style="font-family: sans-serif; overflow-wrap: anywhere">
+<h2>Cancelled</h2>
+<p>{{ tender.title }}<br>{{ tender.tender_ref|default:"No reference" }}</p>
+<p>{{ words }}</p>
+</body>
+</html>
