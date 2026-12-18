@@ -1,0 +1,73 @@
+# Staging on this laptop (owner's decision, 17 Dec 2026; FR-049, ADR 0053). With compose.stack.yml:
+#   tools/deploy.sh staging        (make staging-up)      tools/deploy.sh staging down   (make staging-down)
+# Rootless podman. Published ports are on 127.0.0.1 only:
+#   https://tenderscout-staging.localhost:8443   the bot (Caddy's own certificate authority)
+#   http://127.0.0.1:3001                         Grafana (admin, password in the secrets folder)
+#   http://127.0.0.1:8026                         Mailpit: staging's e-mails, none delivered
+# The app runs as uid 10002 in its containers; keep-id maps that uid to the laptop user, who owns
+# the secret files (mode 600, ~/.config/tenderscout/staging/), so they can be read and stay closed.
+
+x-staging-app: &staging-app
+  env_file: [../config/environments/staging.env]
+  userns_mode: "keep-id:uid=10002,gid=10002"
+  environment:
+    # staging.env names the laptop's own catch-all (tools/dev-mail.sh); in the stack it is mailpit.
+    SMTP_HOST: mailpit
+
+services:
+  api:
+    <<: *staging-app
+    container_name: tenderscout-staging-api
+  worker-crawl:
+    <<: *staging-app
+    container_name: tenderscout-staging-worker-crawl
+  worker-default:
+    <<: *staging-app
+    container_name: tenderscout-staging-worker-default
+  worker-process:
+    <<: *staging-app
+    container_name: tenderscout-staging-worker-process
+  worker-llm:
+    <<: *staging-app
+    container_name: tenderscout-staging-worker-llm
+  beat:
+    <<: *staging-app
+    container_name: tenderscout-staging-beat
+  telegram:
+    <<: *staging-app
+    container_name: tenderscout-staging-telegram
+  metrics:
+    <<: *staging-app
+    container_name: tenderscout-staging-metrics
+  postgres:
+    container_name: tenderscout-staging-postgres
+  redis:
+    container_name: tenderscout-staging-redis
+  s3:
+    container_name: tenderscout-staging-s3
+  parser:
+    container_name: tenderscout-staging-parser
+  clamav:
+    container_name: tenderscout-staging-clamav
+  caddy:
+    container_name: tenderscout-staging-caddy
+    environment:
+      TENDERSCOUT_SITE: tenderscout-staging.localhost:8443
+      CADDY_TLS: internal
+    ports:
+      - "127.0.0.1:8443:8443"
+  prometheus:
+    container_name: tenderscout-staging-prometheus
+  grafana:
+    container_name: tenderscout-staging-grafana
+    userns_mode: "keep-id:uid=472,gid=0"
+    ports:
+      - "127.0.0.1:3001:3000"
+  # Catches every e-mail of staging (ADR 0038); SMTP_HOST=mailpit in staging.env.
+  mailpit:
+    image: ghcr.io/axllent/mailpit:v1.35.1@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
+    container_name: tenderscout-staging-mailpit
+    restart: unless-stopped
+    networks: [backend, frontend]
+    ports:
+      - "127.0.0.1:8026:8025"

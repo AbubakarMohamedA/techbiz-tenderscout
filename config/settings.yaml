@@ -134,6 +134,13 @@ monitoring:
   run_missed_hours: 26            # no successful run of a portal for longer than this
   extraction_failure_pct: 10      # more of a day's documents than this could not be read
 
+# §16 backups (FR-049, ADR 0053): a PostgreSQL dump every night, restored once into a throwaway
+# database to prove it reads, then kept this many days. The folder is a volume of the stack.
+backup:
+  cron: "15 1 * * *"              # after the 00:00 e-GP run has started, before the 02:00 catch-up
+  keep_days: 30
+  folder: /var/backups/tenderscout
+
 # §2.3 roles and open decision D1 (§22): which verdicts each role's e-mail list receives.
 # Addresses are organisation mailboxes set on the server, never personal addresses in Git.
 recipients:

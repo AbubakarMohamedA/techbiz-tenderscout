@@ -1,0 +1,36 @@
+# Production on a server (blueprint §18.1; FR-049, ADR 0053). Configured, not deployed in this
+# stage. Deployed only by the GitHub job `deploy-production`, which waits for a reviewer of the
+# `production` environment (docs/deployment.md). With compose.stack.yml:
+#   tools/deploy.sh prod
+# Only Caddy publishes ports (80 for the ACME challenge and the redirect, 443). The secret manager
+# writes the files of TENDERSCOUT_SECRETS owned by uid 10002 (postgres_password, s3.json,
+# s3_sse_kek and grafana_admin_password by root), mode 0400. TENDERSCOUT_SITE is the domain and
+# CADDY_TLS the ACME account e-mail, in the server's environment.
+
+x-prod-app: &prod-app
+  env_file: [../config/environments/production.env]
+
+services:
+  api:
+    <<: *prod-app
+  worker-crawl:
+    <<: *prod-app
+  worker-default:
+    <<: *prod-app
+  worker-process:
+    <<: *prod-app
+  worker-llm:
+    <<: *prod-app
+  beat:
+    <<: *prod-app
+  telegram:
+    <<: *prod-app
+  metrics:
+    <<: *prod-app
+  caddy:
+    environment:
+      TENDERSCOUT_SITE: ${TENDERSCOUT_SITE:-tenderscout.example.invalid}
+      CADDY_TLS: ${CADDY_TLS:-internal}
+    ports:
+      - "80:80"
+      - "443:443"

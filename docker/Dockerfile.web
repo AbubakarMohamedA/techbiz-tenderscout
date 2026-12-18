@@ -1,0 +1,38 @@
+# The web image (FR-049, ADR 0053): Gunicorn, Beat, the default and process workers, the Telegram
+# bot and the metrics page. Dockerfile.crawl and Dockerfile.llm are built on it.
+#   podman build -f docker/Dockerfile.web -t localhost/tenderscout-web:<tag> .
+# No settings and no secrets inside: config/environments/*.env and the secret files are given by
+# the stack (docker/compose.stack.yml). Documents are never opened here: that is the parser's job.
+FROM docker.io/pgvector/pgvector:pg16@sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30 AS pg16
+
+FROM docker.io/library/python:3.14-slim@sha256:03d49e06b761277805c529646a538515c22d7b1e2240fc62b704b0e027a2ae2e
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+
+# pg_dump and pg_restore for the nightly backup (ops.backup), version 16 like the server: Debian's
+# postgresql-client is 17, whose dumps carry `SET transaction_timeout`, which a 16 server refuses on
+# restore (seen 2026-12-18). They come from the stack's own PostgreSQL image (same Debian, pinned
+# by digest; postgresql-client-16 is pg16 below), with Debian's libpq.
+ENV PATH=/opt/postgresql-client-16/bin:$PATH
+COPY --from=pg16 /usr/lib/postgresql/16/bin/pg_dump /usr/lib/postgresql/16/bin/pg_restore \
+  /opt/postgresql-client-16/bin/
+RUN apt-get update \
+  && apt-get install --yes --no-install-recommends libpq5 liblz4-1 libzstd1 \
+  && rm -rf /var/lib/apt/lists/* \
+  && pg_dump --version | grep -q ' 16\.'
+
+RUN groupadd --gid 10002 tenderscout \
+  && useradd --uid 10002 --gid 10002 --create-home --home-dir /home/tenderscout \
+    --shell /usr/sbin/nologin tenderscout
+
+WORKDIR /app
+COPY requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir --no-deps --require-hashes -r /app/requirements.txt
+COPY gunicorn.conf.py /app/gunicorn.conf.py
+COPY config/keywords.yaml config/methods.yaml config/settings.yaml /app/config/
+COPY src /app/src
+RUN python -m compileall -q /app/src \
+  && install -d -o 10002 -g 10002 -m 0750 /var/lib/tenderscout /var/backups/tenderscout
+
+USER 10002:10002
+CMD ["gunicorn", "-c", "gunicorn.conf.py"]

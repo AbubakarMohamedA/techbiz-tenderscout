@@ -2116,6 +2116,10 @@ pluggy==1.7.0 \
     #   ocrmypdf
     #   pytest
     #   pytest-cov
+podman-compose==1.6.0 \
+    --hash=sha256:98e48af25d44c10ecef948163bfcca002e32aa8bbb7e66593fbd4faff7270c30 \
+    --hash=sha256:c83fd9bcbaa635100d581ce52a7a4b712ee0d457481232aff392efe3ebc5a217
+    # via tenderscout (pyproject.toml:dev)
 prometheus-client==0.27.0 \
     --hash=sha256:1698cdc725dec6256cc9e7080217907ac8dd6cc7fa580eefd11af72c9db10b78 \
     --hash=sha256:31d444c2b0ede36066a749b48b81cd7ef7f9243a0b3a8a13834f1dd51ffb78d0
@@ -2448,6 +2452,10 @@ python-dateutil==2.9.0.post0 \
     #   celery
     #   holidays
     #   icalendar
+python-dotenv==1.2.4 \
+    --hash=sha256:42269a8a5b3fd54ffa6f3d84b18abed50064717576b4ecf03dc4a55d8aa04fdc \
+    --hash=sha256:f0d53e69935a851c0dcc78f3ab7aaccd8cabef0b92382b576b824212902873c0
+    # via podman-compose
 pyyaml==6.0.5 \
     --hash=sha256:00c1e74dbc5ce2b78be70ec547d311b31b7598f8eb5b0375a5925431f7e6e71b \
     --hash=sha256:01bc28a0460b74fb5125d953cb8fcbccb5ecf56e8d8774d9f0f9e9e366181fb5 \
@@ -2530,6 +2538,7 @@ pyyaml==6.0.5 \
     #   huggingface-hub
     #   kernels
     #   moto
+    #   podman-compose
     #   responses
     #   transformers
 redis==8.2.0 \

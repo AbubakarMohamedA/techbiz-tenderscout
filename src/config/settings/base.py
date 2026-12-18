@@ -129,6 +129,7 @@ CELERY_BEAT_SCHEDULE = beat_schedule(
     _env.pipeline.main_run_cron,
     TENDERSCOUT_CONFIG.settings.schedule,
     _env.pipeline.egp_run_cron,
+    backup_cron=TENDERSCOUT_CONFIG.settings.backup.cron,
 )
 # A job missed by more than an hour, because Beat was down, is not started late.
 CELERY_BEAT_CRON_STARTING_DEADLINE = 60 * 60

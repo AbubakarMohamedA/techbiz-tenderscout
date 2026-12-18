@@ -1,0 +1,22 @@
+# The Claude worker (FR-049, ADR 0053): the web image plus the Claude Code CLI for subscription mode
+# (blueprint §5.4, §18.1). The CLI is pinned by version and by the SHA-512 of its npm package; when
+# either changes, check every flag of ADR 0012 and go-live check A42 on the new version.
+#   podman build -f docker/Dockerfile.llm --build-arg WEB_IMAGE=localhost/tenderscout-web:<tag> .
+ARG WEB_IMAGE=localhost/tenderscout-web:latest
+FROM ${WEB_IMAGE}
+
+USER root
+ARG CLAUDE_CODE_VERSION=2.1.352
+ARG CLAUDE_CODE_SHA512=SJ3an3uMjSlPEeon8Gwn1y0fv8/tyV8KJue8NJyrY8OvsSZEodkoBW4C7I2M6d/PJhxRI20U8Kv5O1Bf0XA9xQ==
+RUN apt-get update \
+  && apt-get install --yes --no-install-recommends nodejs npm \
+  && cd /tmp \
+  && npm pack --silent "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" \
+  && test "$(python -c 'import base64, hashlib, sys; print(base64.b64encode(hashlib.sha512(open(sys.argv[1], "rb").read()).digest()).decode())' "anthropic-ai-claude-code-${CLAUDE_CODE_VERSION}.tgz")" = "${CLAUDE_CODE_SHA512}" \
+  && npm install --global --no-fund --no-audit "./anthropic-ai-claude-code-${CLAUDE_CODE_VERSION}.tgz" \
+  && rm -f /tmp/*.tgz \
+  && apt-get purge --yes npm && apt-get autoremove --yes \
+  && rm -rf /var/lib/apt/lists/* /root/.npm
+
+USER 10002:10002
+CMD ["celery", "--workdir", "src", "-A", "config", "worker", "-Q", "llm", "-c", "4"]

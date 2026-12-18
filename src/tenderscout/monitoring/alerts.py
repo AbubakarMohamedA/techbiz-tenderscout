@@ -24,6 +24,7 @@ DOCUMENTS_WAIT = "documents_waiting"
 SENDING_FAILED = "sending_failed"
 LLM_PAUSED, LLM_RESUMED = "llm_paused", "llm_resumed"
 TOPICS_FAILED = "telegram_topics_failed"
+BACKUP_FAILED = "backup_failed"
 
 TITLES = {
     PORTAL_HALTED: "portal halted",
@@ -36,6 +37,7 @@ TITLES = {
     LLM_PAUSED: "Claude paused",
     LLM_RESUMED: "Claude resumed",
     TOPICS_FAILED: "Telegram topics failed",
+    BACKUP_FAILED: "backup failed",
 }
 _LOCK_SPACE = 1702  # of the advisory locks: §17.2
 

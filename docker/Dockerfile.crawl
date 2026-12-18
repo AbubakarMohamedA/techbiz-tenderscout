@@ -1,0 +1,16 @@
+# The crawl worker (FR-049, ADR 0053): the web image plus Chromium and Xvfb. e-GP needs a visible
+# window (ADR 0030), so the worker runs under xvfb-run. Playwright's official image ships an older
+# Python, so Chromium is installed by the pinned Playwright of requirements.txt instead.
+#   podman build -f docker/Dockerfile.crawl --build-arg WEB_IMAGE=localhost/tenderscout-web:<tag> .
+ARG WEB_IMAGE=localhost/tenderscout-web:latest
+FROM ${WEB_IMAGE}
+
+USER root
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/ms-playwright
+RUN apt-get update \
+  && apt-get install --yes --no-install-recommends xvfb xauth libatomic1 \
+  && playwright install --with-deps chromium \
+  && rm -rf /var/lib/apt/lists/*
+
+USER 10002:10002
+CMD ["xvfb-run", "--auto-servernum", "celery", "--workdir", "src", "-A", "config", "worker", "-Q", "crawl", "-c", "1"]

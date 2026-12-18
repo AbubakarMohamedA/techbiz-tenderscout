@@ -32,7 +32,9 @@ def _schedule(*, midday: bool = False) -> dict[str, dict[str, Any]]:
     configured = settings.TENDERSCOUT_CONFIG.settings.schedule
     check = configured.midday_check.model_copy(update={"enabled": midday})
     return beat_schedule(
-        "0 0 * * *", configured.model_copy(update={"midday_check": check})
+        "0 0 * * *",
+        configured.model_copy(update={"midday_check": check}),
+        backup_cron=settings.TENDERSCOUT_CONFIG.settings.backup.cron,  # FR-049
     )
 
 
@@ -63,6 +65,7 @@ def test_the_schedule_holds_these_jobs_and_no_others() -> None:
         "llm-queue",  # every minute (FR-005)
         "deadline-board",  # every five minutes (FR-044)
         "monitoring",  # every five minutes (FR-047)
+        "backup",  # every night (FR-049)
     }  # fmt: skip
     assert set(_schedule()) == daily  # the midday check is off by default
     assert set(_schedule(midday=True)) == daily | {"midday-check"}

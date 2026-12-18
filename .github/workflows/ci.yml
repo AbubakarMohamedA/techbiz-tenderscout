@@ -1,12 +1,17 @@
 # CI gates. They run on every pull request and on main; the release job runs on version tags
 # only, behind the protected "production" environment. Third-party actions are pinned to commit
 # SHAs (Renovate keeps them current). Live checks (make live) never run here.
+# Deployments (FR-049, ADR 0053, docs/deployment.md): every push to main deploys staging on the
+# self-hosted runner of the staging laptop, once the owner has set the repository variable
+# STAGING_RUNNER=true. Production is deployed only by "Run workflow" (workflow_dispatch) on main or
+# a version tag, and waits for a required reviewer of the "production" environment.
 name: ci
 on:
   pull_request:
   push:
     branches: [main]
     tags: ['v*.*.*']
+  workflow_dispatch:
 permissions:
   contents: read
 env:
@@ -101,6 +106,50 @@ jobs:
             build-semgrep.sarif
             build-licences.json
             build-sbom.cdx.json
+
+  images:
+    # The three images of the stack (blueprint §18.1), built from the hashed lockfile. Nothing is
+    # pushed: no registry is chosen yet; staging and production build on their own machine.
+    name: build images
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build web, crawl and llm images
+        run: |
+          tag="${GITHUB_SHA::12}"
+          docker build -f docker/Dockerfile.web -t "localhost/tenderscout-web:$tag" .
+          docker build -f docker/Dockerfile.crawl --build-arg "WEB_IMAGE=localhost/tenderscout-web:$tag" -t "localhost/tenderscout-crawl:$tag" .
+          docker build -f docker/Dockerfile.llm --build-arg "WEB_IMAGE=localhost/tenderscout-web:$tag" -t "localhost/tenderscout-llm:$tag" .
+          docker run --rm "localhost/tenderscout-llm:$tag" claude --version
+          docker run --rm "localhost/tenderscout-web:$tag" pg_dump --version
+
+  deploy-staging:
+    # Staging is the owner's laptop (17 Dec 2026): its self-hosted runner deploys the pushed main.
+    name: deploy staging
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.STAGING_RUNNER == 'true'
+    needs: [checks, security, images]
+    runs-on: [self-hosted, linux, tenderscout-staging]
+    environment: staging
+    concurrency: { group: deploy-staging, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: make venv && tools/deploy.sh staging
+
+  deploy-production:
+    # Manual only, and only after a required reviewer of the "production" environment approves.
+    name: deploy production
+    if: github.event_name == 'workflow_dispatch'
+    needs: [checks, security, images]
+    runs-on: [self-hosted, linux, tenderscout-production]
+    environment:
+      name: production
+    concurrency: { group: deploy-production, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Deploy (tools/deploy.sh refuses anything but main or a version tag)
+        env:
+          TENDERSCOUT_SECRETS: /run/secrets/tenderscout
+        run: make venv && tools/deploy.sh prod
 
   release:
     # Build and provenance: version tags only, after every gate passed.

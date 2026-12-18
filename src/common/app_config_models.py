@@ -270,6 +270,14 @@ class Monitoring(Frozen):
     extraction_failure_pct: Pct
 
 
+class Backup(Frozen):
+    """§16: a PostgreSQL dump every night, kept `keep_days` (FR-049, ADR 0053)."""
+
+    cron: Cron
+    keep_days: Annotated[int, Field(ge=1, le=366)]
+    folder: Annotated[str, Field(pattern=r"^/\S+$")]
+
+
 class Recipients(Frozen):
     roles: dict[Role, RoleRecipients]
 
@@ -315,4 +323,5 @@ class SettingsConfig(Frozen):
     rfq_targets: RfqTargets
     buyer_map: BuyerMap
     monitoring: Monitoring
+    backup: Backup
     recipients: Recipients

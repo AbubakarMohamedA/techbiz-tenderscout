@@ -1,0 +1,9 @@
+# Prometheus of the stack (§17.1, FR-049). The metrics page of `manage.py metrics` listens on
+# 127.0.0.1 only (ADR 0041); the `metrics` service shares this container's address.
+global:
+  scrape_interval: 60s
+  evaluation_interval: 60s
+scrape_configs:
+  - job_name: tenderscout
+    static_configs:
+      - targets: ["127.0.0.1:9464"]

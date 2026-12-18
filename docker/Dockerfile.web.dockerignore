@@ -1,0 +1,9 @@
+# Only what the images copy reaches the build. Nothing else: no .env, secrets, data or tests.
+*
+!requirements.txt
+!gunicorn.conf.py
+!config/keywords.yaml
+!config/methods.yaml
+!config/settings.yaml
+!src/
+src/**/__pycache__

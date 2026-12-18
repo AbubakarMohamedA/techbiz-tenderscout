@@ -387,6 +387,17 @@ Never use production credentials on your machine.
    2 GiB address-space cap that also binds OCR and LibreOffice. Every file is first scanned by ClamAV at
    `TENDERSCOUT_CLAMD_ADDRESS`; without a scanner the servers refuse to read files ("scanner missing") and the
    laptop logs `scan.skipped` and goes on.
+   **Deployment, CI/CD and backups (FR-049, ADR 0053).** Staging is this laptop: `make staging-up` deploys the
+   checked-out `main` (clean tree only) with the Compose stack of `docker/compose.stack.yml` +
+   `compose.staging.yml` in podman (podman-compose is in `.venv`), on 127.0.0.1 only; `make staging-down` stops it
+   and keeps the data. It makes its own secrets in `~/.config/tenderscout/staging/` the first time; put the Claude
+   token there as `claude_code_oauth_token` first. The bot is at https://tenderscout-staging.localhost:8443, Grafana
+   at http://127.0.0.1:3001, staging's e-mails at http://127.0.0.1:8026. Beat backs up the database every night at
+   01:15 (`backup` in `config/settings.yaml`) and proves each dump restores; `manage.py backup run|list|restore-check`
+   does it by hand, `manage.py storage_setup` sets the bucket's versioning and retention, `manage.py staging_nights`
+   measures A1. CI adds an image build, a staging deploy on push to `main` (once the laptop's runner exists) and a
+   production deploy that only starts by hand and waits for a reviewer. **The owner's one-time GitHub setup, the
+   restore steps and production's secret files are in `docs/deployment.md`.**
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

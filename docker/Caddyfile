@@ -1,0 +1,19 @@
+# The reverse proxy of the stack (§16 Network, FR-049). TLS ends here; Gunicorn trusts Caddy's
+# address only (TENDERSCOUT_TRUSTED_PROXY_IPS). No trusted_proxies: Caddy replaces any
+# X-Forwarded-For/-Proto/-Host a client sends, so Django's SECURE_PROXY_SSL_HEADER is safe.
+#   TENDERSCOUT_SITE  staging: tenderscout-staging.localhost:8443   production: the domain
+#   CADDY_TLS         staging: internal (Caddy's own CA)            production: the ACME e-mail
+{
+	admin off
+}
+
+{$TENDERSCOUT_SITE} {
+	tls {$CADDY_TLS}
+	encode zstd gzip
+	reverse_proxy api:8000
+	header -Server
+	log {
+		output stdout
+		format json
+	}
+}

@@ -75,10 +75,15 @@ def crontab_of(expression: str) -> crontab:
 
 
 def beat_schedule(
-    main_run_cron: str, schedule: Schedule, egp_run_cron: str = ""
+    main_run_cron: str,
+    schedule: Schedule,
+    egp_run_cron: str = "",
+    *,
+    backup_cron: str = "",
 ) -> dict[str, dict[str, Any]]:
     """The CELERY_BEAT_SCHEDULE setting: one entry per job and time of §8.1. With `egp_run_cron`
-    the main run reads PPIP only, and e-GP has its own times (ADR 0051)."""
+    the main run reads PPIP only, and e-GP has its own times (ADR 0051). With `backup_cron` the
+    database is backed up every night (§16, ADR 0053)."""
     jobs = [
         ("portfolio-reindex", "process.portfolio_reindex", schedule.portfolio_reindex),
         ("main-run", "crawl.main_run", main_run_cron),
@@ -93,6 +98,8 @@ def beat_schedule(
     ]
     if schedule.midday_check.enabled:
         jobs.append(("midday-check", "crawl.midday_check", schedule.midday_check.cron))
+    if backup_cron:
+        jobs.append(("backup", "ops.backup", backup_cron))
     entries = {
         name: {
             "task": task,

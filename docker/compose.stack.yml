@@ -1,0 +1,224 @@
+# The TenderScout stack (blueprint §18.1, FR-049, ADR 0053). Shared by staging and production; an
+# overlay adds what differs (settings file, published ports, user mapping):
+#   staging (this laptop):  -p tenderscout-staging -f compose.stack.yml -f compose.staging.yml
+#   production (a server):  -p tenderscout-prod    -f compose.stack.yml -f compose.prod.yml
+# Start it with tools/deploy.sh (make staging-up), never by hand: the script builds the images,
+# migrates, prepares the bucket and checks health. TENDERSCOUT_SECRETS is the folder of the secret
+# files; TENDERSCOUT_IMAGE_TAG is the commit being deployed.
+#
+# Networks: `backend` is internal (no way out) and holds PostgreSQL, Redis and S3 (§16). Processes
+# that need the internet (portals, Claude, Telegram, e-mail) also join `egress`. Only Caddy faces
+# clients (`frontend`). Documents are opened in the parser of compose.parser.yml only.
+name: tenderscout
+
+include:
+  - compose.parser.yml
+
+x-app: &app
+  image: localhost/tenderscout-web:${TENDERSCOUT_IMAGE_TAG:?set by tools/deploy.sh}
+  restart: unless-stopped
+  init: true
+  working_dir: /app
+  networks: [backend, egress]
+  volumes:
+    - ${TENDERSCOUT_SECRETS:?set by tools/deploy.sh}:/run/secrets/tenderscout:ro
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  depends_on: [postgres, redis]
+
+# Workers that open documents or build bundles: the parser's socket and the virus scanner.
+x-reader: &reader
+  <<: *app
+  networks: [backend, egress, scanner]
+  volumes:
+    - ${TENDERSCOUT_SECRETS:?set by tools/deploy.sh}:/run/secrets/tenderscout:ro
+    - parser-socket:/run/parser
+
+services:
+  api:
+    <<: *app
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.web
+    command: ["gunicorn", "-c", "gunicorn.conf.py"]
+    networks:
+      backend: {}
+      frontend: {}
+    environment:
+      TENDERSCOUT_BIND: 0.0.0.0:8000
+      TENDERSCOUT_TRUSTED_PROXY_IPS: 10.89.49.10 # Caddy, below
+    depends_on: [postgres, redis, s3]
+
+  worker-crawl:
+    <<: *app
+    image: localhost/tenderscout-crawl:${TENDERSCOUT_IMAGE_TAG:?set by tools/deploy.sh}
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.crawl
+      args:
+        WEB_IMAGE: localhost/tenderscout-web:${TENDERSCOUT_IMAGE_TAG:?set by tools/deploy.sh}
+    # One page at a time per portal (§3.1); e-GP needs a visible window (ADR 0030).
+    command: "xvfb-run --auto-servernum celery --workdir src -A config worker -Q crawl -c 1"
+    shm_size: 1g
+
+  # Messages, checks, alerts, bundles and the nightly backup: never behind a long crawl (ADR 0041).
+  worker-default:
+    <<: *reader
+    command: "celery --workdir src -A config worker -Q celery -c 1"
+    volumes:
+      - ${TENDERSCOUT_SECRETS:?set by tools/deploy.sh}:/run/secrets/tenderscout:ro
+      - parser-socket:/run/parser
+      - backups:/var/backups/tenderscout
+
+  worker-process:
+    <<: *reader
+    command: "celery --workdir src -A config worker -Q process -c 2"
+
+  worker-llm:
+    <<: *app
+    image: localhost/tenderscout-llm:${TENDERSCOUT_IMAGE_TAG:?set by tools/deploy.sh}
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.llm
+      args:
+        WEB_IMAGE: localhost/tenderscout-web:${TENDERSCOUT_IMAGE_TAG:?set by tools/deploy.sh}
+    command: "celery --workdir src -A config worker -Q llm -c 4"
+
+  # Exactly one Beat, its schedule file on a volume (ADR 0011).
+  beat:
+    <<: *app
+    networks: [backend]
+    command: "celery --workdir src -A config beat -s /var/lib/tenderscout/celerybeat-schedule"
+    volumes:
+      - ${TENDERSCOUT_SECRETS:?set by tools/deploy.sh}:/run/secrets/tenderscout:ro
+      - beat-schedule:/var/lib/tenderscout
+    deploy:
+      replicas: 1
+
+  # One process per bot token (ADR 0039). Started only when NOTIFY_CHANNELS has telegram
+  # (tools/deploy.sh adds --profile telegram): without its token it could not start.
+  telegram:
+    <<: *reader
+    profiles: [telegram]
+    command: "python src/manage.py telegram_bot"
+    deploy:
+      replicas: 1
+
+  # The metrics page listens on 127.0.0.1 only (ADR 0041): it shares Prometheus's address.
+  # Not <<: *app, which would add networks: it has Prometheus's (backend and frontend).
+  metrics:
+    image: localhost/tenderscout-web:${TENDERSCOUT_IMAGE_TAG:?set by tools/deploy.sh}
+    restart: unless-stopped
+    init: true
+    working_dir: /app
+    command: "python src/manage.py metrics"
+    network_mode: service:prometheus
+    volumes:
+      - ${TENDERSCOUT_SECRETS:?set by tools/deploy.sh}:/run/secrets/tenderscout:ro
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [prometheus, postgres, redis]
+
+  postgres:
+    image: docker.io/pgvector/pgvector:pg16@sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30
+    restart: unless-stopped
+    networks: [backend]
+    environment:
+      POSTGRES_USER: tenderscout
+      POSTGRES_DB: tenderscout
+      POSTGRES_PASSWORD_FILE: /run/secrets/tenderscout/postgres_password
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+      - ${TENDERSCOUT_SECRETS:?set by tools/deploy.sh}/postgres_password:/run/secrets/tenderscout/postgres_password:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "tenderscout", "-d", "tenderscout"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    security_opt: ["no-new-privileges:true"]
+
+  # The queue and the run locks: nothing may be evicted (ADR 0011); written to disk.
+  redis:
+    image: public.ecr.aws/docker/library/redis:8.12.2-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    restart: unless-stopped
+    networks: [backend]
+    command: "redis-server --maxmemory-policy noeviction --appendonly yes"
+    volumes:
+      - redis-data:/data
+    security_opt: ["no-new-privileges:true"]
+
+  # S3-compatible object storage with SSE-S3 (ADR 0008): SeaweedFS, as in the storage tests.
+  s3:
+    image: docker.io/chrislusf/seaweedfs:4.58@sha256:f26673b1a6c7545d8b68f70513ebe07b71d2c5d1173357039e5b679bcb5ea168
+    restart: unless-stopped
+    networks: [backend]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        WEED_S3_SSE_KEK="$$(cat /run/secrets/s3_sse_kek)" exec weed server -dir=/data -s3
+        -s3.port=8333 -s3.config=/run/secrets/s3.json -master.volumeSizeLimitMB=1024
+    volumes:
+      - s3-data:/data
+      - ${TENDERSCOUT_SECRETS:?set by tools/deploy.sh}/s3.json:/run/secrets/s3.json:ro
+      - ${TENDERSCOUT_SECRETS:?set by tools/deploy.sh}/s3_sse_kek:/run/secrets/s3_sse_kek:ro
+    security_opt: ["no-new-privileges:true"]
+
+  # TLS reverse proxy (§16 Network). It overwrites X-Forwarded-* from clients: no trusted_proxies.
+  caddy:
+    image: docker.io/library/caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    networks:
+      frontend:
+        ipv4_address: 10.89.49.10
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [api]
+    security_opt: ["no-new-privileges:true"]
+
+  prometheus:
+    image: docker.io/prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
+    restart: unless-stopped
+    networks: [backend, frontend]
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=30d"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    security_opt: ["no-new-privileges:true"]
+
+  grafana:
+    image: docker.io/grafana/grafana:13.4.0@sha256:0dcf4655bb133fe9f477dadc16c89b28d3da234b4598221ea693c391ac0d68b2
+    restart: unless-stopped
+    networks: [frontend]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_admin_password
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./grafana-datasources.yml:/etc/grafana/provisioning/datasources/tenderscout.yml:ro
+      - grafana-data:/var/lib/grafana
+      - ${TENDERSCOUT_SECRETS:?set by tools/deploy.sh}/grafana_admin_password:/run/secrets/grafana_admin_password:ro
+    depends_on: [prometheus]
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  backend:
+    internal: true
+  egress: {}
+  frontend:
+    ipam:
+      config:
+        - subnet: 10.89.49.0/24
+
+volumes:
+  pg-data:
+  redis-data:
+  s3-data:
+  beat-schedule:
+  backups:
+  caddy-data:
+  caddy-config:
+  prometheus-data:
+  grafana-data:

@@ -7,6 +7,8 @@
 #   make db        start the local PostgreSQL 16 with pgvector for dev and tests (tools/dev-db.sh)
 #   make redis     start the local Redis for the job queue and run locks (tools/dev-redis.sh)
 #   make mail      start the local catch-all mail server, http://127.0.0.1:8025 (tools/dev-mail.sh)
+#   make staging-up    deploy the checked-out main as staging on this laptop (tools/deploy.sh, FR-049)
+#   make staging-down  stop staging; its volumes and data are kept
 # The first target run creates .venv with Python 3.14 (PYTHON overrides the interpreter) and installs
 # the hashed dev lockfile; it reinstalls whenever requirements-dev.txt changes.
 
@@ -33,7 +35,7 @@ PYTEST_COV := --cov=src --cov-report=term-missing --cov-fail-under=85
 NO_CLAUDE := env -u CLAUDE_CODE_OAUTH_TOKEN -u CLAUDE_CODE_OAUTH_TOKEN_FILE \
 	-u ANTHROPIC_API_KEY -u ANTHROPIC_API_KEY_FILE
 
-.PHONY: check quality evaluate golden-import live verify venv db redis mail
+.PHONY: check quality evaluate golden-import live verify venv db redis mail staging-up staging-down
 
 check: $(STAMP)
 	$(BIN)/ruff check .
@@ -82,6 +84,13 @@ redis:
 
 mail:
 	tools/dev-mail.sh start
+
+# Staging is this laptop (owner's decision, 17 Dec 2026): the Compose stack in podman, 127.0.0.1 only.
+staging-up: $(STAMP)
+	tools/deploy.sh staging up
+
+staging-down: $(STAMP)
+	tools/deploy.sh staging down
 
 $(STAMP): requirements-dev.txt
 	test -x $(BIN)/python || $(PYTHON) -m venv $(VENV)

@@ -62,6 +62,7 @@ dev = [
   "types-jsonschema==4.26.0.20261006",  # jsonschema type stubs for mypy
   "types-openpyxl==3.1.5.20261204",     # openpyxl type stubs for mypy (FR-019)
   "types-olefile==0.47.0.20260508",     # olefile type stubs for mypy (FR-019)
+  "podman-compose==1.6.0",         # runs the Compose stack with podman: make staging-up (FR-049)
 ]
 
 [tool.ruff]
