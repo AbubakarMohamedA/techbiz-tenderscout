@@ -101,7 +101,8 @@ def most_years(asks: Asks) -> MostYears | None:
     if not codes:
         return MostYears(0, f"{role}: no profile in that role.")
     rows = StaffProfile.objects.filter(code__in=codes, years_experience__isnull=False)
-    best = rows.order_by("-years_experience", "code").first()
+    # The years are encrypted: they are compared here, not in SQL.
+    best = min(rows, key=lambda row: (-row.years_experience, row.code), default=None)
     if best is None:
         return MostYears(
             None, f"{role}: the years of {', '.join(codes)} are not recorded."

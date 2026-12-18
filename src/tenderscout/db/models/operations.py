@@ -15,6 +15,7 @@ from tenderscout.db.models._columns import (
     jsonb,
     numeric,
     pk_fk,
+    private_jsonb,
     sha256,
     text,
     timestamptz,
@@ -26,7 +27,7 @@ class Notification(Row):
     channel = text()
     recipient = text()
     template = text()
-    payload = jsonb()
+    payload = private_jsonb()  # register alerts are sealed
     provider_message_id = text()
     status = text()
     sent_at = timestamptz()
@@ -88,7 +89,7 @@ class AuditLog(AppendOnly, Row):
     action = text()
     entity = text()
     entity_id = text()
-    details = jsonb()
+    details = private_jsonb()  # old and new values of our registers are sealed
 
     class Meta:
         db_table = "audit_log"

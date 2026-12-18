@@ -21,3 +21,11 @@ class ConversionFailed(DocumentError):
 
 class ArchiveRefused(DocumentError):
     """The archive is damaged, too large, or tries to write outside its folder."""
+
+
+class InfectedFile(DocumentError):
+    """The virus scanner found something: the file is neither opened nor passed on."""
+
+
+class ParserStopped(DocumentError):
+    """The parser crashed, took too long or gave an answer that makes no sense."""

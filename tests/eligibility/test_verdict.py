@@ -165,7 +165,9 @@ def test_the_reservation_decides_for_the_certificate_itself() -> None:
     answer("AGPO_CERT", text_value="Women", valid_until=in_days(300))
     tender = asking(TAX, agpo, reserved_group="AGPO_YOUTH")
     assert assess(tender.pk).verdict == "NOT_ELIGIBLE"
-    assert RequirementMatch.objects.filter(status="NOT_MET").count() == 1
+    # The status is sealed (FR-048, ADR 0052): compared in Python, not in SQL.
+    statuses = [match.status for match in RequirementMatch.objects.all()]
+    assert statuses.count("NOT_MET") == 1
 
 
 def test_an_expired_agpo_certificate_does_not_count() -> None:

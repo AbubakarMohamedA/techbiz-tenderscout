@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import base64
+import os
 from pathlib import Path
 
 import pytest
@@ -17,6 +19,7 @@ SECRET_FILES = {
     "CLAUDE_CODE_OAUTH_TOKEN": "oauth-token-for-tests",
     "S3_ACCESS_KEY": "s3-access-key-for-tests",
     "S3_SECRET_KEY": "s3-secret-key-for-tests",
+    "DATA_ENCRYPTION_KEY": base64.b64encode(os.urandom(32)).decode(),
 }
 
 
@@ -31,6 +34,7 @@ def deployed_values(name: str, tmp_path: Path) -> dict[str, str]:
         if f"{key}_FILE" in values:
             secret = tmp_path / key.lower()
             secret.write_text(content + "\n")
+            secret.chmod(0o600)
             values[f"{key}_FILE"] = str(secret)
     return values
 

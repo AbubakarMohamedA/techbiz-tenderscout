@@ -8,6 +8,7 @@ get it too. A SQL `REFERENCES t(id)` without ON DELETE is NO ACTION (`DO_NOTHING
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any
 
 from django.conf import settings
@@ -16,6 +17,7 @@ from django.db import models
 from django.db.models.functions import Now
 
 from tenderscout.db.fields import Sha256Field, VectorField
+from tenderscout.db.private import EncryptedField, PrivateJSONField
 
 NOT_SET: Any = models.NOT_PROVIDED
 
@@ -74,6 +76,19 @@ def date() -> Any:
 
 def jsonb() -> Any:
     return models.JSONField(null=True, blank=True)
+
+
+def private_jsonb() -> Any:
+    """`jsonb` in which single values can be sealed (`tenderscout.db.private`)."""
+    return PrivateJSONField(null=True, blank=True)
+
+
+def encrypted(
+    column: Any, *, allowed: Sequence[str] = (), default: Any = NOT_SET
+) -> Any:
+    """The column sealed with the key of the bot (§16, ADR 0052): `text` in PostgreSQL. A
+    `default` is set by Django, as PostgreSQL cannot seal one."""
+    return EncryptedField(column, allowed, null=True, blank=True, default=default)
 
 
 def text_array() -> Any:

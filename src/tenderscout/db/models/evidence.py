@@ -12,6 +12,7 @@ from tenderscout.db.models._columns import (
     boolean,
     date,
     embedding,
+    encrypted,
     fk,
     integer,
     jsonb,
@@ -24,16 +25,17 @@ from tenderscout.db.models._columns import (
 
 
 class ComplianceItem(Row):
-    """Status only, no documents (§12.3)."""
+    """Status only, no documents (§12.3). Encrypted: everything but the key (ADR 0052)."""
 
     key = text(
         required=True, primary_key=True
     )  # TAX_COMPLIANCE, ICTA_ACCREDITATION, TURNOVER_AVG_3Y ...
-    held = boolean()  # null = unknown
-    number_value = numeric(18, 2)  # turnover, years, audited-account years
-    text_value = text()  # e.g. ICTA category and grade, AGPO group
-    issued_on = date()  # where age matters (CR12)
-    valid_until = date()
+    held = encrypted(boolean())  # null = unknown
+    # turnover, years, audited-account years
+    number_value = encrypted(numeric(18, 2))
+    text_value = encrypted(text())  # e.g. ICTA category and grade, AGPO group
+    issued_on = encrypted(date())  # where age matters (CR12)
+    valid_until = encrypted(date())
     updated_by = text()
     updated_at = timestamptz(now=True)
 
@@ -99,11 +101,11 @@ class StaffProfile(Row):
     """A pseudonymous role profile, e.g. PM-1; no names, no documents (§11.6, §12.3)."""
 
     code = text(required=True)
-    role = text()
-    highest_degree = text()
-    years_experience = integer()
-    certifications = jsonb()  # {"PMP": true, "PRINCE2": false}
-    available = boolean(default=True)
+    role = encrypted(text())
+    highest_degree = encrypted(text())
+    years_experience = encrypted(integer())
+    certifications = encrypted(jsonb())  # {"PMP": true, "PRINCE2": false}
+    available = encrypted(boolean(), default=True)
     max_concurrent_bids = integer(default=3)
     active = boolean(default=True)
     updated_at = timestamptz(now=True)
@@ -115,10 +117,10 @@ class StaffProfile(Row):
 
 class StaffCommitment(Row):
     staff = fk("tenderscout.StaffProfile")
-    project = text()
-    full_time = boolean()
-    start_date = date()
-    end_date = date()
+    project = encrypted(text())
+    full_time = encrypted(boolean())
+    start_date = encrypted(date())
+    end_date = encrypted(date())
 
     class Meta:
         db_table = "staff_commitment"

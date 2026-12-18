@@ -34,6 +34,7 @@ from tenderscout.notify.tender_email import is_cancelled, portal_documents
 from tenderscout.packs import Bundle, build_bundle
 from tenderscout.packs.bundle import pack_version
 from tenderscout.packs.names import ref_part
+from tenderscout.packs.register import Register
 from tenderscout.portals.ledger import CANCELLED_MESSAGE, UPDATED_MESSAGE
 from tenderscout.telegram.api import Buttons, TelegramApi
 from tenderscout.telegram.card import card, card_buttons
@@ -81,6 +82,13 @@ def send_tender_alert(
     return tally.result
 
 
+def kept_out_line(register: Register) -> list[str]:
+    if not register.kept_out:
+        return []
+    count = len(register.kept_out)
+    return [f"⚠ Files kept out by the virus scan: {count} (see the document register)"]
+
+
 def _send(  # noqa: PLR0913, PLR0917  (one call, right above)
     tender: Tender,
     key: Key,
@@ -102,6 +110,7 @@ def _send(  # noqa: PLR0913, PLR0917  (one call, right above)
         lines.append(
             f"⚠ Files on the portal that the bot does not have: {len(missing)}"
         )
+    lines += kept_out_line(bundle.register)
     if not bundle.register.files:
         lines.append(NO_DOCUMENTS)
     text = cut("\n".join([*lines, card(tender)]))

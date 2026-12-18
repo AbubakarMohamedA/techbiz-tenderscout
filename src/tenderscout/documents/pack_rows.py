@@ -13,9 +13,11 @@ from common.storage import object_store_from_settings
 from tenderscout.db.models import Document, KnownTemplate, Tender
 from tenderscout.documents.errors import ArchiveRefused, DocumentError
 from tenderscout.documents.filetype import FileType
-from tenderscout.documents.packs import Pack, PackFile, read_pack
+from tenderscout.documents.packs import Pack, PackFile
 from tenderscout.documents.process import audit_reading
+from tenderscout.documents.scan import check_for_viruses
 from tenderscout.documents.templates import known_templates
+from tenderscout.parser import client
 
 _EGP = "EGP"
 
@@ -57,10 +59,8 @@ def store_pack(document_id: int) -> list[int]:
 def _read(source: Any, data: bytes, work: Path) -> Pack:
     if source.pack_path:
         raise ArchiveRefused("an archive inside an archive is not opened")
-    archive, folder = work / "pack.zip", work / "files"
-    archive.write_bytes(data)
-    folder.mkdir()
-    return read_pack(archive, folder)
+    check_for_viruses(data)
+    return client.read_pack(data, work)
 
 
 def _ext(file: PackFile) -> str:

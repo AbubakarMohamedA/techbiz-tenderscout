@@ -23,9 +23,9 @@ def papers_that_run_out(rows: Sequence[Row]) -> Iterator[str]:
         if row.closing and row.open_question
     ]
     dated.sort(key=lambda pair: pair[0])
-    for item in ComplianceItem.objects.filter(held=True).order_by("key"):
+    for item in ComplianceItem.objects.order_by("key"):
         last_day = runs_out(item)
-        if last_day is None:
+        if not item.held or last_day is None:
             continue
         late = [f"{row.name} ({day:%a %d %b})" for day, row in dated if day > last_day]
         if late:

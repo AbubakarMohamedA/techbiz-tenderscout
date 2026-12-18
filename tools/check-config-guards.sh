@@ -55,6 +55,25 @@ for pattern in '.env' '.env.*' '!.env.example' '/build/' '.venv/' 'compliance_st
 done
 # Our compliance status is never tracked, not even with `git add --force` (blueprint §12.3).
 [ -z "$(git ls-files '*compliance_status*')" ] || fail "a compliance status file is tracked by Git"
+# Nor under another name: lines of the seed file, or of what `compliance_register show` prints.
+# The items are those of src/tenderscout/compliance/items.py; .gitleaks.toml has them too, for CI.
+items='CERT_OF_INCORPORATION|CR12|KRA_PIN|TAX_COMPLIANCE|ETIMS_REGISTERED|SINGLE_BUSINESS_PERMIT'
+items+='|AGPO_CERT|ICTA_ACCREDITATION|ISO_9001|ISO_27001|ODPC_REGISTRATION|EGP_SUPPLIER_REG'
+items+='|AUDITED_ACCOUNTS_YEARS|TURNOVER_AVG_3Y|YEARS_IN_BUSINESS|BANK_REFERENCE|COMPANY_PROFILE'
+items+='|POWER_OF_ATTORNEY|BID_SECURITY_FACILITY'
+answer="[\"']?(true|false|held|not held|[0-9])"
+line="^[[:space:]\"'-]*((✅|❌|❓) )?($items)[\"']?[[:space:]]*[:=][[:space:]]*$answer"
+while IFS= read -r f; do
+  fail "$f holds our compliance status"
+done < <(git -c core.quotePath=false grep -lIiE -e "$line" \
+  -- ':!tests/compliance/test_seed.py' || true) # the blueprint's examples; gitleaks checks them
+# No certificate, CV, ID or export (§12.3, §16). Documents are tracked in two folders only: the
+# portals' own terms, and the made-up samples of the tests.
+documents='\.(pdf|docx?|docm|xlsx?|xlsm|pptx?|odt|ods|rtf|jpe?g|png|tiff?|heic|webp|zip|7z|rar)$'
+while IFS= read -r f; do
+  fail "$f is a document: certificates, CVs and exports never go into Git"
+done < <(git -c core.quotePath=false ls-files | grep -iE "$documents" \
+  | grep -vE '^(docs/portal-terms|tests/fixtures/documents)/' || true)
 
 # DEBUG is never switched on in settings; the environment is read only by the settings modules.
 if grep -rnE '^\s*DEBUG\s*=\s*True' src/config; then fail "DEBUG = True in settings"; fi

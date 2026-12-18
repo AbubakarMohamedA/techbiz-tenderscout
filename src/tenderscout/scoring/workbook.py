@@ -8,18 +8,18 @@ import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
-from pathlib import Path
 from string import ascii_uppercase
-from tempfile import TemporaryDirectory
 
 from common.storage import object_store_from_settings
 from tenderscout.db.models import Document
 from tenderscout.documents.errors import DocumentError
-from tenderscout.documents.forms import MARK_SCORE, Form, form_id, read_forms
+from tenderscout.documents.forms import MARK_SCORE, Form, form_id
 from tenderscout.documents.process import audit_reading
+from tenderscout.documents.scan import check_for_viruses
 from tenderscout.documents.text import CELL_SEPARATOR
 from tenderscout.facts import Quote, SourceKind
 from tenderscout.facts.scores import Basis
+from tenderscout.parser import client
 from tenderscout.scoring.store import save_tables
 from tenderscout.scoring.tables import Criterion, PassMark, ScoringTable
 
@@ -54,14 +54,12 @@ def save_workbook(document_id: int) -> bool:
     if document.form_id != MARK_SCORE or document.tender_id is None:
         return False
     data = object_store_from_settings().get(document.storage_key)
-    with TemporaryDirectory(prefix="tenderscout-scores-") as folder:
-        path = Path(folder) / "document"
-        path.write_bytes(data)
-        try:
-            tables = read_tables(read_forms(path), document.pk)
-        except DocumentError as error:
-            audit_reading(document, outcome=type(error).__name__, reason=str(error))
-            raise
+    try:
+        check_for_viruses(data)
+        tables = read_tables(client.read_forms(data), document.pk)
+    except DocumentError as error:
+        audit_reading(document, outcome=type(error).__name__, reason=str(error))
+        raise
     return bool(tables) and save_tables(
         document.tender_id, SourceKind.MARK_SCORE, tables
     )

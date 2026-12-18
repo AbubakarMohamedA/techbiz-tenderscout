@@ -1,0 +1,44 @@
+# Where untrusted files are scanned and opened (FR-048, ADR 0052, blueprint §16). The stack of FR-049
+# includes this file. The workers that read documents or build bundles mount `parser-socket` at
+# /run/parser and join the network `scanner`; nothing else does.
+services:
+  # Opens tender documents. It has no network, no secrets and no settings; the only way in is the
+  # socket in the shared volume. Never add variables, secrets or other mounts here: the tests refuse.
+  parser:
+    build:
+      context: ..
+      dockerfile: docker/parser.Dockerfile
+    image: tenderscout-parser
+    init: true # ends what a stopped parser process leaves behind
+    restart: unless-stopped
+    network_mode: none
+    volumes:
+      - parser-socket:/run/parser
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=3g
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # /tmp counts as memory. Two documents at a time (the worker of the queue `process` runs -c 2).
+    mem_limit: 6g
+    memswap_limit: 6g
+    pids_limit: 256
+    cpus: 2
+
+  # Its signatures are updated by the freshclam in the image, so it needs the internet.
+  clamav:
+    image: docker.io/clamav/clamav:1.5@sha256:46eb6eaa5c37f92e472b9347090a5bb09f6d2ed57a0fce36af0843ddea98eddd
+    restart: unless-stopped
+    networks: [scanner]
+    volumes:
+      - clamav-signatures:/var/lib/clamav
+      - ./clamd.conf:/etc/clamav/clamd.conf:ro
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 4g
+
+networks:
+  scanner:
+
+volumes:
+  parser-socket:
+  clamav-signatures:

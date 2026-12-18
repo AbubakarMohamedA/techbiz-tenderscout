@@ -21,6 +21,7 @@ from django.db import models, transaction
 from django.db.models import Q, QuerySet
 
 from tenderscout.db.models import AuditLog
+from tenderscout.db.private import private
 
 SYSTEM = "SYSTEM"  # the actor when the bot acts by itself
 
@@ -45,10 +46,12 @@ def record(  # noqa: PLR0913  (all by name; one per column)
     entity_id: object,
     tender_id: int | None = None,
     details: Mapping[str, Any] | None = None,
+    sealed: Mapping[str, Any] | None = None,
 ) -> AuditLog:
     """Write one audit row. `entity` is the table name (or "page" for a web page) and
     `entity_id` its key (or URL). Give `tender_id` whenever the action concerns a tender but
-    the entity is something else: it puts the row in that tender's history."""
+    the entity is something else: it puts the row in that tender's history. `sealed` are
+    details that are encrypted: our own status, never secrets (ADR 0052)."""
     who_and_what = {"actor": actor, "entity": entity, "entity_id": entity_id}
     missing = [k for k, v in who_and_what.items() if v is None or not str(v).strip()]
     if missing:
@@ -61,7 +64,7 @@ def record(  # noqa: PLR0913  (all by name; one per column)
         action=action.value,
         entity=entity,
         entity_id=str(entity_id),
-        details=_as_json(values),
+        details=_as_json(values) | _as_private(sealed),
     )
 
 
@@ -85,7 +88,7 @@ def save_register_row(row: models.Model, *, actor: str) -> AuditLog | None:
             actor=actor,
             entity=row._meta.db_table,
             entity_id=row.pk,
-            details={"changes": changes},
+            sealed={"changes": changes},
         )
 
 
@@ -108,6 +111,10 @@ def _stored_values(row: models.Model) -> dict[str, Any]:
         .first()
     )
     return dict(stored or {})
+
+
+def _as_private(values: Mapping[str, Any] | None) -> dict[str, Any]:
+    return {key: private(one) for key, one in _as_json(dict(values or {})).items()}
 
 
 def _as_json(values: dict[str, Any]) -> Any:

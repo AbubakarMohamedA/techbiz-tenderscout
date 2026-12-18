@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import Path
-from tempfile import TemporaryDirectory
 from typing import Any
 
 from django.db import transaction
@@ -13,27 +11,20 @@ from tenderscout.audit import SYSTEM, Action, record
 from tenderscout.db.models import DocChunk, Document
 from tenderscout.documents.chunks import ChunkText, make_chunks
 from tenderscout.documents.errors import ArchiveFound, DocumentError
-from tenderscout.documents.filetype import FileType, detect
-from tenderscout.documents.forms import read_forms
 from tenderscout.documents.packs import Origin
+from tenderscout.documents.scan import check_for_viruses
 from tenderscout.documents.sections import find_sections
-from tenderscout.documents.text import Content, Page, read_document
+from tenderscout.documents.text import Content
 from tenderscout.embeddings import embed_pending_chunks
+from tenderscout.parser import client
 
 
 def read_stored(document: Any) -> Content:
-    """The text of the stored file. In e-GP's own forms the answers it filled in are left out."""
+    """The text of the stored file, scanned first and parsed away from our secrets (ADR 0052).
+    In e-GP's own forms the answers it filled in are left out."""
     data = object_store_from_settings().get(document.storage_key)
-    with TemporaryDirectory(prefix="tenderscout-doc-") as folder:
-        path = Path(folder) / "document"
-        path.write_bytes(data)
-        if document.origin == Origin.EGP_GENERATED and detect(path) is FileType.XLSX:
-            forms = enumerate(read_forms(path), start=1)
-            pages = [
-                Page(number, form.text, title=form.sheet) for number, form in forms
-            ]
-            return Content(FileType.XLSX, pages)
-        return read_document(path, Path(folder))
+    check_for_viruses(data)
+    return client.read(data, as_forms=document.origin == Origin.EGP_GENERATED)
 
 
 def process_document(document_id: int) -> int:

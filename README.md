@@ -369,6 +369,24 @@ Never use production credentials on your machine.
    (`--port` for another port; never another address). Errors go to Sentry only when `SENTRY_DSN_FILE` is set; what
    is sent is listed in `common/error_tracking.py`. Any part of the bot raises an alert with
    `tenderscout.monitoring.alerts.raise_alert(...)`. FR-079's self-test calls `topics_failed()` there.
+   **Security and private data (FR-048, ADR 0052).** Secrets are files read by path from `<NAME>_FILE`; on the
+   laptop they live under `~/.config/tenderscout/` with mode 600 (a file of yours that others can read is
+   refused). `common.secret_files.SecretReader` is the hook for a secret manager that gives no files. The
+   Compliance Register, staff profiles, commitments, PE registrations, their audit rows and alerts are sealed
+   with AES-256-GCM, so **`DATA_ENCRYPTION_KEY_FILE` is needed before `migrate`** (migration 0006 seals the rows
+   that are there). Make the key once and keep a copy with the second admin (§16.1):
+   ```bash
+   umask 077; python3 -c "import base64,secrets; print(base64.b64encode(secrets.token_bytes(32)).decode())" \
+     > ~/.config/tenderscout/data_encryption_key
+   ```
+   To rotate: put the new key on the first line and the old one below it, run
+   `.venv/bin/python src/manage.py data_encryption rotate`, then remove the old line. `data_encryption check`
+   says whether everything is sealed with the first key (counts only, never values). Tender documents are
+   opened by `tenderscout.parser`: on servers in the `parser` container of `docker/compose.parser.yml` (no
+   network, no secrets; `TENDERSCOUT_PARSER_SOCKET` is required there), on the laptop in a child process with a
+   2 GiB address-space cap that also binds OCR and LibreOffice. Every file is first scanned by ClamAV at
+   `TENDERSCOUT_CLAMD_ADDRESS`; without a scanner the servers refuse to read files ("scanner missing") and the
+   laptop logs `scan.skipped` and goes on.
    Later FRs add their own setup steps here.
    `PYTHON=/path/to/python3.14 make check` picks another interpreter for the first `.venv`.
 4. **Never commit secrets or private data.** `.env`, `compliance_status.yaml` and any exports are in `.gitignore`, and the CI secret scan blocks them (blueprint §12.3, §16).

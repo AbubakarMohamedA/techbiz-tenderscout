@@ -1557,7 +1557,7 @@ Prometheus metrics, Sentry, structured logs; alerts for halted portals, drift, z
 ##### FR-048: Security and private-data controls
 
 
-**Status:** TODO · **Release:** R1 · **Blueprint:** §16, §12.3 · **Depends on:** FR-026, FR-043 · **Go-live check:** A23
+**Status:** DONE · **Release:** R1 · **Blueprint:** §16, §12.3 · **Depends on:** FR-026, FR-043 · **Go-live check:** A23
 
 
 Secrets in a secret manager, application-level encryption, no certificates/CVs stored, CI secret scanning, sandboxed parsing, ClamAV.
@@ -1565,20 +1565,20 @@ Secrets in a secret manager, application-level encryption, no certificates/CVs s
 
 *Tests to write first (TDD):*
 
-- [ ] Test: Encrypted columns are not readable in the database without the key
-- [ ] Test: Repository scan finds no compliance status or secrets
-- [ ] Test: Parser worker has no access to secrets (container config test)
-- [ ] Test: Malicious PDF/ZIP fixtures are contained
+- [x] Test: Encrypted columns are not readable in the database without the key
+- [x] Test: Repository scan finds no compliance status or secrets
+- [x] Test: Parser worker has no access to secrets (container config test)
+- [x] Test: Malicious PDF/ZIP fixtures are contained
 
 *Definition of done:*
 
-- [ ] **Red:** all tests above written first and failing for the right reason
-- [ ] **Green:** minimum implementation makes every test above pass
-- [ ] **Regression:** full test suite passes; coverage of new code ≥ 85%
-- [ ] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
-- [ ] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
-- [ ] **Docs/config:** settings, runbook or README updated where behaviour changed
-- [ ] **Commit:** local commit `FR-048: <title>` with this FR's checklist ticked and status set to DONE
+- [x] **Red:** all tests above written first and failing for the right reason
+- [x] **Green:** minimum implementation makes every test above pass
+- [x] **Regression:** full test suite passes; coverage of new code ≥ 85%
+- [x] **Refactor:** code cleaned up; `ruff` and `mypy` clean; tests still green
+- [x] **Acceptance:** linked go-live check demonstrated and recorded (if listed)
+- [x] **Docs/config:** settings, runbook or README updated where behaviour changed
+- [x] **Commit:** local commit `FR-048: <title>` with this FR's checklist ticked and status set to DONE
 
 ##### FR-049: Deployment, CI/CD and backups
 

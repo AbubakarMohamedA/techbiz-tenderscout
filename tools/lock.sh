@@ -6,7 +6,9 @@
 # torch comes from PyTorch's CPU-only index ([tool.uv.sources] in pyproject.toml, ADR 0013). Each
 # lockfile starts with that index as an --extra-index-url line so pip finds the +cpu wheels; the
 # hashes still pin every file.
-# Run after editing a pin; commit both files. Uses uv if it is installed, otherwise pip-tools
+# requirements-parser.txt is the part of requirements.txt that the parser container installs
+# (tools/parser_lock.py, ADR 0052).
+# Run after editing a pin; commit all three files. Uses uv if it is installed, otherwise pip-tools
 # (pip install pip-tools into .venv first; pip-tools is not in the lockfiles).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -47,6 +49,8 @@ for f in requirements.txt requirements-dev.txt; do
   printf -- '--extra-index-url %s\n' "$TORCH_INDEX" | cat - "build/$f.tmp" > "$f"
   rm "build/$f.tmp"
 done
+"$PY" tools/parser_lock.py
 
 echo "Lockfiles: requirements.txt ($(grep -c '==' requirements.txt) pins)," \
-  "requirements-dev.txt ($(grep -c '==' requirements-dev.txt) pins)"
+  "requirements-dev.txt ($(grep -c '==' requirements-dev.txt) pins)," \
+  "requirements-parser.txt ($(grep -c '==' requirements-parser.txt) pins)"

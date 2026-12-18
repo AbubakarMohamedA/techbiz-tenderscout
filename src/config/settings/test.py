@@ -7,6 +7,7 @@ database there and drops it afterwards. TEST_DATABASE_URL points the tests elsew
 already in the environment win. The cache is local memory. Cookies keep the Secure flag.
 """
 
+import base64
 import os
 from pathlib import Path
 
@@ -20,6 +21,10 @@ _values["DATABASE_URL"] = os.environ.get(
 _values["REDIS_URL"] = ""
 for _key, _value in _values.items():
     os.environ.setdefault(_key, _value)
+
+# Private data is sealed with a key of this run only. A developer's own key is never used.
+os.environ.pop("DATA_ENCRYPTION_KEY_FILE", None)
+os.environ["DATA_ENCRYPTION_KEY"] = base64.b64encode(os.urandom(32)).decode()
 
 from config.settings.base import *  # noqa: E402, F403
 

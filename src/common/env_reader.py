@@ -14,6 +14,7 @@ from datetime import date, time
 from pathlib import Path
 
 from common.cron import is_valid_cron
+from common.secret_files import SecretReader, SecretUnreadable, read_secret_file
 
 _LINE = re.compile(r"^([A-Z][A-Z0-9_]*)=(.*)$")
 _INTEGER = re.compile(r"^-?[0-9]{1,15}$")
@@ -45,8 +46,13 @@ def read_env_file(path: Path) -> dict[str, str]:
 
 
 class EnvReader:
-    def __init__(self, environ: Mapping[str, str]) -> None:
+    def __init__(
+        self,
+        environ: Mapping[str, str],
+        read_secret: SecretReader = read_secret_file,
+    ) -> None:
         self._environ = environ
+        self._read_secret = read_secret
         self.problems: list[str] = []
 
     def problem(self, message: str) -> None:
@@ -113,9 +119,9 @@ class EnvReader:
         if not path:
             return inline
         try:
-            value = Path(path).read_text(encoding="utf-8").strip()
-        except OSError:
-            self.problem(f"{key}_FILE cannot be read")
+            value = self._read_secret(path).strip()
+        except SecretUnreadable as error:
+            self.problem(f"{key}_FILE {error}")
             return ""
         if not value:
             self.problem(f"{key}_FILE is empty")

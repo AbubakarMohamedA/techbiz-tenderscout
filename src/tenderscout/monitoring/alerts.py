@@ -20,6 +20,7 @@ SCHEMA_DRIFT = "portal_schema_drift"
 NO_NEW_TENDERS = "portal_no_new_tenders"
 RUN_MISSED = "portal_run_missed"
 UNREADABLE = "documents_unreadable"
+DOCUMENTS_WAIT = "documents_waiting"
 SENDING_FAILED = "sending_failed"
 LLM_PAUSED, LLM_RESUMED = "llm_paused", "llm_resumed"
 TOPICS_FAILED = "telegram_topics_failed"
@@ -30,6 +31,7 @@ TITLES = {
     NO_NEW_TENDERS: "no new tenders",
     RUN_MISSED: "portal not read",
     UNREADABLE: "documents could not be read",
+    DOCUMENTS_WAIT: "documents are waiting",
     SENDING_FAILED: "messages could not be sent",
     LLM_PAUSED: "Claude paused",
     LLM_RESUMED: "Claude resumed",
@@ -68,6 +70,15 @@ def topics_failed() -> None:
         " group until it can."
     )
     raise_alert(TOPICS_FAILED, {"text": text}, once=f"{timezone.localdate()}")
+
+
+def documents_wait(reason: str) -> None:
+    """The virus scanner or the parser is down (§16, ADR 0052): told once a day."""
+    text = (
+        f"⚠ Tender documents are waiting: {reason}. The bot opens no file without it, and tries"
+        " again every hour."
+    )
+    raise_alert(DOCUMENTS_WAIT, {"text": text}, once=f"{timezone.localdate()}")
 
 
 def words(row: Notification) -> str:

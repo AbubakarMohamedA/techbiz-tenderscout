@@ -114,6 +114,25 @@ def blueprint_tables() -> dict[str, Table]:
     return tables
 
 
+# §16 wants these encrypted by the application (FR-048, ADR 0052): `text` in PostgreSQL, whatever
+# type §7 gives them, and without a DEFAULT, which the database could only write in plain text.
+ENCRYPTED: dict[str, set[str]] = {
+    "compliance_item": {
+        "held", "number_value", "text_value", "issued_on", "valid_until",
+    },
+    "staff_profile": {
+        "role", "highest_degree", "years_experience", "certifications", "available",
+    },
+    "staff_commitment": {"project", "full_time", "start_date", "end_date"},
+    "pe_registration": {
+        "category", "status", "applied_at", "valid_from", "valid_to", "notes",
+    },
+    "eligibility_assessment": {"summary"},
+    "requirement_match": {"status", "explanation"},
+    "tender_score": {"breakdown"},
+}  # fmt: skip
+
+
 # §7.1 "Columns added to existing tables" (a Markdown table, not SQL). Types: text unless the
 # blueprint names one; document.template_id points at known_template(id) (ADR 0007).
 ADDED_COLUMNS: dict[str, dict[str, str]] = {

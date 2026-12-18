@@ -65,7 +65,7 @@ def test_a_seed_file_with_a_mistake_changes_nothing_and_stays(
     with pytest.raises(CommandError, match=problem):
         _run("import", str(path), "--by", "OWNER")
     assert path.exists()
-    assert not ComplianceItem.objects.filter(held=True).exists()
+    assert not ComplianceItem.objects.filter(held__isnull=False).exists()
 
 
 def test_a_seed_file_that_is_not_there_is_an_error(tmp_path: Path) -> None:

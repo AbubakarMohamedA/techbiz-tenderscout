@@ -12,6 +12,13 @@ id = "compliance-status-file"
 description = "Our compliance status must never be in Git"
 path = '''(^|/)compliance_status[^/]*$'''
 
+# The same list under any other name: a line of the seed file, or of what `compliance_register show`
+# prints. tools/check-config-guards.sh has the same items (src/tenderscout/compliance/items.py).
+[[rules]]
+id = "compliance-status-list"
+description = "Our compliance status must never be in Git"
+regex = '''(?im)^[\s"'-]*(?:[✅❌❓] )?(?:CERT_OF_INCORPORATION|CR12|KRA_PIN|TAX_COMPLIANCE|ETIMS_REGISTERED|SINGLE_BUSINESS_PERMIT|AGPO_CERT|ICTA_ACCREDITATION|ISO_9001|ISO_27001|ODPC_REGISTRATION|EGP_SUPPLIER_REG|AUDITED_ACCOUNTS_YEARS|TURNOVER_AVG_3Y|YEARS_IN_BUSINESS|BANK_REFERENCE|COMPANY_PROFILE|POWER_OF_ATTORNEY|BID_SECURITY_FACILITY)["']?\s*[:=]\s*["']?(?:true|false|held|not held|[0-9])'''
+
 [[allowlists]]
 description = "git-ignored, never committed"
 paths = [
@@ -22,6 +29,19 @@ paths = [
   '''^graft/''',
   '''(^|/)__pycache__/''',
   '''^\.(mypy|ruff|pytest)_cache/''',
+]
+
+[[allowlists]]
+description = "the examples of blueprint §12.3 in the test of the seed file: these four lines only"
+targetRules = ["compliance-status-list"]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^tests/compliance/test_seed\.py$''']
+regexes = [
+  '''^\s*TAX_COMPLIANCE: true 30/06/2027\s*$''',
+  '''^\s*ICTA_ACCREDITATION: 'true 31/03/2027 "Systems & Applications, ICTA 3"'\s*$''',
+  '''^\s*ISO_27001: false\s*$''',
+  '''^\s*TURNOVER_AVG_3Y: 45000000\s*$''',
 ]
 
 [[allowlists]]

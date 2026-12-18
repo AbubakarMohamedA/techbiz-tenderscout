@@ -3,18 +3,17 @@ TD-2.1 for the files inside a ZIP. The IDs follow the portal's order."""
 
 from __future__ import annotations
 
-import hashlib
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from pathlib import Path
-from tempfile import TemporaryDirectory
 
 from common.storage import ObjectStore, StorageIntegrityError, sha256_hex
 from tenderscout.db.models import Document, Tender
-from tenderscout.documents.archive import unpack
-from tenderscout.documents.errors import DocumentError
-from tenderscout.documents.filetype import FileType, detect
+from tenderscout.documents.errors import DocumentError, InfectedFile
+from tenderscout.documents.scan import check_for_viruses
 from tenderscout.packs.files import PAGES, Download, portal_files
+from tenderscout.parser import client
+from tenderscout.parser.wire import Listed
 
 NOTICE = "Notice"  # the label of a saved notice page
 
@@ -30,6 +29,7 @@ class Entry:
     size: int | None = None
     path: Path | None = None  # a copy on this machine: the portal's own files only
     note: str = ""
+    kept_out: bool = False  # not known to be clean: in no ZIP and no e-mail
 
 
 @dataclass(frozen=True)
@@ -43,6 +43,11 @@ class Register:
     def files(self) -> tuple[Entry, ...]:
         """The portal's documents, without what is inside its ZIPs."""
         return tuple(entry for entry in self.entries if entry.path)
+
+    @property
+    def kept_out(self) -> tuple[Entry, ...]:
+        """On the portal, but not passed on: see the note of each."""
+        return tuple(entry for entry in self.entries if entry.kept_out)
 
     def find(self, sha256: str) -> Entry | None:
         everything = (*self.entries, *self.notices, *self.replaced)
@@ -100,8 +105,26 @@ def _with_contents(
     path = fetch(store, document, download.name, folder)
     note, inside = "", []
     try:
-        if detect(path) is FileType.ZIP:
-            inside = list(_contents(label, download.portal, path, known))
+        check_for_viruses(path.read_bytes())
+    except DocumentError as error:
+        # Never passed on to people (ADR 0052); the register says that it exists.
+        infected = isinstance(error, InfectedFile)
+        warning = " Do not open it on the portal either." if infected else ""
+        yield Entry(
+            label,
+            download.name,
+            document.sha256,
+            download.portal,
+            document,
+            download.url,
+            path.stat().st_size,
+            note=f"Kept out: {error}.{warning}",
+            kept_out=True,
+        )
+        return
+    try:
+        listed = client.contents(path.read_bytes()) or []
+        inside = list(_contents(label, download.portal, listed, known))
     except DocumentError as error:
         # Not a type the bot reads, or a ZIP that is not safe to open: it is kept as it is.
         if path.read_bytes()[:2] == b"PK":
@@ -121,20 +144,17 @@ def _with_contents(
 
 
 def _contents(
-    label: str, portal: str, archive: Path, known: dict[str, Document]
-) -> Iterable[Entry]:
-    with TemporaryDirectory(dir=archive.parent) as name:
-        for number, member in enumerate(unpack(archive, Path(name)), start=1):
-            with member.path.open("rb") as file:
-                sha256 = hashlib.file_digest(file, "sha256").hexdigest()
-            yield Entry(
-                f"{label}.{number}",
-                member.name,
-                sha256,
-                portal,
-                known.get(sha256),
-                size=member.size,
-            )
+    label: str, portal: str, listed: Iterable[Listed], known: dict[str, Document]
+) -> Iterator[Entry]:
+    for number, member in enumerate(listed, start=1):
+        yield Entry(
+            f"{label}.{number}",
+            member.name,
+            member.sha256,
+            portal,
+            known.get(member.sha256),
+            size=member.size,
+        )
 
 
 def _replaced(download: Download) -> Entry:

@@ -7,13 +7,13 @@ of an unknown layout counts as the entity's own (`PE`), so that it is always rea
 
 from __future__ import annotations
 
+import hashlib
 import re
 import unicodedata
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path, PurePosixPath
 
-from common.storage import sha256_hex
 from tenderscout.documents.archive import Member, unpack
 from tenderscout.documents.errors import DocumentError
 from tenderscout.documents.filetype import FileType, detect
@@ -144,7 +144,7 @@ def _label(member: Member) -> PackFile:
         origin, doc_type = Origin.PE, _type_by_name(folders, path.name)
     return PackFile(
         member=member,
-        sha256=sha256_hex(member.path.read_bytes()),
+        sha256=hashlib.sha256(member.path.read_bytes()).hexdigest(),
         file_type=file_type,
         title=form or _clean_name(path),
         origin=origin,

@@ -1,8 +1,8 @@
 """What the register tells the owner and the Compliance Officer (§12.3): an item is about to run
 out, an item has no date, a tender we pursue closes after an item runs out.
 
-The messages are PENDING rows in `notification`; the Telegram (FR-043) and e-mail (FR-032) senders
-deliver them. The rows already written also say what was told, so no message is repeated.
+The messages are PENDING rows in `notification`, with the item and the words sealed (ADR 0052); the
+Telegram (FR-043) and e-mail (FR-032) senders deliver them. The rows already written also say what was told, so no message is repeated.
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ from django.utils import timezone
 
 from tenderscout.compliance.items import FRESH_MONTHS, item_of, runs_out
 from tenderscout.db.models import ComplianceItem, Notification, Tender, TenderDecision
+from tenderscout.db.private import private
 from tenderscout.facts import alert_dates
 
 EXPIRY, DATE_MISSING, TENDER_GAP = (
@@ -54,8 +55,8 @@ def check_pursued_tenders(
 
 def _held() -> list[ComplianceItem]:
     """The items we hold, locked: two checks at once would tell everything twice."""
-    rows = ComplianceItem.objects.select_for_update().filter(held=True)
-    return list(rows.order_by("key"))
+    rows = ComplianceItem.objects.select_for_update().order_by("key")
+    return [row for row in rows if row.held]
 
 
 def _tell_expiry(row: ComplianceItem, today: date) -> None:
@@ -149,8 +150,10 @@ def _tell_gap(
 def _tell_once(
     template: str, about: dict[str, Any], text: str, *, tender_id: int | None = None
 ) -> None:
-    told = Notification.objects.filter(template=template, payload__contains=about)
-    if not told.filter(tender_id=tender_id).exists():
+    earlier = Notification.objects.filter(template=template, tender_id=tender_id)
+    # Sealed values cannot be compared in SQL.
+    told = earlier.values_list("payload", flat=True)
+    if not any(about.items() <= (payload or {}).items() for payload in told):
         _tell(template, about, text, tender_id=tender_id)
 
 
@@ -162,12 +165,22 @@ def _tell(
             channel=channel,
             recipient=recipient,
             template=template,
-            payload={"text": text} | about,
+            payload=_sealed({"text": text} | about),
             status="PENDING",
             tender_id=tender_id,
         )
         for channel, recipient in RECIPIENTS
     )
+
+
+def _sealed(payload: dict[str, Any]) -> dict[str, Any]:
+    """Everything but `month`, which is searched, and `days_before`."""
+    return {
+        name: private(value)
+        if name != "month" and isinstance(value, str | list)
+        else value
+        for name, value in payload.items()
+    }
 
 
 def _day(day: date) -> str:

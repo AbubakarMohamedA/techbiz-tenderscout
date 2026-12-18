@@ -90,6 +90,7 @@ def test_dev_secret_key_is_random_per_process_and_never_printed() -> None:
 def test_secret_comes_from_a_file(tmp_path: Path) -> None:
     secret = tmp_path / "token"
     secret.write_text("oauth-from-file\n")
+    secret.chmod(0o600)
     values = _dev() | {
         "LLM_PRODUCTION_MODE": "full",
         "CLAUDE_CODE_OAUTH_TOKEN_FILE": str(secret),
@@ -118,6 +119,7 @@ def test_unreadable_or_empty_secret_file(tmp_path: Path) -> None:
     assert "SMTP_PASSWORD_FILE cannot be read" in _problems(values)
     empty = tmp_path / "empty"
     empty.write_text("\n")
+    empty.chmod(0o600)
     values["SMTP_PASSWORD_FILE"] = str(empty)
     assert "SMTP_PASSWORD_FILE is empty" in _problems(values)
 

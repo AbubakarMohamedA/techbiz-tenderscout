@@ -6,7 +6,7 @@ from __future__ import annotations
 import pytest
 from django.db import connection
 
-from tests.db.blueprint_sql import ADDED_COLUMNS, blueprint_tables
+from tests.db.blueprint_sql import ADDED_COLUMNS, ENCRYPTED, blueprint_tables
 
 pytestmark = [pytest.mark.fr("FR-002"), pytest.mark.django_db]
 
@@ -75,6 +75,9 @@ def test_columns_have_the_blueprint_names_types_and_nullability(table: str) -> N
     for name, column in expected.items():
         assert name in actual, f"{table}.{name} is missing"
         pg_type, not_null, has_default = actual[name]
+        if name in ENCRYPTED.get(table, ()):
+            assert (pg_type, not_null, has_default) == ("text", False, False)
+            continue
         assert pg_type == column.pg_type, f"{table}.{name}: {pg_type}"
         assert not_null == column.not_null, f"{table}.{name}: NOT NULL {not_null}"
         assert has_default == column.has_default, f"{table}.{name}: DEFAULT"

@@ -1,0 +1,7 @@
+# Only this is sent to the build: never .env or another private file of the working copy.
+*
+!requirements-parser.txt
+!src/tenderscout/__init__.py
+!src/tenderscout/documents
+!src/tenderscout/parser
+**/__pycache__

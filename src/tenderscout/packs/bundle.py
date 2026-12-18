@@ -148,7 +148,7 @@ def _addenda(
     found = []
     for document in rows.order_by("downloaded_at", "pk"):
         entry = register.find(document.sha256)
-        if entry and entry.label:
+        if entry and entry.label and not entry.kept_out:
             name = last_part(entry.name)
             path = fetch(store, document, name, folder)
             found.append((name, path, document.downloaded_at))

@@ -21,6 +21,7 @@ secret_for() { # $1 key without _FILE -> a throwaway value of the right shape
   case "$1" in
     DATABASE_URL) echo "postgresql://tenderscout:$(token)@db.example.invalid:5432/tenderscout?sslmode=verify-full" ;;
     REDIS_URL) echo "rediss://:$(token)@redis.example.invalid:6379/0" ;;
+    DATA_ENCRYPTION_KEY) openssl rand -base64 32 ;;
     *) token ;;
   esac
 }

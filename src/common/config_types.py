@@ -141,6 +141,14 @@ class ServicesConfig:
 
 
 @dataclass(frozen=True)
+class SafetyConfig:
+    """Where untrusted files are scanned and parsed (§16, ADR 0052)."""
+
+    parser_socket: str  # of the parser container; empty (dev only): a local process
+    clamd_address: str  # host:port or a socket's path; empty: no scanner
+
+
+@dataclass(frozen=True)
 class EnvSettings:
     app_env: str  # dev | staging | production
     tz: str
@@ -155,6 +163,7 @@ class EnvSettings:
     notify: NotifyConfig
     pipeline: PipelineConfig
     services: ServicesConfig
+    safety: SafetyConfig
 
     @property
     def deployed(self) -> bool:

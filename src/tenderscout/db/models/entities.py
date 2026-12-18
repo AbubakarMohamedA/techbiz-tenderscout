@@ -3,11 +3,12 @@ check (§9.6)."""
 
 from __future__ import annotations
 
-from tenderscout.db.choices import REGISTRATION_STATUSES, check_in
+from tenderscout.db.choices import REGISTRATION_STATUSES
 from tenderscout.db.models._columns import (
     Row,
     boolean,
     date,
+    encrypted,
     fk,
     jsonb,
     numeric,
@@ -15,23 +16,24 @@ from tenderscout.db.models._columns import (
     text,
     timestamptz,
 )
+from tenderscout.db.private import sealed_check
 
 
 class PeRegistration(Row):
     pe = fk("tenderscout.ProcuringEntity")
-    category = text()  # e.g. "ICT software development", "ICT consultancy"
-    status = text()
+    category = encrypted(text())  # e.g. "ICT software development", "ICT consultancy"
+    status = encrypted(text(), allowed=REGISTRATION_STATUSES)
     call_tender = fk("tenderscout.Tender")  # the registration call we responded to
-    applied_at = date()
-    valid_from = date()  # usually a financial-year period
-    valid_to = date()
-    notes = text()
+    applied_at = encrypted(date())
+    valid_from = encrypted(date())  # usually a financial-year period
+    valid_to = encrypted(date())
+    notes = encrypted(text())
     updated_by = text()
     updated_at = timestamptz(now=True)
 
     class Meta:
         db_table = "pe_registration"
-        constraints = [check_in("pe_registration", "status", REGISTRATION_STATUSES)]
+        constraints = [sealed_check("pe_registration", "status")]
 
 
 class PeWebsite(Row):

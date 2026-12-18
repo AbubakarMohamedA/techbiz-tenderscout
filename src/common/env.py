@@ -21,6 +21,7 @@ from common.config_types import (
     GithubConfig,
     LlmConfig,
     PipelineConfig,
+    SafetyConfig,
     ServicesConfig,
     StorageConfig,
     WebConfig,
@@ -143,6 +144,13 @@ def _services(r: EnvReader) -> ServicesConfig:
     )
 
 
+def _safety(r: EnvReader) -> SafetyConfig:
+    return SafetyConfig(
+        parser_socket=r.text(f"{P}PARSER_SOCKET"),
+        clamd_address=r.text(f"{P}CLAMD_ADDRESS"),
+    )
+
+
 def load_env_settings(environ: Mapping[str, str]) -> EnvSettings:
     """Build the EnvSettings or raise ConfigError naming every problem."""
     r = EnvReader(environ)
@@ -164,6 +172,7 @@ def load_env_settings(environ: Mapping[str, str]) -> EnvSettings:
         notify=read_notify(r),
         pipeline=_pipeline(r),
         services=_services(r),
+        safety=_safety(r),
     )
     check_rules(r, settings)
     if r.problems:

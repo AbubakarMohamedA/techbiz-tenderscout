@@ -18,6 +18,7 @@ from tenderscout.db.choices import (
 from tenderscout.db.models._columns import (
     Row,
     bigint_array,
+    encrypted,
     fk,
     integer,
     jsonb,
@@ -25,6 +26,7 @@ from tenderscout.db.models._columns import (
     text,
     timestamptz,
 )
+from tenderscout.db.private import sealed_check
 
 
 class EligibilityAssessment(Row):
@@ -35,7 +37,7 @@ class EligibilityAssessment(Row):
     mandatory_met = integer()
     mandatory_total = integer()
     technical_est_score = numeric(6, 2)
-    summary = text()
+    summary = encrypted(text())
     lot = text(default="ALL")  # §10.6
     model_version = text()
 
@@ -47,18 +49,19 @@ class EligibilityAssessment(Row):
 class RequirementMatch(Row):
     assessment = fk("tenderscout.EligibilityAssessment", cascade=True)
     requirement = fk("tenderscout.Requirement")
-    status = text()
+    # With the key beside it, the status would give away the register.
+    status = encrypted(text(), allowed=MATCH_STATUSES)
     evidence_compliance_key = fk(
         "tenderscout.ComplianceItem", db_column="evidence_compliance_key"
     )
     evidence_project = fk("tenderscout.PortfolioProject")
     evidence_asset_ids = bigint_array()
-    explanation = text()
+    explanation = encrypted(text())
     confidence = numeric(4, 3)
 
     class Meta:
         db_table = "requirement_match"
-        constraints = [check_in("requirement_match", "status", MATCH_STATUSES)]
+        constraints = [sealed_check("requirement_match", "status")]
 
 
 class TenderScore(Row):
@@ -77,7 +80,7 @@ class TenderScore(Row):
     waiting_points = numeric(6, 2)
     pass_mark = numeric(5, 2)
     basis = text()  # TENDER_TABLE, YES_NO_SHARE, TYPICAL_SCHEME
-    breakdown = jsonb()  # per criterion: max, ours, type, citation_id
+    breakdown = encrypted(jsonb())  # per criterion: max, ours, type, citation_id
     # §7.1 additions (FR-030, FR-073)
     score_role = text()
     at_risk_criteria = integer()

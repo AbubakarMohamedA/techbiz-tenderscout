@@ -112,6 +112,7 @@ def test_weak_secret_key_is_refused(key: str, tmp_path: Path) -> None:
     values = _deployed("production", tmp_path)
     weak = tmp_path / "weak"
     weak.write_text(key)
+    weak.chmod(0o600)
     values["TENDERSCOUT_SECRET_KEY_FILE"] = str(weak)
     problems = _problems(values)
     assert any(

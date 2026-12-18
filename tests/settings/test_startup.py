@@ -6,6 +6,7 @@ environment, so nothing from the test process leaks in.
 
 from __future__ import annotations
 
+import base64
 import os
 import subprocess
 import sys
@@ -43,10 +44,12 @@ def _production(tmp_path: Path) -> dict[str, str]:
         "ANTHROPIC_API_KEY_FILE": "startup-anthropic-key",
         "S3_ACCESS_KEY_FILE": "startup-s3-access-key",
         "S3_SECRET_KEY_FILE": "startup-s3-secret-key",
+        "DATA_ENCRYPTION_KEY_FILE": base64.b64encode(os.urandom(32)).decode(),
     }
     for key, content in secrets.items():
         path = tmp_path / key.lower()
         path.write_text(content)
+        path.chmod(0o600)
         values[key] = str(path)
     return values
 

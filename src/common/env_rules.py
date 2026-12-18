@@ -8,6 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from common.config_types import EnvSettings
+from common.crypto import parse_keys
 from common.database_url import parse_database_url
 from common.env_reader import EnvReader
 
@@ -50,6 +51,14 @@ def _features(r: EnvReader, s: EnvSettings) -> None:
             r.problem("GITHUB_INSTALLATION_ID is required")
 
 
+def _encryption_key(r: EnvReader, s: EnvSettings) -> None:
+    if s.services.data_encryption_key:
+        try:
+            parse_keys(s.services.data_encryption_key)
+        except ValueError as error:
+            r.problem(f"DATA_ENCRYPTION_KEY {error}")
+
+
 def _deployed(r: EnvReader, s: EnvSettings) -> None:
     web = s.web
     checks = [
@@ -59,6 +68,12 @@ def _deployed(r: EnvReader, s: EnvSettings) -> None:
         (bool(s.storage.bucket), "S3_BUCKET is required"),
         (bool(s.storage.access_key), "S3_ACCESS_KEY or S3_ACCESS_KEY_FILE is required"),
         (bool(s.storage.secret_key), "S3_SECRET_KEY or S3_SECRET_KEY_FILE is required"),
+        (
+            bool(s.services.data_encryption_key),
+            "DATA_ENCRYPTION_KEY or DATA_ENCRYPTION_KEY_FILE is required",
+        ),
+        # Tender documents are opened in a container without secrets only (blueprint §16).
+        (bool(s.safety.parser_socket), f"{P}PARSER_SOCKET is required"),
         (web.tls_mode != "off", f"{P}TLS_MODE must be service or proxy"),
         (bool(web.allowed_hosts), f"{P}ALLOWED_HOSTS is required"),
         ("*" not in web.allowed_hosts, f"{P}ALLOWED_HOSTS must not contain *"),
@@ -71,6 +86,7 @@ def _deployed(r: EnvReader, s: EnvSettings) -> None:
 def check_rules(r: EnvReader, s: EnvSettings) -> None:
     _urls(r, s)
     _features(r, s)
+    _encryption_key(r, s)
     if s.deployed:
         _deployed(r, s)
     key = s.web.secret_key

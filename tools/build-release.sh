@@ -54,6 +54,7 @@ token() { "$REL_PY" -c 'import secrets; print(secrets.token_urlsafe(48))'; }
   token > "$work/secret_key"
   token > "$work/llm_key"
   echo "postgresql://tenderscout:$(token)@127.0.0.1:9/tenderscout" > "$work/database_url"
+  openssl rand -base64 32 > "$work/data_key"
   echo "rediss://:$(token)@127.0.0.1:9/0" > "$work/redis_url"
 )
 host=tenderscout.example.invalid
@@ -71,6 +72,7 @@ run_env=(env -i PATH="$PATH" HOME="$work" "${prod_env[@]}"
   DATABASE_URL_FILE="$work/database_url"
   REDIS_URL_FILE="$work/redis_url"
   ANTHROPIC_API_KEY_FILE="$work/llm_key"
+  DATA_ENCRYPTION_KEY_FILE="$work/data_key"
   TENDERSCOUT_TLS_MODE=service TENDERSCOUT_NUM_PROXIES=0
   TENDERSCOUT_TLS_CERT_FILE="$work/tls.crt" TENDERSCOUT_TLS_KEY_FILE="$work/tls.key"
   TENDERSCOUT_BIND="127.0.0.1:$port" TENDERSCOUT_WORKERS=2)
@@ -122,7 +124,7 @@ echo "REL-08 ok: unsafe setting refused at start-up"
 kill "$pid"
 wait "$pid" 2>/dev/null || true
 pid=""
-for name in secret_key llm_key database_url redis_url; do
+for name in secret_key llm_key data_key database_url redis_url; do
   grep -qF -- "$(cat "$work/$name")" "$work/server.log" && fail REL-09 "$name in the log"
 done
 grep -q "BEGIN" "$work/server.log" && fail REL-09 "key material in the log"
