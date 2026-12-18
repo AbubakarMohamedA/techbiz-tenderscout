@@ -7,6 +7,7 @@ from __future__ import annotations
 import re
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -35,13 +36,15 @@ def _merged(overlay: str) -> dict[str, Any]:
     compose = ROOT / ".venv/bin/podman-compose"
     if shutil.which("podman") is None:
         pytest.fail("podman is needed to read the stack (podman-compose calls it)")
-    out = subprocess.run(  # noqa: S603 - our pinned podman-compose
-        [str(compose), "-p", "tenderscout-check", "--profile", "telegram", "-f", "docker/compose.stack.yml",
-         "-f", f"docker/{overlay}", "config"],
-        cwd=ROOT, capture_output=True, text=True, check=True, timeout=60,
-        env={"PATH": "/usr/bin:/bin", "HOME": str(ROOT / "build"), "TENDERSCOUT_SECRETS": "/s",
-             "TENDERSCOUT_IMAGE_TAG": "abc"},
-    ).stdout  # fmt: skip
+    # podman needs a HOME that exists; a fresh checkout (CI) has no build/ folder.
+    with tempfile.TemporaryDirectory() as home:
+        out = subprocess.run(  # noqa: S603 - our pinned podman-compose
+            [str(compose), "-p", "tenderscout-check", "--profile", "telegram", "-f", "docker/compose.stack.yml",
+             "-f", f"docker/{overlay}", "config"],
+            cwd=ROOT, capture_output=True, text=True, check=True, timeout=60,
+            env={"PATH": "/usr/bin:/bin", "HOME": home, "TENDERSCOUT_SECRETS": "/s",
+                 "TENDERSCOUT_IMAGE_TAG": "abc"},
+        ).stdout  # fmt: skip
     loaded: dict[str, Any] = yaml.safe_load(out)
     return loaded
 

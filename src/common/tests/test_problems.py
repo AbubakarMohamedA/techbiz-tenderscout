@@ -79,7 +79,8 @@ def test_ut062_validation_details_name_fields_and_rules_only() -> None:
         {"field": "request", "issue": "weird_code_"},
         {"field": "nested.inner", "issue": "required"},
     ]
-    assert "500" not in json.dumps(body)
+    # The message text, not "500": a random request ID may contain those digits.
+    assert "too big" not in json.dumps(body)
 
 
 def test_ut063_problem_error_details() -> None:
